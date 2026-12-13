@@ -5,7 +5,8 @@ import type { WhatsAppGroup, WhatsAppGroupInput } from '../api/whatsappGroupsApi
 const courses = Object.keys(COURSES) as [Course, ...Course[]];
 
 export const whatsappGroupSchema = z.object({
-  course: z.enum(courses, { error: 'Selecione o curso' }),
+  // Entra em branco no formulário, mas só sai daqui com um curso escolhido
+  course: z.union([z.enum(courses), z.literal('')]).pipe(z.enum(courses, { error: 'Selecione o curso' })),
   entryYear: z
     .string()
     .regex(/^\d{4}$/, 'Informe o ano com quatro dígitos')

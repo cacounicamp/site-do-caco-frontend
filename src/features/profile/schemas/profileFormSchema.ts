@@ -3,6 +3,8 @@ import { COURSES } from '@/shared/utils/courses';
 import type { ProfileFormInput } from '../api/profileApi';
 
 const OLDEST_LISTED = 2018;
+// O `as` é porque Object.keys devolve string[]
+const courses = Object.keys(COURSES) as [ProfileFormInput['course']];
 
 /** Do ano atual até 2018, e por último "Antes de 2018" (enviado como 2017). */
 export const yearOptions = (current = new Date().getFullYear()) => [
@@ -15,7 +17,8 @@ export const yearOptions = (current = new Date().getFullYear()) => [
 
 export const profileFormSchema = z
   .object({
-    course: z.enum(Object.keys(COURSES) as [ProfileFormInput['course']], { error: 'Selecione seu curso' }),
+    // '' é o "nada escolhido" do formulário; só passa daqui um curso de verdade
+    course: z.union([z.enum(courses), z.literal('')]).pipe(z.enum(courses, { error: 'Selecione seu curso' })),
     otherCourseName: z.string().trim().max(50, 'No máximo 50 caracteres'),
     entryYear: z.string().min(1, 'Selecione seu ano de ingresso'),
   })
@@ -24,7 +27,14 @@ export const profileFormSchema = z
     path: ['otherCourseName'],
   });
 
-export type ProfileFormValues = z.input<typeof profileFormSchema>;
+export const emptyProfileForm: z.input<typeof profileFormSchema> = {
+  course: '',
+  otherCourseName: '',
+  entryYear: '',
+};
+
+/** Os valores já validados. */
+export type ProfileFormValues = z.output<typeof profileFormSchema>;
 
 export const toProfileFormInput = ({ course, otherCourseName, entryYear }: ProfileFormValues): ProfileFormInput => ({
   course,

@@ -40,7 +40,7 @@ async function handleResponse(response: Response, token: string | null) {
 
     // Formulário de perfil obrigatório não preenchido.
     // Bridge temporário: o guard de rota (fase 3) vai consumir isso via ApiError.code
-    // diretamente; até lá, mantemos o evento global que o App.jsx já escuta.
+    // diretamente; até lá, mantemos o evento global que o FormRequiredRedirect já escuta.
     if (response.status === 403 && error.code === 'form_required' && typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('caco:form-required'));
     }

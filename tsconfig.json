@@ -7,9 +7,6 @@
     "types": ["vite/client"],
     "skipLibCheck": true,
 
-    /* Modo convivência: só os arquivos .ts/.tsx novos são checados */
-    "allowJs": true,
-    "checkJs": false,
     "noEmit": true,
     "strict": true,
 

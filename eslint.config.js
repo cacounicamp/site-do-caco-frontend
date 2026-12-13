@@ -20,13 +20,13 @@ const boundaries = [
   // Uma feature só importa outra pelo index dela (@/features/nome)
   ...features.map((feature) =>
     restrictImports(
-      [`src/features/${feature}/**/*.{js,jsx,ts,tsx}`],
+      [`src/features/${feature}/**/*.{ts,tsx}`],
       `^(@/features/(?!${feature}/)[^/]+/|(\\.\\./)+(${features.filter((f) => f !== feature).join('|')})/|@/app/)`,
       'Não importe arquivos internos de outra feature nem de app. Use o index da feature ou mova o código para shared.',
     ),
   ),
   restrictImports(
-    ['src/{shared,config}/**/*.{js,jsx,ts,tsx}'],
+    ['src/{shared,config}/**/*.{ts,tsx}'],
     '^@/(features|app)/',
     'shared e config não podem depender de features nem de app.',
   ),
@@ -35,28 +35,19 @@ const boundaries = [
 export default defineConfig([
   // api.ts é gerado a partir do backend
   globalIgnores(['dist', 'src/shared/types/api.ts']),
-  {
-    files: ['**/*.{js,jsx}'],
-    extends: [js.configs.recommended, reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
-    languageOptions: {
-      ecmaVersion: 2020,
-      globals: globals.browser,
-      parserOptions: {
-        ecmaVersion: 'latest',
-        ecmaFeatures: { jsx: true },
-        sourceType: 'module',
-      },
-    },
-    rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', ignoreRestSiblings: true }],
-      'react-hooks/exhaustive-deps': 'error',
-    },
-  },
+  // Em JavaScript só restam arquivos de configuração
+  { files: ['**/*.js'], extends: [js.configs.recommended], languageOptions: { globals: globals.node } },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [tseslint.configs.recommended, reactHooks.configs.flat.recommended],
     languageOptions: { globals: globals.browser },
-    rules: { 'react-hooks/exhaustive-deps': 'error' },
+    rules: {
+      // Tirar uma chave com `...rest` não é variável sem uso
+      '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
+      'react-hooks/exhaustive-deps': 'error',
+    },
   },
+  // Arquivo de componente só exporta componente, senão a recarga rápida do Vite não funciona
+  { files: ['**/*.tsx'], extends: [reactRefresh.configs.vite] },
   ...boundaries,
 ]);
