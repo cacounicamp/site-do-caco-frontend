@@ -114,7 +114,8 @@ O projeto usa um tema customizado com **verde escuro** como cor primária:
 ## 📝 Variáveis de Ambiente
 
 - `VITE_API_URL`: URL base da API backend
-- `VITE_GOOGLE_MAPS_API_KEY`: Chave da API do Google Maps (para localização de eventos)
+
+Contatos e links públicos do site ficam em `src/config/site.ts`.
 
 ## 🔒 Autenticação
 

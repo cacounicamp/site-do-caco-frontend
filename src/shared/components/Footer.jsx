@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
 import { Mail, Instagram } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { env } from '@/shared/config/env';
+import { site } from '@/config/site';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
-  const email = env.email;
-  const instagramUrl = env.instagramUrl;
-  const whatsappUrl = env.whatsappCommunityUrl;
+  const email = site.email;
+  const instagramUrl = site.instagramUrl;
+  const whatsappUrl = site.whatsappCommunityUrl;
 
   return (
     <footer className="border-t bg-muted/40 mt-auto">
