@@ -18,7 +18,7 @@ function uploadFormData(
   method: 'POST' | 'PUT',
   endpoint: string,
   formData: FormData,
-  onProgress?: ProgressCallback | null
+  onProgress?: ProgressCallback | null,
 ): Promise<unknown> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();

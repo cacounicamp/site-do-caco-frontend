@@ -39,7 +39,14 @@ export function ProfileEditForm({ user, onClose }) {
     <form onSubmit={submit} noValidate className="flex flex-col items-center gap-4">
       <div className="relative">
         <Avatar url={cropper.previewUrl ?? user.avatarUrl} name="Sua foto" />
-        <input id={fileId} type="file" accept="image/*" className="sr-only peer" onChange={cropper.handleFileSelect} disabled={update.isPending} />
+        <input
+          id={fileId}
+          type="file"
+          accept="image/*"
+          className="sr-only peer"
+          onChange={cropper.handleFileSelect}
+          disabled={update.isPending}
+        />
         <label
           htmlFor={fileId}
           aria-label="Trocar foto"
@@ -53,7 +60,11 @@ export function ProfileEditForm({ user, onClose }) {
         <div className="space-y-2">
           <Label htmlFor="name">Nome</Label>
           <Input id="name" placeholder="Seu nome" maxLength={50} {...register('name')} />
-          {formState.errors.name && <p role="alert" className="text-sm text-destructive">{formState.errors.name.message}</p>}
+          {formState.errors.name && (
+            <p role="alert" className="text-sm text-destructive">
+              {formState.errors.name.message}
+            </p>
+          )}
         </div>
 
         {update.isPending && update.progress > 0 && (
@@ -68,7 +79,9 @@ export function ProfileEditForm({ user, onClose }) {
             <Save className="h-4 w-4 mr-2" />
             {update.isPending ? 'Salvando...' : 'Salvar'}
           </Button>
-          <Button type="button" variant="outline" onClick={() => confirmClose(onClose)} disabled={update.isPending}>Cancelar</Button>
+          <Button type="button" variant="outline" onClick={() => confirmClose(onClose)} disabled={update.isPending}>
+            Cancelar
+          </Button>
         </div>
       </div>
 

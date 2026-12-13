@@ -148,7 +148,11 @@ export function useDeleteExamType() {
 }
 
 export function useCreateSubject() {
-  return useExamMutation((subject: Subject) => examsApi.createSubject(subject), 'Disciplina criada', 'Erro ao criar disciplina');
+  return useExamMutation(
+    (subject: Subject) => examsApi.createSubject(subject),
+    'Disciplina criada',
+    'Erro ao criar disciplina',
+  );
 }
 
 export function useDeleteSubject() {

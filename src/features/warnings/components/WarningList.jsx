@@ -9,7 +9,13 @@ export function WarningList({ warnings, emptyMessage, onEdit, onDelete, onExpire
   const visible = filter === 'ALL' ? warnings : warnings.filter((warning) => warning.severityLevel === filter);
 
   const options = [
-    { value: 'ALL', label: 'Todos', count: warnings.length, active: 'bg-primary text-primary-foreground', inactive: 'bg-gray-100 text-gray-700 hover:bg-gray-200' },
+    {
+      value: 'ALL',
+      label: 'Todos',
+      count: warnings.length,
+      active: 'bg-primary text-primary-foreground',
+      inactive: 'bg-gray-100 text-gray-700 hover:bg-gray-200',
+    },
     ...SEVERITY_LEVELS.map((level) => ({
       value: level,
       label: SEVERITY[level].label,

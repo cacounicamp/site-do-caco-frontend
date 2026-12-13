@@ -19,7 +19,9 @@ export function WarningItem({ warning, onEdit, onDelete, onExpire }) {
         <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4">
           <div className="flex-1 space-y-3">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className={cn('px-3 py-1 rounded-full text-xs font-semibold', severity.solid)}>{severity.label}</span>
+              <span className={cn('px-3 py-1 rounded-full text-xs font-semibold', severity.solid)}>
+                {severity.label}
+              </span>
               {!isActive && (
                 <span className="px-2 sm:px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 border border-gray-300">
                   Inativo
@@ -56,7 +58,13 @@ export function WarningItem({ warning, onEdit, onDelete, onExpire }) {
                 <XCircle className="h-4 w-4" />
               </Button>
             )}
-            <Button variant="outline" size="sm" onClick={() => onEdit(warning)} className="h-8 w-8 p-0" aria-label="Editar aviso">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => onEdit(warning)}
+              className="h-8 w-8 p-0"
+              aria-label="Editar aviso"
+            >
               <Edit2 className="h-4 w-4" />
             </Button>
             <Button

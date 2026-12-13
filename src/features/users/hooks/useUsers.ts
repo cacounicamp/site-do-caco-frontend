@@ -30,7 +30,11 @@ export function useUsers({ search, page }: { search: string; page: number }) {
   };
 }
 
-function useUserMutation<T>(mutationFn: (variables: T) => Promise<User>, success: (user: User) => string, failure: string) {
+function useUserMutation<T>(
+  mutationFn: (variables: T) => Promise<User>,
+  success: (user: User) => string,
+  failure: string,
+) {
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -56,7 +60,8 @@ export function useChangeRole() {
 
 export function useSetSuspended() {
   return useUserMutation(
-    ({ id, suspended }: { id: string; suspended: boolean }) => (suspended ? usersApi.suspend(id) : usersApi.unsuspend(id)),
+    ({ id, suspended }: { id: string; suspended: boolean }) =>
+      suspended ? usersApi.suspend(id) : usersApi.unsuspend(id),
     (user) => (user.suspended ? `Conta de ${user.name} suspensa` : `Conta de ${user.name} reativada`),
     'Erro ao mudar a situação da conta',
   );

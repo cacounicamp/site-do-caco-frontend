@@ -40,7 +40,12 @@ export function ExamFilters({ filters, onChange, onClear }) {
           <SlidersHorizontal size={15} />
           Filtros
           {count > 0 && (
-            <span className={cn('min-w-[18px] h-[18px] text-[11px] font-bold rounded-full flex items-center justify-center px-1', open ? 'bg-white text-blue-600' : 'bg-blue-600 text-white')}>
+            <span
+              className={cn(
+                'min-w-[18px] h-[18px] text-[11px] font-bold rounded-full flex items-center justify-center px-1',
+                open ? 'bg-white text-blue-600' : 'bg-blue-600 text-white',
+              )}
+            >
               {count}
             </span>
           )}
@@ -48,7 +53,11 @@ export function ExamFilters({ filters, onChange, onClear }) {
         </button>
 
         {count > 0 && (
-          <button type="button" onClick={onClear} className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-destructive border-2 border-destructive/30 hover:bg-destructive/10">
+          <button
+            type="button"
+            onClick={onClear}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-destructive border-2 border-destructive/30 hover:bg-destructive/10"
+          >
             <X size={13} />
             Limpar filtros
           </button>
@@ -59,7 +68,9 @@ export function ExamFilters({ filters, onChange, onClear }) {
         <div className="rounded-2xl border bg-card p-5 md:p-6 shadow-sm space-y-6 divide-y [&>*+*]:pt-6">
           <Section title="Disciplina">
             {subjects.error && !subjects.data ? (
-              <p role="alert" className="text-sm text-destructive">Erro ao carregar disciplinas</p>
+              <p role="alert" className="text-sm text-destructive">
+                Erro ao carregar disciplinas
+              </p>
             ) : (
               <SubjectFilter subjects={subjects.data ?? []} value={filters.subjectCode} onChange={set('subjectCode')} />
             )}
@@ -67,14 +78,21 @@ export function ExamFilters({ filters, onChange, onClear }) {
 
           <Section title="Tipo de prova">
             {types.error && !types.data ? (
-              <p role="alert" className="text-sm text-destructive">Erro ao carregar os tipos de prova</p>
+              <p role="alert" className="text-sm text-destructive">
+                Erro ao carregar os tipos de prova
+              </p>
             ) : (
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   aria-pressed={!filters.typeId}
                   onClick={() => set('typeId')(null)}
-                  className={cn('px-3 py-1 rounded-full text-xs font-semibold', filters.typeId ? 'bg-muted text-muted-foreground' : 'bg-gray-700 dark:bg-gray-200 text-white dark:text-gray-800')}
+                  className={cn(
+                    'px-3 py-1 rounded-full text-xs font-semibold',
+                    filters.typeId
+                      ? 'bg-muted text-muted-foreground'
+                      : 'bg-gray-700 dark:bg-gray-200 text-white dark:text-gray-800',
+                  )}
                 >
                   Todos
                 </button>
@@ -88,7 +106,11 @@ export function ExamFilters({ filters, onChange, onClear }) {
                       aria-pressed={selected}
                       onClick={() => set('typeId')(type.id)}
                       className="px-3 py-1 rounded-full text-xs font-semibold transition-all hover:scale-105"
-                      style={selected ? { backgroundColor: `rgb(${rgb})`, color: 'white' } : { backgroundColor: `rgba(${rgb}, 0.15)`, color: `rgb(${rgb})` }}
+                      style={
+                        selected
+                          ? { backgroundColor: `rgb(${rgb})`, color: 'white' }
+                          : { backgroundColor: `rgba(${rgb}, 0.15)`, color: `rgb(${rgb})` }
+                      }
                     >
                       {type.name}
                     </button>
@@ -100,12 +122,19 @@ export function ExamFilters({ filters, onChange, onClear }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Section title="Ano">
-              <Select value={filters.year ? String(filters.year) : 'all'} onValueChange={(value) => set('year')(value === 'all' ? null : Number(value))}>
-                <SelectTrigger aria-label="Ano"><SelectValue /></SelectTrigger>
+              <Select
+                value={filters.year ? String(filters.year) : 'all'}
+                onValueChange={(value) => set('year')(value === 'all' ? null : Number(value))}
+              >
+                <SelectTrigger aria-label="Ano">
+                  <SelectValue />
+                </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">Todos os anos</SelectItem>
                   {years.data?.map((year) => (
-                    <SelectItem key={year} value={String(year)}>{year}</SelectItem>
+                    <SelectItem key={year} value={String(year)}>
+                      {year}
+                    </SelectItem>
                   ))}
                 </SelectContent>
               </Select>

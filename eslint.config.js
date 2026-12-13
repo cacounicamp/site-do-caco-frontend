@@ -1,19 +1,19 @@
-import js from '@eslint/js'
-import globals from 'globals'
-import reactHooks from 'eslint-plugin-react-hooks'
-import reactRefresh from 'eslint-plugin-react-refresh'
-import tseslint from 'typescript-eslint'
-import { defineConfig, globalIgnores } from 'eslint/config'
-import { readdirSync } from 'node:fs'
+import js from '@eslint/js';
+import globals from 'globals';
+import reactHooks from 'eslint-plugin-react-hooks';
+import reactRefresh from 'eslint-plugin-react-refresh';
+import tseslint from 'typescript-eslint';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import { readdirSync } from 'node:fs';
 
-const features = readdirSync(new URL('./src/features', import.meta.url))
+const features = readdirSync(new URL('./src/features', import.meta.url));
 
 const restrictImports = (files, regex, message) => ({
   files,
   rules: {
     'no-restricted-imports': ['error', { patterns: [{ regex, message }] }],
   },
-})
+});
 
 // Fronteiras entre pastas: app -> features -> shared/config
 const boundaries = [
@@ -30,18 +30,14 @@ const boundaries = [
     '^@/(features|app)/',
     'shared e config não podem depender de features nem de app.',
   ),
-]
+];
 
 export default defineConfig([
   // api.ts é gerado a partir do backend
   globalIgnores(['dist', 'src/shared/types/api.ts']),
   {
     files: ['**/*.{js,jsx}'],
-    extends: [
-      js.configs.recommended,
-      reactHooks.configs.flat.recommended,
-      reactRefresh.configs.vite,
-    ],
+    extends: [js.configs.recommended, reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
@@ -63,4 +59,4 @@ export default defineConfig([
     rules: { 'react-hooks/exhaustive-deps': 'error' },
   },
   ...boundaries,
-])
+]);

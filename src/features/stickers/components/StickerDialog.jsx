@@ -15,8 +15,14 @@ export function StickerDialog({ owned, onClose }) {
         </DialogHeader>
 
         <div className="space-y-5">
-          <img src={sticker.imageUrl} alt={sticker.name} className="aspect-square w-full rounded-xl object-cover bg-muted ring-1 ring-border" />
-          {sticker.description && <p className="rounded-lg border bg-muted/40 p-4 leading-relaxed">{sticker.description}</p>}
+          <img
+            src={sticker.imageUrl}
+            alt={sticker.name}
+            className="aspect-square w-full rounded-xl object-cover bg-muted ring-1 ring-border"
+          />
+          {sticker.description && (
+            <p className="rounded-lg border bg-muted/40 p-4 leading-relaxed">{sticker.description}</p>
+          )}
           <OriginEventInfo event={sticker.originEvent} />
         </div>
       </DialogContent>

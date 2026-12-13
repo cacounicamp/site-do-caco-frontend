@@ -21,9 +21,9 @@ export function ConfirmDeleteDialog({ open, onOpenChange, onConfirm, title, desc
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction 
+          <AlertDialogAction
             onClick={onConfirm}
-            className={variant || "bg-destructive text-destructive-foreground hover:bg-destructive/90"}
+            className={variant || 'bg-destructive text-destructive-foreground hover:bg-destructive/90'}
           >
             {confirmText || 'Excluir'}
           </AlertDialogAction>

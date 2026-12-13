@@ -26,17 +26,17 @@ Sem o `/api` no final.
 
 ## Scripts
 
-| Comando | O que faz |
-|---------|-----------|
-| `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` | Build de produção em `dist/` |
-| `npm run preview` | Serve o build localmente |
-| `npm run lint` | ESLint, incluindo as fronteiras entre pastas |
-| `npm run format` | Formata o código com Prettier |
-| `npm run format:check` | Só confere a formatação |
-| `npm run typecheck` | Checagem de tipos |
-| `npm test` | Testes (Vitest) |
-| `npm run api:types` | Gera os tipos da API (backend precisa estar no ar) |
+| Comando                | O que faz                                          |
+| ---------------------- | -------------------------------------------------- |
+| `npm run dev`          | Servidor de desenvolvimento                        |
+| `npm run build`        | Build de produção em `dist/`                       |
+| `npm run preview`      | Serve o build localmente                           |
+| `npm run lint`         | ESLint, incluindo as fronteiras entre pastas       |
+| `npm run format`       | Formata o código com Prettier                      |
+| `npm run format:check` | Só confere a formatação                            |
+| `npm run typecheck`    | Checagem de tipos                                  |
+| `npm test`             | Testes (Vitest)                                    |
+| `npm run api:types`    | Gera os tipos da API (backend precisa estar no ar) |
 
 O CI roda lint, formatação, tipos, testes e build em todo pull request.
 

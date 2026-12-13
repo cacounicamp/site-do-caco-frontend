@@ -33,7 +33,11 @@ export function BannerCropStep({ cropper }) {
         />
       </label>
 
-      {cropper.error && <p role="alert" className="text-sm text-destructive">{cropper.error}</p>}
+      {cropper.error && (
+        <p role="alert" className="text-sm text-destructive">
+          {cropper.error}
+        </p>
+      )}
 
       <div className="flex gap-3">
         <Button type="button" variant="outline" onClick={cropper.handleCancelCrop} className="flex-1">
@@ -81,7 +85,14 @@ export function BannerImageField({ cropper, disabled }) {
   };
 
   const fileInput = (
-    <input id="bannerImage" type="file" accept="image/*" onChange={selectFile} disabled={disabled} className="sr-only" />
+    <input
+      id="bannerImage"
+      type="file"
+      accept="image/*"
+      onChange={selectFile}
+      disabled={disabled}
+      className="sr-only"
+    />
   );
 
   if (!cropper.previewUrl) {
@@ -107,7 +118,9 @@ export function BannerImageField({ cropper, disabled }) {
           Recortar novamente
         </Button>
         <Button asChild variant="outline" size="sm">
-          <label htmlFor="bannerImage" className="cursor-pointer">Trocar imagem</label>
+          <label htmlFor="bannerImage" className="cursor-pointer">
+            Trocar imagem
+          </label>
         </Button>
         {fileInput}
       </div>

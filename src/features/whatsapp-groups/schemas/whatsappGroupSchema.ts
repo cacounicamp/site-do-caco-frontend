@@ -10,7 +10,10 @@ export const whatsappGroupSchema = z.object({
     .string()
     .regex(/^\d{4}$/, 'Informe o ano com quatro dígitos')
     .refine((year) => Number(year) >= 2000 && Number(year) <= 2100, 'Ano entre 2000 e 2100'),
-  whatsappLink: z.string().trim().pipe(z.url({ protocol: /^https?$/, error: 'Informe um link válido (https://...)' })),
+  whatsappLink: z
+    .string()
+    .trim()
+    .pipe(z.url({ protocol: /^https?$/, error: 'Informe um link válido (https://...)' })),
 });
 
 /** No formulário em branco ainda não há curso escolhido. */
@@ -36,7 +39,11 @@ export const toWhatsAppGroupForm = (group: WhatsAppGroup): WhatsAppGroupFormValu
   whatsappLink: group.whatsappLink,
 });
 
-export const toWhatsAppGroupInput = ({ course, entryYear, whatsappLink }: z.output<typeof whatsappGroupSchema>): WhatsAppGroupInput => ({
+export const toWhatsAppGroupInput = ({
+  course,
+  entryYear,
+  whatsappLink,
+}: z.output<typeof whatsappGroupSchema>): WhatsAppGroupInput => ({
   course,
   entryYear: Number(entryYear),
   whatsappLink,

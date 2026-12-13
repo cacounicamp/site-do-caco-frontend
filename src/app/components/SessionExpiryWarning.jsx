@@ -36,12 +36,15 @@ export function SessionExpiryWarning() {
     const delay = authService.getTimeUntilExpiry() - WARN_BEFORE_MS;
     if (delay > 2 ** 31 - 1) return undefined;
 
-    const timer = setTimeout(() => {
-      toast({
-        title: 'Sessão expirando',
-        description: 'Sua sessão vai expirar em poucos minutos. Salve seu trabalho.',
-      });
-    }, Math.max(delay, 0));
+    const timer = setTimeout(
+      () => {
+        toast({
+          title: 'Sessão expirando',
+          description: 'Sua sessão vai expirar em poucos minutos. Salve seu trabalho.',
+        });
+      },
+      Math.max(delay, 0),
+    );
     return () => clearTimeout(timer);
   }, [isAuthenticated, toast]);
 

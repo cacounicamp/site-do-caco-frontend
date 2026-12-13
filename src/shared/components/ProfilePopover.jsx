@@ -2,11 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { User, LogOut, Shield, Sun, Moon, Monitor, ShoppingCart, FileText } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/shared/ui/popover';
+import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/popover';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { useTheme } from '@/shared/hooks/useTheme';
 
@@ -98,24 +94,14 @@ export function ProfilePopover() {
 
           {/* Actions */}
           <div className="space-y-1">
-            <Button
-              variant="ghost"
-              className="w-full justify-start"
-              size="sm"
-              asChild
-            >
+            <Button variant="ghost" className="w-full justify-start" size="sm" asChild>
               <Link to="/perfil" onClick={handleNavigate}>
                 <User className="h-4 w-4 mr-2" />
                 Meu Perfil
               </Link>
             </Button>
 
-            <Button
-              variant="ghost"
-              className="w-full justify-start"
-              size="sm"
-              asChild
-            >
+            <Button variant="ghost" className="w-full justify-start" size="sm" asChild>
               <Link to="/carrinho" onClick={handleNavigate}>
                 <ShoppingCart className="h-4 w-4 mr-2" />
                 Minhas comprinhas
@@ -123,12 +109,7 @@ export function ProfilePopover() {
             </Button>
 
             {user?.role === 'EDITOR' && (
-              <Button
-                variant="ghost"
-                className="w-full justify-start"
-                size="sm"
-                asChild
-              >
+              <Button variant="ghost" className="w-full justify-start" size="sm" asChild>
                 <Link to="/editor" onClick={handleNavigate}>
                   <FileText className="h-4 w-4 mr-2" />
                   Painel de Editor
@@ -137,12 +118,7 @@ export function ProfilePopover() {
             )}
 
             {(user?.role === 'ADMIN' || user?.role === 'SUPER_ADMIN') && (
-              <Button
-                variant="ghost"
-                className="w-full justify-start"
-                size="sm"
-                asChild
-              >
+              <Button variant="ghost" className="w-full justify-start" size="sm" asChild>
                 <Link to="/admin" onClick={handleNavigate}>
                   <Shield className="h-4 w-4 mr-2" />
                   Admin
@@ -152,12 +128,7 @@ export function ProfilePopover() {
 
             {/* Theme Toggle */}
             <div className="pt-2 border-t">
-              <Button
-                variant="ghost"
-                className="w-full justify-start"
-                size="sm"
-                onClick={cycleTheme}
-              >
+              <Button variant="ghost" className="w-full justify-start" size="sm" onClick={cycleTheme}>
                 {getThemeIcon()}
                 <span className="ml-2">Tema: {getThemeLabel()}</span>
               </Button>

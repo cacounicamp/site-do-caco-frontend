@@ -12,7 +12,12 @@ export function CalendarPage() {
   usePageTitle('Calendário');
   const [currentDate, setCurrentDate] = useState(() => new Date());
   const [selectedEvent, setSelectedEvent] = useState(null);
-  const { data: events, error, isPending, refetch } = useMonthEvents(currentDate.getFullYear(), currentDate.getMonth() + 1);
+  const {
+    data: events,
+    error,
+    isPending,
+    refetch,
+  } = useMonthEvents(currentDate.getFullYear(), currentDate.getMonth() + 1);
 
   // Sempre o dia 1: somar um mês a 31 de janeiro cairia em março
   const changeMonth = (delta, date) =>
@@ -33,8 +38,12 @@ export function CalendarPage() {
 
       {!events ? (
         <div className="space-y-3 py-12 text-center">
-          <p role="alert" className="text-destructive">Erro ao carregar eventos: {error.message}</p>
-          <Button variant="outline" onClick={() => refetch()}>Tentar novamente</Button>
+          <p role="alert" className="text-destructive">
+            Erro ao carregar eventos: {error.message}
+          </p>
+          <Button variant="outline" onClick={() => refetch()}>
+            Tentar novamente
+          </Button>
         </div>
       ) : (
         <>

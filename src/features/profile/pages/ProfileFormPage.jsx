@@ -19,7 +19,11 @@ import { profileFormSchema, toProfileFormInput, yearOptions } from '../schemas/p
 
 function FieldError({ error }) {
   if (!error) return null;
-  return <p role="alert" className="text-sm text-destructive">{error.message}</p>;
+  return (
+    <p role="alert" className="text-sm text-destructive">
+      {error.message}
+    </p>
+  );
 }
 
 function ProfileForm() {
@@ -60,8 +64,16 @@ function ProfileForm() {
             <legend className="text-sm font-medium">Curso</legend>
             <div className="flex flex-wrap gap-2 justify-center">
               {Object.entries(COURSES).map(([value, label]) => (
-                <button key={value} type="button" aria-pressed={field.value === value} onClick={() => field.onChange(value)}>
-                  <Badge variant={field.value === value ? 'default' : 'outline'} className="cursor-pointer px-4 py-1.5 text-sm">
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={field.value === value}
+                  onClick={() => field.onChange(value)}
+                >
+                  <Badge
+                    variant={field.value === value ? 'default' : 'outline'}
+                    className="cursor-pointer px-4 py-1.5 text-sm"
+                  >
                     {label}
                   </Badge>
                 </button>
@@ -75,7 +87,13 @@ function ProfileForm() {
       {course === 'OUTRO' && (
         <div className="space-y-2">
           <Label htmlFor="otherCourseName">Nome do curso</Label>
-          <Input id="otherCourseName" placeholder="Ex.: Sistemas de Informação" maxLength={50} autoFocus {...register('otherCourseName')} />
+          <Input
+            id="otherCourseName"
+            placeholder="Ex.: Sistemas de Informação"
+            maxLength={50}
+            autoFocus
+            {...register('otherCourseName')}
+          />
           <p className="text-xs text-muted-foreground text-right">{otherCourseName.length}/50 caracteres</p>
           <FieldError error={errors.otherCourseName} />
         </div>
@@ -93,7 +111,9 @@ function ProfileForm() {
               </SelectTrigger>
               <SelectContent>
                 {yearOptions().map((option) => (
-                  <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -127,14 +147,17 @@ export function ProfileFormPage() {
           </div>
           <h1 className="text-2xl font-bold tracking-tight">Bem-vinde ao CACo!</h1>
           <p className="text-muted-foreground text-sm">
-            Antes de continuar, precisamos de algumas informações sobre você. Isso nos ajuda a personalizar sua experiência.
+            Antes de continuar, precisamos de algumas informações sobre você. Isso nos ajuda a personalizar sua
+            experiência.
           </p>
         </div>
 
         <Card>
           <CardHeader>
             <CardTitle>Formulário de perfil</CardTitle>
-            <CardDescription>Preencha as informações abaixo. Este formulário só pode ser preenchido uma vez.</CardDescription>
+            <CardDescription>
+              Preencha as informações abaixo. Este formulário só pode ser preenchido uma vez.
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <ProfileForm />

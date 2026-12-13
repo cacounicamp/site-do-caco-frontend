@@ -71,7 +71,9 @@ export function StickerClaimPage() {
               <Gift className="w-8 h-8 text-primary" />
             </div>
             <h1 className="text-3xl font-bold">Resgatar Figurinha</h1>
-            <p className="text-muted-foreground">Digite o código ou escaneie o QR Code para adicionar uma figurinha à sua coleção</p>
+            <p className="text-muted-foreground">
+              Digite o código ou escaneie o QR Code para adicionar uma figurinha à sua coleção
+            </p>
           </div>
 
           {scanning ? (
@@ -92,14 +94,22 @@ export function StickerClaimPage() {
 
               <p className="text-center text-xs uppercase text-muted-foreground">ou</p>
 
-              <Button variant="outline" className="w-full h-14 border-2 border-dashed" onClick={() => setScanning(true)} disabled={isPending}>
+              <Button
+                variant="outline"
+                className="w-full h-14 border-2 border-dashed"
+                onClick={() => setScanning(true)}
+                disabled={isPending}
+              >
                 <QrCode className="w-5 h-5 mr-2" /> Escanear QR Code
               </Button>
             </>
           )}
 
           <div className="text-center">
-            <Link to="/perfil" className="text-sm text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1">
+            <Link
+              to="/perfil"
+              className="text-sm text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1"
+            >
               Ver minha coleção <ArrowRight className="w-3 h-3" />
             </Link>
           </div>

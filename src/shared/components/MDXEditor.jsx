@@ -71,7 +71,7 @@ export const MDXEditor = ({
         }}
         placeholder={placeholder}
         readOnly={readOnly}
-        // Aplica a classe 'dark-theme' se o tema for escuro. 
+        // Aplica a classe 'dark-theme' se o tema for escuro.
         // Isso ativa as variáveis internas de cor do MDXEditor.
         className={theme === 'dark' ? 'dark-theme' : ''}
         plugins={[
@@ -93,7 +93,7 @@ export const MDXEditor = ({
               html: 'HTML',
               json: 'JSON',
               bash: 'Bash',
-              sql: 'SQL'
+              sql: 'SQL',
             },
           }),
           imagePlugin({

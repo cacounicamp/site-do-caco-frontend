@@ -11,11 +11,11 @@ export function useScrollDirection() {
       // Se está no topo, sempre mostra
       if (currentScrollY < 10) {
         setIsVisible(true);
-      } 
+      }
       // Se rolou para baixo, esconde
       else if (currentScrollY > lastScrollY) {
         setIsVisible(false);
-      } 
+      }
       // Se rolou para cima, mostra
       else if (currentScrollY < lastScrollY) {
         setIsVisible(true);

@@ -23,15 +23,21 @@ export function AdminStickerCard({ sticker, now, onEdit, onCodes }) {
       <CardContent className="p-4 space-y-3">
         <div>
           <h3 className="font-semibold text-sm line-clamp-2">{sticker.name}</h3>
-          {sticker.description && <p className="text-xs text-muted-foreground line-clamp-2 mt-1">{sticker.description}</p>}
-          <p className="text-xs text-muted-foreground mt-1">Criada em {new Date(sticker.createdAt).toLocaleDateString('pt-BR')}</p>
+          {sticker.description && (
+            <p className="text-xs text-muted-foreground line-clamp-2 mt-1">{sticker.description}</p>
+          )}
+          <p className="text-xs text-muted-foreground mt-1">
+            Criada em {new Date(sticker.createdAt).toLocaleDateString('pt-BR')}
+          </p>
         </div>
 
         {originEvent ? (
           <div className="space-y-1 p-2 rounded-md bg-muted/50 border text-xs">
             <p className="font-medium line-clamp-1">{originEvent.title}</p>
             <p className="text-muted-foreground">{new Date(originEvent.startDate).toLocaleDateString('pt-BR')}</p>
-            <Badge variant="outline" className="text-xs px-1.5 py-0">{EVENT_TYPES[originEvent.type].label}</Badge>
+            <Badge variant="outline" className="text-xs px-1.5 py-0">
+              {EVENT_TYPES[originEvent.type].label}
+            </Badge>
           </div>
         ) : (
           <p className="text-xs text-muted-foreground italic p-2 rounded-md bg-muted/30">Sem evento associado</p>

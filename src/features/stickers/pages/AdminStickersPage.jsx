@@ -22,11 +22,14 @@ export function AdminStickersPage() {
   const [search, setSearch] = useState('');
   const [now] = useState(Date.now);
 
-  if (editing !== undefined) return <StickerForm sticker={editing ?? undefined} onClose={() => setEditing(undefined)} />;
+  if (editing !== undefined)
+    return <StickerForm sticker={editing ?? undefined} onClose={() => setEditing(undefined)} />;
 
   const term = search.toLowerCase();
   const all = stickers.data ?? [];
-  const visible = all.filter((sticker) => [sticker.name, sticker.description].some((text) => text?.toLowerCase().includes(term)));
+  const visible = all.filter((sticker) =>
+    [sticker.name, sticker.description].some((text) => text?.toLowerCase().includes(term)),
+  );
 
   return (
     <div className="space-y-6">
@@ -48,9 +51,20 @@ export function AdminStickersPage() {
 
       <div className="relative max-w-md">
         <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-        <Input aria-label="Buscar figurinhas" placeholder="Buscar..." className="pl-8" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <Input
+          aria-label="Buscar figurinhas"
+          placeholder="Buscar..."
+          className="pl-8"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
         {search && (
-          <button type="button" onClick={() => setSearch('')} aria-label="Limpar busca" className="absolute right-2 top-2.5 text-muted-foreground hover:text-foreground">
+          <button
+            type="button"
+            onClick={() => setSearch('')}
+            aria-label="Limpar busca"
+            className="absolute right-2 top-2.5 text-muted-foreground hover:text-foreground"
+          >
             <X className="w-4 h-4" />
           </button>
         )}
@@ -60,8 +74,12 @@ export function AdminStickersPage() {
         <Spinner className="py-20" />
       ) : stickers.error && !stickers.data ? (
         <div className="space-y-3 py-12 text-center">
-          <p role="alert" className="text-destructive">Erro ao carregar figurinhas: {stickers.error.message}</p>
-          <Button variant="outline" onClick={() => stickers.refetch()}>Tentar novamente</Button>
+          <p role="alert" className="text-destructive">
+            Erro ao carregar figurinhas: {stickers.error.message}
+          </p>
+          <Button variant="outline" onClick={() => stickers.refetch()}>
+            Tentar novamente
+          </Button>
         </div>
       ) : visible.length === 0 ? (
         <p className="text-center py-12 border-2 border-dashed rounded-lg text-muted-foreground">

@@ -18,7 +18,10 @@ export const detectMediaType = (url: string): GalleryItem['type'] =>
 
 /** Um link por linha. Só http(s) é aceito. */
 export function parseMediaUrls(text: string) {
-  const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const lines = text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
   const isWebUrl = (line: string) => /^https?:\/\/\S+$/i.test(line);
   return { urls: lines.filter(isWebUrl), invalid: lines.filter((line) => !isWebUrl(line)) };
 }

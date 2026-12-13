@@ -11,7 +11,13 @@ import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { useSaveWarning } from '../hooks/useWarnings';
-import { emptyWarningForm, toWarningForm, toWarningInput, warningDraftSchema, warningSchema } from '../schemas/warningSchema';
+import {
+  emptyWarningForm,
+  toWarningForm,
+  toWarningInput,
+  warningDraftSchema,
+  warningSchema,
+} from '../schemas/warningSchema';
 import { SeveritySelector } from './SeveritySelector';
 import { WarningAlert } from './WarningAlert';
 
@@ -85,7 +91,11 @@ export function WarningFormDialog({ warning, onClose }) {
                 />
               )}
             />
-            {errors.markdownText && <p role="alert" className="text-sm text-destructive">{errors.markdownText.message}</p>}
+            {errors.markdownText && (
+              <p role="alert" className="text-sm text-destructive">
+                {errors.markdownText.message}
+              </p>
+            )}
             <p className="text-xs text-muted-foreground">
               Você pode usar negrito (**texto**), itálico (*texto*), links ([texto](url)), etc.
             </p>

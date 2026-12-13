@@ -34,9 +34,16 @@ function PublishedItem({ eventId, item, onDelete }) {
       <CardContent className="p-4 space-y-3">
         {caption !== null ? (
           <>
-            <MDXEditor editorKey={`caption-${item.id}`} value={caption} onChange={setCaption} placeholder="Legenda..." />
+            <MDXEditor
+              editorKey={`caption-${item.id}`}
+              value={caption}
+              onChange={setCaption}
+              placeholder="Legenda..."
+            />
             <div className="flex justify-end gap-2">
-              <Button type="button" variant="ghost" size="sm" onClick={() => confirmClose(() => setCaption(null))}>Cancelar</Button>
+              <Button type="button" variant="ghost" size="sm" onClick={() => confirmClose(() => setCaption(null))}>
+                Cancelar
+              </Button>
               <Button type="button" size="sm" onClick={save} disabled={updateCaption.isPending}>
                 {updateCaption.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Salvar'}
               </Button>
@@ -55,7 +62,13 @@ function PublishedItem({ eventId, item, onDelete }) {
               <Button type="button" variant="secondary" size="sm" onClick={() => setCaption(item.caption ?? '')}>
                 <Pencil className="w-4 h-4" /> Legenda
               </Button>
-              <Button type="button" variant="destructive" size="sm" onClick={() => onDelete(item.id)} aria-label="Excluir item">
+              <Button
+                type="button"
+                variant="destructive"
+                size="sm"
+                onClick={() => onDelete(item.id)}
+                aria-label="Excluir item"
+              >
                 <Trash2 className="w-4 h-4" />
               </Button>
             </div>

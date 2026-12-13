@@ -32,7 +32,9 @@ export function StoredDraftAlert({ draftKey, message, onContinue }) {
           <Button type="button" variant="outline" size="sm" onClick={() => setConfirming(true)}>
             <Trash2 className="w-3 h-3" /> Descartar
           </Button>
-          <Button type="button" size="sm" onClick={onContinue}>Continuar editando</Button>
+          <Button type="button" size="sm" onClick={onContinue}>
+            Continuar editando
+          </Button>
         </span>
       </AlertDescription>
       <DiscardDraftDialog open={confirming} onOpenChange={setConfirming} onConfirm={discard} />

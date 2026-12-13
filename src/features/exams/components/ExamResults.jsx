@@ -30,8 +30,12 @@ function Empty({ filtered }) {
 function LoadError({ error, onRetry }) {
   return (
     <div className="space-y-3 py-12 text-center">
-      <p role="alert" className="text-destructive">Erro ao carregar provas: {error.message}</p>
-      <Button variant="outline" onClick={() => onRetry()}>Tentar novamente</Button>
+      <p role="alert" className="text-destructive">
+        Erro ao carregar provas: {error.message}
+      </p>
+      <Button variant="outline" onClick={() => onRetry()}>
+        Tentar novamente
+      </Button>
     </div>
   );
 }
@@ -51,12 +55,19 @@ export function PagedResults({ filters, filtered, page, onPageChange }) {
 
   const pagination = data.totalPages > 1 && (
     <nav aria-label="Páginas" className="flex items-center justify-between gap-3">
-      <span className="text-sm text-muted-foreground">Página {page + 1} de {data.totalPages}</span>
+      <span className="text-sm text-muted-foreground">
+        Página {page + 1} de {data.totalPages}
+      </span>
       <span className="flex gap-2">
         <Button variant="outline" size="sm" onClick={() => goTo(page - 1)} disabled={page === 0 || isPlaceholderData}>
           <ChevronLeft className="h-4 w-4 mr-1" /> Anterior
         </Button>
-        <Button variant="outline" size="sm" onClick={() => goTo(page + 1)} disabled={page >= data.totalPages - 1 || isPlaceholderData}>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => goTo(page + 1)}
+          disabled={page >= data.totalPages - 1 || isPlaceholderData}
+        >
           Próxima <ChevronRight className="h-4 w-4 ml-1" />
         </Button>
       </span>
@@ -80,7 +91,9 @@ export function ScrollResults({ filters, filtered }) {
 
   useEffect(() => {
     if (!automatic || !sentinelRef.current) return undefined;
-    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && fetchNextPage(), { rootMargin: '200px 0px' });
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && fetchNextPage(), {
+      rootMargin: '200px 0px',
+    });
     observer.observe(sentinelRef.current);
     return () => observer.disconnect();
   }, [automatic, fetchNextPage]);
@@ -96,7 +109,9 @@ export function ScrollResults({ filters, filtered }) {
       {isFetchingNextPage && <p className="text-center text-sm text-muted-foreground">Carregando mais provas...</p>}
       {!filtered && hasNextPage && (
         <div className="flex justify-center">
-          <Button onClick={() => fetchNextPage()} disabled={isFetchingNextPage}>Carregar mais</Button>
+          <Button onClick={() => fetchNextPage()} disabled={isFetchingNextPage}>
+            Carregar mais
+          </Button>
         </div>
       )}
       {!hasNextPage && <p className="text-center text-xs text-muted-foreground">Você chegou ao fim da lista.</p>}

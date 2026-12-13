@@ -15,8 +15,12 @@ const byYearThenType = (a, b) => b.year - a.year || a.type.displayOrder - b.type
 function LoadError({ query, what }) {
   return (
     <div className="space-y-3 py-12 text-center">
-      <p role="alert" className="text-destructive">Erro ao carregar {what}: {query.error.message}</p>
-      <Button variant="outline" onClick={() => query.refetch()}>Tentar novamente</Button>
+      <p role="alert" className="text-destructive">
+        Erro ao carregar {what}: {query.error.message}
+      </p>
+      <Button variant="outline" onClick={() => query.refetch()}>
+        Tentar novamente
+      </Button>
     </div>
   );
 }
@@ -92,7 +96,12 @@ export function AdminExamBankPage() {
       />
 
       {selected ? (
-        <ExamList subject={selected} onCreate={() => setEditingExam(null)} onEdit={setEditingExam} onDelete={setDeletingExam} />
+        <ExamList
+          subject={selected}
+          onCreate={() => setEditingExam(null)}
+          onEdit={setEditingExam}
+          onDelete={setDeletingExam}
+        />
       ) : (
         <p className="text-center py-12 text-muted-foreground">Cadastre uma disciplina para começar.</p>
       )}

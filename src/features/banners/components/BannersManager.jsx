@@ -56,8 +56,17 @@ export function BannersManager() {
     return (
       <Card>
         <CardContent className="flex flex-wrap items-center justify-between gap-3 p-6">
-          <p role="alert" className="text-sm text-destructive">Erro ao carregar banners: {error.message}</p>
-          <Button variant="outline" size="sm" onClick={() => { active.refetch(); inactive.refetch(); }}>
+          <p role="alert" className="text-sm text-destructive">
+            Erro ao carregar banners: {error.message}
+          </p>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              active.refetch();
+              inactive.refetch();
+            }}
+          >
             Tentar novamente
           </Button>
         </CardContent>
@@ -124,7 +133,9 @@ export function BannersManager() {
                     ))}
                   </div>
                   {inactiveBanners.length === 0 && (
-                    <p className="text-center py-8 text-sm md:text-base text-muted-foreground">Nenhum banner inativo.</p>
+                    <p className="text-center py-8 text-sm md:text-base text-muted-foreground">
+                      Nenhum banner inativo.
+                    </p>
                   )}
                 </CardContent>
               </AccordionContent>

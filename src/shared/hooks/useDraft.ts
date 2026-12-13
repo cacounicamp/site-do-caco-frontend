@@ -30,7 +30,15 @@ export const removeStoredDraft = (key: string) => createStorageItem(storageKey(k
  * `draft` é o que havia salvo ao abrir: use como valor inicial do formulário.
  * Chame `clear` depois de salvar no servidor ou quando a pessoa descartar.
  */
-export function useDraft<T>({ key, values, emptyValues, enabled = true, delay = 500, version, parse }: UseDraftOptions<T>) {
+export function useDraft<T>({
+  key,
+  values,
+  emptyValues,
+  enabled = true,
+  delay = 500,
+  version,
+  parse,
+}: UseDraftOptions<T>) {
   const [item] = useState(() => createStorageItem<T>(storageKey(key), { version, parse, replacer: skipFiles }));
   const [draft] = useState(() => (enabled ? item.get() : null));
   const [hasDraft, setHasDraft] = useState(draft !== null);

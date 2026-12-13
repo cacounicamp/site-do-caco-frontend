@@ -16,8 +16,20 @@ import { EVENT_IMPORTANCE, EVENT_TYPES } from '../labels';
 import { eventDraftKey } from '../schemas/eventSchema';
 
 const FILTERS = [
-  { key: 'period', label: 'Período', options: [['ALL', 'Todos'], ['UPCOMING', 'Próximos'], ['PAST', 'Passados']] },
-  { key: 'type', label: 'Tipo', options: [['ALL', 'Todos'], ...Object.entries(EVENT_TYPES).map(([value, type]) => [value, type.label])] },
+  {
+    key: 'period',
+    label: 'Período',
+    options: [
+      ['ALL', 'Todos'],
+      ['UPCOMING', 'Próximos'],
+      ['PAST', 'Passados'],
+    ],
+  },
+  {
+    key: 'type',
+    label: 'Tipo',
+    options: [['ALL', 'Todos'], ...Object.entries(EVENT_TYPES).map(([value, type]) => [value, type.label])],
+  },
   { key: 'importance', label: 'Destaque', options: [['ALL', 'Todos'], ...Object.entries(EVENT_IMPORTANCE)] },
 ];
 
@@ -42,8 +54,12 @@ function EditEvent({ id, onClose, onDelete }) {
 
   return (
     <div className="space-y-3 py-12 text-center">
-      <p role="alert" className="text-destructive">Erro ao carregar o evento: {error.message}</p>
-      <Button variant="outline" onClick={onClose}>Voltar</Button>
+      <p role="alert" className="text-destructive">
+        Erro ao carregar o evento: {error.message}
+      </p>
+      <Button variant="outline" onClick={onClose}>
+        Voltar
+      </Button>
     </div>
   );
 }
@@ -93,7 +109,12 @@ export function AdminEventsPage() {
             onChange={(e) => setSearch(e.target.value)}
           />
           {search && (
-            <button type="button" onClick={() => setSearch('')} aria-label="Limpar busca" className="absolute right-2 top-2.5 text-muted-foreground hover:text-foreground">
+            <button
+              type="button"
+              onClick={() => setSearch('')}
+              aria-label="Limpar busca"
+              className="absolute right-2 top-2.5 text-muted-foreground hover:text-foreground"
+            >
               <X className="w-4 h-4" />
             </button>
           )}
@@ -104,10 +125,18 @@ export function AdminEventsPage() {
             <div key={key} className="flex flex-wrap gap-2 items-center">
               <span className="text-xs font-semibold text-muted-foreground uppercase mr-2 w-20">{label}:</span>
               {options.map(([value, text]) => (
-                <button key={value} type="button" aria-pressed={filters[key] === value} onClick={() => setFilters((current) => ({ ...current, [key]: value }))}>
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={filters[key] === value}
+                  onClick={() => setFilters((current) => ({ ...current, [key]: value }))}
+                >
                   <Badge
                     variant={filters[key] === value ? 'default' : 'outline'}
-                    className={cn('cursor-pointer px-4 py-1.5 text-sm', filters[key] !== value && 'text-muted-foreground hover:bg-muted')}
+                    className={cn(
+                      'cursor-pointer px-4 py-1.5 text-sm',
+                      filters[key] !== value && 'text-muted-foreground hover:bg-muted',
+                    )}
                   >
                     {text}
                   </Badge>
@@ -122,8 +151,12 @@ export function AdminEventsPage() {
         <Spinner className="py-20" />
       ) : events.error && !events.data ? (
         <div className="space-y-3 py-12 text-center">
-          <p role="alert" className="text-destructive">Erro ao carregar eventos: {events.error.message}</p>
-          <Button variant="outline" onClick={() => events.refetch()}>Tentar novamente</Button>
+          <p role="alert" className="text-destructive">
+            Erro ao carregar eventos: {events.error.message}
+          </p>
+          <Button variant="outline" onClick={() => events.refetch()}>
+            Tentar novamente
+          </Button>
         </div>
       ) : visible.length === 0 ? (
         <p className="text-center py-12 border-2 border-dashed rounded-lg text-muted-foreground">

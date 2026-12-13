@@ -1,5 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Link as LinkIcon, Loader2, Plus, Save, Trash2, Upload, Video, X } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Link as LinkIcon,
+  Loader2,
+  Plus,
+  Save,
+  Trash2,
+  Upload,
+  Video,
+  X,
+} from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
@@ -54,8 +65,12 @@ function UrlDialog({ onAdd, onClose }) {
           </p>
         )}
         <DialogFooter>
-          <Button type="button" variant="outline" onClick={close}>Cancelar</Button>
-          <Button type="button" onClick={() => onAdd(urls)} disabled={urls.length === 0}>Adicionar à fila</Button>
+          <Button type="button" variant="outline" onClick={close}>
+            Cancelar
+          </Button>
+          <Button type="button" onClick={() => onAdd(urls)} disabled={urls.length === 0}>
+            Adicionar à fila
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -80,7 +95,10 @@ export function GalleryQueue({ eventId }) {
   }, [queue]);
   useEffect(() => () => queueRef.current.forEach(release), []);
 
-  const index = Math.max(0, queue.findIndex((entry) => entry.id === selectedId));
+  const index = Math.max(
+    0,
+    queue.findIndex((entry) => entry.id === selectedId),
+  );
   const selected = queue[index];
 
   const add = (entries) => setQueue((current) => [...current, ...entries]);
@@ -102,7 +120,11 @@ export function GalleryQueue({ eventId }) {
     const files = Array.from(e.target.files ?? []);
     const images = files.filter((file) => file.type.startsWith('image/'));
     if (images.length < files.length) {
-      toast({ title: 'Arquivos ignorados', description: 'Só imagens podem ser enviadas como arquivo.', variant: 'destructive' });
+      toast({
+        title: 'Arquivos ignorados',
+        description: 'Só imagens podem ser enviadas como arquivo.',
+        variant: 'destructive',
+      });
     }
     add(images.map((file) => newEntry({ file, url: URL.createObjectURL(file), type: 'IMAGE' })));
     e.target.value = '';
@@ -146,7 +168,13 @@ export function GalleryQueue({ eventId }) {
             <Button type="button" variant="outline" size="sm" onClick={() => setUrlDialogOpen(true)} disabled={sending}>
               <LinkIcon className="w-4 h-4" /> Adicionar URLs
             </Button>
-            <Button type="button" variant="secondary" size="sm" onClick={() => fileInput.current?.click()} disabled={sending}>
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => fileInput.current?.click()}
+              disabled={sending}
+            >
               <Upload className="w-4 h-4" /> Upload de imagens
             </Button>
             <input ref={fileInput} type="file" accept="image/*" multiple className="hidden" onChange={selectFiles} />
@@ -161,8 +189,17 @@ export function GalleryQueue({ eventId }) {
         <CardContent className="grid grid-cols-1 lg:grid-cols-3 p-0 border-t">
           <div className="lg:border-r bg-muted/10 flex flex-col">
             <div className="p-3 border-b flex justify-between items-center">
-              <span className="text-xs font-semibold text-muted-foreground uppercase">Fila de envio ({queue.length})</span>
-              <Button type="button" variant="ghost" size="sm" className="h-6 text-xs text-destructive" onClick={clearAll} disabled={sending}>
+              <span className="text-xs font-semibold text-muted-foreground uppercase">
+                Fila de envio ({queue.length})
+              </span>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="h-6 text-xs text-destructive"
+                onClick={clearAll}
+                disabled={sending}
+              >
                 Limpar tudo
               </Button>
             </div>
@@ -170,9 +207,16 @@ export function GalleryQueue({ eventId }) {
               {queue.map((entry, position) => (
                 <li
                   key={entry.id}
-                  className={cn('flex items-center gap-2 p-2 rounded-lg border', position === index ? 'bg-background border-primary' : 'border-transparent')}
+                  className={cn(
+                    'flex items-center gap-2 p-2 rounded-lg border',
+                    position === index ? 'bg-background border-primary' : 'border-transparent',
+                  )}
                 >
-                  <button type="button" onClick={() => setSelectedId(entry.id)} className="flex flex-1 min-w-0 items-center gap-3 text-left">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedId(entry.id)}
+                    className="flex flex-1 min-w-0 items-center gap-3 text-left"
+                  >
                     <span className="h-16 w-16 shrink-0 rounded overflow-hidden bg-muted border flex items-center justify-center">
                       {entry.type === 'IMAGE' ? (
                         <img src={entry.url} alt="" className="w-full h-full object-cover" />
@@ -182,10 +226,20 @@ export function GalleryQueue({ eventId }) {
                     </span>
                     <span className="min-w-0">
                       <span className="block text-xs font-medium truncate">{entry.file?.name ?? entry.url}</span>
-                      <span className="block text-xs text-muted-foreground truncate">{entry.caption || 'Sem legenda'}</span>
+                      <span className="block text-xs text-muted-foreground truncate">
+                        {entry.caption || 'Sem legenda'}
+                      </span>
                     </span>
                   </button>
-                  <Button type="button" variant="ghost" size="icon" className="h-6 w-6 shrink-0" onClick={() => remove(entry.id)} disabled={sending} aria-label="Tirar da fila">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="h-6 w-6 shrink-0"
+                    onClick={() => remove(entry.id)}
+                    disabled={sending}
+                    aria-label="Tirar da fila"
+                  >
                     <X className="w-3 h-3" />
                   </Button>
                 </li>
@@ -205,7 +259,10 @@ export function GalleryQueue({ eventId }) {
               <div className="flex gap-2">
                 {!selected.file && (
                   <div className="flex bg-muted rounded-md p-1">
-                    {[['IMAGE', 'Imagem'], ['VIDEO', 'Vídeo']].map(([type, label]) => (
+                    {[
+                      ['IMAGE', 'Imagem'],
+                      ['VIDEO', 'Vídeo'],
+                    ].map(([type, label]) => (
                       <Button
                         key={type}
                         type="button"
@@ -219,7 +276,14 @@ export function GalleryQueue({ eventId }) {
                     ))}
                   </div>
                 )}
-                <Button type="button" variant="destructive" size="sm" onClick={() => remove(selected.id)} disabled={sending} aria-label="Remover mídia">
+                <Button
+                  type="button"
+                  variant="destructive"
+                  size="sm"
+                  onClick={() => remove(selected.id)}
+                  disabled={sending}
+                  aria-label="Remover mídia"
+                >
                   <Trash2 className="w-4 h-4" />
                 </Button>
               </div>
@@ -239,10 +303,20 @@ export function GalleryQueue({ eventId }) {
             </div>
 
             <div className="flex items-center justify-between pt-4 border-t">
-              <Button type="button" variant="outline" onClick={() => setSelectedId(queue[index - 1].id)} disabled={index === 0}>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setSelectedId(queue[index - 1].id)}
+                disabled={index === 0}
+              >
                 <ChevronLeft className="w-4 h-4" /> Anterior
               </Button>
-              <Button type="button" variant="outline" onClick={() => setSelectedId(queue[index + 1].id)} disabled={index >= queue.length - 1}>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setSelectedId(queue[index + 1].id)}
+                disabled={index >= queue.length - 1}
+              >
                 Próxima <ChevronRight className="w-4 h-4" />
               </Button>
             </div>

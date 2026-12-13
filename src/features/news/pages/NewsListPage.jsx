@@ -29,9 +29,7 @@ export function NewsListPage() {
           <Newspaper className="h-10 w-10 text-primary" />
           <h1 className="text-4xl md:text-5xl font-bold">Notícias</h1>
         </div>
-        <p className="text-lg text-muted-foreground">
-          Fique por dentro das últimas novidades do CACo
-        </p>
+        <p className="text-lg text-muted-foreground">Fique por dentro das últimas novidades do CACo</p>
       </div>
 
       {/* Empty State */}
@@ -53,12 +51,7 @@ export function NewsListPage() {
           {/* Load More Button */}
           {hasNextPage && (
             <div className="flex justify-center">
-              <Button
-                onClick={() => fetchNextPage()}
-                disabled={isFetchingNextPage}
-                size="lg"
-                className="min-w-[200px]"
-              >
+              <Button onClick={() => fetchNextPage()} disabled={isFetchingNextPage} size="lg" className="min-w-[200px]">
                 {isFetchingNextPage ? (
                   <>
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current mr-2" />

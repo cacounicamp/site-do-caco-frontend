@@ -36,7 +36,12 @@ export function ExamBankPage() {
         )}
 
         <div className="mt-12 pt-8 border-t text-center">
-          <a href={site.adicionarProvaUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
+          <a
+            href={site.adicionarProvaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
+          >
             Quer adicionar uma prova? Clique aqui
           </a>
         </div>

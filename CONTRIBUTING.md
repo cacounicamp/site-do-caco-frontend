@@ -10,12 +10,12 @@ O CI roda as mesmas checagens e o PR precisa passar em todas.
 
 ## Onde cada coisa mora
 
-| Pasta | O que vai nela |
-|-------|----------------|
-| `src/app` | Rotas, layouts, providers e guardas de rota |
-| `src/config` | Ambiente (`env.ts`) e constantes do site (`site.ts`) |
+| Pasta                    | O que vai nela                                           |
+| ------------------------ | -------------------------------------------------------- |
+| `src/app`                | Rotas, layouts, providers e guardas de rota              |
+| `src/config`             | Ambiente (`env.ts`) e constantes do site (`site.ts`)     |
 | `src/features/<domínio>` | Tudo de um assunto, incluindo as telas de admin e editor |
-| `src/shared` | Só o que é usado por mais de uma feature |
+| `src/shared`             | Só o que é usado por mais de uma feature                 |
 
 `app` importa de `features`, e `features` importa de `shared` e `config`. Uma feature só usa outra pelo
 `index.js` dela. O lint falha quando essa regra é quebrada.

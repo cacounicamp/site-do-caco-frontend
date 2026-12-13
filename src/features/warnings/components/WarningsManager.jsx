@@ -30,7 +30,9 @@ export function WarningsManager() {
     return (
       <Card>
         <CardContent className="flex flex-wrap items-center justify-between gap-3 p-6">
-          <p role="alert" className="text-sm text-destructive">Erro ao carregar avisos: {error.message}</p>
+          <p role="alert" className="text-sm text-destructive">
+            Erro ao carregar avisos: {error.message}
+          </p>
           <Button variant="outline" size="sm" onClick={() => refetch()}>
             Tentar novamente
           </Button>
@@ -65,7 +67,12 @@ export function WarningsManager() {
           </div>
         </CardHeader>
         <CardContent>
-          <WarningList warnings={current} emptyMessage="Nenhum aviso ativo ainda." onExpire={expire.mutate} {...listProps} />
+          <WarningList
+            warnings={current}
+            emptyMessage="Nenhum aviso ativo ainda."
+            onExpire={expire.mutate}
+            {...listProps}
+          />
         </CardContent>
       </Card>
 

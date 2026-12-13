@@ -84,7 +84,7 @@ export function BannerCarousel({ banners = [] }) {
 
   const onTouchEnd = () => {
     if (!touchStart || !touchEnd) return;
-    
+
     const distance = touchStart - touchEnd;
     const isLeftSwipe = distance > minSwipeDistance;
     const isRightSwipe = distance < -minSwipeDistance;
@@ -111,7 +111,7 @@ export function BannerCarousel({ banners = [] }) {
   };
 
   return (
-    <div 
+    <div
       className="relative w-full min-h-[200px] md:min-h-[300px] aspect-[21/9] rounded-none md:rounded-3xl overflow-hidden bg-muted touch-pan-y"
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
@@ -127,18 +127,14 @@ export function BannerCarousel({ banners = [] }) {
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
-          <img
-            src={banner.imageUrl}
-            alt={banner.title}
-            className="w-full h-full object-cover"
-          />
+          <img src={banner.imageUrl} alt={banner.title} className="w-full h-full object-cover" />
           {/* Gradiente e título aparecem apenas com hover prolongado */}
-          <div 
+          <div
             className={`absolute inset-0 bg-gradient-to-t from-black/60 to-transparent transition-opacity duration-300 ${
               showTitle ? 'opacity-100' : 'opacity-0'
             }`}
           />
-          <div 
+          <div
             className={`absolute bottom-0 left-0 right-0 p-4 sm:p-8 text-white transition-opacity duration-300 ${
               showTitle ? 'opacity-100' : 'opacity-0'
             }`}

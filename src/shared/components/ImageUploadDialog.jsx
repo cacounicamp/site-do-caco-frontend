@@ -75,7 +75,9 @@ export function ImageUploadDialog({ file, onUploaded, onCancel }) {
         )}
 
         <DialogFooter>
-          <Button type="button" variant="outline" onClick={onCancel} disabled={uploading}>Cancelar</Button>
+          <Button type="button" variant="outline" onClick={onCancel} disabled={uploading}>
+            Cancelar
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

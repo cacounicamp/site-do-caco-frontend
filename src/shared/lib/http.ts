@@ -11,7 +11,11 @@ function buildUrl(endpoint: string): string {
   return `${env.apiBaseUrl}/${cleanEndpoint}`;
 }
 
-function buildHeaders(customHeaders: HeadersInit = {}, isFormData: boolean, token: string | null): Record<string, string> {
+function buildHeaders(
+  customHeaders: HeadersInit = {},
+  isFormData: boolean,
+  token: string | null,
+): Record<string, string> {
   const headers: Record<string, string> = { ...(customHeaders as Record<string, string>) };
 
   // Não define Content-Type para FormData (o browser define com o boundary correto)
@@ -67,7 +71,7 @@ async function request(
   method: string,
   body: BodyInit | undefined,
   isFormData: boolean,
-  options: RequestOptions
+  options: RequestOptions,
 ) {
   const { headers, ...rest } = options;
   const token = authService.getToken();

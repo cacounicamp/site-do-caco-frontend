@@ -18,7 +18,9 @@ function EditNews({ scope, article, onSave, onClose, saving }) {
     return (
       <div className="p-8 text-center space-y-4">
         <p className="text-muted-foreground">Não foi possível carregar a notícia para edição.</p>
-        <Button variant="outline" onClick={onClose}>Voltar</Button>
+        <Button variant="outline" onClick={onClose}>
+          Voltar
+        </Button>
       </div>
     );
   }
@@ -59,7 +61,11 @@ export function NewsManagement({ scope, title, emptyMessage }) {
 
   if (editing === 'new') {
     return (
-      <NewsForm onSave={(formData) => save.mutateAsync({ data: formData })} onClose={closeForm} saving={save.isPending} />
+      <NewsForm
+        onSave={(formData) => save.mutateAsync({ data: formData })}
+        onClose={closeForm}
+        saving={save.isPending}
+      />
     );
   }
 
@@ -124,11 +130,23 @@ export function NewsManagement({ scope, title, emptyMessage }) {
                   article={article}
                   actions={
                     <>
-                      <Button variant="outline" size="sm" className="flex-1" onClick={() => openForm(article)} disabled={remove.isPending}>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="flex-1"
+                        onClick={() => openForm(article)}
+                        disabled={remove.isPending}
+                      >
                         <Edit className="h-4 w-4 mr-2" />
                         Editar
                       </Button>
-                      <Button variant="destructive" size="sm" className="flex-1" onClick={() => setToDelete(article)} disabled={remove.isPending}>
+                      <Button
+                        variant="destructive"
+                        size="sm"
+                        className="flex-1"
+                        onClick={() => setToDelete(article)}
+                        disabled={remove.isPending}
+                      >
                         <Trash2 className="h-4 w-4 mr-2" />
                         Excluir
                       </Button>
@@ -143,13 +161,25 @@ export function NewsManagement({ scope, title, emptyMessage }) {
 
       {totalPages > 1 && (
         <div className="flex items-center justify-between">
-          <span className="text-sm text-muted-foreground">Página {page + 1} de {totalPages}</span>
+          <span className="text-sm text-muted-foreground">
+            Página {page + 1} de {totalPages}
+          </span>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={() => setPage(page - 1)} disabled={page === 0 || isPlaceholderData}>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setPage(page - 1)}
+              disabled={page === 0 || isPlaceholderData}
+            >
               <ChevronLeft className="h-4 w-4" />
               Anterior
             </Button>
-            <Button variant="outline" size="sm" onClick={() => setPage(page + 1)} disabled={page >= totalPages - 1 || isPlaceholderData}>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setPage(page + 1)}
+              disabled={page >= totalPages - 1 || isPlaceholderData}
+            >
               Próxima
               <ChevronRight className="h-4 w-4" />
             </Button>

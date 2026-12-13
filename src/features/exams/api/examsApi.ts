@@ -50,7 +50,8 @@ export const examsApi = {
   // ---------- Gerenciamento ----------
 
   createType: (input: SaveExamTypeInput): Promise<ExamType> => httpClient.post('admin/exam-types', input),
-  updateType: (id: string, input: SaveExamTypeInput): Promise<ExamType> => httpClient.put(`admin/exam-types/${id}`, input),
+  updateType: (id: string, input: SaveExamTypeInput): Promise<ExamType> =>
+    httpClient.put(`admin/exam-types/${id}`, input),
   removeType: (id: string): Promise<null> => httpClient.delete(`admin/exam-types/${id}`),
 
   listManagedSubjects: (): Promise<Subject[]> => httpClient.get('admin/exams/subjects'),

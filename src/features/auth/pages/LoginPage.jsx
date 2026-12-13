@@ -10,10 +10,16 @@ import { goToGoogleLogin } from '../api/authApi';
 
 const ERRORS = {
   access_denied: ['Acesso negado', 'Você cancelou o login com o Google. Tente novamente quando estiver pronte.'],
-  invalid_account: ['Conta inválida', 'A conta selecionada não é válida. Use uma conta institucional que termine com @dac.unicamp.br'],
+  invalid_account: [
+    'Conta inválida',
+    'A conta selecionada não é válida. Use uma conta institucional que termine com @dac.unicamp.br',
+  ],
   invalid_domain: ['E-mail não autorizado', 'Apenas contas @dac.unicamp.br são permitidas para fazer login.'],
   server_error: ['Erro no servidor', 'Ocorreu um erro no servidor. Por favor, tente novamente mais tarde.'],
-  authentication_failed: ['Autenticação falhou', 'Não foi possível completar a autenticação. Verifique sua conexão e tente novamente.'],
+  authentication_failed: [
+    'Autenticação falhou',
+    'Não foi possível completar a autenticação. Verifique sua conexão e tente novamente.',
+  ],
   token_expired: ['Sessão expirada', 'Sua sessão expirou durante o processo de login. Por favor, tente novamente.'],
 };
 
@@ -22,7 +28,8 @@ export function LoginPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   // O erro vem do backend pela URL
   const error = searchParams.get('error');
-  const message = error && (ERRORS[error] ?? ['Erro desconhecido', `Ocorreu um erro durante o login. Código: ${error}`]);
+  const message =
+    error && (ERRORS[error] ?? ['Erro desconhecido', `Ocorreu um erro durante o login. Código: ${error}`]);
 
   const closeError = () => {
     searchParams.delete('error');
@@ -53,11 +60,7 @@ export function LoginPage() {
       <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-center max-w-6xl mx-auto">
         {/* Área de Arte */}
         <div className="flex items-center justify-center order-2 md:order-1">
-          <img
-            src={loginImage}
-            alt="Ilustração de login"
-            className="w-full h-auto rounded-2xl object-contain"
-          />
+          <img src={loginImage} alt="Ilustração de login" className="w-full h-auto rounded-2xl object-contain" />
         </div>
 
         {/* Card de Login */}
@@ -65,9 +68,7 @@ export function LoginPage() {
           <Card className="w-full max-w-md">
             <CardHeader>
               <CardTitle className="text-2xl text-center">Login</CardTitle>
-              <p className="text-center text-muted-foreground text-sm mt-2">
-                Entre com sua conta Google
-              </p>
+              <p className="text-center text-muted-foreground text-sm mt-2">Entre com sua conta Google</p>
             </CardHeader>
             <CardContent className="space-y-4">
               {/* Aviso sobre conta DAC */}
@@ -116,8 +117,8 @@ export function LoginPage() {
                   className="text-primary hover:underline"
                 >
                   Termos de Serviço
-                </a>
-                {' '}e{' '}
+                </a>{' '}
+                e{' '}
                 <a
                   href={site.privacyPolicyUrl}
                   target="_blank"

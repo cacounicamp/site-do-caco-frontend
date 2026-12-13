@@ -19,7 +19,12 @@ export function NewsCard({ article, actions }) {
       )}
 
       <CardContent className="p-5 flex flex-col flex-1">
-        <h3 className={cn('text-lg font-semibold line-clamp-2 leading-tight h-14 mb-2', !actions && 'group-hover:text-primary transition-colors')}>
+        <h3
+          className={cn(
+            'text-lg font-semibold line-clamp-2 leading-tight h-14 mb-2',
+            !actions && 'group-hover:text-primary transition-colors',
+          )}
+        >
           {article.title}
         </h3>
 

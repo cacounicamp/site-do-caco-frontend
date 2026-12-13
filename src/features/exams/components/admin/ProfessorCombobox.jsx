@@ -43,19 +43,41 @@ export function ProfessorCombobox({ value, onChange, current }) {
           </PopoverTrigger>
           <PopoverContent align="start" className="w-[var(--radix-popover-trigger-width)] p-0">
             <div className="p-2 border-b space-y-2">
-              <Input aria-label="Buscar professorie" placeholder="Buscar professorie..." value={search} onChange={(e) => setSearch(e.target.value)} className="h-8" />
-              <Button type="button" variant="outline" size="sm" className="w-full" onClick={() => openDialog(setEditing, null)}>
+              <Input
+                aria-label="Buscar professorie"
+                placeholder="Buscar professorie..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="h-8"
+              />
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="w-full"
+                onClick={() => openDialog(setEditing, null)}
+              >
                 <Plus size={15} /> Adicionar professorie
               </Button>
             </div>
             <ul className="max-h-40 overflow-y-auto py-1">
               {filtered.length === 0 && (
                 <li className="px-3 py-2 text-sm text-muted-foreground text-center">
-                  {professors.isPending ? 'Carregando...' : professors.error ? 'Erro ao carregar' : 'Nenhume professorie encontrade'}
+                  {professors.isPending
+                    ? 'Carregando...'
+                    : professors.error
+                      ? 'Erro ao carregar'
+                      : 'Nenhume professorie encontrade'}
                 </li>
               )}
               {filtered.map((professor) => (
-                <li key={professor.id} className={cn('flex items-center gap-1 px-2 hover:bg-accent', value === professor.id && 'bg-accent font-medium')}>
+                <li
+                  key={professor.id}
+                  className={cn(
+                    'flex items-center gap-1 px-2 hover:bg-accent',
+                    value === professor.id && 'bg-accent font-medium',
+                  )}
+                >
                   <button
                     type="button"
                     aria-pressed={value === professor.id}
@@ -67,10 +89,24 @@ export function ProfessorCombobox({ value, onChange, current }) {
                   >
                     {professor.name}
                   </button>
-                  <Button type="button" variant="ghost" size="icon" className="h-7 w-7" aria-label={`Editar ${professor.name}`} onClick={() => openDialog(setEditing, professor)}>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="h-7 w-7"
+                    aria-label={`Editar ${professor.name}`}
+                    onClick={() => openDialog(setEditing, professor)}
+                  >
                     <Pencil size={15} />
                   </Button>
-                  <Button type="button" variant="ghost" size="icon" className="h-7 w-7 hover:text-destructive" aria-label={`Excluir ${professor.name}`} onClick={() => openDialog(setDeleting, professor)}>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="h-7 w-7 hover:text-destructive"
+                    aria-label={`Excluir ${professor.name}`}
+                    onClick={() => openDialog(setDeleting, professor)}
+                  >
                     <Trash2 size={15} />
                   </Button>
                 </li>
@@ -79,7 +115,12 @@ export function ProfessorCombobox({ value, onChange, current }) {
           </PopoverContent>
         </Popover>
         {value && (
-          <button type="button" onClick={() => onChange('')} aria-label="Remover professorie" className="p-1 rounded text-muted-foreground hover:bg-muted">
+          <button
+            type="button"
+            onClick={() => onChange('')}
+            aria-label="Remover professorie"
+            className="p-1 rounded text-muted-foreground hover:bg-muted"
+          >
             <X size={14} />
           </button>
         )}

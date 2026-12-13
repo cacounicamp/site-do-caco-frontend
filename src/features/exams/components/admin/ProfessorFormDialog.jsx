@@ -51,11 +51,19 @@ export function ProfessorFormDialog({ professor, onClose, onSaved }) {
           <div className="space-y-2">
             <Label htmlFor="professor-name">Nome *</Label>
             <Input id="professor-name" autoFocus {...register('name')} />
-            {formState.errors.name && <p role="alert" className="text-sm text-destructive">{formState.errors.name.message}</p>}
+            {formState.errors.name && (
+              <p role="alert" className="text-sm text-destructive">
+                {formState.errors.name.message}
+              </p>
+            )}
           </div>
           <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={close} disabled={save.isPending}>Cancelar</Button>
-            <Button type="submit" disabled={save.isPending}>{save.isPending ? 'Salvando...' : 'Salvar'}</Button>
+            <Button type="button" variant="outline" onClick={close} disabled={save.isPending}>
+              Cancelar
+            </Button>
+            <Button type="submit" disabled={save.isPending}>
+              {save.isPending ? 'Salvando...' : 'Salvar'}
+            </Button>
           </div>
         </form>
       </DialogContent>

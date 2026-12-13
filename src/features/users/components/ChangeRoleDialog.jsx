@@ -42,7 +42,9 @@ export function ChangeRoleDialog({ user, onClose }) {
               </SelectTrigger>
               <SelectContent>
                 {ASSIGNABLE_ROLES.map((value) => (
-                  <SelectItem key={value} value={value}>{ROLES[value].label}</SelectItem>
+                  <SelectItem key={value} value={value}>
+                    {ROLES[value].label}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -50,7 +52,9 @@ export function ChangeRoleDialog({ user, onClose }) {
         </div>
 
         <DialogFooter className="gap-2 sm:gap-0">
-          <Button variant="outline" onClick={onClose} disabled={changeRole.isPending}>Cancelar</Button>
+          <Button variant="outline" onClick={onClose} disabled={changeRole.isPending}>
+            Cancelar
+          </Button>
           <Button onClick={confirm} disabled={changeRole.isPending || role === user.role}>
             {changeRole.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
             {changeRole.isPending ? 'Salvando...' : 'Confirmar'}

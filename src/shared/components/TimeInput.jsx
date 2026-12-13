@@ -1,6 +1,6 @@
 import { Input } from '@/shared/ui/input';
 
-export function TimeInput({ value, onChange, onError, error, placeholder = "00:00", label }) {
+export function TimeInput({ value, onChange, onError, error, placeholder = '00:00', label }) {
   const handleKeyDown = (e) => {
     if (e.key === 'Backspace' && e.target.selectionStart === 3 && value.length === 3) {
       e.preventDefault();
@@ -10,16 +10,16 @@ export function TimeInput({ value, onChange, onError, error, placeholder = "00:0
 
   const handleChange = (e) => {
     let newValue = e.target.value.replace(/[^0-9]/g, '');
-    
+
     if (newValue.length === 0) {
       onChange('');
       return;
     }
-    
+
     if (newValue.length >= 2) {
       newValue = newValue.slice(0, 2) + ':' + newValue.slice(2, 4);
     }
-    
+
     if (newValue.length <= 5) {
       onChange(newValue);
     }
@@ -36,11 +36,7 @@ export function TimeInput({ value, onChange, onError, error, placeholder = "00:0
 
   return (
     <div>
-      {label && (
-        <label className="block text-sm font-medium mb-2">
-          {label}
-        </label>
-      )}
+      {label && <label className="block text-sm font-medium mb-2">{label}</label>}
       <Input
         type="text"
         value={value}
@@ -51,12 +47,8 @@ export function TimeInput({ value, onChange, onError, error, placeholder = "00:0
         maxLength={5}
         className={error ? 'border-red-500' : ''}
       />
-      {error && (
-        <p className="text-red-500 text-sm mt-1">{error}</p>
-      )}
-      <p className="text-xs text-gray-500 mt-1">
-        Deixe vazio para {placeholder}. Formato: HH:MM
-      </p>
+      {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
+      <p className="text-xs text-gray-500 mt-1">Deixe vazio para {placeholder}. Formato: HH:MM</p>
     </div>
   );
 }
