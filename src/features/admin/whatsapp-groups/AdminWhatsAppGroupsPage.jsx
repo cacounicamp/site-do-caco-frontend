@@ -23,6 +23,7 @@ import {
 } from '@/shared/ui/select';
 import { Loader2, MessageCircle, Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import { useAdminWhatsAppGroupsVM } from './useAdminWhatsAppGroupsVM';
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 
 const COURSE_LABELS = {
   CIENCIAS_DA_COMPUTACAO: 'Ciências da Computação',
@@ -32,6 +33,7 @@ const COURSE_LABELS = {
 
 export function AdminWhatsAppGroupsPage() {
   const vm = useAdminWhatsAppGroupsVM();
+  const { confirmClose } = useUnsavedChanges(vm.isDirty);
   const { toast } = useToast();
   const [deleteLoadingId, setDeleteLoadingId] = useState(null);
   const [groupToDelete, setGroupToDelete] = useState(null);
@@ -147,7 +149,7 @@ export function AdminWhatsAppGroupsPage() {
 
             <div className="md:col-span-4 flex flex-col sm:flex-row gap-2 justify-end pt-2">
               {vm.isEditing && (
-                <Button type="button" variant="ghost" onClick={vm.resetForm}>
+                <Button type="button" variant="ghost" onClick={() => confirmClose(vm.resetForm)}>
                   Cancelar edição
                 </Button>
               )}
@@ -220,7 +222,7 @@ export function AdminWhatsAppGroupsPage() {
                   </div>
 
                   <div className="flex items-center gap-2 self-end sm:self-auto">
-                    <Button variant="outline" size="sm" onClick={() => vm.startEdit(group)} className="gap-1">
+                    <Button variant="outline" size="sm" onClick={() => confirmClose(() => vm.startEdit(group))} className="gap-1">
                       <Pencil className="h-4 w-4" />
                       Editar
                     </Button>

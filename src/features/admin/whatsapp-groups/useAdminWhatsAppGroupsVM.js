@@ -40,8 +40,12 @@ export function useAdminWhatsAppGroupsVM() {
     }
   };
 
+  // Valores com que o formulário foi aberto, para saber se há mudanças
+  const [baseline, setBaseline] = useState(INITIAL_FORM);
+
   const resetForm = () => {
     setForm(INITIAL_FORM);
+    setBaseline(INITIAL_FORM);
     setEditingGroupId(null);
   };
 
@@ -51,11 +55,13 @@ export function useAdminWhatsAppGroupsVM() {
 
   const startEdit = (group) => {
     setEditingGroupId(group.id);
-    setForm({
+    const values = {
       course: group.course || '',
       entryYear: String(group.entryYear || CURRENT_YEAR),
       whatsappLink: group.whatsappLink || group.groupLink || '',
-    });
+    };
+    setForm(values);
+    setBaseline(values);
   };
 
   const saveGroup = async () => {
@@ -115,6 +121,7 @@ export function useAdminWhatsAppGroupsVM() {
     submitting,
     error,
     form,
+    isDirty: Object.keys(INITIAL_FORM).some((key) => form[key] !== baseline[key]),
     editingGroupId,
     isEditing: !!editingGroupId,
     courseOptions: COURSE_OPTIONS,

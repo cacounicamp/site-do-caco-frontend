@@ -1,9 +1,9 @@
 import { Calendar, ExternalLink, FileText } from 'lucide-react';
-import { EXAM_TYPES } from '../labels';
+import { examTypeStyle } from '../labels';
 import { toExternalUrl } from '../utils/exams';
 
 export function ExamCard({ exam }) {
-  const type = EXAM_TYPES[exam.type];
+  const style = examTypeStyle(exam.type);
 
   return (
     <a
@@ -12,14 +12,14 @@ export function ExamCard({ exam }) {
       rel="noopener noreferrer"
       className="group relative block border rounded-lg overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all bg-white dark:bg-gray-800 dark:border-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
-      <div className={`h-2 ${type.stripe}`} />
+      <div className={`h-2 ${style.stripe}`} />
 
       <div className="p-5">
         <div className="flex items-center gap-3 mb-4">
           <div className="shrink-0 p-3 bg-blue-50 dark:bg-blue-900/30 rounded-xl group-hover:scale-110 transition-transform">
             <FileText className="h-6 w-6 text-blue-600 dark:text-blue-400" />
           </div>
-          <span className={`text-xs font-bold px-3 py-1.5 rounded-full ${type.badge}`}>{type.label}</span>
+          <span className={`text-xs font-bold px-3 py-1.5 rounded-full ${style.badge}`}>{exam.type.name}</span>
         </div>
 
         <h3 className="font-bold text-lg mb-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">

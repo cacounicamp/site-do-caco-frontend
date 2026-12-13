@@ -11,6 +11,7 @@ import { Label } from '@/shared/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { takeRedirect } from '@/shared/lib/redirect';
 import { useSubmitProfileForm } from '../hooks/useProfile';
 import { COURSES, profileFormSchema, toProfileFormInput, yearOptions } from '../schemas/profileFormSchema';
@@ -30,10 +31,14 @@ function ProfileForm() {
   const { errors } = formState;
   const course = useWatch({ control, name: 'course' });
   const otherCourseName = useWatch({ control, name: 'otherCourseName' });
+  const { release } = useUnsavedChanges(formState.isDirty);
 
   const submit = handleSubmit((values) =>
     submitForm.mutate(toProfileFormInput(values), {
-      onSuccess: () => navigate(takeRedirect(), { replace: true }),
+      onSuccess: () => {
+        release();
+        navigate(takeRedirect(), { replace: true });
+      },
     }),
   );
 

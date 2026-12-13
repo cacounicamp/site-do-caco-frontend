@@ -7,6 +7,7 @@ import { Label } from '@/shared/ui/label';
 import { Textarea } from '@/shared/ui/textarea';
 import { useToast } from '@/shared/ui/use-toast';
 import { MDXEditor } from '@/shared/components/MDXEditor';
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { cn } from '@/shared/lib/utils';
 import { useAddGalleryItems } from '../hooks/useEvents';
 import { detectMediaType, parseMediaUrls } from '../utils/media';
@@ -30,9 +31,11 @@ function toFormData(entry) {
 function UrlDialog({ onAdd, onClose }) {
   const [text, setText] = useState('');
   const { urls, invalid } = parseMediaUrls(text);
+  const { confirmClose } = useUnsavedChanges(text.trim() !== '');
+  const close = () => confirmClose(onClose);
 
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
+    <Dialog open onOpenChange={(open) => !open && close()}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Adicionar links externos</DialogTitle>
@@ -51,7 +54,7 @@ function UrlDialog({ onAdd, onClose }) {
           </p>
         )}
         <DialogFooter>
-          <Button type="button" variant="outline" onClick={onClose}>Cancelar</Button>
+          <Button type="button" variant="outline" onClick={close}>Cancelar</Button>
           <Button type="button" onClick={() => onAdd(urls)} disabled={urls.length === 0}>Adicionar à fila</Button>
         </DialogFooter>
       </DialogContent>
@@ -68,6 +71,7 @@ export function GalleryQueue({ eventId }) {
   const [urlDialogOpen, setUrlDialogOpen] = useState(false);
   const [done, setDone] = useState(0);
   const fileInput = useRef(null);
+  useUnsavedChanges(queue.length > 0);
 
   // Libera as prévias de arquivos que ainda estiverem na fila ao sair da tela
   const queueRef = useRef(queue);

@@ -8,6 +8,7 @@ import { Label } from '@/shared/ui/label';
 import { Progress } from '@/shared/ui/progress';
 import { CropDialog } from '@/shared/components/CropDialog';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { useUpdateProfile } from '../hooks/useProfile';
 import { profileSchema, toProfileFormData } from '../schemas/profileSchema';
 import { Avatar } from './Avatar';
@@ -22,6 +23,8 @@ export function ProfileEditForm({ user, onClose }) {
     resolver: zodResolver(profileSchema),
     defaultValues: { name: user.name },
   });
+
+  const { confirmClose } = useUnsavedChanges(formState.isDirty || Boolean(cropper.file));
 
   const submit = handleSubmit(async ({ name }) => {
     try {
@@ -65,7 +68,7 @@ export function ProfileEditForm({ user, onClose }) {
             <Save className="h-4 w-4 mr-2" />
             {update.isPending ? 'Salvando...' : 'Salvar'}
           </Button>
-          <Button type="button" variant="outline" onClick={onClose} disabled={update.isPending}>Cancelar</Button>
+          <Button type="button" variant="outline" onClick={() => confirmClose(onClose)} disabled={update.isPending}>Cancelar</Button>
         </div>
       </div>
 

@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/sha
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
+import { useConfirmLeave } from '@/shared/hooks/useUnsavedChanges';
 import { cn } from '@/shared/lib/utils';
 import { LocationForm } from '../components/LocationForm';
 import { useDeleteLocation, useLocations } from '../hooks/useLocations';
@@ -16,9 +17,15 @@ export function AdminLocationsPage() {
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
 
+  const confirmLeave = useConfirmLeave();
+
+  // Trocar o local em edição descarta o que está no formulário
   const edit = (location) => {
-    setEditing(location);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (location.id === editing?.id) return window.scrollTo({ top: 0, behavior: 'smooth' });
+    confirmLeave(() => {
+      setEditing(location);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   };
 
   const remove = () =>

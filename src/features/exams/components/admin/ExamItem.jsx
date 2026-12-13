@@ -1,10 +1,9 @@
 import { Edit, ExternalLink, FileText, Trash2 } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
-import { EXAM_TYPES } from '../../labels';
 import { toExternalUrl } from '../../utils/exams';
 
 export function ExamItem({ exam, onEdit, onDelete }) {
-  const title = `${EXAM_TYPES[exam.type].label} - ${exam.year}`;
+  const title = `${exam.type.name} - ${exam.year}`;
 
   return (
     <li className="border rounded-lg p-4 hover:shadow-md transition-shadow">

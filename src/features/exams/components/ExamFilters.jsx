@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { ChevronDown, SlidersHorizontal, X } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import { cn } from '@/shared/lib/utils';
-import { useExamSubjects, useExamYears } from '../hooks/useExams';
-import { EXAM_TYPES } from '../labels';
+import { useExamSubjects, useExamTypes, useExamYears } from '../hooks/useExams';
+import { examTypeStyle } from '../labels';
 import { ProfessorFilter } from './ProfessorFilter';
 import { SubjectFilter } from './SubjectFilter';
 
@@ -16,11 +16,12 @@ function Section({ title, children }) {
   );
 }
 
-/** `filters`: `{ subjectCode, year, type, professor }`, com `null` onde não há filtro. */
+/** `filters`: `{ subjectCode, year, typeId, professor }`, com `null` onde não há filtro. */
 export function ExamFilters({ filters, onChange, onClear }) {
   const [open, setOpen] = useState(false);
   const subjects = useExamSubjects();
   const years = useExamYears();
+  const types = useExamTypes();
   const count = Object.values(filters).filter(Boolean).length;
   const set = (key) => (value) => onChange({ ...filters, [key]: value });
 
@@ -65,28 +66,36 @@ export function ExamFilters({ filters, onChange, onClear }) {
           </Section>
 
           <Section title="Tipo de prova">
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                aria-pressed={!filters.type}
-                onClick={() => set('type')(null)}
-                className={cn('px-3 py-1 rounded-full text-xs font-semibold', filters.type ? 'bg-muted text-muted-foreground' : 'bg-gray-700 dark:bg-gray-200 text-white dark:text-gray-800')}
-              >
-                Todos
-              </button>
-              {Object.entries(EXAM_TYPES).map(([value, { label, rgb }]) => (
+            {types.error && !types.data ? (
+              <p role="alert" className="text-sm text-destructive">Erro ao carregar os tipos de prova</p>
+            ) : (
+              <div className="flex flex-wrap gap-2">
                 <button
-                  key={value}
                   type="button"
-                  aria-pressed={filters.type === value}
-                  onClick={() => set('type')(value)}
-                  className="px-3 py-1 rounded-full text-xs font-semibold transition-all hover:scale-105"
-                  style={filters.type === value ? { backgroundColor: `rgb(${rgb})`, color: 'white' } : { backgroundColor: `rgba(${rgb}, 0.15)`, color: `rgb(${rgb})` }}
+                  aria-pressed={!filters.typeId}
+                  onClick={() => set('typeId')(null)}
+                  className={cn('px-3 py-1 rounded-full text-xs font-semibold', filters.typeId ? 'bg-muted text-muted-foreground' : 'bg-gray-700 dark:bg-gray-200 text-white dark:text-gray-800')}
                 >
-                  {label}
+                  Todos
                 </button>
-              ))}
-            </div>
+                {types.data?.map((type) => {
+                  const { rgb } = examTypeStyle(type);
+                  const selected = filters.typeId === type.id;
+                  return (
+                    <button
+                      key={type.id}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => set('typeId')(type.id)}
+                      className="px-3 py-1 rounded-full text-xs font-semibold transition-all hover:scale-105"
+                      style={selected ? { backgroundColor: `rgb(${rgb})`, color: 'white' } : { backgroundColor: `rgba(${rgb}, 0.15)`, color: `rgb(${rgb})` }}
+                    >
+                      {type.name}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </Section>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

@@ -10,6 +10,7 @@ import { useToast } from '@/shared/ui/use-toast';
 import { DraftBanner } from '@/shared/components/DraftBanner';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useDraft } from '@/shared/hooks/useDraft';
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { extractUrlFromIframe } from '@/shared/lib/utils';
 import { useSaveLocation } from '../hooks/useLocations';
 import { emptyLocationForm, locationDraftSchema, locationSchema, toLocationInput } from '../schemas/locationSchema';
@@ -45,6 +46,8 @@ export function LocationForm({ location, onClose }) {
 
   // Restaura o rascunho uma única vez, na abertura
   useState(() => draft && reset(draft, { keepDefaultValues: true }));
+
+  const { confirmClose } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
 
   const discardDraft = () => {
     clear();
@@ -110,7 +113,7 @@ export function LocationForm({ location, onClose }) {
 
           <div className="flex flex-col sm:flex-row gap-2 justify-end pt-2">
             {isUpdate && (
-              <Button type="button" variant="ghost" onClick={onClose}>Cancelar edição</Button>
+              <Button type="button" variant="ghost" onClick={() => confirmClose(onClose)}>Cancelar edição</Button>
             )}
             <Button type="submit" disabled={saving}>
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}

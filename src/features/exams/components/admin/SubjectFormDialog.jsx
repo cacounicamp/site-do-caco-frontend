@@ -8,6 +8,7 @@ import { Label } from '@/shared/ui/label';
 import { DraftBanner } from '@/shared/components/DraftBanner';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useDraft } from '@/shared/hooks/useDraft';
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { useCreateSubject } from '../../hooks/useExams';
 import { emptySubjectForm, subjectDraftKey, subjectDraftSchema, subjectSchema, toSubjectCode } from '../../schemas/subjectSchema';
 
@@ -37,6 +38,9 @@ export function SubjectFormDialog({ onClose, onCreated }) {
   // Restaura o rascunho uma única vez, na abertura
   useState(() => draft && reset(draft, { keepDefaultValues: true }));
 
+  const { confirmClose } = useUnsavedChanges(formState.isDirty, { draft: true });
+  const close = () => confirmClose(onClose);
+
   const submit = handleSubmit(async (data) => {
     try {
       const subject = await create.mutateAsync(data);
@@ -49,7 +53,7 @@ export function SubjectFormDialog({ onClose, onCreated }) {
   });
 
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
+    <Dialog open onOpenChange={(open) => !open && close()}>
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
           <DialogTitle>Adicionar Nova Disciplina</DialogTitle>
@@ -85,7 +89,7 @@ export function SubjectFormDialog({ onClose, onCreated }) {
           </div>
 
           <div className="flex justify-end gap-2 pt-2">
-            <Button type="button" variant="outline" onClick={onClose} disabled={create.isPending}>Cancelar</Button>
+            <Button type="button" variant="outline" onClick={close} disabled={create.isPending}>Cancelar</Button>
             <Button type="submit" disabled={create.isPending}>{create.isPending ? 'Criando...' : 'Criar Disciplina'}</Button>
           </div>
         </form>

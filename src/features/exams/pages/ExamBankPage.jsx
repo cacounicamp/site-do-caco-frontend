@@ -5,7 +5,7 @@ import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { ExamFilters } from '../components/ExamFilters';
 import { PagedResults, ScrollResults } from '../components/ExamResults';
 
-const NO_FILTERS = { subjectCode: null, year: null, type: null, professor: null };
+const NO_FILTERS = { subjectCode: null, year: null, typeId: null, professor: null };
 
 export function ExamBankPage() {
   usePageTitle('Banco de Provas');

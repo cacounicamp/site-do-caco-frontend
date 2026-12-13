@@ -13,6 +13,7 @@ import { MDXEditor } from '@/shared/components/MDXEditor';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { CoverImageField } from '@/shared/components/CoverImageField';
 import { emptyNewsForm, newsDraftSchema, newsSchema, toNewsFormData } from '../schemas/newsSchema';
 import { slugify } from '@/shared/utils/slugify';
@@ -65,6 +66,11 @@ export function NewsForm({ news, onSave, onClose, saving }) {
   // O editor de markdown só lê o valor ao montar; trocar a key o recria
   const [editorKey, setEditorKey] = useState(0);
 
+  const { confirmClose } = useUnsavedChanges(formState.isDirty || Boolean(cropper.file) || cropper.isRemoved, {
+    draft: !isUpdate,
+  });
+  const close = () => confirmClose(onClose);
+
   const discardDraft = () => {
     clear();
     reset(emptyNewsForm);
@@ -85,7 +91,7 @@ export function NewsForm({ news, onSave, onClose, saving }) {
   return (
     <div className="space-y-6 mb-12">
       <div className="flex items-center gap-4">
-        <Button type="button" variant="ghost" size="sm" onClick={onClose} disabled={saving} className="-ml-3">
+        <Button type="button" variant="ghost" size="sm" onClick={close} disabled={saving} className="-ml-3">
           <ArrowLeft className="mr-2 h-4 w-4" />
           Voltar
         </Button>
@@ -199,7 +205,7 @@ export function NewsForm({ news, onSave, onClose, saving }) {
         <Separator />
 
         <div className="flex justify-between gap-4 pt-4">
-          <Button type="button" variant="outline" onClick={onClose} disabled={saving}>
+          <Button type="button" variant="outline" onClick={close} disabled={saving}>
             Cancelar
           </Button>
           <Button type="submit" disabled={saving} size="lg">

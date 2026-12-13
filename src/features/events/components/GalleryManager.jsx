@@ -7,6 +7,7 @@ import { Separator } from '@/shared/ui/separator';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { MarkdownContent } from '@/shared/components/MarkdownContent';
 import { MDXEditor } from '@/shared/components/MDXEditor';
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { useDeleteGalleryItem, useUpdateGalleryCaption } from '../hooks/useEvents';
 import { GalleryMedia } from './GalleryMedia';
 import { GalleryQueue } from './GalleryQueue';
@@ -16,6 +17,8 @@ function PublishedItem({ eventId, item, onDelete }) {
   // null: só leitura; texto: editando
   const [caption, setCaption] = useState(null);
   const isImage = item.type === 'IMAGE';
+
+  const { confirmClose } = useUnsavedChanges(caption !== null && caption !== (item.caption ?? ''));
 
   const save = () => updateCaption.mutate({ itemId: item.id, caption }, { onSuccess: () => setCaption(null) });
 
@@ -33,7 +36,7 @@ function PublishedItem({ eventId, item, onDelete }) {
           <>
             <MDXEditor editorKey={`caption-${item.id}`} value={caption} onChange={setCaption} placeholder="Legenda..." />
             <div className="flex justify-end gap-2">
-              <Button type="button" variant="ghost" size="sm" onClick={() => setCaption(null)}>Cancelar</Button>
+              <Button type="button" variant="ghost" size="sm" onClick={() => confirmClose(() => setCaption(null))}>Cancelar</Button>
               <Button type="button" size="sm" onClick={save} disabled={updateCaption.isPending}>
                 {updateCaption.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Salvar'}
               </Button>

@@ -8,8 +8,8 @@ import { Label } from '@/shared/ui/label';
 import { DraftBanner } from '@/shared/components/DraftBanner';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useDraft } from '@/shared/hooks/useDraft';
-import { useSaveExam } from '../../hooks/useExams';
-import { EXAM_TYPES } from '../../labels';
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
+import { useExamTypes, useSaveExam } from '../../hooks/useExams';
 import {
   emptyExamForm,
   examDraftKey,
@@ -31,6 +31,9 @@ export function ExamFormDialog({ exam, subject, onClose }) {
   const isUpdate = Boolean(exam);
   const { user } = useAuth();
   const save = useSaveExam();
+  const types = useExamTypes();
+  // Na edição, o tipo atual já aparece antes de a lista carregar
+  const typeOptions = types.data ?? (exam ? [exam.type] : []);
 
   const [emptyValues] = useState(emptyExamForm);
   const [initialValues] = useState(() => (exam ? toExamForm(exam) : emptyValues));
@@ -52,6 +55,9 @@ export function ExamFormDialog({ exam, subject, onClose }) {
   // Restaura o rascunho uma única vez, na abertura
   useState(() => draft && reset(draft, { keepDefaultValues: true }));
 
+  const { confirmClose } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
+  const close = () => confirmClose(onClose);
+
   const discardDraft = () => {
     clear();
     reset(emptyValues);
@@ -70,7 +76,7 @@ export function ExamFormDialog({ exam, subject, onClose }) {
   });
 
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
+    <Dialog open onOpenChange={(open) => !open && close()}>
       <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{isUpdate ? 'Editar Prova' : 'Adicionar Prova'}</DialogTitle>
@@ -87,12 +93,23 @@ export function ExamFormDialog({ exam, subject, onClose }) {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="type">Tipo de prova *</Label>
-            <select id="type" className="w-full border rounded-md p-2 text-sm bg-background" {...register('type')}>
-              {Object.entries(EXAM_TYPES).map(([value, type]) => (
-                <option key={value} value={value}>{type.label}</option>
-              ))}
-            </select>
+            <Label htmlFor="typeId">Tipo de prova *</Label>
+            <Controller
+              name="typeId"
+              control={control}
+              render={({ field }) => (
+                <select {...field} id="typeId" className="w-full border rounded-md p-2 text-sm bg-background">
+                  <option value="">{types.isPending ? 'Carregando...' : 'Selecione o tipo'}</option>
+                  {typeOptions.map((type) => (
+                    <option key={type.id} value={type.id}>{type.name}</option>
+                  ))}
+                </select>
+              )}
+            />
+            {types.error && !types.data && (
+              <p role="alert" className="text-sm text-destructive">Erro ao carregar os tipos de prova</p>
+            )}
+            <FieldError error={errors.typeId} />
           </div>
 
           <div className="space-y-2">
@@ -111,7 +128,7 @@ export function ExamFormDialog({ exam, subject, onClose }) {
           </div>
 
           <div className="flex justify-end gap-2 pt-2">
-            <Button type="button" variant="outline" onClick={onClose} disabled={save.isPending}>Cancelar</Button>
+            <Button type="button" variant="outline" onClick={close} disabled={save.isPending}>Cancelar</Button>
             <Button type="submit" disabled={save.isPending}>
               {save.isPending ? 'Salvando...' : isUpdate ? 'Atualizar Prova' : 'Adicionar Prova'}
             </Button>

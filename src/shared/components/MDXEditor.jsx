@@ -82,7 +82,10 @@ export const MDXEditor = ({
       <BaseMDXEditor
         key={editorKey}
         markdown={value}
-        onChange={onChange}
+        // Ao abrir, o editor pode só reformatar o texto: isso não é uma edição
+        onChange={(markdown, initialNormalize) => {
+          if (!initialNormalize) onChange?.(markdown);
+        }}
         placeholder={placeholder}
         readOnly={readOnly}
         // Aplica a classe 'dark-theme' se o tema for escuro. 

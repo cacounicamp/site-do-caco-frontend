@@ -9,6 +9,7 @@ import { DraftBanner } from '@/shared/components/DraftBanner';
 import { DateField, TimeField } from '@/shared/components/FormDateFields';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useDraft } from '@/shared/hooks/useDraft';
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { useSaveWarning } from '../hooks/useWarnings';
 import { emptyWarningForm, toWarningForm, toWarningInput, warningDraftSchema, warningSchema } from '../schemas/warningSchema';
 import { SeveritySelector } from './SeveritySelector';
@@ -38,6 +39,9 @@ export function WarningFormDialog({ warning, onClose }) {
   // Restaura o rascunho uma única vez, na abertura
   useState(() => draft && reset(draft, { keepDefaultValues: true }));
 
+  const { confirmClose } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
+  const close = () => confirmClose(onClose);
+
   const discardDraft = () => {
     clear();
     reset(emptyWarningForm);
@@ -56,7 +60,7 @@ export function WarningFormDialog({ warning, onClose }) {
   const saving = saveWarning.isPending;
 
   return (
-    <Dialog open onOpenChange={(open) => !open && !saving && onClose()}>
+    <Dialog open onOpenChange={(open) => !open && !saving && close()}>
       <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto w-[95vw] sm:w-full">
         <DialogHeader>
           <DialogTitle>{isUpdate ? 'Editar Aviso' : 'Criar Novo Aviso'}</DialogTitle>
@@ -111,7 +115,7 @@ export function WarningFormDialog({ warning, onClose }) {
           )}
 
           <DialogFooter className="flex-col sm:flex-row gap-2">
-            <Button type="button" variant="outline" onClick={onClose} disabled={saving}>
+            <Button type="button" variant="outline" onClick={close} disabled={saving}>
               Cancelar
             </Button>
             <Button type="submit" disabled={saving}>

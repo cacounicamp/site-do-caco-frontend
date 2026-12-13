@@ -19,6 +19,7 @@ import { MDXEditor } from '@/shared/components/MDXEditor';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
+import { useConfirmLeave, useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { slugify } from '@/shared/utils/slugify';
 import { useSaveEvent } from '../hooks/useEvents';
 import { EVENT_IMPORTANCE, EVENT_STATUS, EVENT_TYPES } from '../labels';
@@ -88,6 +89,13 @@ export function EventForm({ event, onClose, onDelete }) {
   // O editor de markdown só lê o valor ao montar; trocar a key o recria
   const [editorKey, setEditorKey] = useState(0);
 
+  const { release } = useUnsavedChanges(formState.isDirty || Boolean(cropper.file) || cropper.isRemoved, {
+    draft: !isUpdate,
+  });
+  // Voltar fecha também a galeria: vale o que estiver pendente em qualquer um
+  const confirmLeave = useConfirmLeave();
+  const close = () => confirmLeave(onClose);
+
   const discardDraft = () => {
     clear();
     reset(emptyEventForm);
@@ -107,7 +115,9 @@ export function EventForm({ event, onClose, onDelete }) {
         return; // o erro já foi mostrado; mantém o formulário e o rascunho
       }
       clear();
-      onClose();
+      // Os dados já foram salvos, mas pode haver mídia ainda na fila da galeria
+      release();
+      close();
     },
     () => toast({ title: 'Campos inválidos', description: 'Verifique os campos marcados.', variant: 'destructive' }),
   );
@@ -255,7 +265,7 @@ export function EventForm({ event, onClose, onDelete }) {
             )}
           </CardContent>
           <CardFooter className="bg-muted/20 border-t p-4 flex justify-end gap-3">
-            <Button type="button" variant="outline" onClick={onClose} disabled={saving}>Cancelar</Button>
+            <Button type="button" variant="outline" onClick={close} disabled={saving}>Cancelar</Button>
             <Button type="submit" disabled={saving}>
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               {saving ? 'Salvando...' : 'Salvar'}
@@ -270,7 +280,7 @@ export function EventForm({ event, onClose, onDelete }) {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Button type="button" variant="ghost" size="sm" onClick={onClose}>
+          <Button type="button" variant="ghost" size="sm" onClick={close}>
             <ArrowLeft className="w-4 h-4" />
             Voltar
           </Button>

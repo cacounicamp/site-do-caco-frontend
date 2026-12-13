@@ -6,6 +6,7 @@ import {
   type ExamFilterValues,
   type Subject,
   type UpdateExamInput,
+  type SaveExamTypeInput,
 } from '../api/examsApi';
 
 export const examKeys = {
@@ -13,6 +14,7 @@ export const examKeys = {
   search: (filters: ExamFilterValues) => ['exams', 'search', filters] as const,
   subjects: ['exams', 'subjects'] as const,
   years: ['exams', 'years'] as const,
+  types: ['exams', 'types'] as const,
   professorSearch: (name: string) => ['exams', 'professors', name] as const,
   managed: ['exams', 'managed'] as const,
   managedSubjects: ['exams', 'managed', 'subjects'] as const,
@@ -43,6 +45,14 @@ export function useExamScroll(filters: ExamFilterValues) {
 
 export function useExamSubjects() {
   return useQuery({ queryKey: examKeys.subjects, queryFn: examsApi.listSubjects });
+}
+
+export function useExamTypes() {
+  return useQuery({
+    queryKey: examKeys.types,
+    queryFn: examsApi.listTypes,
+    select: (types) => [...types].sort((a, b) => a.displayOrder - b.displayOrder || byName(a, b)),
+  });
 }
 
 export function useExamYears() {
@@ -102,6 +112,19 @@ function useExamMutation<T, R>(mutationFn: (variables: T) => Promise<R>, success
       toast({ title: failure, description: error.message, variant: 'destructive' });
     },
   });
+}
+
+export function useSaveExamType() {
+  return useExamMutation(
+    ({ id, input }: { id?: string; input: SaveExamTypeInput }) =>
+      id ? examsApi.updateType(id, input) : examsApi.createType(input),
+    'Tipo de prova salvo',
+    'Erro ao salvar tipo de prova',
+  );
+}
+
+export function useDeleteExamType() {
+  return useExamMutation(examsApi.removeType, 'Tipo de prova excluído', 'Erro ao excluir tipo de prova');
 }
 
 export function useCreateSubject() {

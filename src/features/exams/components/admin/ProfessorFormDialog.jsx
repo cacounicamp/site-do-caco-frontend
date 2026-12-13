@@ -5,6 +5,7 @@ import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { useSaveProfessor } from '../../hooks/useExams';
 
 const professorSchema = z.object({ name: z.string().trim().min(1, 'Nome é obrigatório') });
@@ -17,6 +18,9 @@ export function ProfessorFormDialog({ professor, onClose, onSaved }) {
     defaultValues: { name: professor?.name ?? '' },
   });
 
+  const { confirmClose } = useUnsavedChanges(formState.isDirty);
+  const close = () => confirmClose(onClose);
+
   const submit = handleSubmit(async ({ name }) => {
     try {
       const saved = await save.mutateAsync({ id: professor?.id, name });
@@ -28,7 +32,7 @@ export function ProfessorFormDialog({ professor, onClose, onSaved }) {
   });
 
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
+    <Dialog open onOpenChange={(open) => !open && close()}>
       <DialogContent className="sm:max-w-[400px]">
         <DialogHeader>
           <DialogTitle>{professor ? 'Editar Professorie' : 'Adicionar Professorie'}</DialogTitle>
@@ -50,7 +54,7 @@ export function ProfessorFormDialog({ professor, onClose, onSaved }) {
             {formState.errors.name && <p role="alert" className="text-sm text-destructive">{formState.errors.name.message}</p>}
           </div>
           <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={onClose} disabled={save.isPending}>Cancelar</Button>
+            <Button type="button" variant="outline" onClick={close} disabled={save.isPending}>Cancelar</Button>
             <Button type="submit" disabled={save.isPending}>{save.isPending ? 'Salvando...' : 'Salvar'}</Button>
           </div>
         </form>

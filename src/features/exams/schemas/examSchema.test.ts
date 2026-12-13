@@ -5,7 +5,7 @@ import { examSchema, toCreateExam, toExamForm, toUpdateExam } from './examSchema
 const exam: Exam = {
   id: 'e1',
   year: 2024,
-  type: 'P2',
+  type: { id: 't2', name: 'P2', displayOrder: 2 },
   fileUrl: 'drive.google.com/x',
   subject: { subjectCode: 'MC102', name: 'Algoritmos' },
   professor: { id: 'p1', name: 'Ana' },

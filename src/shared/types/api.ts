@@ -164,6 +164,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/exam-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["examTypeAdminList"];
+        put?: never;
+        post: operations["examTypeAdminCreate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/exam-types/{typeId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["examTypeAdminUpdate"];
+        post?: never;
+        delete: operations["examTypeAdminDelete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/exams": {
         parameters: {
             query?: never;
@@ -900,6 +932,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/public/exams/types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["examGetAllTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/public/exams/years": {
         parameters: {
             query?: never;
@@ -1301,8 +1349,8 @@ export interface components {
             /** Format: uuid */
             professorId?: string;
             subjectCode: string;
-            /** @enum {string} */
-            type: "P1" | "P2" | "P3" | "EXAME" | "SUB" | "TESTINHO" | "OUTROS";
+            /** Format: uuid */
+            typeId: string;
             /** Format: int32 */
             year: number;
         };
@@ -1483,8 +1531,7 @@ export interface components {
             id: string;
             professor: components["schemas"]["Professor"] | null;
             subject: components["schemas"]["Subject"];
-            /** @enum {string} */
-            type: "P1" | "P2" | "P3" | "EXAME" | "SUB" | "TESTINHO" | "OUTROS";
+            type: components["schemas"]["ExamType"];
             /** Format: int32 */
             year: number;
         };
@@ -1496,12 +1543,25 @@ export interface components {
             /** Format: int32 */
             year?: number;
         };
+        ExamType: {
+            /** Format: int32 */
+            displayOrder: number;
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        ExamTypeDTO: {
+            /** Format: int32 */
+            displayOrder: number;
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
         ExamWithoutSubjectDTO: {
             fileUrl: string;
             /** Format: uuid */
             id: string;
-            /** @enum {string} */
-            type: "P1" | "P2" | "P3" | "EXAME" | "SUB" | "TESTINHO" | "OUTROS";
+            type: components["schemas"]["ExamTypeDTO"];
             /** Format: int32 */
             year: number;
         };
@@ -1898,6 +1958,11 @@ export interface components {
             /** @enum {string} */
             status: "INTERESTED" | "GOING" | "NOT_GOING";
         };
+        SaveExamTypeDTO: {
+            /** Format: int32 */
+            displayOrder?: number;
+            name: string;
+        };
         SaveLocationDTO: {
             address?: string;
             locationUrl?: string;
@@ -1978,8 +2043,8 @@ export interface components {
             professorId?: string;
             removeProfessor?: boolean;
             subjectCode?: string;
-            /** @enum {string} */
-            type?: "P1" | "P2" | "P3" | "EXAME" | "SUB" | "TESTINHO" | "OUTROS";
+            /** Format: uuid */
+            typeId?: string;
             /** Format: int32 */
             year?: number;
         };
@@ -2546,6 +2611,132 @@ export interface operations {
             path: {
                 eventId: string;
                 itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    examTypeAdminList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamTypeDTO"][];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    examTypeAdminCreate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveExamTypeDTO"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamTypeDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    examTypeAdminUpdate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                typeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveExamTypeDTO"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamTypeDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    examTypeAdminDelete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                typeId: string;
             };
             cookie?: never;
         };
@@ -4913,6 +5104,35 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["Subject"][];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    examGetAllTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamTypeDTO"][];
                 };
             };
             /** @description Erro */

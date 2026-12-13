@@ -10,6 +10,7 @@ import { DraftBanner } from '@/shared/components/DraftBanner';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { useSaveBanner } from '../hooks/useBanners';
 import { bannerDraftSchema, bannerSchema, emptyBannerForm, toBannerFormData } from '../schemas/bannerSchema';
 import { BannerCropStep, BannerImageField } from './BannerImageField';
@@ -46,6 +47,9 @@ export function BannerFormDialog({ banner, onClose }) {
   // Restaura o rascunho uma única vez, na abertura
   useState(() => draft && reset(draft, { keepDefaultValues: true }));
 
+  const { confirmClose } = useUnsavedChanges(formState.isDirty || Boolean(cropper.file), { draft: !isUpdate });
+  const close = () => confirmClose(onClose);
+
   const discardDraft = () => {
     clear();
     reset(emptyBannerForm);
@@ -73,7 +77,7 @@ export function BannerFormDialog({ banner, onClose }) {
   const saving = saveBanner.isPending;
 
   return (
-    <Dialog open onOpenChange={(open) => !open && !saving && onClose()}>
+    <Dialog open onOpenChange={(open) => !open && !saving && close()}>
       <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{isUpdate ? 'Editar Banner' : 'Criar Novo Banner'}</DialogTitle>
@@ -104,7 +108,7 @@ export function BannerFormDialog({ banner, onClose }) {
             </div>
 
             <div className="flex gap-3">
-              <Button type="button" variant="outline" onClick={onClose} disabled={saving} className="flex-1">
+              <Button type="button" variant="outline" onClick={close} disabled={saving} className="flex-1">
                 Cancelar
               </Button>
               <Button type="submit" disabled={saving} className="flex-1">

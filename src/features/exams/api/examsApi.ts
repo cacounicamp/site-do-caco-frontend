@@ -3,7 +3,8 @@ import type { Schema } from '@/shared/types/schemas';
 
 export type Exam = Schema<'Exam'>;
 export type ExamPage = Schema<'PageExam'>;
-export type ExamType = Exam['type'];
+export type ExamType = Schema<'ExamType'>;
+export type SaveExamTypeInput = Schema<'SaveExamTypeDTO'>;
 export type Subject = Schema<'Subject'>;
 export type Professor = Schema<'Professor'>;
 export type ProfessorPage = Schema<'PageProfessor'>;
@@ -13,7 +14,7 @@ export type UpdateExamInput = Schema<'UpdateExamDTO'>;
 export interface ExamFilterValues {
   subjectCode: string | null;
   year: number | null;
-  type: ExamType | null;
+  typeId: string | null;
   professor: Professor | null;
 }
 
@@ -23,10 +24,10 @@ const PROFESSORS_PAGE_SIZE = 20;
 const ALL_AT_ONCE = 2000;
 
 export const examsApi = {
-  async search({ subjectCode, year, type, professor }: ExamFilterValues, page: number): Promise<ExamPage> {
+  async search({ subjectCode, year, typeId, professor }: ExamFilterValues, page: number): Promise<ExamPage> {
     const params = new URLSearchParams({
-      page: String(type ? 0 : page),
-      size: String(type ? ALL_AT_ONCE : EXAMS_PAGE_SIZE),
+      page: String(typeId ? 0 : page),
+      size: String(typeId ? ALL_AT_ONCE : EXAMS_PAGE_SIZE),
     });
     // O id desempata, para a paginação não repetir nem pular provas
     params.append('sort', 'year,desc');
@@ -36,12 +37,13 @@ export const examsApi = {
     if (professor) params.set('professorId', professor.id);
 
     const result = (await httpClient.get(`public/exams?${params}`)) as unknown as ExamPage;
-    if (!type) return result;
+    if (!typeId) return result;
 
-    const content = result.content.filter((exam) => exam.type === type);
+    const content = result.content.filter((exam) => exam.type.id === typeId);
     return { ...result, content, number: 0, totalPages: 1, last: true };
   },
 
+  listTypes: (): Promise<ExamType[]> => httpClient.get('public/exams/types'),
   listSubjects: (): Promise<Subject[]> => httpClient.get('public/exams/subjects/all'),
   listYears: (): Promise<number[]> => httpClient.get('public/exams/years'),
   searchProfessors(name: string, page: number): Promise<ProfessorPage> {
@@ -51,6 +53,10 @@ export const examsApi = {
   },
 
   // ---------- Gerenciamento ----------
+
+  createType: (input: SaveExamTypeInput): Promise<ExamType> => httpClient.post('admin/exam-types', input),
+  updateType: (id: string, input: SaveExamTypeInput): Promise<ExamType> => httpClient.put(`admin/exam-types/${id}`, input),
+  removeType: (id: string): Promise<null> => httpClient.delete(`admin/exam-types/${id}`),
 
   listManagedSubjects: (): Promise<Subject[]> => httpClient.get('admin/exams/subjects'),
   createSubject: (subject: Subject): Promise<Subject> => httpClient.post('admin/exams/subjects', subject),

@@ -10,6 +10,7 @@ import { Textarea } from '@/shared/ui/textarea';
 import { DraftBanner } from '@/shared/components/DraftBanner';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useDraft } from '@/shared/hooks/useDraft';
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { useSaveSticker } from '../../hooks/useStickers';
 import {
   emptyStickerDraft,
@@ -52,6 +53,9 @@ export function StickerForm({ sticker, onClose }) {
   // Restaura o rascunho uma única vez, na abertura
   useState(() => draft && reset({ ...draft, image: null }, { keepDefaultValues: true }));
 
+  const { confirmClose } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
+  const close = () => confirmClose(onClose);
+
   const discardDraft = () => {
     clear();
     reset(toStickerForm());
@@ -72,7 +76,7 @@ export function StickerForm({ sticker, onClose }) {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-2">
-        <Button type="button" variant="ghost" size="sm" onClick={onClose}>
+        <Button type="button" variant="ghost" size="sm" onClick={close}>
           <ArrowLeft className="w-4 h-4" /> Voltar
         </Button>
         <h1 className="text-2xl font-bold tracking-tight">{isUpdate ? 'Editar Figurinha' : 'Nova Figurinha'}</h1>
@@ -135,7 +139,7 @@ export function StickerForm({ sticker, onClose }) {
         </Card>
 
         <div className="flex flex-col-reverse sm:flex-row gap-2 sm:justify-end">
-          <Button type="button" variant="outline" onClick={onClose} disabled={saving}>Cancelar</Button>
+          <Button type="button" variant="outline" onClick={close} disabled={saving}>Cancelar</Button>
           <Button type="submit" disabled={saving}>
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             {saving ? 'Salvando...' : isUpdate ? 'Salvar Alterações' : 'Criar Figurinha'}
