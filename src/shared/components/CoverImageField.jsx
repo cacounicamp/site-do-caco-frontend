@@ -1,65 +1,8 @@
 import { useId } from 'react';
-import Cropper from 'react-easy-crop';
 import { Crop, Trash2, Upload } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
-import { Label } from '@/shared/ui/label';
-
-function CropDialog({ cropper, aspect }) {
-  const zoomId = useId();
-
-  return (
-    <Dialog open={cropper.isModalOpen} onOpenChange={cropper.setIsModalOpen}>
-      <DialogContent className="max-w-3xl">
-        <DialogHeader>
-          <DialogTitle>Ajustar Imagem</DialogTitle>
-          <DialogDescription>Recorte e ajuste a imagem para melhor visualização.</DialogDescription>
-        </DialogHeader>
-
-        <div className="space-y-4">
-          <div className="relative h-96 bg-black rounded-lg overflow-hidden border">
-            <Cropper
-              image={cropper.imageSrc}
-              crop={cropper.crop}
-              zoom={cropper.zoom}
-              aspect={aspect}
-              onCropChange={cropper.setCrop}
-              onZoomChange={cropper.setZoom}
-              onCropComplete={cropper.onCropComplete}
-            />
-          </div>
-
-          <div className="space-y-2">
-            <div className="flex justify-between">
-              <Label htmlFor={zoomId} className="text-sm font-medium">Zoom</Label>
-              <span className="text-xs text-muted-foreground">{cropper.zoom.toFixed(1)}x</span>
-            </div>
-            <input
-              id={zoomId}
-              type="range"
-              min={1}
-              max={3}
-              step={0.1}
-              value={cropper.zoom}
-              onChange={(e) => cropper.setZoom(Number(e.target.value))}
-              className="w-full h-2 bg-secondary rounded-lg appearance-none cursor-pointer accent-primary"
-            />
-          </div>
-        </div>
-
-        <DialogFooter className="gap-2 sm:gap-0">
-          <Button type="button" variant="outline" onClick={cropper.handleCancelCrop} disabled={cropper.loading}>
-            Voltar
-          </Button>
-          <Button type="button" onClick={cropper.handleCropConfirm} disabled={cropper.loading}>
-            {cropper.loading ? 'Processando...' : <><Crop className="h-4 w-4 mr-2" /> Confirmar Recorte</>}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}
+import { CropDialog } from '@/shared/components/CropDialog';
 
 /** Escolha, recorte e remoção da capa. `cropper` vem de `useImageCropper`. */
 export function CoverImageField({ cropper, disabled, aspect, title = 'Imagem de Destaque', description }) {

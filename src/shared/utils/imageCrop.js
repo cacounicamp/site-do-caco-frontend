@@ -2,7 +2,8 @@
  * Utilitário para recortar imagens
  */
 
-export async function getCroppedImg(imageSrc, croppedAreaPixels) {
+/** `maxSize` limita o maior lado do resultado; use `image/png` para manter a transparência. */
+export async function getCroppedImg(imageSrc, croppedAreaPixels, { type = 'image/jpeg', maxSize = Infinity } = {}) {
   const image = await createImage(imageSrc);
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
@@ -12,8 +13,9 @@ export async function getCroppedImg(imageSrc, croppedAreaPixels) {
   }
 
   // Define o tamanho do canvas para a área recortada
-  canvas.width = croppedAreaPixels.width;
-  canvas.height = croppedAreaPixels.height;
+  const scale = Math.min(1, maxSize / Math.max(croppedAreaPixels.width, croppedAreaPixels.height));
+  canvas.width = Math.round(croppedAreaPixels.width * scale);
+  canvas.height = Math.round(croppedAreaPixels.height * scale);
 
   // Desenha a imagem recortada no canvas
   ctx.drawImage(
@@ -24,8 +26,8 @@ export async function getCroppedImg(imageSrc, croppedAreaPixels) {
     croppedAreaPixels.height,
     0,
     0,
-    croppedAreaPixels.width,
-    croppedAreaPixels.height
+    canvas.width,
+    canvas.height
   );
 
   // Converte canvas para blob
@@ -36,7 +38,7 @@ export async function getCroppedImg(imageSrc, croppedAreaPixels) {
         return;
       }
       resolve(blob);
-    }, 'image/jpeg', 0.95);
+    }, type, 0.95);
   });
 }
 

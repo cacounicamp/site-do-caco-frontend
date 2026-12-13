@@ -1,22 +1,19 @@
 import { useState } from 'react';
 import { useProfileVM } from './useProfileVM';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
-import { useStickerAlbumVM } from '@/features/stickers/useStickerAlbumVM';
+import { MyStickers } from '@/features/stickers';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { useToast } from '@/shared/ui/use-toast.jsx';
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/popover';
 import { User, Camera, Save, MessageCircle, Info } from 'lucide-react';
-import { StickerItem } from '@/features/stickers/components/StickerItem';
-import { StickerModal } from '@/features/stickers/components/StickerModal';
 import { Link } from 'react-router-dom';
 import { EditAvatarModal } from './components/EditAvatarModal';
 
 export function ProfilePage() {
   usePageTitle('Meu Perfil');
   const { user, loading, updating, uploadProgress, updateProfile } = useProfileVM();
-  const stickerVM = useStickerAlbumVM();
   const { toast } = useToast();
   
   const [isEditing, setIsEditing] = useState(false);
@@ -26,17 +23,6 @@ export function ProfilePage() {
   const [formData, setFormData] = useState({
     name: '',
   });
-
-  const ownedStickers = stickerVM.myStickers
-    .map((userSticker) => {
-      const sticker = userSticker?.sticker
-        || stickerVM.allStickers.find((s) => s.id === (userSticker?.stickerId || userSticker?.id));
-
-      if (!sticker) return null;
-
-      return { sticker, userSticker };
-    })
-    .filter(Boolean);
 
   const handleEdit = () => {
     setFormData({
@@ -260,44 +246,9 @@ export function ProfilePage() {
           </div>
         </CardHeader>
         <CardContent className="space-y-4 p-4 sm:space-y-6 sm:p-6">
-          {/* Grid de Figurinhas */}
-          {stickerVM.loading ? (
-            <div className="flex items-center justify-center py-12">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary" />
-            </div>
-          ) : stickerVM.error ? (
-            <div className="text-center py-12 text-red-600">
-              {stickerVM.error}
-            </div>
-          ) : ownedStickers.length === 0 ? (
-            <div className="text-center py-12 text-muted-foreground">
-              Você ainda não tem figurinhas. Participe dos eventos para conseguir suas primeiras!
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
-              {ownedStickers.map(({ sticker, userSticker }) => (
-                <div
-                  key={userSticker.id || `${sticker.id}-${userSticker.obtainedAt || ''}`}
-                  className="relative aspect-square rounded-lg border-2 border-primary/30 transition-all hover:shadow-lg"
-                >
-                  <button
-                    onClick={() => stickerVM.openStickerModal(sticker, userSticker)}
-                    className="w-full h-full focus:outline-none focus:ring-2 focus:ring-primary"
-                  >
-                    <StickerItem sticker={sticker} />
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
+          <MyStickers />
         </CardContent>
       </Card>
-
-      <StickerModal
-        sticker={stickerVM.selectedSticker}
-        open={!!stickerVM.selectedSticker}
-        onClose={stickerVM.closeStickerModal}
-      />
 
       {/* Modal de Edição de Avatar */}
       <EditAvatarModal

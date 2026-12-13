@@ -4,8 +4,10 @@ import { getCroppedImg } from '@/shared/utils/imageCrop';
 /**
  * Hook to manage image uploading, cropping and removal.
  * @param {string|null} initialImageUrl - Initial URL of the image (for editing mode)
+ * @param {{type?: string, maxSize?: number, onCrop?: (file: File) => void}} [options]
+ *   Formato e maior lado do recorte, e aviso de quando ele fica pronto.
  */
-export function useImageCropper(initialImageUrl = null) {
+export function useImageCropper(initialImageUrl = null, { type = 'image/jpeg', maxSize, onCrop } = {}) {
   const [imageSrc, setImageSrc] = useState(null); // The source image for cropping (Base64)
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
@@ -64,8 +66,9 @@ export function useImageCropper(initialImageUrl = null) {
       setLoading(true);
       setError(null);
       
-      const croppedBlob = await getCroppedImg(imageSrc, croppedAreaPixels);
-      const newFile = new File([croppedBlob], `image-${Date.now()}.jpg`, { type: 'image/jpeg' });
+      const croppedBlob = await getCroppedImg(imageSrc, croppedAreaPixels, { type, maxSize });
+      const extension = type === 'image/png' ? 'png' : 'jpg';
+      const newFile = new File([croppedBlob], `image-${Date.now()}.${extension}`, { type });
       const newUrl = URL.createObjectURL(croppedBlob);
 
       setPreviewUrl(newUrl);
@@ -73,13 +76,14 @@ export function useImageCropper(initialImageUrl = null) {
       setIsRemoved(false); // We have a new image, so it's not "removed"
       
       setIsModalOpen(false);
+      onCrop?.(newFile);
     } catch (err) {
       console.error(err);
       setError('Erro ao recortar imagem');
     } finally {
       setLoading(false);
     }
-  }, [imageSrc, croppedAreaPixels]);
+  }, [imageSrc, croppedAreaPixels, type, maxSize, onCrop]);
 
   const handleRemove = useCallback(() => {
     if (previewUrl && previewUrl.startsWith('blob:')) {

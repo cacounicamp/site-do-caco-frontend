@@ -1,13 +1,12 @@
-import { useState, useSyncExternalStore } from 'react';
-import { PenTool, Plus, Search, Trash2, X } from 'lucide-react';
-import { Alert, AlertDescription, AlertTitle } from '@/shared/ui/alert';
+import { useState } from 'react';
+import { Plus, Search, X } from 'lucide-react';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
+import { StoredDraftAlert } from '@/shared/components/StoredDraftAlert';
 import { useAuth } from '@/shared/contexts/AuthContext';
-import { hasStoredDraft, removeStoredDraft } from '@/shared/hooks/useDraft';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { cn } from '@/shared/lib/utils';
 import { AdminEventCard } from '../components/AdminEventCard';
@@ -35,40 +34,6 @@ function matches(event, search, filters) {
   );
 }
 
-// O localStorage não avisa mudanças na própria aba; basta ler ao montar
-const noSubscription = () => () => {};
-
-function DraftAlert({ onContinue }) {
-  const { user } = useAuth();
-  // Conferido de novo depois de montar, quando o formulário que acabou de fechar já gravou o rascunho
-  const stored = useSyncExternalStore(noSubscription, () => hasStoredDraft(eventDraftKey(user?.id)));
-  const [discarded, setDiscarded] = useState(false);
-  const visible = stored && !discarded;
-
-  if (!visible) return null;
-
-  const discard = () => {
-    removeStoredDraft(eventDraftKey(user?.id));
-    setDiscarded(true);
-  };
-
-  return (
-    <Alert>
-      <PenTool className="h-4 w-4" />
-      <AlertTitle>Rascunho encontrado</AlertTitle>
-      <AlertDescription className="flex flex-wrap items-center justify-between gap-2 mt-2">
-        <span>Você tem um evento não finalizado salvo.</span>
-        <span className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={discard}>
-            <Trash2 className="w-3 h-3" /> Descartar
-          </Button>
-          <Button size="sm" onClick={onContinue}>Continuar editando</Button>
-        </span>
-      </AlertDescription>
-    </Alert>
-  );
-}
-
 function EditEvent({ id, onClose, onDelete }) {
   const { data, error } = useEventToEdit(id);
 
@@ -85,6 +50,7 @@ function EditEvent({ id, onClose, onDelete }) {
 
 export function AdminEventsPage() {
   usePageTitle('Gerenciar Eventos');
+  const { user } = useAuth();
   const events = useManagedEvents();
   const deleteEvent = useDeleteEvent();
   // undefined: lista; null: criando; id: editando
@@ -110,7 +76,11 @@ export function AdminEventsPage() {
         </Button>
       </div>
 
-      <DraftAlert onContinue={() => setEditing(null)} />
+      <StoredDraftAlert
+        draftKey={eventDraftKey(user?.id)}
+        message="Você tem um evento não finalizado salvo."
+        onContinue={() => setEditing(null)}
+      />
 
       <div className="space-y-4">
         <div className="relative max-w-md">
