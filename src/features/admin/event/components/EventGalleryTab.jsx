@@ -8,7 +8,7 @@ import { Textarea } from '@/shared/ui/textarea';
 import { Label } from '@/shared/ui/label';
 import { Separator } from '@/shared/ui/separator';
 import { useToast } from '@/shared/ui/use-toast';
-import { ConfirmDeleteDialog } from '@/features/admin/components/ConfirmDeleteDialog';
+import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { MDXEditor } from '@/shared/components/MDXEditor';
 import { MarkdownContent } from '@/shared/components/MarkdownContent';
 import {

@@ -24,7 +24,7 @@ import {
 } from '@dnd-kit/sortable';
 import { BannerItem } from './BannerItem';
 import { CreateBannerModal } from './CreateBannerModal';
-import { ConfirmDeleteDialog } from '../../../components/ConfirmDeleteDialog';
+import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 
 export function BannersSection({ 
   activeBanners, 

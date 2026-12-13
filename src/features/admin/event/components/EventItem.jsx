@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Card, CardContent, CardFooter, CardHeader } from "@/shared/ui/card";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
-import { ConfirmDeleteDialog } from "../../components/ConfirmDeleteDialog"; // Ajuste o caminho conforme necessário
+import { ConfirmDeleteDialog } from "@/shared/components/ConfirmDeleteDialog"; // Ajuste o caminho conforme necessário
 import { CalendarIcon, MapPin, Image as ImageIcon, Edit2, Trash2, ExternalLink } from "lucide-react";
 
 export function EventItem({ event, onUpdate, onDelete }) {

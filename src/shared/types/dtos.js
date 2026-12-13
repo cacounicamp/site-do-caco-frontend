@@ -65,22 +65,6 @@
  */
 
 /**
- * @typedef {Object} CreateNewsDTO
- * @property {string} title - Título da notícia (obrigatório)
- * @property {string} summary - Resumo (obrigatório)
- * @property {string} content - Conteúdo em markdown (obrigatório)
- * @property {string} [coverImage] - URL da imagem de capa (opcional)
- */
-
-/**
- * @typedef {Object} UpdateNewsDTO
- * @property {string} [title] - Título da notícia
- * @property {string} [summary] - Resumo
- * @property {string} [content] - Conteúdo em markdown
- * @property {string} [coverImage] - URL da imagem de capa
- */
-
-/**
  * @typedef {Object} CreateBannerDTO
  * @property {string} title - Título do banner (obrigatório)
  * @property {File} imageFile - Arquivo de imagem (obrigatório, será enviado como MultipartFile)

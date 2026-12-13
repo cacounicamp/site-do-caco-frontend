@@ -1,6 +1,6 @@
 # Site do CACo - Frontend
 
-Frontend do site do CACo (Centro Acadêmico da Computação - Unicamp) desenvolvido com React, Vite e arquitetura MVVM.
+Frontend do site do CACo (Centro Acadêmico da Computação - Unicamp) desenvolvido com React e Vite.
 
 ## 🚀 Tecnologias
 
@@ -74,34 +74,11 @@ npm run build
 npm run preview
 ```
 
-## 🏗️ Arquitetura MVVM
+## 🏗️ Arquitetura
 
-Cada feature segue o padrão MVVM:
-
-- **View**: Componentes React (`.jsx`)
-- **ViewModel**: Hooks customizados (`use*VM.js`) que gerenciam estado e lógica
-- **Model**: Serviços que fazem chamadas à API
-
-Exemplo:
-```javascript
-// useHomeVM.js (ViewModel)
-export function useHomeVM() {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  
-  useEffect(() => {
-    contentService.getDashboard().then(setData);
-  }, []);
-  
-  return { data, loading };
-}
-
-// HomePage.jsx (View)
-export function HomePage() {
-  const { data, loading } = useHomeVM();
-  return <div>{/* UI */}</div>;
-}
-```
+O projeto é organizado por feature, com TanStack Query para os dados do servidor. O padrão está
+descrito em [CONTRIBUTING.md](CONTRIBUTING.md). As features que ainda usam hooks `use*VM` serão
+migradas uma a uma.
 
 ## 🎨 Tema
 

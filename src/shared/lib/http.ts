@@ -61,7 +61,7 @@ async function handleResponse(response: Response, token: string | null) {
   }
 }
 
-export interface RequestOptions extends Omit<RequestInit, 'method' | 'body'> {}
+export type RequestOptions = Omit<RequestInit, 'method' | 'body'>;
 
 async function request(
   endpoint: string,

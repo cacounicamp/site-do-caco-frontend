@@ -18,7 +18,7 @@ import Cropper from 'react-easy-crop';
 import { combineDateAndTime, toLocalISOString } from '@/shared/utils/helpers';
 import { DatePicker } from '../../components/DatePicker';
 import { TimeInput } from '../../components/TimeInput';
-import { ConfirmDeleteDialog } from '../../components/ConfirmDeleteDialog';
+import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { EventGalleryTab } from './EventGalleryTab';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
 import { useFormDraft } from '@/shared/hooks/useFormDraft';

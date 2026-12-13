@@ -11,8 +11,8 @@ const lazyNamed = (load, name) => lazy(() => load().then((m) => ({ default: m[na
 
 // Públicas
 const HomePage = lazyNamed(() => import('@/features/home/HomePage'), 'HomePage');
-const NewsListPage = lazyNamed(() => import('@/features/news/NewsListPage'), 'NewsListPage');
-const NewsDetailPage = lazyNamed(() => import('@/features/news/NewsDetailPage'), 'NewsDetailPage');
+const NewsListPage = lazyNamed(() => import('@/features/news/pages/NewsListPage'), 'NewsListPage');
+const NewsDetailPage = lazyNamed(() => import('@/features/news/pages/NewsDetailPage'), 'NewsDetailPage');
 const CalendarPage = lazyNamed(() => import('@/features/calendar/CalendarPage'), 'CalendarPage');
 const EventPage = lazyNamed(() => import('@/features/events/EventPage'), 'EventPage');
 const ExamBankPage = lazyNamed(() => import('@/features/exams/ExamBankPage'), 'ExamBankPage');
@@ -26,7 +26,7 @@ const ProfileFormPage = lazyNamed(() => import('@/features/profile-form/ProfileF
 // Admin e editor
 const AdminLayout = lazyNamed(() => import('@/app/layouts/AdminLayout'), 'AdminLayout');
 const AdminDashboard = lazyNamed(() => import('@/features/admin/dashboard/AdminDashboard'), 'AdminDashboard');
-const AdminNewsPage = lazyNamed(() => import('@/features/admin/news/AdminNewsPage'), 'AdminNewsPage');
+const AdminNewsPage = lazyNamed(() => import('@/features/news/pages/AdminNewsPage'), 'AdminNewsPage');
 const AdminExamBankPage = lazyNamed(() => import('@/features/admin/exams/AdminExamBankPage'), 'AdminExamBankPage');
 const AdminWhatsAppGroupsPage = lazyNamed(() => import('@/features/admin/whatsapp-groups/AdminWhatsAppGroupsPage'), 'AdminWhatsAppGroupsPage');
 const AdminEventsPage = lazyNamed(() => import('@/features/admin/event/AdminEventsPage'), 'AdminEventsPage');
@@ -34,7 +34,7 @@ const AdminLocationsPage = lazyNamed(() => import('@/features/admin/location/Adm
 const AdminStickersPage = lazyNamed(() => import('@/features/admin/stickers/AdminStickersPage'), 'AdminStickersPage');
 const SuperAdminPage = lazyNamed(() => import('@/features/admin/super-admin/SuperAdminPage'), 'SuperAdminPage');
 const EditorLayout = lazyNamed(() => import('@/app/layouts/EditorLayout'), 'EditorLayout');
-const EditorNewsPage = lazyNamed(() => import('@/features/editor/news/EditorNewsPage'), 'EditorNewsPage');
+const EditorNewsPage = lazyNamed(() => import('@/features/news/pages/EditorNewsPage'), 'EditorNewsPage');
 
 export function AppRoutes() {
   return (

@@ -1,5 +1,5 @@
 import { Newspaper } from 'lucide-react';
-import { NewsCard } from '@/features/news/components/NewsCard';
+import { NewsCard } from '@/features/news';
 import { CarouselSection } from './CarouselSection';
 
 export function LatestNews({ news = [], onEndReached, loading = false, error = null, onRetry }) {

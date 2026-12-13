@@ -6,7 +6,7 @@ import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { ExternalLink, Loader2, MapPin, Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import { extractUrlFromIframe } from '@/shared/lib/utils';
-import { ConfirmDeleteDialog } from '../components/ConfirmDeleteDialog';
+import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { useAdminLocationsVM } from './useAdminLocationsVM';
 
 export function AdminLocationsPage() {

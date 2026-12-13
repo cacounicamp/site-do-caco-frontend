@@ -1,25 +1,21 @@
-import { useNewsListVM } from './useNewsListVM';
-import { NewsCard } from './components/NewsCard';
+import { NewsCard } from '../components/NewsCard';
+import { useNewsFeed } from '../hooks/useNews';
+import { Spinner } from '@/shared/components/Spinner';
 import { Button } from '@/shared/ui/button';
 import { Newspaper } from 'lucide-react';
 
 export function NewsListPage() {
-  const { news, loading, error, hasMore, loadMore } = useNewsListVM();
+  const { data, isPending, isFetchingNextPage, hasNextPage, fetchNextPage, error } = useNewsFeed();
+  const news = data?.pages.flatMap((page) => page.content ?? []) ?? [];
 
-  if (loading && news.length === 0) {
-    return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary" />
-      </div>
-    );
-  }
+  if (isPending) return <Spinner className="min-h-[60vh]" />;
 
   if (error && news.length === 0) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
           <h2 className="text-2xl font-bold text-red-600 mb-2">Erro ao carregar notícias</h2>
-          <p className="text-muted-foreground">{error}</p>
+          <p className="text-muted-foreground">{error.message}</p>
         </div>
       </div>
     );
@@ -39,7 +35,7 @@ export function NewsListPage() {
       </div>
 
       {/* Empty State */}
-      {news.length === 0 && !loading ? (
+      {news.length === 0 ? (
         <div className="text-center py-16">
           <Newspaper className="h-16 w-16 text-muted-foreground/30 mx-auto mb-4" />
           <h2 className="text-2xl font-semibold mb-2">Nenhuma notícia disponível</h2>
@@ -55,15 +51,15 @@ export function NewsListPage() {
           </div>
 
           {/* Load More Button */}
-          {hasMore && (
+          {hasNextPage && (
             <div className="flex justify-center">
               <Button
-                onClick={loadMore}
-                disabled={loading}
+                onClick={() => fetchNextPage()}
+                disabled={isFetchingNextPage}
                 size="lg"
                 className="min-w-[200px]"
               >
-                {loading ? (
+                {isFetchingNextPage ? (
                   <>
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current mr-2" />
                     Carregando...

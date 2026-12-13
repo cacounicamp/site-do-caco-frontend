@@ -3,7 +3,7 @@ import { ExamList } from './ExamList';
 import { CreateExamModal } from './CreateExamModal';
 import { SubjectTabs } from './SubjectTabs';
 import { CreateSubjectModal } from './CreateSubjectModal';
-import { ConfirmDeleteDialog } from '../../components/ConfirmDeleteDialog';
+import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 
 export function ExamsSection({
   subjects,

@@ -10,7 +10,7 @@ import {
 } from '@/shared/ui/accordion';
 import { WarningItem } from './WarningItem';
 import { CreateWarningModal } from './CreateWarningModal';
-import { ConfirmDeleteDialog } from '../../../components/ConfirmDeleteDialog';
+import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { FilterButtons } from './FilterButtons';
 
 const WARNING_FILTERS = [
