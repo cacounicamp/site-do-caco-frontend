@@ -3,6 +3,7 @@ import { useMonthEvents } from '@/features/events';
 import { Button } from '@/shared/ui/button';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
+import type { Schema } from '@/shared/types/schemas';
 import { CalendarHeader } from '../components/CalendarHeader';
 import { EventPreviewModal } from '../components/EventPreviewModal';
 import { MobileCalendarView } from '../components/MobileCalendarView';
@@ -11,7 +12,7 @@ import { MonthGrid } from '../components/MonthGrid';
 export function CalendarPage() {
   usePageTitle('Calendário');
   const [currentDate, setCurrentDate] = useState(() => new Date());
-  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [selectedEvent, setSelectedEvent] = useState<Schema<'EventSummaryDTO'> | null>(null);
   const {
     data: events,
     error,
@@ -20,7 +21,7 @@ export function CalendarPage() {
   } = useMonthEvents(currentDate.getFullYear(), currentDate.getMonth() + 1);
 
   // Sempre o dia 1: somar um mês a 31 de janeiro cairia em março
-  const changeMonth = (delta, date) =>
+  const changeMonth = (delta: number, date?: Date) =>
     setCurrentDate((current) => date ?? new Date(current.getFullYear(), current.getMonth() + delta, 1));
 
   if (isPending) {

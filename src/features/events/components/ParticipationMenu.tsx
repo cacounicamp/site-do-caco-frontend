@@ -1,24 +1,25 @@
 import { useNavigate } from 'react-router-dom';
-import { Bookmark, Check, Heart, X } from 'lucide-react';
+import { Bookmark, Check, Heart, X, type LucideIcon } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { cn } from '@/shared/lib/utils';
+import type { EventDetail, ParticipationStatus } from '../api/eventsApi';
 import { useParticipation } from '../hooks/useEvents';
 
-const OPTIONS = [
+const OPTIONS: { status: ParticipationStatus; label: string; icon: LucideIcon; color: string }[] = [
   { status: 'GOING', label: 'Vou participar', icon: Check, color: 'text-green-500' },
   { status: 'INTERESTED', label: 'Tenho interesse', icon: Heart, color: 'text-primary' },
   { status: 'NOT_GOING', label: 'Não vou participar', icon: X, color: 'text-destructive' },
 ];
 
-export function ParticipationMenu({ event }) {
+export function ParticipationMenu({ event }: { event: EventDetail }) {
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
   const participation = useParticipation(event.slug);
   const current = OPTIONS.find((option) => option.status === event.userParticipationStatus);
 
-  const select = (status) => {
+  const select = (status: ParticipationStatus) => {
     if (!isAuthenticated) {
       navigate('/login');
       return;

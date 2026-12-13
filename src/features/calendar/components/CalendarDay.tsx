@@ -1,10 +1,20 @@
 import { useRef, useState, useEffect } from 'react';
 import { formatTime } from '@/features/events';
+import type { Schema } from '@/shared/types/schemas';
 import { cn } from '@/shared/lib/utils';
 import { Clock, ChevronDown } from 'lucide-react';
 
-export function CalendarDay({ date, events, isToday, onEventClick, topSpacerHeight = 0 }) {
-  const scrollRef = useRef(null);
+interface CalendarDayProps {
+  /** Dia do mês; sem ele, a célula fica vazia. */
+  date?: number;
+  events: Schema<'EventSummaryDTO'>[];
+  isToday: boolean;
+  onEventClick: (event: Schema<'EventSummaryDTO'>) => void;
+  topSpacerHeight?: number;
+}
+
+export function CalendarDay({ date, events, isToday, onEventClick, topSpacerHeight = 0 }: CalendarDayProps) {
+  const scrollRef = useRef<HTMLDivElement>(null);
   const [showIndicator, setShowIndicator] = useState(false);
 
   const checkScroll = () => {
@@ -29,10 +39,10 @@ export function CalendarDay({ date, events, isToday, onEventClick, topSpacerHeig
     if (b.status === 'HAPPENING' && a.status !== 'HAPPENING') return 1;
     if (a.coverImage && !b.coverImage) return -1;
     if (!a.coverImage && b.coverImage) return 1;
-    return new Date(a.startDate) - new Date(b.startDate);
+    return new Date(a.startDate).getTime() - new Date(b.startDate).getTime();
   });
 
-  const getEventStyle = (event) => {
+  const getEventStyle = (event: Schema<'EventSummaryDTO'>) => {
     if (event.status === 'HAPPENING') {
       return 'bg-green-600 hover:bg-green-700 text-white shadow-md animate-pulse border-green-700';
     }
@@ -46,7 +56,7 @@ export function CalendarDay({ date, events, isToday, onEventClick, topSpacerHeig
     return 'bg-primary/10 text-primary hover:bg-primary/20 border-primary/20';
   };
 
-  const formatTimeRange = (startDate, endDate) => `${formatTime(startDate)} - ${formatTime(endDate)}`;
+  const formatTimeRange = (startDate: string, endDate: string) => `${formatTime(startDate)} - ${formatTime(endDate)}`;
 
   return (
     <div
@@ -108,7 +118,7 @@ export function CalendarDay({ date, events, isToday, onEventClick, topSpacerHeig
                 <>
                   <div className="absolute inset-0">
                     <img
-                      src={event.coverImage}
+                      src={event.coverImage ?? undefined}
                       alt=""
                       className="w-full h-full object-cover opacity-90 group-hover/event:opacity-100 group-hover/event:scale-105 transition-all duration-500"
                     />

@@ -3,14 +3,16 @@ import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/shared/ui/dialog';
 import { MarkdownContent } from '@/shared/components/MarkdownContent';
+import type { GalleryItem } from '../api/eventsApi';
 import { GalleryMedia } from './GalleryMedia';
 
 /** Grade de fotos e vídeos com visualização ampliada. */
-export function EventGallery({ items }) {
-  const [selected, setSelected] = useState(null);
+export function EventGallery({ items }: { items: GalleryItem[] }) {
+  const [selected, setSelected] = useState<number | null>(null);
   const item = selected === null ? null : items[selected];
 
-  const step = (delta) => setSelected((index) => (index + delta + items.length) % items.length);
+  const step = (delta: number) =>
+    setSelected((index) => (index === null ? null : (index + delta + items.length) % items.length));
 
   return (
     <>
@@ -40,7 +42,7 @@ export function EventGallery({ items }) {
         <DialogContent className="max-w-[95vw] md:max-w-4xl max-h-[95vh] overflow-y-auto p-4 pt-12">
           <DialogTitle className="sr-only">Galeria</DialogTitle>
           <DialogDescription className="sr-only">Item ampliado da galeria do evento</DialogDescription>
-          {item && (
+          {item && selected !== null && (
             <div className="space-y-3">
               <GalleryMedia
                 key={item.id}

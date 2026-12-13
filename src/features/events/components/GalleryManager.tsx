@@ -8,19 +8,27 @@ import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { MarkdownContent } from '@/shared/components/MarkdownContent';
 import { MDXEditor } from '@/shared/components/MDXEditor';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
+import type { GalleryItem } from '../api/eventsApi';
 import { useDeleteGalleryItem, useUpdateGalleryCaption } from '../hooks/useEvents';
 import { GalleryMedia } from './GalleryMedia';
 import { GalleryQueue } from './GalleryQueue';
 
-function PublishedItem({ eventId, item, onDelete }) {
+interface PublishedItemProps {
+  eventId: string;
+  item: GalleryItem;
+  onDelete: (itemId: string) => void;
+}
+
+function PublishedItem({ eventId, item, onDelete }: PublishedItemProps) {
   const updateCaption = useUpdateGalleryCaption(eventId);
   // null: só leitura; texto: editando
-  const [caption, setCaption] = useState(null);
+  const [caption, setCaption] = useState<string | null>(null);
   const isImage = item.type === 'IMAGE';
 
   const { confirmClose } = useUnsavedChanges(caption !== null && caption !== (item.caption ?? ''));
 
-  const save = () => updateCaption.mutate({ itemId: item.id, caption }, { onSuccess: () => setCaption(null) });
+  const save = () =>
+    caption !== null && updateCaption.mutate({ itemId: item.id, caption }, { onSuccess: () => setCaption(null) });
 
   return (
     <Card className="overflow-hidden">
@@ -79,9 +87,9 @@ function PublishedItem({ eventId, item, onDelete }) {
   );
 }
 
-export function GalleryManager({ eventId, items }) {
+export function GalleryManager({ eventId, items }: { eventId: string; items: GalleryItem[] }) {
   const deleteItem = useDeleteGalleryItem(eventId);
-  const [deleting, setDeleting] = useState(null);
+  const [deleting, setDeleting] = useState<string | null>(null);
 
   return (
     <div className="space-y-8">
@@ -113,7 +121,7 @@ export function GalleryManager({ eventId, items }) {
         onOpenChange={(open) => !open && setDeleting(null)}
         title="Excluir item da galeria?"
         description="O item será removido permanentemente da galeria do evento."
-        onConfirm={() => deleteItem.mutate(deleting)}
+        onConfirm={() => deleting && deleteItem.mutate(deleting)}
       />
     </div>
   );

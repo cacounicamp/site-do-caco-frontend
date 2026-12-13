@@ -1,13 +1,14 @@
 import { CalendarDay } from './CalendarDay';
 import { useMemo } from 'react';
 import { cn } from '@/shared/lib/utils';
+import type { Schema } from '@/shared/types/schemas';
 
 const WEEKDAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
 /**
  * Normaliza data para comparar apenas dia/mês/ano
  */
-function normalizeDate(dateStr) {
+function normalizeDate(dateStr: string | Date) {
   const d = new Date(dateStr);
   d.setHours(0, 0, 0, 0);
   return d;
@@ -16,14 +17,14 @@ function normalizeDate(dateStr) {
 /**
  * Verifica se dois dias são iguais (apenas data)
  */
-function isSameDay(d1, d2) {
+function isSameDay(d1: Date, d2: Date) {
   return d1.getFullYear() === d2.getFullYear() && d1.getMonth() === d2.getMonth() && d1.getDate() === d2.getDate();
 }
 
 /**
  * Gera as semanas para a visualização do mês
  */
-function getWeeksForMonth(year, month) {
+function getWeeksForMonth(year: number, month: number) {
   const firstDayOfMonth = new Date(year, month, 1);
   const startingDayOfWeek = firstDayOfMonth.getDay();
 
@@ -31,7 +32,7 @@ function getWeeksForMonth(year, month) {
   const startDate = new Date(firstDayOfMonth);
   startDate.setDate(1 - startingDayOfWeek);
 
-  const weeks = [];
+  const weeks: { id: string; days: Date[] }[] = [];
   const current = new Date(startDate);
 
   const lastDayOfMonth = new Date(year, month + 1, 0);
@@ -39,7 +40,7 @@ function getWeeksForMonth(year, month) {
   // Condição: até passar do fim do mês E ser sábado (para fechar a semana)
   // Ou garantir minimo de semanas
   while (true) {
-    const weekDays = [];
+    const weekDays: Date[] = [];
     for (let i = 0; i < 7; i++) {
       weekDays.push(new Date(current));
       current.setDate(current.getDate() + 1);
@@ -53,7 +54,13 @@ function getWeeksForMonth(year, month) {
   return weeks;
 }
 
-export function MonthGrid({ currentDate, events, onEventClick }) {
+interface MonthGridProps {
+  currentDate: Date;
+  events: Schema<'EventSummaryDTO'>[];
+  onEventClick: (event: Schema<'EventSummaryDTO'>) => void;
+}
+
+export function MonthGrid({ currentDate, events, onEventClick }: MonthGridProps) {
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
 
@@ -61,7 +68,7 @@ export function MonthGrid({ currentDate, events, onEventClick }) {
   const today = new Date();
 
   // Função para pegar eventos de um dia especifico
-  const getEventsForDay = (date) => {
+  const getEventsForDay = (date: Date) => {
     // Normalizar target date
     const target = normalizeDate(date);
     const targetTime = target.getTime();

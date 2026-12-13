@@ -1,14 +1,14 @@
 import { EventCard } from './EventCard';
 import { Calendar } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
-import { Badge } from '@/shared/ui/badge';
+import type { Schema } from '@/shared/types/schemas';
 
 /** Agenda em lista, para telas pequenas. */
-export function MobileCalendarView({ events }) {
+export function MobileCalendarView({ events }: { events: Schema<'EventSummaryDTO'>[] }) {
   // Cada evento aparece uma vez, no dia em que começa
-  const eventsByDate = {};
+  const eventsByDate: Record<string, Schema<'EventSummaryDTO'>[]> = {};
   [...events]
-    .sort((a, b) => new Date(a.startDate) - new Date(b.startDate))
+    .sort((a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime())
     .forEach((event) => {
       const dateKey = new Date(event.startDate).toDateString();
       (eventsByDate[dateKey] ??= []).push(event);

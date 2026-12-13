@@ -1,9 +1,17 @@
 import { FileVideo } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
+import type { GalleryItem } from '../api/eventsApi';
 import { getEmbedUrl, isVideoFile } from '../utils/media';
 
+interface GalleryMediaProps {
+  type: GalleryItem['type'];
+  url: string;
+  alt?: string;
+  className?: string;
+}
+
 /** Mostra uma imagem, um player do YouTube/Vimeo ou um arquivo de vídeo. */
-export function GalleryMedia({ type, url, alt = '', className }) {
+export function GalleryMedia({ type, url, alt = '', className }: GalleryMediaProps) {
   const box = cn('w-full overflow-hidden bg-muted', className);
 
   if (type === 'IMAGE') {

@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
-import { Calendar, Clock, MapPin, Share2 } from 'lucide-react';
+import { Calendar, Clock, MapPin, Share2, type LucideIcon } from 'lucide-react';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
@@ -10,6 +10,7 @@ import { MarkdownContent } from '@/shared/components/MarkdownContent';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { track } from '@/shared/lib/analytics';
+import type { EventDetail } from '../api/eventsApi';
 import { EventGallery } from '../components/EventGallery';
 import { ParticipationMenu } from '../components/ParticipationMenu';
 import { useEvent } from '../hooks/useEvents';
@@ -25,7 +26,13 @@ const STATUS_CLASS = {
 const TAB_CLASS =
   'rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-0 py-2 font-semibold text-muted-foreground data-[state=active]:text-foreground';
 
-function InfoRow({ icon, title, children }) {
+interface InfoRowProps {
+  icon: LucideIcon;
+  title: string;
+  children: ReactNode;
+}
+
+function InfoRow({ icon, title, children }: InfoRowProps) {
   const Icon = icon;
 
   return (
@@ -42,9 +49,9 @@ function InfoRow({ icon, title, children }) {
 }
 
 // O Google só permite abrir num iframe o link de "Incorporar um mapa"
-const canEmbed = (url) => url.includes('/maps/embed');
+const canEmbed = (url: string) => url.includes('/maps/embed');
 
-function Details({ event, multipleDays }) {
+function Details({ event, multipleDays }: { event: EventDetail; multipleDays: boolean }) {
   const { location } = event;
 
   return (
@@ -101,7 +108,8 @@ function Details({ event, multipleDays }) {
 }
 
 export function EventPage() {
-  const { slug } = useParams();
+  // A rota só existe com slug
+  const { slug = '' } = useParams();
   const { toast } = useToast();
   const { data: event, error, isPending } = useEvent(slug);
   usePageTitle(event?.title ?? 'Evento');

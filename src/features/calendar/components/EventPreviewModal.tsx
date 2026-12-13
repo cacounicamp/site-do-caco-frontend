@@ -1,12 +1,19 @@
 import { useNavigate } from 'react-router-dom';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/shared/ui/dialog';
+import { Dialog, DialogContent, DialogTitle, DialogFooter } from '@/shared/ui/dialog';
 import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
 import { MapPin, Calendar, Clock, ExternalLink } from 'lucide-react';
 import { EVENT_STATUS, EVENT_TYPES, formatDay, formatTime, isSameDay } from '@/features/events';
 import { cn } from '@/shared/lib/utils';
+import type { Schema } from '@/shared/types/schemas';
 
-export function EventPreviewModal({ event, open, onClose }) {
+interface EventPreviewModalProps {
+  event: Schema<'EventSummaryDTO'> | null;
+  open: boolean;
+  onClose: () => void;
+}
+
+export function EventPreviewModal({ event, open, onClose }: EventPreviewModalProps) {
   const navigate = useNavigate();
 
   if (!event) return null;

@@ -2,13 +2,20 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, MapPin } from 'lucide-react';
 import { Label } from '@/shared/ui/label';
+import type { Location } from '../api/locationsApi';
 import { useLocations } from '../hooks/useLocations';
+
+interface LocationSelectProps {
+  value: string;
+  onChange: (id: string) => void;
+  currentLocation?: Location | null;
+}
 
 /**
  * Escolha do local de um evento. `value` é o id ('' para evento sem local) e
  * `currentLocation` é exibido enquanto a lista não chega.
  */
-export function LocationSelect({ value, onChange, currentLocation }) {
+export function LocationSelect({ value, onChange, currentLocation }: LocationSelectProps) {
   const { data: locations, error } = useLocations();
 
   const options = locations ?? (currentLocation ? [currentLocation] : []);

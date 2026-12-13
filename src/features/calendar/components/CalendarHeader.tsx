@@ -16,7 +16,13 @@ const MONTHS = [
   'Dezembro',
 ];
 
-export function CalendarHeader({ currentDate, onChangeMonth }) {
+interface CalendarHeaderProps {
+  currentDate: Date;
+  /** `date`, se vier, vale no lugar do deslocamento. */
+  onChangeMonth: (delta: number, date?: Date) => void;
+}
+
+export function CalendarHeader({ currentDate, onChangeMonth }: CalendarHeaderProps) {
   const handleTodayClick = () => {
     onChangeMonth(0, new Date());
   };

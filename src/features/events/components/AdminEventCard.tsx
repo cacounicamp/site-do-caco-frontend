@@ -2,12 +2,19 @@ import { CalendarIcon, Edit2, ExternalLink, Image as ImageIcon, MapPin, Trash2 }
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardFooter, CardHeader } from '@/shared/ui/card';
+import type { EventSummary } from '../api/eventsApi';
 import { EVENT_STATUS, EVENT_TYPES } from '../labels';
 import { formatDay, formatTime } from '../utils/dates';
 
-const STATUS_VARIANT = { HAPPENING: 'default', SCHEDULED: 'secondary', ENDED: 'outline' };
+const STATUS_VARIANT = { HAPPENING: 'default', SCHEDULED: 'secondary', ENDED: 'outline' } as const;
 
-export function AdminEventCard({ event, onEdit, onDelete }) {
+interface AdminEventCardProps {
+  event: EventSummary;
+  onEdit: (id: string) => void;
+  onDelete: (event: EventSummary) => void;
+}
+
+export function AdminEventCard({ event, onEdit, onDelete }: AdminEventCardProps) {
   return (
     <Card className="flex flex-col overflow-hidden hover:shadow-lg transition-shadow">
       <a

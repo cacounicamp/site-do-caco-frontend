@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -20,17 +20,32 @@ import { useToast } from '@/shared/ui/use-toast';
 import { MDXEditor } from '@/shared/components/MDXEditor';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { cn } from '@/shared/lib/utils';
+import type { GalleryItem } from '../api/eventsApi';
 import { useAddGalleryItems } from '../hooks/useEvents';
 import { detectMediaType, parseMediaUrls } from '../utils/media';
 import { GalleryMedia } from './GalleryMedia';
 
-const newEntry = (fields) => ({ id: crypto.randomUUID(), file: null, caption: '', ...fields });
+interface Entry {
+  id: string;
+  /** Só nas imagens escolhidas do computador; `url` é então a prévia. */
+  file: File | null;
+  url: string;
+  type: GalleryItem['type'];
+  caption: string;
+}
 
-const release = (entry) => {
+const newEntry = (fields: Pick<Entry, 'url' | 'type'> & Partial<Entry>): Entry => ({
+  id: crypto.randomUUID(),
+  file: null,
+  caption: '',
+  ...fields,
+});
+
+const release = (entry: Entry) => {
   if (entry.file) URL.revokeObjectURL(entry.url);
 };
 
-function toFormData(entry) {
+function toFormData(entry: Entry) {
   const data = new FormData();
   data.append('type', entry.type);
   if (entry.file) data.append('image', entry.file);
@@ -39,7 +54,7 @@ function toFormData(entry) {
   return data;
 }
 
-function UrlDialog({ onAdd, onClose }) {
+function UrlDialog({ onAdd, onClose }: { onAdd: (urls: string[]) => void; onClose: () => void }) {
   const [text, setText] = useState('');
   const { urls, invalid } = parseMediaUrls(text);
   const { confirmClose } = useUnsavedChanges(text.trim() !== '');
@@ -78,14 +93,14 @@ function UrlDialog({ onAdd, onClose }) {
 }
 
 /** Fila de mídias a enviar: cada uma pode ganhar legenda antes de ir para o servidor. */
-export function GalleryQueue({ eventId }) {
+export function GalleryQueue({ eventId }: { eventId: string }) {
   const { toast } = useToast();
   const addItems = useAddGalleryItems(eventId);
-  const [queue, setQueue] = useState([]);
-  const [selectedId, setSelectedId] = useState(null);
+  const [queue, setQueue] = useState<Entry[]>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [urlDialogOpen, setUrlDialogOpen] = useState(false);
   const [done, setDone] = useState(0);
-  const fileInput = useRef(null);
+  const fileInput = useRef<HTMLInputElement>(null);
   useUnsavedChanges(queue.length > 0);
 
   // Libera as prévias de arquivos que ainda estiverem na fila ao sair da tela
@@ -101,12 +116,12 @@ export function GalleryQueue({ eventId }) {
   );
   const selected = queue[index];
 
-  const add = (entries) => setQueue((current) => [...current, ...entries]);
+  const add = (entries: Entry[]) => setQueue((current) => [...current, ...entries]);
 
-  const update = (id, changes) =>
+  const update = (id: string, changes: Partial<Entry>) =>
     setQueue((current) => current.map((entry) => (entry.id === id ? { ...entry, ...changes } : entry)));
 
-  const remove = (id) => {
+  const remove = (id: string) => {
     queue.filter((entry) => entry.id === id).forEach(release);
     setQueue((current) => current.filter((entry) => entry.id !== id));
   };
@@ -116,7 +131,7 @@ export function GalleryQueue({ eventId }) {
     setQueue([]);
   };
 
-  const selectFiles = (e) => {
+  const selectFiles = (e: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
     const images = files.filter((file) => file.type.startsWith('image/'));
     if (images.length < files.length) {
@@ -130,7 +145,7 @@ export function GalleryQueue({ eventId }) {
     e.target.value = '';
   };
 
-  const addUrls = (urls) => {
+  const addUrls = (urls: string[]) => {
     add(urls.map((url) => newEntry({ url, type: detectMediaType(url) })));
     setUrlDialogOpen(false);
   };
@@ -259,10 +274,12 @@ export function GalleryQueue({ eventId }) {
               <div className="flex gap-2">
                 {!selected.file && (
                   <div className="flex bg-muted rounded-md p-1">
-                    {[
-                      ['IMAGE', 'Imagem'],
-                      ['VIDEO', 'Vídeo'],
-                    ].map(([type, label]) => (
+                    {(
+                      [
+                        ['IMAGE', 'Imagem'],
+                        ['VIDEO', 'Vídeo'],
+                      ] as const
+                    ).map(([type, label]) => (
                       <Button
                         key={type}
                         type="button"

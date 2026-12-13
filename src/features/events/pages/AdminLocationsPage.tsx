@@ -7,6 +7,7 @@ import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { useConfirmLeave } from '@/shared/hooks/useUnsavedChanges';
 import { cn } from '@/shared/lib/utils';
+import type { Location } from '../api/locationsApi';
 import { LocationForm } from '../components/LocationForm';
 import { useDeleteLocation, useLocations } from '../hooks/useLocations';
 
@@ -14,13 +15,13 @@ export function AdminLocationsPage() {
   usePageTitle('Locais');
   const { data: locations = [], error, isPending, isFetching, refetch } = useLocations();
   const deleteLocation = useDeleteLocation();
-  const [editing, setEditing] = useState(null);
-  const [deleting, setDeleting] = useState(null);
+  const [editing, setEditing] = useState<Location | null>(null);
+  const [deleting, setDeleting] = useState<Location | null>(null);
 
   const confirmLeave = useConfirmLeave();
 
   // Trocar o local em edição descarta o que está no formulário
-  const edit = (location) => {
+  const edit = (location: Location) => {
     if (location.id === editing?.id) return window.scrollTo({ top: 0, behavior: 'smooth' });
     confirmLeave(() => {
       setEditing(location);
@@ -29,6 +30,7 @@ export function AdminLocationsPage() {
   };
 
   const remove = () =>
+    deleting &&
     deleteLocation.mutate(deleting.id, {
       onSuccess: () => setEditing((current) => (current?.id === deleting.id ? null : current)),
     });

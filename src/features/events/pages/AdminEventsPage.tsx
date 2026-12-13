@@ -9,13 +9,20 @@ import { StoredDraftAlert } from '@/shared/components/StoredDraftAlert';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { cn } from '@/shared/lib/utils';
+import type { EventSummary } from '../api/eventsApi';
 import { AdminEventCard } from '../components/AdminEventCard';
 import { EventForm } from '../components/EventForm';
 import { useDeleteEvent, useEventToEdit, useManagedEvents } from '../hooks/useEvents';
 import { EVENT_IMPORTANCE, EVENT_TYPES } from '../labels';
 import { eventDraftKey } from '../schemas/eventSchema';
 
-const FILTERS = [
+interface Filters {
+  period: string;
+  type: string;
+  importance: string;
+}
+
+const FILTERS: { key: keyof Filters; label: string; options: [value: string, text: string][] }[] = [
   {
     key: 'period',
     label: 'Período',
@@ -28,12 +35,15 @@ const FILTERS = [
   {
     key: 'type',
     label: 'Tipo',
-    options: [['ALL', 'Todos'], ...Object.entries(EVENT_TYPES).map(([value, type]) => [value, type.label])],
+    options: [
+      ['ALL', 'Todos'],
+      ...Object.entries(EVENT_TYPES).map(([value, type]): [string, string] => [value, type.label]),
+    ],
   },
   { key: 'importance', label: 'Destaque', options: [['ALL', 'Todos'], ...Object.entries(EVENT_IMPORTANCE)] },
 ];
 
-function matches(event, search, filters) {
+function matches(event: EventSummary, search: string, filters: Filters) {
   const text = search.toLowerCase();
   const found = [event.title, event.location?.name, event.location?.address].some((value) =>
     value?.toLowerCase().includes(text),
@@ -46,7 +56,13 @@ function matches(event, search, filters) {
   );
 }
 
-function EditEvent({ id, onClose, onDelete }) {
+interface EditEventProps {
+  id: string;
+  onClose: () => void;
+  onDelete: (id: string) => void;
+}
+
+function EditEvent({ id, onClose, onDelete }: EditEventProps) {
   const { data, error } = useEventToEdit(id);
 
   if (data) return <EventForm event={data} onClose={onClose} onDelete={onDelete} />;
@@ -70,13 +86,13 @@ export function AdminEventsPage() {
   const events = useManagedEvents();
   const deleteEvent = useDeleteEvent();
   // undefined: lista; null: criando; id: editando
-  const [editing, setEditing] = useState(undefined);
-  const [deleting, setDeleting] = useState(null);
+  const [editing, setEditing] = useState<string | null | undefined>(undefined);
+  const [deleting, setDeleting] = useState<EventSummary | null>(null);
   const [search, setSearch] = useState('');
   const [filters, setFilters] = useState({ period: 'UPCOMING', type: 'ALL', importance: 'ALL' });
 
   const close = () => setEditing(undefined);
-  const deleteAndClose = (id) => deleteEvent.mutate(id, { onSuccess: close });
+  const deleteAndClose = (id: string) => deleteEvent.mutate(id, { onSuccess: close });
 
   if (editing === null) return <EventForm onClose={close} />;
   if (editing) return <EditEvent id={editing} onClose={close} onDelete={deleteAndClose} />;
@@ -175,7 +191,7 @@ export function AdminEventsPage() {
         onOpenChange={(open) => !open && setDeleting(null)}
         title="Excluir evento?"
         description={`Tem certeza que deseja excluir "${deleting?.title}"? Essa ação não pode ser desfeita.`}
-        onConfirm={() => deleteEvent.mutate(deleting.id)}
+        onConfirm={() => deleting && deleteEvent.mutate(deleting.id)}
       />
     </div>
   );

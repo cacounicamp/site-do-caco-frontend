@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ChangeEvent } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2, Plus } from 'lucide-react';
@@ -12,10 +12,11 @@ import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { extractUrlFromIframe } from '@/shared/lib/utils';
+import type { Location } from '../api/locationsApi';
 import { useSaveLocation } from '../hooks/useLocations';
 import { emptyLocationForm, locationDraftSchema, locationSchema, toLocationInput } from '../schemas/locationSchema';
 
-function FieldError({ error }) {
+function FieldError({ error }: { error?: { message?: string } }) {
   if (!error) return null;
   return (
     <p role="alert" className="text-sm text-destructive">
@@ -24,8 +25,13 @@ function FieldError({ error }) {
   );
 }
 
+interface LocationFormProps {
+  location: Location | null;
+  onClose: () => void;
+}
+
 /** Criação (sem `location`) e edição. Monte com uma `key` por local. */
-export function LocationForm({ location, onClose }) {
+export function LocationForm({ location, onClose }: LocationFormProps) {
   const isUpdate = Boolean(location);
   const { user } = useAuth();
   const { toast } = useToast();
@@ -69,7 +75,7 @@ export function LocationForm({ location, onClose }) {
   });
 
   // Quem cola o código do Google Maps quer só o link que está dentro dele
-  const extractMapUrl = (e) => {
+  const extractMapUrl = (e: ChangeEvent<HTMLInputElement>) => {
     const url = extractUrlFromIframe(e.target.value);
     if (url === e.target.value) return;
     setValue('locationUrl', url);

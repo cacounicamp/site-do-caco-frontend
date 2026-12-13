@@ -3,6 +3,7 @@ import { CalendarDays, Clock3, MapPin, Sparkles } from 'lucide-react';
 import { Card, CardContent } from '@/shared/ui/card';
 import { Badge } from '@/shared/ui/badge';
 import { cn } from '@/shared/lib/utils';
+import type { EventSummary } from '../api/eventsApi';
 
 const TYPE_LABEL = {
   CACO: 'Evento do CACo',
@@ -27,7 +28,7 @@ const IMPORTANCE_LABEL = {
   MINOR: 'Ordinário',
 };
 
-function formatDay(date) {
+function formatDay(date: string) {
   return new Date(date).toLocaleDateString('pt-BR', {
     day: '2-digit',
     month: 'short',
@@ -35,14 +36,14 @@ function formatDay(date) {
   });
 }
 
-function formatTime(date) {
+function formatTime(date: string) {
   return new Date(date).toLocaleTimeString('pt-BR', {
     hour: '2-digit',
     minute: '2-digit',
   });
 }
 
-function getDateRangeText(startDate, endDate) {
+function getDateRangeText(startDate: string, endDate: string) {
   if (!startDate) return '-';
   if (!endDate) return formatDay(startDate);
 
@@ -54,7 +55,7 @@ function getDateRangeText(startDate, endDate) {
   return `${formatDay(startDate)} ${formatTime(startDate)} → ${formatDay(endDate)} ${formatTime(endDate)}`;
 }
 
-export function EventSummaryCard({ event }) {
+export function EventSummaryCard({ event }: { event: EventSummary }) {
   const isMajor = event.importance === 'MAJOR';
 
   return (

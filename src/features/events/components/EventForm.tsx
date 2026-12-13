@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Controller, useForm, useWatch } from 'react-hook-form';
+import { Controller, useForm, useWatch, type Control } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowLeft, Images, Loader2, Save, Trash2 } from 'lucide-react';
 import { Badge } from '@/shared/ui/badge';
@@ -21,6 +21,7 @@ import { useDraft } from '@/shared/hooks/useDraft';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
 import { useConfirmLeave, useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { slugify } from '@/shared/utils/slugify';
+import type { EventDetail } from '../api/eventsApi';
 import { useSaveEvent } from '../hooks/useEvents';
 import { EVENT_IMPORTANCE, EVENT_STATUS, EVENT_TYPES } from '../labels';
 import {
@@ -30,11 +31,12 @@ import {
   eventSchema,
   toEventForm,
   toEventFormData,
+  type EventFormValues,
 } from '../schemas/eventSchema';
 import { GalleryManager } from './GalleryManager';
 import { LocationSelect } from './LocationSelect';
 
-function FieldError({ error }) {
+function FieldError({ error }: { error?: { message?: string } }) {
   if (!error) return null;
   return (
     <p role="alert" className="text-sm text-destructive">
@@ -43,8 +45,15 @@ function FieldError({ error }) {
   );
 }
 
+interface ChoiceFieldProps {
+  control: Control<EventFormValues>;
+  name: 'type' | 'importance';
+  label: string;
+  options: [value: string, text: string][];
+}
+
 /** Botões de escolha única com aparência de etiqueta. */
-function ChoiceField({ control, name, label, options }) {
+function ChoiceField({ control, name, label, options }: ChoiceFieldProps) {
   return (
     <Controller
       name={name}
@@ -72,8 +81,15 @@ function ChoiceField({ control, name, label, options }) {
   );
 }
 
+interface EventFormProps {
+  event?: EventDetail;
+  onClose: () => void;
+  /** Só na edição. */
+  onDelete?: (id: string) => void;
+}
+
 /** Criação (sem `event`) e edição. `onClose` volta para a lista. */
-export function EventForm({ event, onClose, onDelete }) {
+export function EventForm({ event, onClose, onDelete }: EventFormProps) {
   const isUpdate = Boolean(event);
   const { user } = useAuth();
   const { toast } = useToast();
@@ -102,7 +118,7 @@ export function EventForm({ event, onClose, onDelete }) {
 
   // O slug acompanha o título até a pessoa editá-lo
   const [slugEdited, setSlugEdited] = useState(() =>
-    isUpdate ? Boolean(event.slug) : Boolean(draft && draft.slug !== slugify(draft.title)),
+    event ? Boolean(event.slug) : Boolean(draft && draft.slug !== slugify(draft.title ?? '')),
   );
   // O editor de markdown só lê o valor ao montar; trocar a key o recria
   const [editorKey, setEditorKey] = useState(0);
@@ -271,7 +287,7 @@ export function EventForm({ event, onClose, onDelete }) {
               control={control}
               name="type"
               label="Tipo"
-              options={Object.entries(EVENT_TYPES).map(([value, type]) => [value, type.label])}
+              options={Object.entries(EVENT_TYPES).map(([value, type]): [string, string] => [value, type.label])}
             />
             <ChoiceField
               control={control}
@@ -328,7 +344,7 @@ export function EventForm({ event, onClose, onDelete }) {
         )}
       </div>
 
-      {isUpdate ? (
+      {event ? (
         <Tabs defaultValue="details" className="space-y-4">
           <TabsList className="w-full justify-start rounded-lg h-auto p-1">
             <TabsTrigger value="details" className="px-4 py-2">
@@ -355,7 +371,7 @@ export function EventForm({ event, onClose, onDelete }) {
         onOpenChange={setDeleteOpen}
         title="Excluir evento?"
         description="Essa ação não pode ser desfeita."
-        onConfirm={() => onDelete(event.id)}
+        onConfirm={() => event && onDelete?.(event.id)}
       />
     </div>
   );
