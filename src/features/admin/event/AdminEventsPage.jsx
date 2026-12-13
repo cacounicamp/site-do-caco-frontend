@@ -1,10 +1,10 @@
 import { useAdminEventsVM } from './useAdminEventsVM';
 import { EventForm } from './components/EventForm'; 
 import { EventItem } from './components/EventItem';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Button } from '@/shared/ui/button';
+import { Input } from '@/shared/ui/input';
+import { Badge } from '@/shared/ui/badge';
+import { Alert, AlertDescription, AlertTitle } from '@/shared/ui/alert';
 import { Plus, PenTool, Trash2, Search, X } from 'lucide-react';
 
 export function AdminEventsPage() {

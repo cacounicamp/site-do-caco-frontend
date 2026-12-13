@@ -4,7 +4,7 @@ import { AppRoutes } from '@/app/routes';
 import { FormRequiredRedirect } from '@/app/components/FormRequiredRedirect';
 import { ScrollToTop } from '@/app/components/ScrollToTop';
 import { SessionExpiryWarning } from '@/app/components/SessionExpiryWarning';
-import { Toaster } from '@/components/ui/use-toast.jsx';
+import { Toaster } from '@/shared/ui/use-toast.jsx';
 
 function App() {
   return (

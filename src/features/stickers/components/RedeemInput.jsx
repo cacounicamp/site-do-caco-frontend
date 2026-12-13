@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Gift } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { useToast } from '@/components/ui/use-toast.jsx';
+import { Input } from '@/shared/ui/input';
+import { Button } from '@/shared/ui/button';
+import { Card } from '@/shared/ui/card';
+import { useToast } from '@/shared/ui/use-toast.jsx';
 
 export function RedeemInput({ onRedeem }) {
   const [code, setCode] = useState('');

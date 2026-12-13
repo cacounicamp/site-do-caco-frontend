@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { newsService } from '@/shared/services/newsService';
-import { useToast } from '@/components/ui/use-toast.jsx';
+import { useToast } from '@/shared/ui/use-toast.jsx';
 
 export function useAdminNewsVM() {
   const [news, setNews] = useState([]);

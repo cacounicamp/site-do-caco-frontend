@@ -26,7 +26,7 @@ import {
 } from '@mdxeditor/editor';
 import '@mdxeditor/editor/style.css';
 import './MDXEditor.css';
-import { useToast } from '@/components/ui/use-toast';
+import { useToast } from '@/shared/ui/use-toast';
 import { ImageUploadDialog } from './ImageUploadDialog';
 import { useTheme } from '../contexts/ThemeContext';
 

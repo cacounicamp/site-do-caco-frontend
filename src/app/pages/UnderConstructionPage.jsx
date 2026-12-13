@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/ui/button';
 import { Home } from 'lucide-react';
 import emConstrucaoImg from '@/assets/em_construcao.png';
 

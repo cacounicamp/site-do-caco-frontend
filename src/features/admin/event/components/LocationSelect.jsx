@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, MapPin } from 'lucide-react';
-import { Label } from '@/components/ui/label';
+import { Label } from '@/shared/ui/label';
 import { locationService } from '@/shared/services/locationService';
 
 /**

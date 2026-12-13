@@ -3,10 +3,10 @@ import { useAdminStickersVM } from './useAdminStickersVM';
 import { StickerForm } from './components/StickerForm';
 import { StickersList } from './components/StickersList';
 import { CodesGenerator } from './components/CodesGenerator';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Button } from '@/shared/ui/button';
+import { Input } from '@/shared/ui/input';
+import { Badge } from '@/shared/ui/badge';
+import { Alert, AlertDescription, AlertTitle } from '@/shared/ui/alert';
 import { Plus, Search, X, PenTool, Trash2 } from 'lucide-react';
 
 export function AdminStickersPage() {

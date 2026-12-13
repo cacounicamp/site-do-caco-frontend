@@ -5,9 +5,9 @@ import { useSearchParams, useLocation } from 'react-router-dom';
 import { authService } from '@/shared/services/authService';
 import { redirectManager } from '@/shared/services/redirectManager';
 import { site } from '@/config/site';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
+import { Button } from '@/shared/ui/button';
+import { Alert, AlertDescription, AlertTitle } from '@/shared/ui/alert';
 import { AlertCircle, X } from 'lucide-react';
 
 export function LoginPage() {

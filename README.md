@@ -18,24 +18,23 @@ Frontend do site do CACo (Centro Acadêmico da Computação - Unicamp) desenvolv
 
 ```
 src/
+├── app/                   # Montagem da aplicação
+│   ├── App.jsx            # Providers + router
+│   ├── routes.jsx         # Todas as rotas
+│   ├── layouts/           # Layout público, admin e editor
+│   ├── components/        # Guardas e comportamentos de rota
+│   └── pages/             # 404 e "em construção"
+├── config/                # env.ts (ambiente) e site.ts (constantes)
 ├── features/              # Features organizadas por domínio
-│   ├── home/             # Página inicial
-│   ├── news/             # Notícias (lista e detalhe)
-│   ├── calendar/         # Calendário de eventos
-│   ├── events/           # Página de evento
-│   ├── exams/            # Banco de provas
-│   ├── stickers/         # Álbum de figurinhas
-│   ├── admin/            # Painel administrativo
-│   └── auth/             # Autenticação
-├── shared/               # Código compartilhado
-│   ├── components/       # Componentes reutilizáveis
-│   ├── services/         # Serviços (API, analytics)
-│   ├── hooks/            # Hooks customizados
-│   ├── utils/            # Funções utilitárias
-│   └── types/            # Tipos/interfaces
-├── components/           # Componentes UI base (shadcn)
-│   └── ui/
-└── lib/                  # Configurações e utils
+└── shared/                # Código usado por mais de uma feature
+    ├── ui/                # Componentes base (shadcn)
+    ├── components/        # Componentes reutilizáveis
+    ├── contexts/          # Auth e tema
+    ├── services/          # Serviços de API
+    ├── hooks/             # Hooks customizados
+    ├── lib/               # http, upload, utils
+    ├── utils/             # Funções utilitárias
+    └── types/             # Tipos
 ```
 
 ## 🎨 Features Implementadas

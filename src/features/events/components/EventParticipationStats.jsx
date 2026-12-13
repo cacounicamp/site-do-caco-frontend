@@ -1,5 +1,5 @@
 import { Users, Heart, CheckCircle2, X } from 'lucide-react';
-import { Card } from '@/components/ui/card';
+import { Card } from '@/shared/ui/card';
 
 /**
  * Componente para exibir estatísticas de participação

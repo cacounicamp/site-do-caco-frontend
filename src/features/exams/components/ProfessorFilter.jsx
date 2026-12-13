@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { ChevronDown, Loader2, X } from 'lucide-react';
-import { Input } from '@/components/ui/input';
+import { Input } from '@/shared/ui/input';
 
 /**
  * Combobox de professor somente-leitura para a página pública.

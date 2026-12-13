@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent } from '@/shared/ui/card';
 import { formatDate } from '@/shared/utils/helpers';
 import { Calendar } from 'lucide-react';
 

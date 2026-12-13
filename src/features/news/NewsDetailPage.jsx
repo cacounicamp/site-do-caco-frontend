@@ -2,7 +2,7 @@ import { Calendar } from 'lucide-react';
 import { useNewsDetailVM } from './useNewsDetailVM';
 import { MarkdownContent } from '@/shared/components/MarkdownContent';
 import { formatDate } from '@/shared/utils/helpers';
-import { Separator } from '@/components/ui/separator';
+import { Separator } from '@/shared/ui/separator';
 
 export function NewsDetailPage() {
   const { article, loading, error } = useNewsDetailVM();

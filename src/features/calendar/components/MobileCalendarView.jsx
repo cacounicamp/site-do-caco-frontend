@@ -1,7 +1,7 @@
 import { EventCard } from './EventCard';
 import { Calendar } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { Badge } from '@/components/ui/badge';
+import { cn } from '@/shared/lib/utils';
+import { Badge } from '@/shared/ui/badge';
 
 /**
  * Mobile-friendly calendar view

@@ -10,11 +10,11 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+} from '@/shared/ui/dialog';
+import { Button } from '@/shared/ui/button';
+import { Input } from '@/shared/ui/input';
 import { imageUploadService } from '../services/imageUploadService';
-import { useToast } from '@/components/ui/use-toast';
+import { useToast } from '@/shared/ui/use-toast';
 
 export const ImageUploadDialog = ({ isOpen, onClose, onImageUploaded, imageFile }) => {
   const [selectedFile, setSelectedFile] = useState(null);

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Newspaper, Calendar, GraduationCap, ShoppingBag, MessageSquare, Archive } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@/shared/ui/badge';
 
 export function NavButtons() {
   const navItems = [

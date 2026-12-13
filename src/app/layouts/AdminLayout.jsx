@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { LayoutDashboard, FileText, Calendar, Image, Menu, X, GraduationCap, ShieldAlert, MessageCircle, MapPin } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { cn } from '@/shared/lib/utils';
 import { authService } from '@/shared/services/authService';
 
 const baseNavItems = [

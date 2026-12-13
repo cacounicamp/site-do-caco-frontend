@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { CalendarDays, Clock3, MapPin, Sparkles } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { cn } from '@/lib/utils';
+import { Card, CardContent } from '@/shared/ui/card';
+import { Badge } from '@/shared/ui/badge';
+import { cn } from '@/shared/lib/utils';
 
 const TYPE_LABEL = {
   CACO: 'Evento do CACo',

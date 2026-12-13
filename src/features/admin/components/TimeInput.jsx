@@ -1,4 +1,4 @@
-import { Input } from '@/components/ui/input';
+import { Input } from '@/shared/ui/input';
 
 export function TimeInput({ value, onChange, onError, error, placeholder = "00:00", label }) {
   const handleKeyDown = (e) => {

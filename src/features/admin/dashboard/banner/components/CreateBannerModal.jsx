@@ -1,8 +1,8 @@
 import { useState, useCallback, useEffect } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { useToast } from '@/components/ui/use-toast.jsx';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
+import { Button } from '@/shared/ui/button';
+import { Input } from '@/shared/ui/input';
+import { useToast } from '@/shared/ui/use-toast.jsx';
 import { Upload, Crop, Save } from 'lucide-react';
 import Cropper from 'react-easy-crop';
 import { getCroppedImg } from '@/shared/utils/imageCrop';

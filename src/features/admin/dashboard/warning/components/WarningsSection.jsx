@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
+import { Button } from '@/shared/ui/button';
 import { AlertTriangle, Plus } from 'lucide-react';
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from '@/components/ui/accordion';
+} from '@/shared/ui/accordion';
 import { WarningItem } from './WarningItem';
 import { CreateWarningModal } from './CreateWarningModal';
 import { ConfirmDeleteDialog } from '../../../components/ConfirmDeleteDialog';

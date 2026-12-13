@@ -7,7 +7,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+} from '@/shared/ui/alert-dialog';
 
 export function ConfirmDeleteDialog({ open, onOpenChange, onConfirm, title, description, confirmText, variant }) {
   return (

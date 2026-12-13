@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Card } from '@/shared/ui/card';
+import { Badge } from '@/shared/ui/badge';
 import { Calendar, MapPin, GraduationCap, Landmark } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { cn } from '@/shared/lib/utils';
 
 export function EventCard({ event, className }) {
   const formatDate = (dateString) => {

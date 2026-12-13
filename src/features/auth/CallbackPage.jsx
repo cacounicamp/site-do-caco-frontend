@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { authService } from '@/shared/services/authService';
 import { redirectManager } from '@/shared/services/redirectManager';
 import { useAuth } from '@/shared/contexts/AuthContext';
-import { useToast } from '@/components/ui/use-toast.jsx';
+import { useToast } from '@/shared/ui/use-toast.jsx';
 
 export function CallbackPage() {
   const [searchParams] = useSearchParams();

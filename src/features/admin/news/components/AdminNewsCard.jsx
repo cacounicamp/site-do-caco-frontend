@@ -1,5 +1,5 @@
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/shared/ui/card';
+import { Button } from '@/shared/ui/button';
 import { formatDate } from '@/shared/utils/helpers';
 import { Calendar, Edit, Trash2 } from 'lucide-react';
 

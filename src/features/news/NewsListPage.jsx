@@ -1,6 +1,6 @@
 import { useNewsListVM } from './useNewsListVM';
 import { NewsCard } from './components/NewsCard';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/ui/button';
 import { Newspaper } from 'lucide-react';
 
 export function NewsListPage() {

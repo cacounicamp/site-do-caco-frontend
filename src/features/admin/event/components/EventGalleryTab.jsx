@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { eventService } from '@/shared/services/eventService';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
-import { Separator } from '@/components/ui/separator';
-import { useToast } from '@/components/ui/use-toast';
+import { Button } from '@/shared/ui/button';
+import { Badge } from '@/shared/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
+import { Input } from '@/shared/ui/input';
+import { Textarea } from '@/shared/ui/textarea';
+import { Label } from '@/shared/ui/label';
+import { Separator } from '@/shared/ui/separator';
+import { useToast } from '@/shared/ui/use-toast';
 import { ConfirmDeleteDialog } from '@/features/admin/components/ConfirmDeleteDialog';
 import { MDXEditor } from '@/shared/components/MDXEditor';
 import { MarkdownContent } from '@/shared/components/MarkdownContent';
@@ -28,7 +28,7 @@ import {
   X,
   AlertCircle
 } from 'lucide-react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from '@/shared/ui/dialog';
 
 function getEmbedUrl(url) {
   if (!url) return null;

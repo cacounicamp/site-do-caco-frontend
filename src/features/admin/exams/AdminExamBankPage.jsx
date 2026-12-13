@@ -1,5 +1,5 @@
 import React from 'react';
-import { useToast } from '@/components/ui/use-toast.jsx';
+import { useToast } from '@/shared/ui/use-toast.jsx';
 import { useAdminExamsVM } from './useAdminExamsVM';
 import { ExamsSection } from './components/ExamsSection';
 

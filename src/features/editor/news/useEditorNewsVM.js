@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { newsService } from '@/shared/services/newsService';
-import { useToast } from '@/components/ui/use-toast';
+import { useToast } from '@/shared/ui/use-toast';
 
 export function useEditorNewsVM() {
   const [news, setNews] = useState([]);

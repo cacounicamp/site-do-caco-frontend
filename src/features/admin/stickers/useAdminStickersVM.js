@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { stickerService } from '@/shared/services/stickerService';
-import { useToast } from '@/components/ui/use-toast';
+import { useToast } from '@/shared/ui/use-toast';
 import { Sticker } from './Sticker';
 
 const DRAFT_KEY = 'sticker-draft';

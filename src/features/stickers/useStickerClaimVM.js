@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { userStickerService } from '@/shared/services/userStickerService';
-import { useToast } from '@/components/ui/use-toast';
+import { useToast } from '@/shared/ui/use-toast';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { redirectToLogin } from '@/shared/utils/redirectToLogin';
 

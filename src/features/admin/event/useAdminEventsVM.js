@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { eventService } from '@/shared/services/eventService';
 import { Event } from './Event';
-import { useToast } from '@/components/ui/use-toast';
+import { useToast } from '@/shared/ui/use-toast';
 
 const DRAFT_KEY = 'event-draft';
 

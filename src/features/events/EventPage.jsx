@@ -2,20 +2,20 @@ import { useNavigate } from 'react-router-dom';
 import { Calendar, MapPin, Clock, Share2, Globe, Bookmark, Users, Check, X, Heart, ExternalLink } from 'lucide-react';
 import { useEventVM } from './useEventVM';
 import { EventGallery } from './components/EventGallery';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Button } from '@/shared/ui/button';
+import { Badge } from '@/shared/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
+import { Separator } from '@/shared/ui/separator';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from '@/shared/ui/dropdown-menu';
 import { MarkdownContent } from '@/shared/components/MarkdownContent';
-import { cn } from '@/lib/utils';
-import { useToast } from '@/components/ui/use-toast';
+import { cn } from '@/shared/lib/utils';
+import { useToast } from '@/shared/ui/use-toast';
 
 export function EventPage() {
   const navigate = useNavigate();

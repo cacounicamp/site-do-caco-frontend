@@ -3,7 +3,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
+} from '@/shared/ui/dialog';
 import { formatDate } from '@/shared/utils/helpers';
 import { Calendar, MapPin, ImageIcon } from 'lucide-react';
 

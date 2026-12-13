@@ -3,7 +3,7 @@ import { useExamBankVM } from './useExamBankVM';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { ExamFilters } from './components/ExamFilters';
 import { ExamCard } from './components/ExamCard';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/ui/button';
 import { ChevronLeft, ChevronRight, FileQuestion } from 'lucide-react';
 import { site } from '@/config/site';
 

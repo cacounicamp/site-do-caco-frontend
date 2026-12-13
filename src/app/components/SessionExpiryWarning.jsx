@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { authService } from '@/shared/services/authService';
 import { useAuth } from '@/shared/contexts/AuthContext';
-import { useToast } from '@/components/ui/use-toast.jsx';
+import { useToast } from '@/shared/ui/use-toast.jsx';
 
 export function SessionExpiryWarning() {
   const [hasWarned, setHasWarned] = useState(false);

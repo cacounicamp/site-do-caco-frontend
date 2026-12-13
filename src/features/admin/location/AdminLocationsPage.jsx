@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { useToast } from '@/components/ui/use-toast';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { useToast } from '@/shared/ui/use-toast';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
+import { Button } from '@/shared/ui/button';
+import { Input } from '@/shared/ui/input';
+import { Label } from '@/shared/ui/label';
 import { ExternalLink, Loader2, MapPin, Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
-import { extractUrlFromIframe } from '@/lib/utils';
+import { extractUrlFromIframe } from '@/shared/lib/utils';
 import { ConfirmDeleteDialog } from '../components/ConfirmDeleteDialog';
 import { useAdminLocationsVM } from './useAdminLocationsVM';
 

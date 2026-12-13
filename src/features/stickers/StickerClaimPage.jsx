@@ -1,8 +1,8 @@
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { Button } from '@/shared/ui/button';
+import { Input } from '@/shared/ui/input';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/shared/ui/card';
+import { Badge } from '@/shared/ui/badge';
 import { Gift, Keyboard, QrCode, Check, ArrowRight, Calendar, MapPin } from 'lucide-react';
 import { useStickerClaimVM } from './useStickerClaimVM';
 import { QRCodeScanner } from './components/QRCodeScanner';

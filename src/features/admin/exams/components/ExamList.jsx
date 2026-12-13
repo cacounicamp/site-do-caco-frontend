@@ -1,5 +1,5 @@
 import { ExamItem } from './ExamItem';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/ui/button';
 import { Plus, FileQuestion } from 'lucide-react';
 import { AdminListTemplate } from '@/shared/components/templates/AdminListTemplate';
 

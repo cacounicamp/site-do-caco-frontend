@@ -1,6 +1,6 @@
 import { Trash2, Edit2, Clock, AlertTriangle, XCircle } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/shared/ui/button';
+import { Card, CardContent } from '@/shared/ui/card';
 import ReactMarkdown from 'react-markdown';
 import { Warning } from '../Warning';
 import { SEVERITY_STYLES, SEVERITY_LABELS } from '../models/WarningSeverity';

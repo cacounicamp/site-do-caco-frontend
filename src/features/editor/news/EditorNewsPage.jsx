@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { FileText, Plus } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { useToast } from '@/components/ui/use-toast.jsx';
+import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
+import { Button } from '@/shared/ui/button';
+import { Input } from '@/shared/ui/input';
+import { useToast } from '@/shared/ui/use-toast.jsx';
 import { useEditorNewsVM } from './useEditorNewsVM';
 import { NewsFormSection } from '@/features/admin/news/components/NewsFormSection';
 import { AdminNewsCard } from '@/features/admin/news/components/AdminNewsCard';

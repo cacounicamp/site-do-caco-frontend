@@ -2,17 +2,17 @@ import { useState } from 'react';
 import { useSuperAdminVM } from './useSuperAdminVM';
 import { UserCard } from './components/UserCard';
 import { ChangeRoleDialog } from './components/ChangeRoleDialog';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { Input } from '@/shared/ui/input';
+import { Button } from '@/shared/ui/button';
+import { Badge } from '@/shared/ui/badge';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { useToast } from '@/components/ui/use-toast';
+} from '@/shared/ui/select';
+import { useToast } from '@/shared/ui/use-toast';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -22,7 +22,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+} from '@/shared/ui/alert-dialog';
 import {
   Search,
   RefreshCw,
