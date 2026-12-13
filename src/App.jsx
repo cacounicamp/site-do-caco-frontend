@@ -14,7 +14,6 @@ import { redirectManager } from '@/shared/services/redirectManager';
 import { HomePage } from '@/features/home/HomePage';
 import { NewsListPage } from '@/features/news/NewsListPage';
 import { NewsDetailPage } from '@/features/news/NewsDetailPage';
-import { ManualPage } from '@/features/manual/ManualPage';
 import { CalendarPage } from '@/features/calendar/CalendarPage';
 import { EventPage } from '@/features/events/EventPage';
 import { ExamBankPage } from '@/features/exams/ExamBankPage';
@@ -29,10 +28,8 @@ import { ProfileFormPage } from '@/features/profile-form/ProfileFormPage';
 const AdminLayout = lazy(() => import('@/features/admin/AdminLayout').then((m) => ({ default: m.AdminLayout })));
 const AdminDashboard = lazy(() => import('@/features/admin/dashboard/AdminDashboard').then((m) => ({ default: m.AdminDashboard })));
 const AdminNewsPage = lazy(() => import('@/features/admin/news/AdminNewsPage').then((m) => ({ default: m.AdminNewsPage })));
-const AdminManualPage = lazy(() => import('@/features/admin/manual/AdminManualPage').then((m) => ({ default: m.AdminManualPage })));
 const AdminExamBankPage = lazy(() => import('@/features/admin/exams/AdminExamBankPage').then((m) => ({ default: m.AdminExamBankPage })));
 const AdminWhatsAppGroupsPage = lazy(() => import('@/features/admin/whatsapp-groups/AdminWhatsAppGroupsPage').then((m) => ({ default: m.AdminWhatsAppGroupsPage })));
-const AdminStorePage = lazy(() => import('@/features/admin/store/AdminStorePage').then((m) => ({ default: m.AdminStorePage })));
 const AdminEventsPage = lazy(() => import('@/features/admin/event/AdminEventsPage').then((m) => ({ default: m.AdminEventsPage })));
 const AdminLocationsPage = lazy(() => import('@/features/admin/location/AdminLocationsPage').then((m) => ({ default: m.AdminLocationsPage })));
 const AdminStickersPage = lazy(() => import('@/features/admin/stickers/AdminStickersPage').then((m) => ({ default: m.AdminStickersPage })));
@@ -88,8 +85,6 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/noticias" element={<NewsListPage />} />
           <Route path="/noticias/:slug" element={<NewsDetailPage />} />
-          <Route path="/manual" element={<UnderConstructionPage />} />
-          <Route path="/manual/:slug" element={<ManualPage />} />
           <Route path="/calendario" element={<CalendarPage />} />
           <Route path="/eventos/:slug" element={<EventPage />} />
           <Route path="/provas" element={<ExamBankPage />} />
@@ -140,11 +135,9 @@ function App() {
           <Route path="noticias" element={<AdminNewsPage />} />
           <Route path="eventos" element={<AdminEventsPage />} />
           <Route path="locais" element={<AdminLocationsPage />} />
-          <Route path="manual" element={<AdminManualPage />} />
           <Route path="provas" element={<AdminExamBankPage />} />
           <Route path="grupos-whatsapp" element={<AdminWhatsAppGroupsPage />} />
           <Route path="figurinhas" element={<AdminStickersPage />} />
-          <Route path="loja" element={<AdminStorePage />} />
           <Route path="super-admin" element={<SuperAdminPage />} />
         </Route>
 

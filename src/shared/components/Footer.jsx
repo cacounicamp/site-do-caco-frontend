@@ -24,11 +24,6 @@ export function Footer() {
             <h3 className="font-bold mb-3">Links Rápidos</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link to="/manual" className="text-muted-foreground hover:text-primary">
-                  Manual dê Ingressante
-                </Link>
-              </li>
-              <li>
                 <Link to="/noticias" className="text-muted-foreground hover:text-primary">
                   Notícias
                 </Link>

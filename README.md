@@ -21,7 +21,6 @@ src/
 ├── features/              # Features organizadas por domínio
 │   ├── home/             # Página inicial
 │   ├── news/             # Notícias (lista e detalhe)
-│   ├── manual/           # Manual do calouro
 │   ├── calendar/         # Calendário de eventos
 │   ├── events/           # Página de evento
 │   ├── exams/            # Banco de provas
@@ -45,7 +44,6 @@ src/
 
 - **Home**: Busca, banners rotativos, avisos, links rápidos, últimas notícias
 - **Notícias**: Lista com paginação/infinite scroll e página de detalhe com Markdown
-- **Manual**: Layout 2 colunas, sidebar com acordeão, breadcrumb, feedback widget
 - **Calendário**: Grid mensal, navegação, modal para eventos menores
 - **Evento**: Countdown, informações, mapa do Google, galeria (eventos finalizados)
 - **Banco de Provas**: Filtro instantâneo em memória, organizado por disciplina e tipo
@@ -155,8 +153,6 @@ O frontend espera uma API REST com os seguintes endpoints:
 - `GET /api/content/dashboard` - Dados da home
 - `GET /api/news` - Lista de notícias
 - `GET /api/news/:slug` - Detalhes de notícia
-- `GET /api/manual/tree` - Árvore do manual
-- `GET /api/manual/articles/:id` - Artigo do manual
 - `GET /api/events/calendar` - Eventos do calendário
 - `GET /api/events/:id` - Detalhes do evento
 - `GET /api/exams` - Banco de provas
