@@ -4,11 +4,11 @@ import { usePageTitle } from '@/shared/hooks/usePageTitle';
 
 /** Painel inicial do admin: junta seções de features diferentes, por isso mora em `app`. */
 export function AdminDashboardPage() {
-  usePageTitle('Dashboard');
+  usePageTitle('Início');
 
   return (
     <div className="space-y-4 md:space-y-6">
-      <h1 className="text-2xl md:text-3xl font-bold">Dashboard Admin</h1>
+      <h1 className="text-2xl md:text-3xl font-bold">Início</h1>
       <BannersManager />
       <WarningsManager />
     </div>

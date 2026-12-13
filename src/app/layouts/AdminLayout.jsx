@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { PageSuspense } from '@/app/components/PageSuspense';
-import { LayoutDashboard, FileText, Calendar, Image, Menu, X, GraduationCap, ShieldAlert, MessageCircle, MapPin } from 'lucide-react';
+import { House, FileText, Calendar, Image, Menu, X, GraduationCap, ShieldAlert, MessageCircle, MapPin } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
 import { authService } from '@/shared/services/authService';
+import logo from '@/assets/logo.svg';
 
 const baseNavItems = [
-  { to: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/admin', label: 'Início', icon: House },
   { to: '/admin/noticias', label: 'Notícias', icon: FileText },
   { to: '/admin/eventos', label: 'Eventos', icon: Calendar },
   { to: '/admin/locais', label: 'Locais', icon: MapPin },
@@ -21,6 +22,15 @@ const superAdminNavItem = {
   icon: ShieldAlert,
 };
 
+/** Logo do site: leva de volta para fora do painel. */
+function LogoLink() {
+  return (
+    <Link to="/" aria-label="Voltar ao site" title="Voltar ao site" className="shrink-0 hover:opacity-80 transition-opacity">
+      <img src={logo} alt="" className="h-8 w-auto" />
+    </Link>
+  );
+}
+
 export function AdminLayout() {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -32,7 +42,8 @@ export function AdminLayout() {
     <div className="flex min-h-screen bg-muted/20">
       {/* Sidebar Desktop */}
       <aside className="hidden md:block w-64 border-r bg-background">
-        <div className="p-6">
+        <div className="flex items-center gap-3 p-6">
+          <LogoLink />
           <h2 className="text-lg font-bold">Painel Admin</h2>
         </div>
         <nav className="space-y-1 px-3">
@@ -82,7 +93,10 @@ export function AdminLayout() {
         )}
       >
         <div className="flex items-center justify-between p-6 border-b">
-          <h2 className="text-lg font-bold">Painel Admin</h2>
+          <div className="flex items-center gap-3">
+            <LogoLink />
+            <h2 className="text-lg font-bold">Painel Admin</h2>
+          </div>
           <button
             onClick={() => setMobileMenuOpen(false)}
             className="p-1 hover:bg-muted rounded-lg"
@@ -132,6 +146,7 @@ export function AdminLayout() {
           >
             <Menu className="h-5 w-5" />
           </button>
+          <LogoLink />
           <h2 className="text-lg font-bold">Painel Admin</h2>
         </div>
         
