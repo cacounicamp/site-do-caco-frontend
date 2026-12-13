@@ -1,150 +1,69 @@
-# Site do CACo - Frontend
+# Site do CACo — Frontend
 
-Frontend do site do CACo (Centro Acadêmico da Computação - Unicamp) desenvolvido com React e Vite.
+Frontend do site do CACo (Centro Acadêmico da Computação — Unicamp).
 
-## 🚀 Tecnologias
+React 19, Vite, React Router, TanStack Query, react-hook-form + zod, Tailwind CSS e shadcn/ui.
+O backend (Java/Spring) fica em um repositório separado.
 
-- **React 19** - Biblioteca para interfaces
-- **Vite** - Build tool e dev server
-- **React Router** - Roteamento
-- **Tailwind CSS** - Estilização
-- **shadcn/ui** - Componentes UI
-- **React Markdown** - Renderização de Markdown
-- **Recharts** - Gráficos (Admin)
-- **React Hook Form** - Formulários
-- **Lucide React** - Ícones
+## Rodando
 
-## 📁 Estrutura do Projeto
+Precisa de Node 24 (o mesmo do CI) e do backend no ar.
+
+```bash
+npm install
+npm run dev
+```
+
+Não é preciso configurar nada: em desenvolvimento o site procura o backend em
+`http://localhost:8080`, e em produção usa `/api` no mesmo domínio do site. Para apontar para outro
+endereço, crie um arquivo `.env` na raiz:
+
+```
+VITE_API_URL=https://outro-endereco.exemplo
+```
+
+Sem o `/api` no final.
+
+## Scripts
+
+| Comando | O que faz |
+|---------|-----------|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Build de produção em `dist/` |
+| `npm run preview` | Serve o build localmente |
+| `npm run lint` | ESLint, incluindo as fronteiras entre pastas |
+| `npm run format` | Formata o código com Prettier |
+| `npm run format:check` | Só confere a formatação |
+| `npm run typecheck` | Checagem de tipos |
+| `npm test` | Testes (Vitest) |
+| `npm run api:types` | Gera os tipos da API (backend precisa estar no ar) |
+
+O CI roda lint, formatação, tipos, testes e build em todo pull request.
+
+## O que o site tem
+
+- **Público:** home (banners, avisos, eventos e notícias), notícias, calendário, páginas de evento
+  com galeria, banco de provas.
+- **Com login (Google):** perfil, álbum e resgate de figurinhas, participação em eventos.
+- **Editor** (`/editor`): as próprias notícias.
+- **Admin** (`/admin`): notícias, eventos, locais, provas, grupos de WhatsApp e figurinhas.
+- **Super admin:** níveis de acesso e suspensão de contas.
+
+Loja, gaveta, espaço de fala e carrinho ainda mostram "em construção".
+
+## Organização
 
 ```
 src/
-├── app/                   # Montagem da aplicação
-│   ├── App.jsx            # Providers + router
-│   ├── routes.jsx         # Todas as rotas
-│   ├── layouts/           # Layout público, admin e editor
-│   ├── components/        # Guardas e comportamentos de rota
-│   └── pages/             # 404 e "em construção"
-├── config/                # env.ts (ambiente) e site.ts (constantes)
-├── features/              # Features organizadas por domínio
-└── shared/                # Código usado por mais de uma feature
-    ├── ui/                # Componentes base (shadcn)
-    ├── components/        # Componentes reutilizáveis
-    ├── contexts/          # Auth e tema
-    ├── services/          # Serviços de API
-    ├── hooks/             # Hooks customizados
-    ├── lib/               # http, upload, utils
-    ├── utils/             # Funções utilitárias
-    └── types/             # Tipos
+├── app/        # Montagem: providers, rotas, layouts e guardas
+├── config/     # env.ts (ambiente) e site.ts (links e contatos públicos)
+├── features/   # Um diretório por assunto, com suas telas de admin
+└── shared/     # O que mais de uma feature usa
 ```
 
-## 🎨 Features Implementadas
+As regras e o padrão de uma feature estão em [CONTRIBUTING.md](CONTRIBUTING.md).
 
-### Páginas Públicas
+## Antes de publicar
 
-- **Home**: Busca, banners rotativos, avisos, links rápidos, últimas notícias
-- **Notícias**: Lista com paginação/infinite scroll e página de detalhe com Markdown
-- **Calendário**: Grid mensal, navegação, modal para eventos menores
-- **Evento**: Countdown, informações, mapa do Google, galeria (eventos finalizados)
-- **Banco de Provas**: Filtro instantâneo em memória, organizado por disciplina e tipo
-
-### Páginas Protegidas
-
-- **Álbum de Figurinhas**: Resgate de códigos, progresso, modal de detalhes
-- **Admin**: Dashboard, sidebar de navegação (CRUD básico implementável)
-
-## ⚙️ Instalação e Execução
-
-```bash
-# Instalar dependências
-npm install
-
-# Copiar arquivo de configuração
-cp .env.example .env
-
-# Editar .env com suas configurações
-# VITE_API_URL=http://localhost:8080
-
-# Executar em desenvolvimento
-npm run dev
-
-# Build para produção
-npm run build
-
-# Preview da build
-npm run preview
-```
-
-## 🏗️ Arquitetura
-
-O projeto é organizado por feature, com TanStack Query para os dados do servidor. O padrão está
-descrito em [CONTRIBUTING.md](CONTRIBUTING.md). As features que ainda usam hooks `use*VM` serão
-migradas uma a uma.
-
-## 🎨 Tema
-
-O projeto usa um tema customizado com **verde escuro** como cor primária:
-- Primary: `hsl(142, 76%, 36%)` - Verde escuro
-- Suporte a modo escuro configurado
-- Cores semânticas para diferentes estados
-
-## 📝 Variáveis de Ambiente
-
-- `VITE_API_URL`: URL base da API backend
-
-Contatos e links públicos do site ficam em `src/config/site.ts`.
-
-## 🔒 Autenticação
-
-- Sistema de login com OAuth2/Google (contas @dac.unicamp.br)
-- Sistema robusto de redirecionamento para usuários não autenticados
-- Rotas protegidas com `<ProtectedRoute>`
-- Formulário de perfil obrigatório no primeiro login
-- Níveis de permissão (usuário comum, editor, admin e super-admin)
-- Token JWT armazenado em cookies com expiração
-- Sincronização de sessão entre abas
-
-### Sistema de Redirecionamento
-
-O projeto possui um sistema modularizado de redirecionamento que:
-- Salva automaticamente a página original quando usuário não autenticado tenta acessar conteúdo protegido
-- Redireciona para login mantendo contexto
-- Suporta formulário obrigatório de perfil no primeiro acesso
-- Retorna o usuário à página original após autenticação completa
-- Permite passar metadados entre páginas para ações específicas
-
-**Documentação completa:** [docs/REDIRECT_QUICK_START.md](docs/REDIRECT_QUICK_START.md)
-
-## 📦 Scripts Disponíveis
-
-```bash
-npm run dev      # Desenvolvimento
-npm run build    # Build de produção
-npm run preview  # Preview da build
-npm run lint     # Linting com ESLint
-npm run typecheck # Checagem de tipos
-npm test         # Testes (Vitest)
-npm run api:types # Gera os tipos da API (backend precisa estar rodando)
-```
-
-## 🔗 Integração com Backend
-
-Os tipos das respostas e requisições são gerados a partir do OpenAPI do backend e ficam em
-`src/shared/types/api.ts`. Não edite esse arquivo: quando o backend mudar, rode
-`npm run api:types` e depois `npm run typecheck`. Use-os com `Schema<'NomeDoDTO'>`.
-
-O frontend espera uma API REST com os seguintes endpoints:
-
-- `GET /api/content/dashboard` - Dados da home
-- `GET /api/news` - Lista de notícias
-- `GET /api/news/:slug` - Detalhes de notícia
-- `GET /api/events/calendar` - Eventos do calendário
-- `GET /api/events/:id` - Detalhes do evento
-- `GET /api/exams` - Banco de provas
-- `POST /api/auth/login` - Login
-- `GET /api/stickers` - Figurinhas do usuário
-- `POST /api/stickers/redeem` - Resgatar código
-
-## 📄 Licença
-
-Este projeto é open source e está disponível para o CACo - Unicamp.
-
+- Trocar os links de exemplo em `src/config/site.ts`.
+- Conferir que o servidor encaminha `/api` para o backend e devolve o `index.html` nas demais rotas.

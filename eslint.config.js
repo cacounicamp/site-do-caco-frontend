@@ -11,7 +11,7 @@ const features = readdirSync(new URL('./src/features', import.meta.url))
 const restrictImports = (files, regex, message) => ({
   files,
   rules: {
-    'no-restricted-imports': ['warn', { patterns: [{ regex, message }] }],
+    'no-restricted-imports': ['error', { patterns: [{ regex, message }] }],
   },
 })
 
@@ -52,13 +52,15 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', ignoreRestSiblings: true }],
+      'react-hooks/exhaustive-deps': 'error',
     },
   },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [tseslint.configs.recommended, reactHooks.configs.flat.recommended],
     languageOptions: { globals: globals.browser },
+    rules: { 'react-hooks/exhaustive-deps': 'error' },
   },
   ...boundaries,
 ])

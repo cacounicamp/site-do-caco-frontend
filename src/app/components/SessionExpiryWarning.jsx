@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { authService, SESSION_EXPIRED_EVENT } from '@/shared/lib/auth';
 import { saveRedirect } from '@/shared/lib/redirect';
-import { useAuth } from '@/shared/contexts/AuthContext';
-import { useToast } from '@/shared/ui/use-toast.jsx';
+import { useAuth } from '@/shared/hooks/useAuth';
+import { useToast } from '@/shared/ui/use-toast';
 
 const WARN_BEFORE_MS = 5 * 60 * 1000;
 

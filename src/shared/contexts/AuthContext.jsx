@@ -1,8 +1,7 @@
-import { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { authService, AUTH_CHANGED_EVENT } from '@/shared/lib/auth';
-
-const AuthContext = createContext();
+import { AuthContext } from './authContext';
 
 // Maior atraso aceito por setTimeout
 const MAX_TIMEOUT = 2 ** 31 - 1;
@@ -65,12 +64,4 @@ export function AuthProvider({ children }) {
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within AuthProvider');
-  }
-  return context;
 }

@@ -6,7 +6,7 @@ import { Input } from '@/shared/ui/input';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
 import { StoredDraftAlert } from '@/shared/components/StoredDraftAlert';
-import { useAuth } from '@/shared/contexts/AuthContext';
+import { useAuth } from '@/shared/hooks/useAuth';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { cn } from '@/shared/lib/utils';
 import { AdminEventCard } from '../components/AdminEventCard';

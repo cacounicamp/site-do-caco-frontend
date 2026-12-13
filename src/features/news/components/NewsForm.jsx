@@ -10,7 +10,7 @@ import { Separator } from '@/shared/ui/separator';
 import { Textarea } from '@/shared/ui/textarea';
 import { DraftBanner } from '@/shared/components/DraftBanner';
 import { MDXEditor } from '@/shared/components/MDXEditor';
-import { useAuth } from '@/shared/contexts/AuthContext';
+import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';

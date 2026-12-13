@@ -1,201 +1,83 @@
-/**
- * Dialog customizado para upload de imagem com feedback de progresso
- */
-
-import React, { useState, useRef, useEffect } from 'react';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/shared/ui/dialog';
+import { useEffect, useEffectEvent, useState } from 'react';
 import { Button } from '@/shared/ui/button';
-import { Input } from '@/shared/ui/input';
-import { uploadImage } from '../lib/images';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
+import { Progress } from '@/shared/ui/progress';
 import { useToast } from '@/shared/ui/use-toast';
+import { uploadImage } from '../lib/images';
 
-export const ImageUploadDialog = ({ isOpen, onClose, onImageUploaded, imageFile }) => {
-  const [selectedFile, setSelectedFile] = useState(null);
-  const [previewUrl, setPreviewUrl] = useState(null);
-  const [isUploading, setIsUploading] = useState(false);
-  const [uploadProgress, setUploadProgress] = useState(0);
-  const fileInputRef = useRef(null);
+const MAX_SIZE = 5 * 1024 * 1024;
+
+const rejection = (file) => {
+  if (!file.type.startsWith('image/')) return 'Por favor, selecione uma imagem.';
+  if (file.size > MAX_SIZE) return 'A imagem deve ter no máximo 5MB.';
+  return null;
+};
+
+/** Envia a imagem que o editor de texto recebeu. Monte só enquanto houver uma. */
+export function ImageUploadDialog({ file, onUploaded, onCancel }) {
   const { toast } = useToast();
+  const [preview, setPreview] = useState(null);
+  const [progress, setProgress] = useState(null);
+  const uploading = progress !== null;
 
-  // Quando o imageFile é passado (vindo do MDXEditor), usa ele automaticamente
   useEffect(() => {
-    if (imageFile && isOpen) {
-      handleFileSelect(null, imageFile);
-    }
-  }, [imageFile, isOpen]);
-
-  const handleFileSelect = (event, directFile = null) => {
-    const file = directFile || event?.target?.files?.[0];
-    if (!file) return;
-
-    // Validação de tipo de arquivo
-    if (!file.type.startsWith('image/')) {
-      toast({
-        variant: 'destructive',
-        title: 'Arquivo inválido',
-        description: 'Por favor, selecione uma imagem.',
-      });
-      return;
-    }
-
-    // Validação de tamanho (5MB)
-    const maxSize = 5 * 1024 * 1024;
-    if (file.size > maxSize) {
-      toast({
-        variant: 'destructive',
-        title: 'Arquivo muito grande',
-        description: 'A imagem deve ter no máximo 5MB.',
-      });
-      return;
-    }
-
-    setSelectedFile(file);
-
-    // Cria preview
     const reader = new FileReader();
-    reader.onloadend = () => {
-      setPreviewUrl(reader.result);
-    };
+    reader.onload = () => setPreview(reader.result);
     reader.readAsDataURL(file);
+    return () => reader.abort();
+  }, [file]);
+
+  const fail = (description) => {
+    toast({ variant: 'destructive', title: 'Erro no upload', description });
+    onCancel();
   };
 
-  const handleUpload = async () => {
-    if (!selectedFile) return;
+  const send = useEffectEvent(async () => {
+    const problem = rejection(file);
+    if (problem) return fail(problem);
 
-    setIsUploading(true);
-    setUploadProgress(0);
-
+    setProgress(0);
     try {
-      const url = await uploadImage(selectedFile, setUploadProgress);
-
-      toast({
-        title: 'Imagem enviada',
-        description: 'A imagem foi carregada com sucesso.',
-      });
-
-      // Retorna a URL para o editor
-      onImageUploaded(url);
-      handleClose();
+      const url = await uploadImage(file, setProgress);
+      toast({ title: 'Imagem enviada' });
+      onUploaded(url);
     } catch (error) {
-      console.error('Erro ao fazer upload:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Erro no upload',
-        description: error.message || 'Não foi possível enviar a imagem.',
-      });
-    } finally {
-      setIsUploading(false);
-      setUploadProgress(0);
+      fail(error.message);
     }
-  };
+  });
 
-  const handleClose = () => {
-    if (isUploading) return; // Não permite fechar durante upload
-    setSelectedFile(null);
-    setPreviewUrl(null);
-    setUploadProgress(0);
-    setIsUploading(false);
-    onClose();
-  };
-
-  // Auto-upload quando arquivo é selecionado via MDXEditor
+  // A pequena espera deixa ver a prévia e dá tempo de cancelar
   useEffect(() => {
-    if (selectedFile && imageFile && isOpen && !isUploading) {
-      // Pequeno delay para mostrar o preview antes de iniciar upload
-      const timer = setTimeout(() => {
-        handleUpload();
-      }, 300);
-      return () => clearTimeout(timer);
-    }
-  }, [selectedFile, imageFile, isOpen]);
+    const timer = setTimeout(() => send(), 300);
+    return () => clearTimeout(timer);
+  }, [file]);
 
   return (
-    <Dialog open={isOpen} onOpenChange={handleClose}>
+    <Dialog open onOpenChange={(open) => !open && !uploading && onCancel()}>
       <DialogContent className="sm:max-w-md z-[60]">
         <DialogHeader>
-          <DialogTitle>Upload de Imagem</DialogTitle>
-          <DialogDescription>
-            {imageFile 
-              ? 'A imagem está sendo preparada para upload...'
-              : 'Selecione uma imagem para adicionar ao conteúdo (máx. 5MB)'
-            }
-          </DialogDescription>
+          <DialogTitle>Upload de imagem</DialogTitle>
+          <DialogDescription>A imagem está sendo enviada para o texto.</DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4">
-          {/* Input de arquivo - apenas mostra se não veio do editor */}
-          {!imageFile && (
-            <div>
-              <Input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                onChange={handleFileSelect}
-                disabled={isUploading}
-                className="cursor-pointer"
-              />
-            </div>
-          )}
+        {preview && (
+          <div className="border rounded-lg p-4 bg-muted">
+            <img src={preview} alt="Prévia" className="max-h-48 mx-auto rounded" />
+            <p className="text-sm text-center text-muted-foreground mt-2">{file.name}</p>
+          </div>
+        )}
 
-          {/* Preview da imagem */}
-          {previewUrl && (
-            <div className="border rounded-lg p-4 bg-gray-50">
-              <img
-                src={previewUrl}
-                alt="Preview"
-                className="max-h-48 mx-auto rounded"
-              />
-              <p className="text-sm text-center text-muted-foreground mt-2">
-                {selectedFile?.name}
-              </p>
-            </div>
-          )}
+        {uploading && (
+          <div role="status" className="space-y-2">
+            <Progress value={progress} />
+            <p className="text-sm text-center text-muted-foreground">Enviando... {progress}%</p>
+          </div>
+        )}
 
-          {/* Barra de progresso */}
-          {isUploading && (
-            <div className="space-y-2">
-              <div className="w-full bg-gray-200 rounded-full h-2.5">
-                <div
-                  className="bg-primary h-2.5 rounded-full transition-all duration-300"
-                  style={{ width: `${uploadProgress}%` }}
-                />
-              </div>
-              <p className="text-sm text-center text-muted-foreground">
-                Enviando... {uploadProgress}%
-              </p>
-            </div>
-          )}
-        </div>
-
-        <DialogFooter className="gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={handleClose}
-            disabled={isUploading}
-          >
-            Cancelar
-          </Button>
-          {!imageFile && (
-            <Button
-              type="button"
-              onClick={handleUpload}
-              disabled={!selectedFile || isUploading}
-            >
-              {isUploading ? 'Enviando...' : 'Upload'}
-            </Button>
-          )}
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={onCancel} disabled={uploading}>Cancelar</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
   );
-};
-
-export default ImageUploadDialog;
+}

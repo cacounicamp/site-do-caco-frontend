@@ -8,7 +8,7 @@ import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { useToast } from '@/shared/ui/use-toast';
 import { DraftBanner } from '@/shared/components/DraftBanner';
-import { useAuth } from '@/shared/contexts/AuthContext';
+import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { extractUrlFromIframe } from '@/shared/lib/utils';

@@ -9,7 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/sha
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
-import { useAuth } from '@/shared/contexts/AuthContext';
+import { useAuth } from '@/shared/hooks/useAuth';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { takeRedirect } from '@/shared/lib/redirect';

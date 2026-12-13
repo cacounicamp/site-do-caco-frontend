@@ -4,7 +4,7 @@ import { ArrowRight, Gift, Keyboard, QrCode } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
 import { useToast } from '@/shared/ui/use-toast';
-import { useAuth } from '@/shared/contexts/AuthContext';
+import { useAuth } from '@/shared/hooks/useAuth';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { saveRedirect } from '@/shared/lib/redirect';
 import { ClaimCodeForm } from '../components/ClaimCodeForm';

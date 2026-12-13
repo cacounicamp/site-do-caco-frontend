@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import { useState } from 'react';
 import {
   MDXEditor as BaseMDXEditor,
   headingsPlugin,
@@ -26,9 +26,8 @@ import {
 } from '@mdxeditor/editor';
 import '@mdxeditor/editor/style.css';
 import './MDXEditor.css';
-import { useToast } from '@/shared/ui/use-toast';
 import { ImageUploadDialog } from './ImageUploadDialog';
-import { useTheme } from '../contexts/ThemeContext';
+import { useTheme } from '@/shared/hooks/useTheme';
 
 export const MDXEditor = ({
   value = '',
@@ -38,43 +37,27 @@ export const MDXEditor = ({
   readOnly = false,
   editorKey,
 }) => {
-  const { toast } = useToast();
-  // Obtém o tema atual para passar a classe correta ao editor
-  const { theme } = useTheme(); 
-  
-  const [isUploadDialogOpen, setIsUploadDialogOpen] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
-  const uploadResolveRef = useRef(null);
+  const { theme } = useTheme();
+  // Imagem que o editor pediu para enviar: { image, resolve, reject }
+  const [upload, setUpload] = useState(null);
 
-  const handleImageUpload = async (image) => {
-    if (isUploading) {
-      throw new Error('Já existe um upload em andamento');
-    }
-
-    setIsUploading(true);
-    setIsUploadDialogOpen(true);
-
-    return new Promise((resolve, reject) => {
-      uploadResolveRef.current = { resolve, reject, image };
+  const handleImageUpload = (image) =>
+    new Promise((resolve, reject) => {
+      setUpload((current) => {
+        if (!current) return { image, resolve, reject };
+        reject(new Error('Já existe um upload em andamento'));
+        return current;
+      });
     });
+
+  const finishUpload = (url) => {
+    upload.resolve(url);
+    setUpload(null);
   };
 
-  const handleImageUploaded = (url) => {
-    if (uploadResolveRef.current) {
-      uploadResolveRef.current.resolve(url);
-      uploadResolveRef.current = null;
-    }
-    setIsUploading(false);
-    setIsUploadDialogOpen(false);
-  };
-
-  const handleUploadCancel = () => {
-    if (uploadResolveRef.current) {
-      uploadResolveRef.current.reject(new Error('Upload cancelado'));
-      uploadResolveRef.current = null;
-    }
-    setIsUploading(false);
-    setIsUploadDialogOpen(false);
+  const cancelUpload = () => {
+    upload.reject(new Error('Upload cancelado'));
+    setUpload(null);
   };
 
   return (
@@ -140,12 +123,7 @@ export const MDXEditor = ({
         ]}
       />
 
-      <ImageUploadDialog
-        isOpen={isUploadDialogOpen}
-        onClose={handleUploadCancel}
-        onImageUploaded={handleImageUploaded}
-        imageFile={uploadResolveRef.current?.image}
-      />
+      {upload && <ImageUploadDialog file={upload.image} onUploaded={finishUpload} onCancel={cancelUpload} />}
     </div>
   );
 };

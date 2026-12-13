@@ -16,7 +16,7 @@ import { CoverImageField } from '@/shared/components/CoverImageField';
 import { DraftBanner } from '@/shared/components/DraftBanner';
 import { DateField, TimeField } from '@/shared/components/FormDateFields';
 import { MDXEditor } from '@/shared/components/MDXEditor';
-import { useAuth } from '@/shared/contexts/AuthContext';
+import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
 import { useConfirmLeave, useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';

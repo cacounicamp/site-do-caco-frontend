@@ -3,6 +3,7 @@ import remarkGfm from 'remark-gfm';
 import remarkBreaks from 'remark-breaks';
 import rehypeRaw from 'rehype-raw';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
+import { cn } from '@/shared/lib/utils';
 
 // O padrão remove <u>, que o botão de sublinhado do editor gera
 const sanitizeSchema = {
@@ -48,18 +49,16 @@ export function MarkdownContent({ content }) {
               {...props}
             />
           ),
-          code: ({ node, inline, ...props }) =>
-            inline ? (
-              <code
-                className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono"
-                {...props}
-              />
-            ) : (
-              <code
-                className="block bg-muted p-4 rounded-lg overflow-x-auto text-sm font-mono"
-                {...props}
-              />
-            ),
+          // Bloco de código vem dentro de <pre>; fora dele, `code` é o trecho no meio da frase
+          pre: ({ node, ...props }) => (
+            <pre
+              className="bg-muted text-foreground p-4 rounded-lg overflow-x-auto mb-4 [&>code]:bg-transparent [&>code]:p-0"
+              {...props}
+            />
+          ),
+          code: ({ node, className, ...props }) => (
+            <code className={cn('bg-muted px-1.5 py-0.5 rounded text-sm font-mono', className)} {...props} />
+          ),
           img: ({ node, ...props }) => (
             <img
               className="rounded-lg my-6 max-w-full h-auto mx-auto block"

@@ -7,8 +7,8 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/shared/ui/popover';
-import { useAuth } from '@/shared/contexts/AuthContext';
-import { useTheme } from '@/shared/contexts/ThemeContext';
+import { useAuth } from '@/shared/hooks/useAuth';
+import { useTheme } from '@/shared/hooks/useTheme';
 
 export function ProfilePopover() {
   const navigate = useNavigate();

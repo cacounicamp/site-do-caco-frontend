@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useToast } from '@/shared/ui/use-toast';
 import { Spinner } from '@/shared/components/Spinner';
-import { useAuth } from '@/shared/contexts/AuthContext';
+import { useAuth } from '@/shared/hooks/useAuth';
 import { takeRedirect } from '@/shared/lib/redirect';
 import { completeLogin } from '../api/authApi';
 

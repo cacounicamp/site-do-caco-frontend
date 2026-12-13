@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { Bookmark, Check, Heart, X } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu';
-import { useAuth } from '@/shared/contexts/AuthContext';
+import { useAuth } from '@/shared/hooks/useAuth';
 import { cn } from '@/shared/lib/utils';
 import { useParticipation } from '../hooks/useEvents';
 

@@ -4,7 +4,7 @@ import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Spinner } from '@/shared/components/Spinner';
 import { StoredDraftAlert } from '@/shared/components/StoredDraftAlert';
-import { useAuth } from '@/shared/contexts/AuthContext';
+import { useAuth } from '@/shared/hooks/useAuth';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { AdminStickerCard } from '../components/admin/AdminStickerCard';
 import { CodesDialog } from '../components/admin/CodesDialog';
