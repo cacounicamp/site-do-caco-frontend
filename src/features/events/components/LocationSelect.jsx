@@ -25,7 +25,7 @@ export function LocationSelect({ value, onChange, currentLocation }) {
       <Label htmlFor="event-location"><MapPin className="w-4 h-4 inline mr-1" /> Local</Label>
       <select
         id="event-location"
-        className="w-full border rounded-md p-2 text-sm bg-background"
+        className="w-full border rounded-md p-2 text-sm bg-background focus-visible:outline-none focus-visible:border-ring/50"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       >

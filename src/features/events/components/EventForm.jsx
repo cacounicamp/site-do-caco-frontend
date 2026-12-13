@@ -256,7 +256,7 @@ export function EventForm({ event, onClose, onDelete }) {
             {isUpdate && (
               <div className="space-y-2 pt-2">
                 <Label htmlFor="status">Status</Label>
-                <select id="status" className="w-full border rounded-md p-2 text-sm bg-background" {...register('status')}>
+                <select id="status" className="w-full border rounded-md p-2 text-sm bg-background focus-visible:outline-none focus-visible:border-ring/50" {...register('status')}>
                   {Object.entries(EVENT_STATUS).map(([value, label]) => (
                     <option key={value} value={value}>{label}</option>
                   ))}
