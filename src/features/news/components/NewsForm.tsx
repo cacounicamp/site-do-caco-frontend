@@ -8,25 +8,17 @@ import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { Separator } from '@/shared/ui/separator';
 import { Textarea } from '@/shared/ui/textarea';
-import { DraftBanner } from '@/shared/components/DraftBanner';
-import { MDXEditor } from '@/shared/components/MDXEditor';
+import { DraftBanner } from '@/shared/components/form/DraftBanner';
+import { MDXEditor } from '@/shared/components/editor/MDXEditor';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
-import { CoverImageField } from '@/shared/components/CoverImageField';
+import { CoverImageField } from '@/shared/components/form/CoverImageField';
 import { emptyNewsForm, newsDraftSchema, newsSchema, toNewsFormData } from '../schemas/newsSchema';
 import { slugify } from '@/shared/utils/slugify';
 import type { NewsDetail } from '../api/newsApi';
-
-function FieldError({ error }: { error?: { message?: string } }) {
-  if (!error) return null;
-  return (
-    <p role="alert" className="text-sm text-destructive">
-      {error.message}
-    </p>
-  );
-}
+import { FieldError } from '@/shared/components/form/FieldError';
 
 interface NewsFormProps {
   news?: NewsDetail;
@@ -66,10 +58,8 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
     emptyValues: emptyNewsForm,
     enabled: !isUpdate,
     parse: newsDraftSchema.parse,
+    onRestore: (saved) => reset(saved, { keepDefaultValues: true }),
   });
-
-  // Restaura o rascunho uma única vez, na abertura
-  useState(() => draft && reset(draft, { keepDefaultValues: true }));
 
   // O slug acompanha o título até a pessoa editá-lo
   const [slugEdited, setSlugEdited] = useState(() =>

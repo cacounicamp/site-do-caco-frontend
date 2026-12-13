@@ -1,51 +1,23 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, Newspaper, Calendar, GraduationCap, Home, ShoppingBag, MessageSquare, Archive } from 'lucide-react';
+import { Home, Menu } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/shared/ui/sheet';
 import { Badge } from '@/shared/ui/badge';
+import { SITE_SECTIONS, type SectionPath } from '@/shared/lib/sections';
+
+const SECTION_COLORS: Record<SectionPath, string> = {
+  '/noticias': 'hover:bg-red-100 hover:text-red-900 dark:hover:bg-red-900 dark:hover:text-red-100',
+  '/calendario': 'hover:bg-green-100 hover:text-green-900 dark:hover:bg-green-900 dark:hover:text-green-100',
+  '/provas': 'hover:bg-blue-100 hover:text-blue-900 dark:hover:bg-blue-900 dark:hover:text-blue-100',
+  '/loja': 'hover:bg-purple-100 hover:text-purple-900 dark:hover:bg-purple-900 dark:hover:text-purple-100',
+  '/espaco-de-fala': 'hover:bg-pink-100 hover:text-pink-900 dark:hover:bg-pink-900 dark:hover:text-pink-100',
+  '/gaveta': 'hover:bg-orange-100 hover:text-orange-900 dark:hover:bg-orange-900 dark:hover:text-orange-100',
+};
 
 const navigationItems = [
-  { to: '/', label: 'Início', icon: Home, color: 'hover:bg-gray-100 dark:hover:bg-gray-800' },
-  {
-    to: '/noticias',
-    label: 'Notícias',
-    icon: Newspaper,
-    color: 'hover:bg-red-100 hover:text-red-900 dark:hover:bg-red-900 dark:hover:text-red-100',
-  },
-  {
-    to: '/calendario',
-    label: 'Calendário',
-    icon: Calendar,
-    color: 'hover:bg-green-100 hover:text-green-900 dark:hover:bg-green-900 dark:hover:text-green-100',
-  },
-  {
-    to: '/provas',
-    label: 'Banco de Provas',
-    icon: GraduationCap,
-    color: 'hover:bg-blue-100 hover:text-blue-900 dark:hover:bg-blue-900 dark:hover:text-blue-100',
-  },
-  {
-    to: '/loja',
-    label: 'Loja',
-    icon: ShoppingBag,
-    color: 'hover:bg-purple-100 hover:text-purple-900 dark:hover:bg-purple-900 dark:hover:text-purple-100',
-    underConstruction: true,
-  },
-  {
-    to: '/espaco-de-fala',
-    label: 'Espaço de Fala',
-    icon: MessageSquare,
-    color: 'hover:bg-pink-100 hover:text-pink-900 dark:hover:bg-pink-900 dark:hover:text-pink-100',
-    underConstruction: true,
-  },
-  {
-    to: '/gaveta',
-    label: 'Gaveta do CACo',
-    icon: Archive,
-    color: 'hover:bg-orange-100 hover:text-orange-900 dark:hover:bg-orange-900 dark:hover:text-orange-100',
-    underConstruction: true,
-  },
+  { to: '/', label: 'Início', icon: Home, color: 'hover:bg-gray-100 dark:hover:bg-gray-800', underConstruction: false },
+  ...SITE_SECTIONS.map((section) => ({ ...section, color: SECTION_COLORS[section.to] })),
 ];
 
 export function NavigationMenu() {

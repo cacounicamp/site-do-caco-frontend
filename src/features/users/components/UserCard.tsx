@@ -3,6 +3,7 @@ import { Card } from '@/shared/ui/card';
 import type { User } from '../api/usersApi';
 import { ROLES } from '../labels';
 import { ShieldCheck, ShieldOff, UserCheck, UserX, Loader2, CalendarDays, Mail } from 'lucide-react';
+import { isSuperAdmin } from '@/shared/lib/roles';
 
 function getInitials(name: string | null | undefined) {
   if (!name) return '?';
@@ -32,7 +33,7 @@ interface UserCardProps {
 
 export function UserCard({ user, isPending, onChangeRole, onToggleSuspend }: UserCardProps) {
   const initials = getInitials(user.name);
-  const isSuperAdmin = user.role === 'SUPER_ADMIN';
+  const protectedAccount = isSuperAdmin(user.role);
 
   return (
     <Card
@@ -106,7 +107,7 @@ export function UserCard({ user, isPending, onChangeRole, onToggleSuspend }: Use
         <div className="w-full border-t" />
 
         {/* Actions */}
-        {!isSuperAdmin ? (
+        {!protectedAccount ? (
           <div className="flex flex-col gap-2 w-full">
             <Button
               variant="outline"

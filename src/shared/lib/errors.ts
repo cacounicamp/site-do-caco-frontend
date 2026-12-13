@@ -1,8 +1,6 @@
 /**
- * Erro unificado para todas as chamadas à API.
- * Substitui os `Error` puros lançados pelo antigo apiClient, que não carregavam
- * `status`/`code`/`details` — por isso código como `error.response?.status === 401`
- * nunca funcionava (formato de axios sobre um cliente `fetch`).
+ * Erro unificado para todas as chamadas à API: traz `status`, `code` e, quando o
+ * backend rejeita campos, `details`.
  */
 
 export interface ApiErrorDetail {
@@ -34,15 +32,19 @@ export class ApiError extends Error {
   }
 
   static async fromResponse(response: Response): Promise<ApiError> {
+    return ApiError.fromBody(await response.text().catch(() => ''), response.status, response.statusText);
+  }
+
+  static fromBody(text: string, status: number, statusText: string): ApiError {
     let body: SpringErrorBody | null = null;
     try {
-      body = await response.json();
+      body = JSON.parse(text);
     } catch {
       // corpo vazio ou não-JSON
     }
 
     if (!body) {
-      return new ApiError(`Erro HTTP ${response.status}: ${response.statusText}`, response.status);
+      return new ApiError(`Erro HTTP ${status}: ${statusText}`, status);
     }
 
     const details: ApiErrorDetail[] = Array.isArray(body.errors)
@@ -55,8 +57,8 @@ export class ApiError extends Error {
     const message =
       details.length > 0
         ? details.map((d) => d.message).join(' | ')
-        : body.message || body.error || `Erro HTTP ${response.status}`;
+        : body.message || body.error || `Erro HTTP ${status}`;
 
-    return new ApiError(message, response.status, body.error, details);
+    return new ApiError(message, status, body.error, details);
   }
 }

@@ -5,12 +5,12 @@ import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';
 import { Separator } from '@/shared/ui/separator';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
-import { MarkdownContent } from '@/shared/components/MarkdownContent';
-import { MDXEditor } from '@/shared/components/MDXEditor';
+import { MarkdownContent } from '@/shared/components/editor/MarkdownContent';
+import { MDXEditor } from '@/shared/components/editor/MDXEditor';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
-import type { GalleryItem } from '../api/eventsApi';
-import { useDeleteGalleryItem, useUpdateGalleryCaption } from '../hooks/useEvents';
-import { GalleryMedia } from './GalleryMedia';
+import type { GalleryItem } from '../../api/eventsApi';
+import { useDeleteGalleryItem, useUpdateGalleryCaption } from '../../hooks/useEvents';
+import { GalleryMedia } from '../GalleryMedia';
 import { GalleryQueue } from './GalleryQueue';
 
 interface PublishedItemProps {

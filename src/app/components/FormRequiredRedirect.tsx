@@ -5,7 +5,7 @@ import { saveRedirect } from '@/shared/lib/redirect';
 /**
  * Componente que escuta o evento global 'caco:form-required' emitido pelo
  * httpClient sempre que o backend retorna 403 com error="form_required".
- * Precisa ficar dentro de BrowserRouter para ter acesso ao useNavigate.
+ * Precisa ficar dentro do roteador para ter acesso ao useNavigate.
  */
 export function FormRequiredRedirect() {
   const navigate = useNavigate();

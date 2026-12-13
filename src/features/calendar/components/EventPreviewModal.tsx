@@ -3,12 +3,11 @@ import { Dialog, DialogContent, DialogTitle, DialogFooter } from '@/shared/ui/di
 import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
 import { MapPin, Calendar, Clock, ExternalLink } from 'lucide-react';
-import { EVENT_STATUS, EVENT_TYPES, formatDay, formatTime, isSameDay } from '@/features/events';
+import { EVENT_STATUS, EVENT_TYPES, formatDay, formatTime, isSameDay, type EventSummary } from '@/features/events';
 import { cn } from '@/shared/lib/utils';
-import type { Schema } from '@/shared/types/schemas';
 
 interface EventPreviewModalProps {
-  event: Schema<'EventSummaryDTO'> | null;
+  event: EventSummary | null;
   open: boolean;
   onClose: () => void;
 }

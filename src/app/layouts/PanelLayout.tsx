@@ -1,0 +1,123 @@
+import { useState } from 'react';
+import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Menu, X, type LucideIcon } from 'lucide-react';
+import { PageSuspense } from '@/app/components/PageSuspense';
+import { cn } from '@/shared/lib/utils';
+import logo from '@/assets/logo.svg';
+
+export interface PanelNavItem {
+  to: string;
+  label: string;
+  icon: LucideIcon;
+  /** Área restrita: fica separada das demais e em destaque. */
+  restricted?: boolean;
+}
+
+/** Logo do site: leva de volta para fora do painel. */
+function LogoLink() {
+  return (
+    <Link
+      to="/"
+      aria-label="Voltar ao site"
+      title="Voltar ao site"
+      className="shrink-0 hover:opacity-80 transition-opacity"
+    >
+      <img src={logo} alt="" className="h-8 w-auto" />
+    </Link>
+  );
+}
+
+function PanelNav({ items, onNavigate }: { items: PanelNavItem[]; onNavigate?: () => void }) {
+  const { pathname } = useLocation();
+
+  return items.map(({ to, label, icon: Icon, restricted }) => (
+    <div key={to}>
+      {restricted && <div className="my-2 border-t border-dashed border-border/60" />}
+      <Link
+        to={to}
+        onClick={onNavigate}
+        className={cn(
+          'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+          pathname === to
+            ? 'bg-primary text-primary-foreground'
+            : restricted
+              ? 'text-destructive hover:bg-destructive/10'
+              : 'hover:bg-muted',
+        )}
+      >
+        <Icon className="h-4 w-4" />
+        {label}
+      </Link>
+    </div>
+  ));
+}
+
+interface PanelLayoutProps {
+  title: string;
+  items: PanelNavItem[];
+  /** Mostra o logo que leva de volta ao site. */
+  showLogo?: boolean;
+}
+
+/** Os painéis: menu lateral no desktop, gaveta no celular e a página ao lado. */
+export function PanelLayout({ title, items, showLogo = false }: PanelLayoutProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const closeMenu = () => setMobileMenuOpen(false);
+
+  const heading = (
+    <>
+      {showLogo && <LogoLink />}
+      <h2 className="text-lg font-bold">{title}</h2>
+    </>
+  );
+
+  return (
+    <div className="flex min-h-screen bg-muted/20">
+      {/* Sidebar Desktop */}
+      <aside className="hidden md:block w-64 border-r bg-background">
+        <div className="flex items-center gap-3 p-6">{heading}</div>
+        <nav className="space-y-1 px-3">
+          <PanelNav items={items} />
+        </nav>
+      </aside>
+
+      {/* Mobile Menu Overlay */}
+      {mobileMenuOpen && <div className="fixed inset-0 bg-black/50 z-40 md:hidden" onClick={closeMenu} />}
+
+      {/* Sidebar Mobile */}
+      <aside
+        className={cn(
+          'fixed top-0 left-0 h-full w-64 bg-background z-50 transform transition-transform duration-300 md:hidden',
+          mobileMenuOpen ? 'translate-x-0' : '-translate-x-full',
+        )}
+      >
+        <div className="flex items-center justify-between p-6 border-b">
+          <div className="flex items-center gap-3">{heading}</div>
+          <button onClick={closeMenu} className="p-1 hover:bg-muted rounded-lg">
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+        <nav className="space-y-1 px-3 py-4">
+          <PanelNav items={items} onNavigate={closeMenu} />
+        </nav>
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex-1 w-full">
+        {/* Mobile Header */}
+        <div className="md:hidden sticky top-0 z-30 bg-background border-b px-4 py-3 flex items-center gap-3">
+          <button onClick={() => setMobileMenuOpen(true)} className="p-2 hover:bg-muted rounded-lg">
+            <Menu className="h-5 w-5" />
+          </button>
+          {heading}
+        </div>
+
+        <div className="p-4 md:p-8">
+          <PageSuspense>
+            <Outlet />
+          </PageSuspense>
+        </div>
+      </main>
+    </div>
+  );
+}

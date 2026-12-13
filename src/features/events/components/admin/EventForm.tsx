@@ -12,18 +12,18 @@ import { Switch } from '@/shared/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 import { useToast } from '@/shared/ui/use-toast';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
-import { CoverImageField } from '@/shared/components/CoverImageField';
-import { DraftBanner } from '@/shared/components/DraftBanner';
-import { DateField, TimeField } from '@/shared/components/FormDateFields';
-import { MDXEditor } from '@/shared/components/MDXEditor';
+import { CoverImageField } from '@/shared/components/form/CoverImageField';
+import { DraftBanner } from '@/shared/components/form/DraftBanner';
+import { DateField, TimeField } from '@/shared/components/form/FormDateFields';
+import { MDXEditor } from '@/shared/components/editor/MDXEditor';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
 import { useConfirmLeave, useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { slugify } from '@/shared/utils/slugify';
-import type { EventDetail } from '../api/eventsApi';
-import { useSaveEvent } from '../hooks/useEvents';
-import { EVENT_IMPORTANCE, EVENT_STATUS, EVENT_TYPES } from '../labels';
+import type { EventDetail } from '../../api/eventsApi';
+import { useSaveEvent } from '../../hooks/useEvents';
+import { EVENT_IMPORTANCE, EVENT_STATUS, EVENT_TYPES } from '../../labels';
 import {
   emptyEventForm,
   eventDraftKey,
@@ -32,18 +32,10 @@ import {
   toEventForm,
   toEventFormData,
   type EventFormValues,
-} from '../schemas/eventSchema';
+} from '../../schemas/eventSchema';
 import { GalleryManager } from './GalleryManager';
 import { LocationSelect } from './LocationSelect';
-
-function FieldError({ error }: { error?: { message?: string } }) {
-  if (!error) return null;
-  return (
-    <p role="alert" className="text-sm text-destructive">
-      {error.message}
-    </p>
-  );
-}
+import { FieldError } from '@/shared/components/form/FieldError';
 
 interface ChoiceFieldProps {
   control: Control<EventFormValues>;
@@ -111,10 +103,8 @@ export function EventForm({ event, onClose, onDelete }: EventFormProps) {
     emptyValues: emptyEventForm,
     enabled: !isUpdate,
     parse: eventDraftSchema.parse,
+    onRestore: (saved) => reset(saved, { keepDefaultValues: true }),
   });
-
-  // Restaura o rascunho uma única vez, na abertura
-  useState(() => draft && reset(draft, { keepDefaultValues: true }));
 
   // O slug acompanha o título até a pessoa editá-lo
   const [slugEdited, setSlugEdited] = useState(() =>

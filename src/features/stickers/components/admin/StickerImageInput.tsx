@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { Crop, Undo2, Upload } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { useToast } from '@/shared/ui/use-toast';
-import { CropDialog } from '@/shared/components/CropDialog';
+import { CropDialog } from '@/shared/components/form/CropDialog';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
 import { cn } from '@/shared/lib/utils';
 

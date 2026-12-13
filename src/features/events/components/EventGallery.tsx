@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/shared/ui/dialog';
-import { MarkdownContent } from '@/shared/components/MarkdownContent';
+import { MarkdownContent } from '@/shared/components/editor/MarkdownContent';
 import type { GalleryItem } from '../api/eventsApi';
 import { GalleryMedia } from './GalleryMedia';
 

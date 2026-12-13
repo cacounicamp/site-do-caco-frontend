@@ -8,7 +8,7 @@ import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { useConfirmLeave } from '@/shared/hooks/useUnsavedChanges';
 import { cn } from '@/shared/lib/utils';
 import type { Location } from '../api/locationsApi';
-import { LocationForm } from '../components/LocationForm';
+import { LocationForm } from '../components/admin/LocationForm';
 import { useDeleteLocation, useLocations } from '../hooks/useLocations';
 
 export function AdminLocationsPage() {

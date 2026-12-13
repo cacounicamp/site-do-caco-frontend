@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, MapPin } from 'lucide-react';
 import { Label } from '@/shared/ui/label';
-import type { Location } from '../api/locationsApi';
-import { useLocations } from '../hooks/useLocations';
+import type { Location } from '../../api/locationsApi';
+import { useLocations } from '../../hooks/useLocations';
 
 interface LocationSelectProps {
   value: string;

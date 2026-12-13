@@ -11,7 +11,6 @@ import {
 import { arrayMove, rectSortingStrategy, SortableContext, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { Plus } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/ui/accordion';
-import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
@@ -25,6 +24,7 @@ import {
 } from '../hooks/useBanners';
 import { BannerFormDialog } from './BannerFormDialog';
 import { BannerItem } from './BannerItem';
+import { LoadErrorCard } from '@/shared/components/LoadError';
 
 const GRID = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 md:gap-4 pb-4';
 
@@ -63,23 +63,13 @@ export function BannersManager() {
   const error = active.error ?? inactive.error;
   if (error) {
     return (
-      <Card>
-        <CardContent className="flex flex-wrap items-center justify-between gap-3 p-6">
-          <p role="alert" className="text-sm text-destructive">
-            Erro ao carregar banners: {error.message}
-          </p>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              active.refetch();
-              inactive.refetch();
-            }}
-          >
-            Tentar novamente
-          </Button>
-        </CardContent>
-      </Card>
+      <LoadErrorCard
+        message={`Erro ao carregar banners: ${error.message}`}
+        onRetry={() => {
+          active.refetch();
+          inactive.refetch();
+        }}
+      />
     );
   }
 

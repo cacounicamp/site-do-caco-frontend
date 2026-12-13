@@ -55,7 +55,7 @@ Loja, gaveta, espaço de fala e carrinho ainda mostram "em construção".
 
 ```
 src/
-├── app/        # Montagem: providers, rotas, layouts e guardas
+├── app/        # Montagem: providers, rotas, layouts, guardas, cabeçalho e rodapé
 ├── config/     # env.ts (ambiente) e site.ts (links e contatos públicos)
 ├── features/   # Um diretório por assunto, com suas telas de admin
 └── shared/     # O que mais de uma feature usa

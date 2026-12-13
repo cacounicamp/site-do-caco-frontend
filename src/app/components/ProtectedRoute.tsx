@@ -1,6 +1,7 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { saveRedirect } from '@/shared/lib/redirect';
+import { canEdit, isAdmin, isSuperAdmin } from '@/shared/lib/roles';
 import { useEffect, type ReactNode } from 'react';
 
 interface ProtectedRouteProps {
@@ -18,8 +19,6 @@ export function ProtectedRoute({
 }: ProtectedRouteProps) {
   const { isAuthenticated, user } = useAuth();
   const location = useLocation();
-  const isAdmin = user?.role === 'ADMIN' || user?.role === 'SUPER_ADMIN';
-  const isEditor = user?.role === 'EDITOR' || user?.role === 'ADMIN' || user?.role === 'SUPER_ADMIN';
 
   // Salva a localização atual antes de redirecionar para login
   useEffect(() => {
@@ -32,15 +31,15 @@ export function ProtectedRoute({
     return <Navigate to="/login" replace />;
   }
 
-  if (requireAdmin && !isAdmin) {
+  if (requireAdmin && !isAdmin(user?.role)) {
     return <Navigate to="/" replace />;
   }
 
-  if (requireEditor && !isEditor) {
+  if (requireEditor && !canEdit(user?.role)) {
     return <Navigate to="/" replace />;
   }
 
-  if (requireSuperAdmin && user?.role !== 'SUPER_ADMIN') {
+  if (requireSuperAdmin && !isSuperAdmin(user?.role)) {
     return <Navigate to="/" replace />;
   }
 

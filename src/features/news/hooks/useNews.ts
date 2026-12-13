@@ -1,7 +1,7 @@
-import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { homeDashboardKey } from '@/shared/lib/queryKeys';
-import { useToast } from '@/shared/ui/use-toast';
 import { newsApi, type NewsScope } from '../api/newsApi';
+import { useToastMutation } from '@/shared/hooks/useToastMutation';
 
 const PAGE_SIZE = 10;
 
@@ -52,21 +52,11 @@ export function useNewsToEdit(scope: NewsScope, slug: string) {
 }
 
 function useNewsMutation<T>(mutationFn: (variables: T) => Promise<unknown>, success: string, failure: string) {
-  const queryClient = useQueryClient();
-  const { toast } = useToast();
-
-  return useMutation({
+  return useToastMutation({
     mutationFn,
-    onSuccess: () => {
-      toast({ title: 'Sucesso', description: success });
-      return Promise.all([
-        queryClient.invalidateQueries({ queryKey: newsKeys.all }),
-        queryClient.invalidateQueries({ queryKey: homeDashboardKey }),
-      ]);
-    },
-    onError: (error) => {
-      toast({ title: 'Erro', description: error.message || failure, variant: 'destructive' });
-    },
+    success: { title: 'Sucesso', description: success },
+    failure: (error) => ({ title: 'Erro', description: error.message || failure }),
+    invalidate: [{ queryKey: newsKeys.all }, { queryKey: homeDashboardKey }],
   });
 }
 

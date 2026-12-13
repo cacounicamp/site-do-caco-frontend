@@ -1,6 +1,6 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useToast } from '@/shared/ui/use-toast';
+import { useQuery } from '@tanstack/react-query';
 import { locationsApi, type LocationInput } from '../api/locationsApi';
+import { useToastMutation } from '@/shared/hooks/useToastMutation';
 
 export const locationKeys = { all: ['locations'] as const };
 
@@ -15,22 +15,12 @@ export function useLocations() {
 }
 
 function useLocationMutation<T>(mutationFn: (variables: T) => Promise<unknown>, success: string, failure: string) {
-  const queryClient = useQueryClient();
-  const { toast } = useToast();
-
-  return useMutation({
+  return useToastMutation({
     mutationFn,
-    onSuccess: () => {
-      toast({ title: success });
-      return Promise.all([
-        queryClient.invalidateQueries({ queryKey: locationKeys.all }),
-        // Os eventos mostram o nome do local
-        queryClient.invalidateQueries({ queryKey: ['events'] }),
-      ]);
-    },
-    onError: (error) => {
-      toast({ title: failure, description: error.message, variant: 'destructive' });
-    },
+    success,
+    failure,
+    // Os eventos mostram o nome do local
+    invalidate: [{ queryKey: locationKeys.all }, { queryKey: ['events'] }],
   });
 }
 

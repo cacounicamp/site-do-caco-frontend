@@ -3,7 +3,7 @@ import { Plus, Search, X } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Spinner } from '@/shared/components/Spinner';
-import { StoredDraftAlert } from '@/shared/components/StoredDraftAlert';
+import { StoredDraftAlert } from '@/shared/components/form/StoredDraftAlert';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import type { Sticker } from '../api/stickersApi';
@@ -12,6 +12,7 @@ import { CodesDialog } from '../components/admin/CodesDialog';
 import { StickerForm } from '../components/admin/StickerForm';
 import { useStickerCatalog } from '../hooks/useStickers';
 import { stickerDraftKey } from '../schemas/stickerSchema';
+import { LoadError } from '@/shared/components/LoadError';
 
 export function AdminStickersPage() {
   usePageTitle('Gerenciar Figurinhas');
@@ -74,14 +75,7 @@ export function AdminStickersPage() {
       {stickers.isPending ? (
         <Spinner className="py-20" />
       ) : stickers.error && !stickers.data ? (
-        <div className="space-y-3 py-12 text-center">
-          <p role="alert" className="text-destructive">
-            Erro ao carregar figurinhas: {stickers.error.message}
-          </p>
-          <Button variant="outline" onClick={() => stickers.refetch()}>
-            Tentar novamente
-          </Button>
-        </div>
+        <LoadError message={`Erro ao carregar figurinhas: ${stickers.error.message}`} onRetry={stickers.refetch} />
       ) : visible.length === 0 ? (
         <p className="text-center py-12 border-2 border-dashed rounded-lg text-muted-foreground">
           {all.length === 0 ? 'Nenhuma figurinha cadastrada ainda' : 'Nenhuma figurinha encontrada'}

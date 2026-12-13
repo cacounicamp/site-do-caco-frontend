@@ -5,16 +5,17 @@ import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
-import { StoredDraftAlert } from '@/shared/components/StoredDraftAlert';
+import { StoredDraftAlert } from '@/shared/components/form/StoredDraftAlert';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { cn } from '@/shared/lib/utils';
 import type { EventSummary } from '../api/eventsApi';
-import { AdminEventCard } from '../components/AdminEventCard';
-import { EventForm } from '../components/EventForm';
+import { AdminEventCard } from '../components/admin/AdminEventCard';
+import { EventForm } from '../components/admin/EventForm';
 import { useDeleteEvent, useEventToEdit, useManagedEvents } from '../hooks/useEvents';
 import { EVENT_IMPORTANCE, EVENT_TYPES } from '../labels';
 import { eventDraftKey } from '../schemas/eventSchema';
+import { LoadError } from '@/shared/components/LoadError';
 
 interface Filters {
   period: string;
@@ -166,14 +167,7 @@ export function AdminEventsPage() {
       {events.isPending ? (
         <Spinner className="py-20" />
       ) : events.error && !events.data ? (
-        <div className="space-y-3 py-12 text-center">
-          <p role="alert" className="text-destructive">
-            Erro ao carregar eventos: {events.error.message}
-          </p>
-          <Button variant="outline" onClick={() => events.refetch()}>
-            Tentar novamente
-          </Button>
-        </div>
+        <LoadError message={`Erro ao carregar eventos: ${events.error.message}`} onRetry={events.refetch} />
       ) : visible.length === 0 ? (
         <p className="text-center py-12 border-2 border-dashed rounded-lg text-muted-foreground">
           Nenhum evento encontrado com os filtros selecionados.

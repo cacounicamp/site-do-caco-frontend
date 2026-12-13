@@ -1,4 +1,4 @@
-import { Controller, useForm, useWatch, type FieldError as FormError } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { AlertCircle, GraduationCap, Loader2 } from 'lucide-react';
@@ -16,15 +16,7 @@ import { takeRedirect } from '@/shared/lib/redirect';
 import { COURSES } from '@/shared/utils/courses';
 import { useSubmitProfileForm } from '../hooks/useProfile';
 import { emptyProfileForm, profileFormSchema, toProfileFormInput, yearOptions } from '../schemas/profileFormSchema';
-
-function FieldError({ error }: { error?: FormError }) {
-  if (!error) return null;
-  return (
-    <p role="alert" className="text-sm text-destructive">
-      {error.message}
-    </p>
-  );
-}
+import { FieldError } from '@/shared/components/form/FieldError';
 
 function ProfileForm() {
   const navigate = useNavigate();

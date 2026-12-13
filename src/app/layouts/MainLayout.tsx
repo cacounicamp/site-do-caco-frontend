@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import { PageSuspense } from '@/app/components/PageSuspense';
-import { Header } from '@/shared/components/Header';
-import { Footer } from '@/shared/components/Footer';
+import { Header } from '@/app/components/site/Header';
+import { Footer } from '@/app/components/site/Footer';
 
 export function MainLayout() {
   return (

@@ -5,6 +5,7 @@ import { Button } from '@/shared/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/popover';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { useTheme } from '@/shared/hooks/useTheme';
+import { isAdmin } from '@/shared/lib/roles';
 
 export function ProfilePopover() {
   const navigate = useNavigate();
@@ -117,7 +118,7 @@ export function ProfilePopover() {
               </Button>
             )}
 
-            {(user?.role === 'ADMIN' || user?.role === 'SUPER_ADMIN') && (
+            {isAdmin(user?.role) && (
               <Button variant="ghost" className="w-full justify-start" size="sm" asChild>
                 <Link to="/admin" onClick={handleNavigate}>
                   <Shield className="h-4 w-4 mr-2" />

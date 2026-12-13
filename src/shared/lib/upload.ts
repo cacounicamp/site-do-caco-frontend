@@ -2,15 +2,9 @@
  * Upload de arquivos com progresso. Isolado de `http.ts` porque depende de
  * XMLHttpRequest (fetch não expõe evento de progresso de upload).
  */
-import { env } from '@/config/env';
 import { authService } from '@/shared/lib/auth';
+import { buildUrl, handleRejection } from './apiCommon';
 import { ApiError } from './errors';
-import { expireIfCurrent } from './session';
-
-function buildUrl(endpoint: string): string {
-  const cleanEndpoint = endpoint.startsWith('/') ? endpoint.slice(1) : endpoint;
-  return `${env.apiBaseUrl}/${cleanEndpoint}`;
-}
 
 type ProgressCallback = (percent: number) => void;
 
@@ -37,21 +31,14 @@ function uploadFormData(
         try {
           resolve(xhr.responseText ? JSON.parse(xhr.responseText) : null);
         } catch {
-          reject(new ApiError('Erro ao processar resposta', xhr.status));
+          reject(new ApiError('Resposta inválida do servidor', xhr.status));
         }
         return;
       }
 
-      if (xhr.status === 401) {
-        expireIfCurrent(token);
-      }
-
-      try {
-        const errorData = JSON.parse(xhr.responseText);
-        reject(new ApiError(errorData.message || `Erro HTTP ${xhr.status}`, xhr.status, errorData.error));
-      } catch {
-        reject(new ApiError(`Erro HTTP ${xhr.status}: ${xhr.statusText}`, xhr.status));
-      }
+      const error = ApiError.fromBody(xhr.responseText, xhr.status, xhr.statusText);
+      handleRejection(error, token);
+      reject(error);
     });
 
     xhr.addEventListener('error', () => reject(new ApiError('Erro de rede ao enviar arquivo', 0)));

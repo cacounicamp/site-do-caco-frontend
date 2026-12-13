@@ -2,7 +2,7 @@ import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import { PenTool, Trash2 } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/shared/ui/alert';
 import { Button } from '@/shared/ui/button';
-import { DiscardDraftDialog } from '@/shared/components/DiscardDraftDialog';
+import { DiscardDraftDialog } from '@/shared/components/form/DiscardDraftDialog';
 import { hasStoredDraft, removeStoredDraft } from '@/shared/hooks/useDraft';
 
 // O localStorage não avisa mudanças na própria aba; basta ler ao montar

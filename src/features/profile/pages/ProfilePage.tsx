@@ -11,6 +11,7 @@ import { Avatar } from '../components/Avatar';
 import { ProfileEditForm } from '../components/ProfileEditForm';
 import { WhatsAppGroupCard } from '../components/WhatsAppGroupCard';
 import { useMe } from '../hooks/useProfile';
+import { LoadError } from '@/shared/components/LoadError';
 
 const ROLE_LABELS: Partial<Record<SessionUser['role'], string>> = { ADMIN: 'Admin', SUPER_ADMIN: 'Super Admin' };
 
@@ -21,16 +22,7 @@ export function ProfilePage() {
 
   if (!user) {
     if (!error) return <Spinner className="min-h-[60vh]" />;
-    return (
-      <div className="space-y-3 py-20 text-center">
-        <p role="alert" className="text-destructive">
-          Erro ao carregar perfil: {error.message}
-        </p>
-        <Button variant="outline" onClick={() => refetch()}>
-          Tentar novamente
-        </Button>
-      </div>
-    );
+    return <LoadError className="py-20" message={`Erro ao carregar perfil: ${error.message}`} onRetry={refetch} />;
   }
 
   return (

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FileText } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
-import { DiscardDraftDialog } from '@/shared/components/DiscardDraftDialog';
+import { DiscardDraftDialog } from '@/shared/components/form/DiscardDraftDialog';
 
 interface DraftBannerProps {
   onDiscard: () => void;

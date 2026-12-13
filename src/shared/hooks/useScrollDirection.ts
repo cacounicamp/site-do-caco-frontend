@@ -1,47 +1,31 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
+/** `false` enquanto a pessoa rola para baixo; volta a `true` ao rolar para cima ou chegar ao topo. */
 export function useScrollDirection() {
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
+    let lastScrollY = 0;
+    // No máximo uma leitura por quadro
+    let frame: number | null = null;
 
-      // Se está no topo, sempre mostra
-      if (currentScrollY < 10) {
-        setIsVisible(true);
-      }
-      // Se rolou para baixo, esconde
-      else if (currentScrollY > lastScrollY) {
-        setIsVisible(false);
-      }
-      // Se rolou para cima, mostra
-      else if (currentScrollY < lastScrollY) {
-        setIsVisible(true);
-      }
-
-      setLastScrollY(currentScrollY);
+    const update = () => {
+      frame = null;
+      const current = window.scrollY;
+      if (current < 10 || current < lastScrollY) setIsVisible(true);
+      else if (current > lastScrollY) setIsVisible(false);
+      lastScrollY = current;
+    };
+    const onScroll = () => {
+      frame ??= window.requestAnimationFrame(update);
     };
 
-    // Adiciona throttle para performance
-    let ticking = false;
-    const scrollListener = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          handleScroll();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener('scroll', scrollListener, { passive: true });
-
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
-      window.removeEventListener('scroll', scrollListener);
+      window.removeEventListener('scroll', onScroll);
+      if (frame !== null) window.cancelAnimationFrame(frame);
     };
-  }, [lastScrollY]);
+  }, []);
 
   return isVisible;
 }

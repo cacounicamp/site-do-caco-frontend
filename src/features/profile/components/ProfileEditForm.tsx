@@ -7,7 +7,7 @@ import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { Progress } from '@/shared/ui/progress';
-import { CropDialog } from '@/shared/components/CropDialog';
+import { CropDialog } from '@/shared/components/form/CropDialog';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { useUpdateProfile } from '../hooks/useProfile';

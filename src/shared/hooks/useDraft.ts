@@ -11,6 +11,8 @@ export interface UseDraftOptions<T> extends Pick<StorageItemOptions<T>, 'version
   /** Passe `false` ao editar um registro existente. */
   enabled?: boolean;
   delay?: number;
+  /** Recebe o rascunho salvo, uma única vez, na abertura: é onde o formulário o restaura. */
+  onRestore?: (draft: T) => void;
 }
 
 // Arquivos não sobrevivem ao JSON, então ficam fora do rascunho
@@ -27,7 +29,7 @@ export const removeStoredDraft = (key: string) => createStorageItem(storageKey(k
 /**
  * Salva o formulário no navegador enquanto a pessoa digita.
  *
- * `draft` é o que havia salvo ao abrir: use como valor inicial do formulário.
+ * Se havia um rascunho salvo ao abrir, ele chega em `onRestore` (e fica em `draft`).
  * Chame `clear` depois de salvar no servidor ou quando a pessoa descartar.
  */
 export function useDraft<T>({
@@ -38,10 +40,17 @@ export function useDraft<T>({
   delay = 500,
   version,
   parse,
+  onRestore,
 }: UseDraftOptions<T>) {
   const [item] = useState(() => createStorageItem<T>(storageKey(key), { version, parse, replacer: skipFiles }));
   const [draft] = useState(() => (enabled ? item.get() : null));
   const [hasDraft, setHasDraft] = useState(draft !== null);
+
+  // Restaura já na primeira renderização, e não em um efeito: quem só lê o valor inicial,
+  // como o editor de markdown, precisa nascer com o rascunho
+  useState(() => {
+    if (draft !== null) onRestore?.(draft);
+  });
 
   const serialized = serialize(values);
   const emptySerialized = serialize(emptyValues);

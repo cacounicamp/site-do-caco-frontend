@@ -1,7 +1,7 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
-import { useToast } from '@/shared/ui/use-toast';
 import { usersApi, type Role, type User } from '../api/usersApi';
+import { useToastMutation } from '@/shared/hooks/useToastMutation';
 
 export const userKeys = {
   all: ['users'] as const,
@@ -35,18 +35,11 @@ function useUserMutation<T>(
   success: (user: User) => string,
   failure: string,
 ) {
-  const queryClient = useQueryClient();
-  const { toast } = useToast();
-
-  return useMutation({
+  return useToastMutation({
     mutationFn,
-    onSuccess: (user) => {
-      toast({ title: success(user) });
-      return queryClient.invalidateQueries({ queryKey: userKeys.all });
-    },
-    onError: (error) => {
-      toast({ title: failure, description: error.message, variant: 'destructive' });
-    },
+    success,
+    failure,
+    invalidate: [{ queryKey: userKeys.all }],
   });
 }
 

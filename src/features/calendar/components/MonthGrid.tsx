@@ -1,7 +1,7 @@
+import { isSameDay, type EventSummary } from '@/features/events';
 import { CalendarDay } from './CalendarDay';
 import { useMemo } from 'react';
 import { cn } from '@/shared/lib/utils';
-import type { Schema } from '@/shared/types/schemas';
 
 const WEEKDAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
@@ -12,13 +12,6 @@ function normalizeDate(dateStr: string | Date) {
   const d = new Date(dateStr);
   d.setHours(0, 0, 0, 0);
   return d;
-}
-
-/**
- * Verifica se dois dias são iguais (apenas data)
- */
-function isSameDay(d1: Date, d2: Date) {
-  return d1.getFullYear() === d2.getFullYear() && d1.getMonth() === d2.getMonth() && d1.getDate() === d2.getDate();
 }
 
 /**
@@ -56,8 +49,8 @@ function getWeeksForMonth(year: number, month: number) {
 
 interface MonthGridProps {
   currentDate: Date;
-  events: Schema<'EventSummaryDTO'>[];
-  onEventClick: (event: Schema<'EventSummaryDTO'>) => void;
+  events: EventSummary[];
+  onEventClick: (event: EventSummary) => void;
 }
 
 export function MonthGrid({ currentDate, events, onEventClick }: MonthGridProps) {
@@ -114,7 +107,6 @@ export function MonthGrid({ currentDate, events, onEventClick }: MonthGridProps)
                     events={daysEvents}
                     isToday={isTodayDate}
                     onEventClick={onEventClick}
-                    // Sem espaçadores complexos, apenas grid normal
                   />
                 </div>
               );

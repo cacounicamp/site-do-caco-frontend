@@ -1,6 +1,6 @@
 import { Controller, type Control, type FieldPath, type FieldValues } from 'react-hook-form';
-import { DatePicker } from '@/shared/components/DatePicker';
-import { TimeInput } from '@/shared/components/TimeInput';
+import { DatePicker } from '@/shared/components/form/DatePicker';
+import { TimeInput } from '@/shared/components/form/TimeInput';
 
 interface FieldProps<TValues extends FieldValues, TOutput> {
   control: Control<TValues, unknown, TOutput>;

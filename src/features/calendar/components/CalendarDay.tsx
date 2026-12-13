@@ -1,19 +1,17 @@
 import { useRef, useState, useEffect } from 'react';
-import { formatTime } from '@/features/events';
-import type { Schema } from '@/shared/types/schemas';
+import { formatTime, type EventSummary } from '@/features/events';
 import { cn } from '@/shared/lib/utils';
 import { Clock, ChevronDown } from 'lucide-react';
 
 interface CalendarDayProps {
-  /** Dia do mês; sem ele, a célula fica vazia. */
-  date?: number;
-  events: Schema<'EventSummaryDTO'>[];
+  /** Dia do mês. */
+  date: number;
+  events: EventSummary[];
   isToday: boolean;
-  onEventClick: (event: Schema<'EventSummaryDTO'>) => void;
-  topSpacerHeight?: number;
+  onEventClick: (event: EventSummary) => void;
 }
 
-export function CalendarDay({ date, events, isToday, onEventClick, topSpacerHeight = 0 }: CalendarDayProps) {
+export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDayProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [showIndicator, setShowIndicator] = useState(false);
 
@@ -29,10 +27,6 @@ export function CalendarDay({ date, events, isToday, onEventClick, topSpacerHeig
     checkScroll();
   }, [events]);
 
-  if (!date) {
-    return <div className="min-h-[160px] bg-muted/10 border-r border-b last:border-r-0" />;
-  }
-
   // Prioritize events: Happening -> With Image -> Others
   const sortedEvents = [...events].sort((a, b) => {
     if (a.status === 'HAPPENING' && b.status !== 'HAPPENING') return -1;
@@ -42,7 +36,7 @@ export function CalendarDay({ date, events, isToday, onEventClick, topSpacerHeig
     return new Date(a.startDate).getTime() - new Date(b.startDate).getTime();
   });
 
-  const getEventStyle = (event: Schema<'EventSummaryDTO'>) => {
+  const getEventStyle = (event: EventSummary) => {
     if (event.status === 'HAPPENING') {
       return 'bg-green-600 hover:bg-green-700 text-white shadow-md animate-pulse border-green-700';
     }
@@ -84,18 +78,7 @@ export function CalendarDay({ date, events, isToday, onEventClick, topSpacerHeig
       </div>
 
       {/* Lista de eventos scrollable */}
-      <div
-        ref={scrollRef}
-        onScroll={checkScroll}
-        className="flex flex-col gap-1.5 flex-1 overflow-y-auto pr-1 customize-scrollbar pb-1"
-      >
-        {topSpacerHeight > 0 && (
-          <div
-            style={{ height: topSpacerHeight }}
-            className="w-full shrink-0 transition-all duration-300 pointer-events-none"
-          />
-        )}
-
+      <div ref={scrollRef} onScroll={checkScroll} className="flex flex-col gap-1.5 flex-1 overflow-y-auto pr-1 pb-1">
         {sortedEvents.map((event) => {
           const hasImage = !!event.coverImage;
 

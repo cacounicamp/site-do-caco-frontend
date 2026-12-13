@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { Calendar } from 'lucide-react';
 import { Separator } from '@/shared/ui/separator';
-import { MarkdownContent } from '@/shared/components/MarkdownContent';
+import { MarkdownContent } from '@/shared/components/editor/MarkdownContent';
 import { Spinner } from '@/shared/components/Spinner';
 import { formatDate } from '@/shared/utils/dates';
 import { useNewsArticle } from '../hooks/useNews';

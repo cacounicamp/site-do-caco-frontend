@@ -6,7 +6,7 @@ import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
-import { DraftBanner } from '@/shared/components/DraftBanner';
+import { DraftBanner } from '@/shared/components/form/DraftBanner';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
@@ -15,15 +15,7 @@ import type { BannerSummary } from '../api/bannersApi';
 import { useSaveBanner } from '../hooks/useBanners';
 import { bannerDraftSchema, bannerSchema, emptyBannerForm, toBannerFormData } from '../schemas/bannerSchema';
 import { BannerCropStep, BannerImageField } from './BannerImageField';
-
-function FieldError({ error }: { error?: { message?: string } }) {
-  if (!error) return null;
-  return (
-    <p role="alert" className="text-sm text-destructive">
-      {error.message}
-    </p>
-  );
-}
+import { FieldError } from '@/shared/components/form/FieldError';
 
 interface BannerFormDialogProps {
   banner: BannerSummary | null;
@@ -46,16 +38,14 @@ export function BannerFormDialog({ banner, onClose }: BannerFormDialogProps) {
   const { errors } = formState;
   const values = useWatch({ control });
 
-  const { draft, hasDraft, clear } = useDraft({
+  const { hasDraft, clear } = useDraft({
     key: `banner:create:${user?.id}`,
     values,
     emptyValues: emptyBannerForm,
     enabled: !isUpdate,
     parse: bannerDraftSchema.parse,
+    onRestore: (saved) => reset(saved, { keepDefaultValues: true }),
   });
-
-  // Restaura o rascunho uma única vez, na abertura
-  useState(() => draft && reset(draft, { keepDefaultValues: true }));
 
   const { confirmClose } = useUnsavedChanges(formState.isDirty || Boolean(cropper.file), { draft: !isUpdate });
   const close = () => confirmClose(onClose);

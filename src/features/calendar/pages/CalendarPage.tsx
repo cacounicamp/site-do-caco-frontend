@@ -1,18 +1,17 @@
 import { useState } from 'react';
-import { useMonthEvents } from '@/features/events';
-import { Button } from '@/shared/ui/button';
+import { useMonthEvents, type EventSummary } from '@/features/events';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
-import type { Schema } from '@/shared/types/schemas';
 import { CalendarHeader } from '../components/CalendarHeader';
 import { EventPreviewModal } from '../components/EventPreviewModal';
 import { MobileCalendarView } from '../components/MobileCalendarView';
 import { MonthGrid } from '../components/MonthGrid';
+import { LoadError } from '@/shared/components/LoadError';
 
 export function CalendarPage() {
   usePageTitle('Calendário');
   const [currentDate, setCurrentDate] = useState(() => new Date());
-  const [selectedEvent, setSelectedEvent] = useState<Schema<'EventSummaryDTO'> | null>(null);
+  const [selectedEvent, setSelectedEvent] = useState<EventSummary | null>(null);
   const {
     data: events,
     error,
@@ -38,14 +37,7 @@ export function CalendarPage() {
       <CalendarHeader currentDate={currentDate} onChangeMonth={changeMonth} />
 
       {!events ? (
-        <div className="space-y-3 py-12 text-center">
-          <p role="alert" className="text-destructive">
-            Erro ao carregar eventos: {error.message}
-          </p>
-          <Button variant="outline" onClick={() => refetch()}>
-            Tentar novamente
-          </Button>
-        </div>
+        <LoadError message={`Erro ao carregar eventos: ${error.message}`} onRetry={refetch} />
       ) : (
         <>
           <div className="hidden lg:block">

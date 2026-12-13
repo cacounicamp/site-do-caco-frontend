@@ -2,17 +2,16 @@ import { Link } from 'react-router-dom';
 import { Card } from '@/shared/ui/card';
 import { Badge } from '@/shared/ui/badge';
 import { Calendar, MapPin } from 'lucide-react';
-import { EVENT_STATUS, EVENT_TYPES, formatDay } from '@/features/events';
+import { EVENT_STATUS, EVENT_TYPES, formatDay, type EventSummary } from '@/features/events';
 import { cn } from '@/shared/lib/utils';
-import type { Schema } from '@/shared/types/schemas';
 
 // Agendado é o caso comum e não ganha selo
-const STATUS_BADGE: Partial<Record<Schema<'EventSummaryDTO'>['status'], { label: string; color: string }>> = {
+const STATUS_BADGE: Partial<Record<EventSummary['status'], { label: string; color: string }>> = {
   HAPPENING: { label: EVENT_STATUS.HAPPENING, color: 'bg-green-500 animate-pulse text-white' },
   ENDED: { label: EVENT_STATUS.ENDED, color: 'bg-muted text-muted-foreground' },
 };
 
-export function EventCard({ event, className }: { event: Schema<'EventSummaryDTO'>; className?: string }) {
+export function EventCard({ event, className }: { event: EventSummary; className?: string }) {
   const statusConfig = STATUS_BADGE[event.status];
   const { label: typeLabel, icon: TypeIcon } = EVENT_TYPES[event.type];
 

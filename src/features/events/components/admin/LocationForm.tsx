@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from 'react';
+import { type ChangeEvent } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2, Plus } from 'lucide-react';
@@ -7,23 +7,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/sha
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { useToast } from '@/shared/ui/use-toast';
-import { DraftBanner } from '@/shared/components/DraftBanner';
+import { DraftBanner } from '@/shared/components/form/DraftBanner';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { extractUrlFromIframe } from '@/shared/lib/utils';
-import type { Location } from '../api/locationsApi';
-import { useSaveLocation } from '../hooks/useLocations';
-import { emptyLocationForm, locationDraftSchema, locationSchema, toLocationInput } from '../schemas/locationSchema';
-
-function FieldError({ error }: { error?: { message?: string } }) {
-  if (!error) return null;
-  return (
-    <p role="alert" className="text-sm text-destructive">
-      {error.message}
-    </p>
-  );
-}
+import type { Location } from '../../api/locationsApi';
+import { useSaveLocation } from '../../hooks/useLocations';
+import { emptyLocationForm, locationDraftSchema, locationSchema, toLocationInput } from '../../schemas/locationSchema';
+import { FieldError } from '@/shared/components/form/FieldError';
 
 interface LocationFormProps {
   location: Location | null;
@@ -46,16 +38,14 @@ export function LocationForm({ location, onClose }: LocationFormProps) {
   const { errors } = formState;
   const values = useWatch({ control });
 
-  const { draft, hasDraft, clear } = useDraft({
+  const { hasDraft, clear } = useDraft({
     key: `location:create:${user?.id}`,
     values,
     emptyValues: emptyLocationForm,
     enabled: !isUpdate,
     parse: locationDraftSchema.parse,
+    onRestore: (saved) => reset(saved, { keepDefaultValues: true }),
   });
-
-  // Restaura o rascunho uma única vez, na abertura
-  useState(() => draft && reset(draft, { keepDefaultValues: true }));
 
   const { confirmClose } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
 

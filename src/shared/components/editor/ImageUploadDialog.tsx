@@ -3,7 +3,7 @@ import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
 import { Progress } from '@/shared/ui/progress';
 import { useToast } from '@/shared/ui/use-toast';
-import { uploadImage } from '../lib/images';
+import { uploadImage } from '@/shared/lib/images';
 
 const MAX_SIZE = 5 * 1024 * 1024;
 

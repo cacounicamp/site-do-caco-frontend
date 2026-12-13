@@ -9,6 +9,7 @@ import type { Warning } from '../api/warningsApi';
 import { useDeleteWarning, useExpireWarning, useWarnings } from '../hooks/useWarnings';
 import { WarningFormDialog } from './WarningFormDialog';
 import { WarningList } from './WarningList';
+import { LoadErrorCard } from '@/shared/components/LoadError';
 
 // Os mais recentes primeiro
 const byStartDesc = (a: Warning, b: Warning) => new Date(b.startsAt).getTime() - new Date(a.startsAt).getTime();
@@ -28,18 +29,7 @@ export function WarningsManager() {
   }
 
   if (error) {
-    return (
-      <Card>
-        <CardContent className="flex flex-wrap items-center justify-between gap-3 p-6">
-          <p role="alert" className="text-sm text-destructive">
-            Erro ao carregar avisos: {error.message}
-          </p>
-          <Button variant="outline" size="sm" onClick={() => refetch()}>
-            Tentar novamente
-          </Button>
-        </CardContent>
-      </Card>
-    );
+    return <LoadErrorCard message={`Erro ao carregar avisos: ${error.message}`} onRetry={refetch} />;
   }
 
   const now = new Date();

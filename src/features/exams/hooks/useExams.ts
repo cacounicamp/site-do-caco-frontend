@@ -1,6 +1,5 @@
-import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
-import { useToast } from '@/shared/ui/use-toast';
 import {
   examsApi,
   type CreateExamInput,
@@ -9,6 +8,7 @@ import {
   type UpdateExamInput,
   type SaveExamTypeInput,
 } from '../api/examsApi';
+import { useToastMutation } from '@/shared/hooks/useToastMutation';
 
 export const examKeys = {
   all: ['exams'] as const,
@@ -119,18 +119,11 @@ export function useProfessors() {
 }
 
 function useExamMutation<T, R>(mutationFn: (variables: T) => Promise<R>, success: string, failure: string) {
-  const queryClient = useQueryClient();
-  const { toast } = useToast();
-
-  return useMutation({
+  return useToastMutation({
     mutationFn,
-    onSuccess: () => {
-      toast({ title: success });
-      return queryClient.invalidateQueries({ queryKey: examKeys.all });
-    },
-    onError: (error) => {
-      toast({ title: failure, description: error.message, variant: 'destructive' });
-    },
+    success,
+    failure,
+    invalidate: [{ queryKey: examKeys.all }],
   });
 }
 

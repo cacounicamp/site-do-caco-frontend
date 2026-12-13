@@ -5,6 +5,7 @@ import { Spinner } from '@/shared/components/Spinner';
 import type { Exam, ExamFilterValues } from '../api/examsApi';
 import { useExamPage, useExamScroll } from '../hooks/useExams';
 import { ExamCard } from './ExamCard';
+import { LoadError } from '@/shared/components/LoadError';
 
 function Grid({ exams }: { exams: Exam[] }) {
   return (
@@ -28,19 +29,6 @@ function Empty({ filtered }: { filtered: boolean }) {
   );
 }
 
-function LoadError({ error, onRetry }: { error: Error; onRetry: () => void }) {
-  return (
-    <div className="space-y-3 py-12 text-center">
-      <p role="alert" className="text-destructive">
-        Erro ao carregar provas: {error.message}
-      </p>
-      <Button variant="outline" onClick={() => onRetry()}>
-        Tentar novamente
-      </Button>
-    </div>
-  );
-}
-
 interface ResultsProps {
   filters: ExamFilterValues;
   /** Há algum filtro escolhido. */
@@ -56,7 +44,7 @@ interface PagedResultsProps extends ResultsProps {
 export function PagedResults({ filters, filtered, page, onPageChange }: PagedResultsProps) {
   const { data, error, isPlaceholderData, refetch } = useExamPage(filters, page);
 
-  if (error && !data) return <LoadError error={error} onRetry={refetch} />;
+  if (error && !data) return <LoadError message={`Erro ao carregar provas: ${error.message}`} onRetry={refetch} />;
   if (!data) return <Spinner className="py-12" />;
   if (data.content.length === 0) return <Empty filtered={filtered} />;
 
@@ -110,7 +98,7 @@ export function ScrollResults({ filters, filtered }: ResultsProps) {
     return () => observer.disconnect();
   }, [automatic, fetchNextPage]);
 
-  if (error && !data) return <LoadError error={error} onRetry={refetch} />;
+  if (error && !data) return <LoadError message={`Erro ao carregar provas: ${error.message}`} onRetry={refetch} />;
   if (!data) return <Spinner className="py-12" />;
   if (data.length === 0) return <Empty filtered={filtered} />;
 

@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Gift } from 'lucide-react';
-import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { ClaimCodeForm } from '../components/ClaimCodeForm';
 import { StickerGrid } from '../components/StickerGrid';
 import { useClaimSticker, useMyStickers, useStickerCatalog } from '../hooks/useStickers';
+import { LoadError } from '@/shared/components/LoadError';
 
 function RedeemCard() {
   const [code, setCode] = useState('');
@@ -39,14 +39,10 @@ function Collection() {
 
   if (error) {
     return (
-      <div className="space-y-3 py-12 text-center">
-        <p role="alert" className="text-destructive">
-          Erro ao carregar o álbum: {error.message}
-        </p>
-        <Button variant="outline" onClick={() => Promise.all([catalog.refetch(), mine.refetch()])}>
-          Tentar novamente
-        </Button>
-      </div>
+      <LoadError
+        message={`Erro ao carregar o álbum: ${error.message}`}
+        onRetry={() => Promise.all([catalog.refetch(), mine.refetch()])}
+      />
     );
   }
   if (!catalog.data || !mine.data) return <Spinner className="py-12" />;

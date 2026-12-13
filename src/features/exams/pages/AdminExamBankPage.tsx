@@ -10,26 +10,9 @@ import { ExamItem } from '../components/admin/ExamItem';
 import { SubjectFormDialog } from '../components/admin/SubjectFormDialog';
 import { SubjectTabs } from '../components/admin/SubjectTabs';
 import { useDeleteExam, useDeleteSubject, useManagedExams, useManagedSubjects } from '../hooks/useExams';
+import { LoadError } from '@/shared/components/LoadError';
 
 const byYearThenType = (a: Exam, b: Exam) => b.year - a.year || a.type.displayOrder - b.type.displayOrder;
-
-interface LoadErrorProps {
-  query: { error: Error | null; refetch: () => unknown };
-  what: string;
-}
-
-function LoadError({ query, what }: LoadErrorProps) {
-  return (
-    <div className="space-y-3 py-12 text-center">
-      <p role="alert" className="text-destructive">
-        Erro ao carregar {what}: {query.error?.message}
-      </p>
-      <Button variant="outline" onClick={() => query.refetch()}>
-        Tentar novamente
-      </Button>
-    </div>
-  );
-}
 
 interface ExamListProps {
   subject: Subject;
@@ -41,7 +24,8 @@ interface ExamListProps {
 function ExamList({ subject, onCreate, onEdit, onDelete }: ExamListProps) {
   const exams = useManagedExams();
 
-  if (exams.error && !exams.data) return <LoadError query={exams} what="provas" />;
+  if (exams.error && !exams.data)
+    return <LoadError message={`Erro ao carregar provas: ${exams.error?.message}`} onRetry={exams.refetch} />;
   if (!exams.data) return <Spinner className="py-12" />;
 
   const visible = exams.data.filter((exam) => exam.subject.subjectCode === subject.subjectCode).sort(byYearThenType);
@@ -87,7 +71,10 @@ export function AdminExamBankPage() {
   const [deletingExam, setDeletingExam] = useState<Exam | null>(null);
   const [deletingSubject, setDeletingSubject] = useState<Subject | null>(null);
 
-  if (subjects.error && !subjects.data) return <LoadError query={subjects} what="disciplinas" />;
+  if (subjects.error && !subjects.data)
+    return (
+      <LoadError message={`Erro ao carregar disciplinas: ${subjects.error?.message}`} onRetry={subjects.refetch} />
+    );
   if (!subjects.data) return <Spinner className="py-20" />;
 
   // Sem escolha (ou com a escolhida já excluída), vale a primeira

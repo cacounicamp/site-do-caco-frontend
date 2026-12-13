@@ -1,12 +1,11 @@
-import { useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
 import { Label } from '@/shared/ui/label';
 import { Textarea } from '@/shared/ui/textarea';
-import { DraftBanner } from '@/shared/components/DraftBanner';
-import { DateField, TimeField } from '@/shared/components/FormDateFields';
+import { DraftBanner } from '@/shared/components/form/DraftBanner';
+import { DateField, TimeField } from '@/shared/components/form/FormDateFields';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
@@ -40,16 +39,14 @@ export function WarningFormDialog({ warning, onClose }: WarningFormDialogProps) 
   const { errors } = formState;
   const values = useWatch({ control });
 
-  const { draft, hasDraft, clear } = useDraft({
+  const { hasDraft, clear } = useDraft({
     key: `warning:create:${user?.id}`,
     values,
     emptyValues: emptyWarningForm,
     enabled: !isUpdate,
     parse: warningDraftSchema.parse,
+    onRestore: (saved) => reset(saved, { keepDefaultValues: true }),
   });
-
-  // Restaura o rascunho uma única vez, na abertura
-  useState(() => draft && reset(draft, { keepDefaultValues: true }));
 
   const { confirmClose } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
   const close = () => confirmClose(onClose);

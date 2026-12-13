@@ -17,13 +17,13 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Label } from '@/shared/ui/label';
 import { Textarea } from '@/shared/ui/textarea';
 import { useToast } from '@/shared/ui/use-toast';
-import { MDXEditor } from '@/shared/components/MDXEditor';
+import { MDXEditor } from '@/shared/components/editor/MDXEditor';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { cn } from '@/shared/lib/utils';
-import type { GalleryItem } from '../api/eventsApi';
-import { useAddGalleryItems } from '../hooks/useEvents';
-import { detectMediaType, parseMediaUrls } from '../utils/media';
-import { GalleryMedia } from './GalleryMedia';
+import type { GalleryItem } from '../../api/eventsApi';
+import { useAddGalleryItems } from '../../hooks/useEvents';
+import { detectMediaType, parseMediaUrls } from '../../utils/media';
+import { GalleryMedia } from '../GalleryMedia';
 
 interface Entry {
   id: string;

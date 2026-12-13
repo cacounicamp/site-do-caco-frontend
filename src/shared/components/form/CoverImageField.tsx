@@ -2,7 +2,7 @@ import { useId, type ReactNode } from 'react';
 import { Crop, Trash2, Upload } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
-import { CropDialog } from '@/shared/components/CropDialog';
+import { CropDialog } from '@/shared/components/form/CropDialog';
 import type { ImageCropper } from '@/shared/hooks/useImageCropper';
 
 interface CoverImageFieldProps {

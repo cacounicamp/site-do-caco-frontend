@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 
 /**
  * Componente que escuta mudanças de rota e faz scroll para o topo da página.
- * Deve ser inserido dentro do BrowserRouter.
+ * Deve ser inserido dentro do roteador.
  */
 export function ScrollToTop() {
   const location = useLocation();

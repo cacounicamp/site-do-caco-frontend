@@ -5,5 +5,5 @@ export const formatDay = (value: string, month: 'short' | 'long' = 'short') =>
 
 export const formatTime = (value: string) => format(value, { hour: '2-digit', minute: '2-digit' });
 
-export const isSameDay = (start: string, end: string) =>
+export const isSameDay = (start: string | Date, end: string | Date) =>
   new Date(start).toDateString() === new Date(end).toDateString();

@@ -6,7 +6,7 @@ import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 import { useToast } from '@/shared/ui/use-toast';
-import { MarkdownContent } from '@/shared/components/MarkdownContent';
+import { MarkdownContent } from '@/shared/components/editor/MarkdownContent';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { track } from '@/shared/lib/analytics';
