@@ -1,19 +1,27 @@
-import { useId, useRef } from 'react';
+import { useId, useRef, type AnimationEvent } from 'react';
 import Cropper from 'react-easy-crop';
 import { Crop } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
 import { Label } from '@/shared/ui/label';
 import { cn } from '@/shared/lib/utils';
+import type { ImageCropper } from '@/shared/hooks/useImageCropper';
+
+interface CropDialogProps {
+  cropper: ImageCropper;
+  aspect: number;
+  areaClassName?: string;
+  cropShape?: 'rect' | 'round';
+}
 
 /** Janela de recorte. `cropper` vem de `useImageCropper`; `areaClassName` é o fundo atrás da imagem. */
-export function CropDialog({ cropper, aspect, areaClassName = 'bg-black', cropShape = 'rect' }) {
+export function CropDialog({ cropper, aspect, areaClassName = 'bg-black', cropShape = 'rect' }: CropDialogProps) {
   const zoomId = useId();
-  const cropperRef = useRef(null);
+  const cropperRef = useRef<Cropper>(null);
 
   // O recortador mede a área já com o zoom da animação de abertura (95%), e o quadro fica
   // menor que a imagem. Ao fim da animação, mede de novo.
-  const measureAgain = (event) => {
+  const measureAgain = (event: AnimationEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) cropperRef.current?.computeSizes();
   };
 
@@ -31,7 +39,7 @@ export function CropDialog({ cropper, aspect, areaClassName = 'bg-black', cropSh
             <div className={cn('relative h-96', areaClassName)}>
               <Cropper
                 ref={cropperRef}
-                image={cropper.imageSrc}
+                image={cropper.imageSrc ?? undefined}
                 crop={cropper.crop}
                 zoom={cropper.zoom}
                 aspect={aspect}

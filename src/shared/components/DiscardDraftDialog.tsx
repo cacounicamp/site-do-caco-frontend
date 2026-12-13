@@ -1,6 +1,12 @@
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 
-export function DiscardDraftDialog({ open, onOpenChange, onConfirm }) {
+interface DiscardDraftDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onConfirm: () => void;
+}
+
+export function DiscardDraftDialog({ open, onOpenChange, onConfirm }: DiscardDraftDialogProps) {
   return (
     <ConfirmDeleteDialog
       open={open}

@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import { PenTool, Trash2 } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/shared/ui/alert';
 import { Button } from '@/shared/ui/button';
@@ -8,8 +8,14 @@ import { hasStoredDraft, removeStoredDraft } from '@/shared/hooks/useDraft';
 // O localStorage não avisa mudanças na própria aba; basta ler ao montar
 const noSubscription = () => () => {};
 
+interface StoredDraftAlertProps {
+  draftKey: string;
+  message: ReactNode;
+  onContinue: () => void;
+}
+
 /** Para listas: avisa que há um rascunho de criação salvo. */
-export function StoredDraftAlert({ draftKey, message, onContinue }) {
+export function StoredDraftAlert({ draftKey, message, onContinue }: StoredDraftAlertProps) {
   // Conferido de novo depois de montar, quando o formulário que acabou de fechar já gravou o rascunho
   const stored = useSyncExternalStore(noSubscription, () => hasStoredDraft(draftKey));
   const [discarded, setDiscarded] = useState(false);

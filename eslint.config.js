@@ -56,7 +56,11 @@ export default defineConfig([
     files: ['**/*.{ts,tsx}'],
     extends: [tseslint.configs.recommended, reactHooks.configs.flat.recommended],
     languageOptions: { globals: globals.browser },
-    rules: { 'react-hooks/exhaustive-deps': 'error' },
+    rules: {
+      // Como no bloco de .js: tirar uma chave com `...rest` não é variável sem uso
+      '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
+      'react-hooks/exhaustive-deps': 'error',
+    },
   },
   // Componentes em TypeScript seguem a mesma regra de recarga dos .jsx
   { files: ['**/*.tsx'], extends: [reactRefresh.configs.vite] },

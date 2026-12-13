@@ -6,7 +6,15 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { cn } from '@/shared/lib/utils';
 
-export function DatePicker({ value, onChange, error, label, placeholder = 'Selecione uma data' }) {
+interface DatePickerProps {
+  value: Date | null | undefined;
+  onChange: (date: Date | undefined) => void;
+  error?: string;
+  label?: string;
+  placeholder?: string;
+}
+
+export function DatePicker({ value, onChange, error, label, placeholder = 'Selecione uma data' }: DatePickerProps) {
   return (
     <div>
       {label && <label className="block text-sm font-medium mb-2 flex items-center gap-2">{label}</label>}
@@ -26,7 +34,7 @@ export function DatePicker({ value, onChange, error, label, placeholder = 'Selec
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align="start">
-          <Calendar mode="single" selected={value} onSelect={onChange} initialFocus />
+          <Calendar mode="single" selected={value ?? undefined} onSelect={onChange} initialFocus />
         </PopoverContent>
       </Popover>
       {error && <p className="text-red-500 text-sm mt-1">{error}</p>}

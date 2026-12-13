@@ -29,6 +29,23 @@ import './MDXEditor.css';
 import { ImageUploadDialog } from './ImageUploadDialog';
 import { useTheme } from '@/shared/hooks/useTheme';
 
+interface MDXEditorProps {
+  value?: string;
+  onChange?: (markdown: string) => void;
+  placeholder?: string;
+  className?: string;
+  readOnly?: boolean;
+  /** Ao mudar, o editor é recriado com o `value` atual. */
+  editorKey?: string | number;
+}
+
+/** Imagem que o editor pediu para enviar. */
+interface PendingUpload {
+  image: File;
+  resolve: (url: string) => void;
+  reject: (reason: Error) => void;
+}
+
 export const MDXEditor = ({
   value = '',
   onChange,
@@ -36,13 +53,12 @@ export const MDXEditor = ({
   className = '',
   readOnly = false,
   editorKey,
-}) => {
+}: MDXEditorProps) => {
   const { theme } = useTheme();
-  // Imagem que o editor pediu para enviar: { image, resolve, reject }
-  const [upload, setUpload] = useState(null);
+  const [upload, setUpload] = useState<PendingUpload | null>(null);
 
-  const handleImageUpload = (image) =>
-    new Promise((resolve, reject) => {
+  const handleImageUpload = (image: File) =>
+    new Promise<string>((resolve, reject) => {
       setUpload((current) => {
         if (!current) return { image, resolve, reject };
         reject(new Error('Já existe um upload em andamento'));
@@ -50,13 +66,13 @@ export const MDXEditor = ({
       });
     });
 
-  const finishUpload = (url) => {
-    upload.resolve(url);
+  const finishUpload = (url: string) => {
+    upload?.resolve(url);
     setUpload(null);
   };
 
   const cancelUpload = () => {
-    upload.reject(new Error('Upload cancelado'));
+    upload?.reject(new Error('Upload cancelado'));
     setUpload(null);
   };
 

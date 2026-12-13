@@ -1,9 +1,19 @@
-import { Controller } from 'react-hook-form';
+import { Controller, type Control, type FieldPath, type FieldValues } from 'react-hook-form';
 import { DatePicker } from '@/shared/components/DatePicker';
 import { TimeInput } from '@/shared/components/TimeInput';
 
+interface FieldProps<TValues extends FieldValues, TOutput> {
+  control: Control<TValues, unknown, TOutput>;
+  name: FieldPath<TValues>;
+  label?: string;
+}
+
 /** `DatePicker` ligado ao react-hook-form. */
-export function DateField({ control, name, label }) {
+export function DateField<TValues extends FieldValues, TOutput>({
+  control,
+  name,
+  label,
+}: FieldProps<TValues, TOutput>) {
   return (
     <Controller
       name={name}
@@ -21,7 +31,12 @@ export function DateField({ control, name, label }) {
 }
 
 /** `TimeInput` ligado ao react-hook-form. */
-export function TimeField({ control, name, label, placeholder }) {
+export function TimeField<TValues extends FieldValues, TOutput>({
+  control,
+  name,
+  label,
+  placeholder,
+}: FieldProps<TValues, TOutput> & { placeholder?: string }) {
   return (
     <Controller
       name={name}

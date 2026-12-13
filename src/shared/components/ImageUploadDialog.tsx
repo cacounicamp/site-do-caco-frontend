@@ -7,27 +7,35 @@ import { uploadImage } from '../lib/images';
 
 const MAX_SIZE = 5 * 1024 * 1024;
 
-const rejection = (file) => {
+const rejection = (file: File) => {
   if (!file.type.startsWith('image/')) return 'Por favor, selecione uma imagem.';
   if (file.size > MAX_SIZE) return 'A imagem deve ter no máximo 5MB.';
   return null;
 };
 
+interface ImageUploadDialogProps {
+  file: File;
+  onUploaded: (url: string) => void;
+  onCancel: () => void;
+}
+
 /** Envia a imagem que o editor de texto recebeu. Monte só enquanto houver uma. */
-export function ImageUploadDialog({ file, onUploaded, onCancel }) {
+export function ImageUploadDialog({ file, onUploaded, onCancel }: ImageUploadDialogProps) {
   const { toast } = useToast();
-  const [preview, setPreview] = useState(null);
-  const [progress, setProgress] = useState(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const [progress, setProgress] = useState<number | null>(null);
   const uploading = progress !== null;
 
   useEffect(() => {
     const reader = new FileReader();
-    reader.onload = () => setPreview(reader.result);
+    reader.onload = () => {
+      if (typeof reader.result === 'string') setPreview(reader.result);
+    };
     reader.readAsDataURL(file);
     return () => reader.abort();
   }, [file]);
 
-  const fail = (description) => {
+  const fail = (description: string) => {
     toast({ variant: 'destructive', title: 'Erro no upload', description });
     onCancel();
   };
@@ -42,7 +50,7 @@ export function ImageUploadDialog({ file, onUploaded, onCancel }) {
       toast({ title: 'Imagem enviada' });
       onUploaded(url);
     } catch (error) {
-      fail(error.message);
+      fail(error instanceof Error ? error.message : String(error));
     }
   });
 

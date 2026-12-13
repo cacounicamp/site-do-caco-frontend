@@ -3,7 +3,11 @@ import { FileText } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { DiscardDraftDialog } from '@/shared/components/DiscardDraftDialog';
 
-export function DraftBanner({ onDiscard }) {
+interface DraftBannerProps {
+  onDiscard: () => void;
+}
+
+export function DraftBanner({ onDiscard }: DraftBannerProps) {
   const [confirming, setConfirming] = useState(false);
 
   return (

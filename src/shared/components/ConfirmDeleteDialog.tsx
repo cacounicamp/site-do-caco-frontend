@@ -9,7 +9,26 @@ import {
   AlertDialogTitle,
 } from '@/shared/ui/alert-dialog';
 
-export function ConfirmDeleteDialog({ open, onOpenChange, onConfirm, title, description, confirmText, variant }) {
+interface ConfirmDeleteDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onConfirm: () => void;
+  title?: string;
+  description?: string;
+  confirmText?: string;
+  /** Classes do botão de confirmar, no lugar do vermelho. */
+  variant?: string;
+}
+
+export function ConfirmDeleteDialog({
+  open,
+  onOpenChange,
+  onConfirm,
+  title,
+  description,
+  confirmText,
+  variant,
+}: ConfirmDeleteDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>

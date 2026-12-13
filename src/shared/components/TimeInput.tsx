@@ -1,14 +1,24 @@
+import type { ChangeEvent, FocusEvent, KeyboardEvent } from 'react';
 import { Input } from '@/shared/ui/input';
 
-export function TimeInput({ value, onChange, onError, error, placeholder = '00:00', label }) {
-  const handleKeyDown = (e) => {
-    if (e.key === 'Backspace' && e.target.selectionStart === 3 && value.length === 3) {
+interface TimeInputProps {
+  value: string;
+  onChange: (value: string) => void;
+  onError?: (message: string | null) => void;
+  error?: string;
+  placeholder?: string;
+  label?: string;
+}
+
+export function TimeInput({ value, onChange, onError, error, placeholder = '00:00', label }: TimeInputProps) {
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Backspace' && e.currentTarget.selectionStart === 3 && value.length === 3) {
       e.preventDefault();
       onChange(value.slice(0, 2));
     }
   };
 
-  const handleChange = (e) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     let newValue = e.target.value.replace(/[^0-9]/g, '');
 
     if (newValue.length === 0) {
@@ -25,7 +35,7 @@ export function TimeInput({ value, onChange, onError, error, placeholder = '00:0
     }
   };
 
-  const handleBlur = (e) => {
+  const handleBlur = (e: FocusEvent<HTMLInputElement>) => {
     const val = e.target.value;
     if (val && !/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(val)) {
       if (onError) onError('Formato inválido. Use HH:MM (ex: 09:30)');

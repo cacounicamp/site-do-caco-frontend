@@ -153,3 +153,5 @@ export function useImageCropper(
     reset,
   };
 }
+
+export type ImageCropper = ReturnType<typeof useImageCropper>;

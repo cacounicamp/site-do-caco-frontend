@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useBlocker } from 'react-router-dom';
 import {
   AlertDialog,
@@ -10,18 +10,22 @@ import {
   AlertDialogTitle,
 } from '@/shared/ui/alert-dialog';
 import { Button } from '@/shared/ui/button';
-import { UnsavedChangesContext } from '../contexts/UnsavedChangesContext';
+import {
+  UnsavedChangesContext,
+  type UnsavedChangesRegistry,
+  type UnsavedEntry,
+} from '../contexts/UnsavedChangesContext';
 
 // Redirecionamentos obrigatórios (sessão expirada, perfil incompleto) não podem ficar presos
 const FORCED_PATHS = ['/login', '/formulario-perfil'];
 
 /** Precisa estar dentro de um data router, por causa do `useBlocker`. */
-export function UnsavedChangesProvider({ children }) {
-  const [entries] = useState(() => new Set());
-  // Ação da própria tela esperando confirmação: { action, draftOnly }
-  const [pending, setPending] = useState(null);
+export function UnsavedChangesProvider({ children }: { children: ReactNode }) {
+  const [entries] = useState(() => new Set<UnsavedEntry>());
+  // Ação da própria tela esperando confirmação
+  const [pending, setPending] = useState<{ action: () => void; draftOnly: boolean } | null>(null);
 
-  const registry = useMemo(
+  const registry = useMemo<UnsavedChangesRegistry>(
     () => ({
       register(entry) {
         entries.add(entry);
@@ -45,7 +49,7 @@ export function UnsavedChangesProvider({ children }) {
 
   // Fechar a aba ou recarregar: o navegador mostra o aviso dele
   useEffect(() => {
-    const warn = (event) => {
+    const warn = (event: BeforeUnloadEvent) => {
       if ([...entries].some((entry) => entry.dirty)) event.preventDefault();
     };
     window.addEventListener('beforeunload', warn);
@@ -53,7 +57,7 @@ export function UnsavedChangesProvider({ children }) {
   }, [entries]);
 
   // O destino pode demorar a carregar: o diálogo fecha já no clique, para não dar tempo de um segundo
-  const [answered, setAnswered] = useState(null);
+  const [answered, setAnswered] = useState<ReturnType<typeof useBlocker> | null>(null);
   const blocked = blocker.state === 'blocked' && blocker !== answered;
   const draftOnly = blocked
     ? [...entries].filter((entry) => entry.dirty).every((entry) => entry.draft)
@@ -69,7 +73,7 @@ export function UnsavedChangesProvider({ children }) {
       setAnswered(blocker);
       blocker.proceed();
     } else {
-      pending.action();
+      pending?.action();
     }
     setPending(null);
   };

@@ -8,10 +8,10 @@ import { cn } from '@/shared/lib/utils';
 // O padrão remove <u>, que o botão de sublinhado do editor gera
 const sanitizeSchema = {
   ...defaultSchema,
-  tagNames: [...defaultSchema.tagNames, 'u'],
+  tagNames: [...(defaultSchema.tagNames ?? []), 'u'],
 };
 
-export function MarkdownContent({ content }) {
+export function MarkdownContent({ content }: { content: string }) {
   const contentWithFixedNewlines = content
     .split(/\r?\n/)
     .map((line) => (line.trim() === '' ? '&nbsp;  ' : line))

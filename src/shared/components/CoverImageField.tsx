@@ -1,11 +1,26 @@
-import { useId } from 'react';
+import { useId, type ReactNode } from 'react';
 import { Crop, Trash2, Upload } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
 import { CropDialog } from '@/shared/components/CropDialog';
+import type { ImageCropper } from '@/shared/hooks/useImageCropper';
+
+interface CoverImageFieldProps {
+  cropper: ImageCropper;
+  disabled?: boolean;
+  aspect: number;
+  title?: string;
+  description?: ReactNode;
+}
 
 /** Escolha, recorte e remoção da capa. `cropper` vem de `useImageCropper`. */
-export function CoverImageField({ cropper, disabled, aspect, title = 'Imagem de Destaque', description }) {
+export function CoverImageField({
+  cropper,
+  disabled,
+  aspect,
+  title = 'Imagem de Destaque',
+  description,
+}: CoverImageFieldProps) {
   const inputId = useId();
   const fileInput = (
     <input
