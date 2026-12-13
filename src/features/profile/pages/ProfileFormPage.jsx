@@ -13,8 +13,9 @@ import { useAuth } from '@/shared/contexts/AuthContext';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { takeRedirect } from '@/shared/lib/redirect';
+import { COURSES } from '@/shared/utils/courses';
 import { useSubmitProfileForm } from '../hooks/useProfile';
-import { COURSES, profileFormSchema, toProfileFormInput, yearOptions } from '../schemas/profileFormSchema';
+import { profileFormSchema, toProfileFormInput, yearOptions } from '../schemas/profileFormSchema';
 
 function FieldError({ error }) {
   if (!error) return null;

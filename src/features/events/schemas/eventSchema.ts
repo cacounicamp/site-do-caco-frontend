@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { draftDateField, requiredDateField, timeField, toTimeValue } from '@/shared/utils/dateFields';
-import { combineDateAndTime, toLocalISOString } from '@/shared/utils/helpers';
+import { combineDateAndTime, toLocalISOString } from '@/shared/utils/dates';
 import type { EventDetail } from '../api/eventsApi';
 
 const fields = z.object({

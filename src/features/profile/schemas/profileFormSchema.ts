@@ -1,11 +1,6 @@
 import { z } from 'zod';
+import { COURSES } from '@/shared/utils/courses';
 import type { ProfileFormInput } from '../api/profileApi';
-
-export const COURSES: Record<ProfileFormInput['course'], string> = {
-  CIENCIAS_DA_COMPUTACAO: 'Ciências da Computação',
-  ENGENHARIA_DA_COMPUTACAO: 'Engenharia da Computação',
-  OUTRO: 'Outro',
-};
 
 const OLDEST_LISTED = 2018;
 

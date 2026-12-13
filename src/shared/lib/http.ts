@@ -1,6 +1,5 @@
 /**
  * Cliente HTTP centralizado para todas as chamadas à API.
- * Substitui `shared/services/apiClient.js`.
  */
 import { env } from '@/config/env';
 import { authService } from '@/shared/lib/auth';

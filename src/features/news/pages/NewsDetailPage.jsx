@@ -3,7 +3,7 @@ import { Calendar } from 'lucide-react';
 import { Separator } from '@/shared/ui/separator';
 import { MarkdownContent } from '@/shared/components/MarkdownContent';
 import { Spinner } from '@/shared/components/Spinner';
-import { formatDate } from '@/shared/utils/helpers';
+import { formatDate } from '@/shared/utils/dates';
 import { useNewsArticle } from '../hooks/useNews';
 
 export function NewsDetailPage() {

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { draftDateField, requiredDateField, timeField, toTimeValue } from '@/shared/utils/dateFields';
-import { combineDateAndTime } from '@/shared/utils/helpers';
+import { combineDateAndTime } from '@/shared/utils/dates';
 import type { Warning, WarningInput } from '../api/warningsApi';
 
 const fields = z.object({

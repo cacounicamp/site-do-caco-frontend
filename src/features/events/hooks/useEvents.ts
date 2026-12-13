@@ -6,7 +6,7 @@ import {
   useQueryClient,
   type QueryClient,
 } from '@tanstack/react-query';
-import { analyticsService } from '@/shared/services/analyticsService';
+import { track } from '@/shared/lib/analytics';
 import { useToast } from '@/shared/ui/use-toast';
 import { eventsApi, type EventDetail, type EventPeriod, type ParticipationStatus } from '../api/eventsApi';
 
@@ -54,11 +54,11 @@ export function useParticipation(slug: string) {
       const context = { eventId: event.id, eventTitle: event.title };
       if (event.userParticipationStatus === status) {
         await eventsApi.removeParticipation(event.id);
-        analyticsService.track('CANCEL_EVENT_PARTICIPATION', context);
+        track('CANCEL_EVENT_PARTICIPATION', context);
         return null;
       }
       await eventsApi.saveParticipation(event.id, status);
-      analyticsService.track('PARTICIPATE_EVENT', { ...context, status });
+      track('PARTICIPATE_EVENT', { ...context, status });
       return status;
     },
     onSuccess: (status) => {

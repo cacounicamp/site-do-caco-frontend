@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Calendar } from 'lucide-react';
 import { Card, CardContent } from '@/shared/ui/card';
-import { formatDate } from '@/shared/utils/helpers';
+import { formatDate } from '@/shared/utils/dates';
 import { cn } from '@/shared/lib/utils';
 
 /** Card de notícia. Com `actions` (gerenciamento) não vira link; sem, leva à notícia. */

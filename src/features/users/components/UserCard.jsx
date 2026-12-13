@@ -1,21 +1,8 @@
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
+import { ROLES } from '../labels';
 import { ShieldCheck, ShieldOff, UserCheck, UserX, Loader2, CalendarDays, Mail } from 'lucide-react';
-
-const ROLE_LABELS = {
-  STUDENT: 'Estudante',
-  EDITOR: 'Editor',
-  ADMIN: 'Admin',
-  SUPER_ADMIN: 'Super Admin',
-};
-
-const ROLE_COLORS = {
-  STUDENT:    'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
-  EDITOR:     'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
-  ADMIN:      'bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300',
-  SUPER_ADMIN:'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300',
-};
 
 function getInitials(name) {
   if (!name) return '?';
@@ -50,19 +37,7 @@ export function UserCard({ user, isPending, onChangeRole, onToggleSuspend }) {
         }`}
     >
       {/* Colored top accent bar */}
-      <div
-        className={`h-1.5 w-full ${
-          user.suspended
-            ? 'bg-destructive/60'
-            : isSuperAdmin
-            ? 'bg-gradient-to-r from-rose-400 to-rose-600'
-            : user.role === 'ADMIN'
-            ? 'bg-gradient-to-r from-violet-400 to-violet-600'
-            : user.role === 'EDITOR'
-            ? 'bg-gradient-to-r from-blue-400 to-blue-500'
-            : 'bg-gradient-to-r from-slate-300 to-slate-400'
-        }`}
-      />
+      <div className={`h-1.5 w-full ${user.suspended ? 'bg-destructive/60' : ROLES[user.role].stripe}`} />
 
       <div className="flex flex-col items-center gap-4 px-5 py-5">
         {/* Avatar + suspended badge */}
@@ -105,9 +80,9 @@ export function UserCard({ user, isPending, onChangeRole, onToggleSuspend }) {
 
           <span
             className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
-              ${ROLE_COLORS[user.role] ?? ROLE_COLORS.STUDENT}`}
+              ${ROLES[user.role].badge}`}
           >
-            {ROLE_LABELS[user.role] ?? user.role}
+            {ROLES[user.role].label}
           </span>
         </div>
 
@@ -140,7 +115,7 @@ export function UserCard({ user, isPending, onChangeRole, onToggleSuspend }) {
               ) : (
                 <ShieldCheck className="w-4 h-4" />
               )}
-              Alterar role
+              Alterar acesso
             </Button>
 
             <Button

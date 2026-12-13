@@ -9,7 +9,7 @@ import { useToast } from '@/shared/ui/use-toast';
 import { MarkdownContent } from '@/shared/components/MarkdownContent';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
-import { analyticsService } from '@/shared/services/analyticsService';
+import { track } from '@/shared/lib/analytics';
 import { EventGallery } from '../components/EventGallery';
 import { ParticipationMenu } from '../components/ParticipationMenu';
 import { useEvent } from '../hooks/useEvents';
@@ -100,7 +100,7 @@ export function EventPage() {
   const eventId = event?.id;
   const eventTitle = event?.title;
   useEffect(() => {
-    if (eventId) analyticsService.track('VIEW_EVENT', { eventId, eventTitle, slug });
+    if (eventId) track('VIEW_EVENT', { eventId, eventTitle, slug });
   }, [eventId, eventTitle, slug]);
 
   if (isPending) {
