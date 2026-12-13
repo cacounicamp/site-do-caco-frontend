@@ -1,72 +1,70 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import { authService } from '@/shared/services/authService';
+import { useQueryClient } from '@tanstack/react-query';
+import { authService, AUTH_CHANGED_EVENT } from '@/shared/services/authService';
 
 const AuthContext = createContext();
-const AUTH_CHANGED_EVENT = 'caco:auth-changed';
+
+// Maior atraso aceito por setTimeout
+const MAX_TIMEOUT = 2 ** 31 - 1;
+
+function readSession() {
+  const isAuthenticated = authService.isAuthenticated();
+  return {
+    isAuthenticated,
+    user: authService.getUser(),
+    expiresAt: isAuthenticated ? authService.getTokenExpiry() : null,
+  };
+}
 
 export function AuthProvider({ children }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(() => {
-    return authService.isAuthenticated();
-  });
-  const [user, setUser] = useState(() => {
-    return authService.getUser();
-  });
+  const [session, setSession] = useState(readSession);
+  const queryClient = useQueryClient();
 
-  const updateAuthState = useCallback(() => {
-    const authenticated = authService.isAuthenticated();
-    const currentUser = authService.getUser();
-    
-    setIsAuthenticated(authenticated);
-    setUser(currentUser);
+  // Só troca o estado se algo mudou, para não renderizar o app inteiro à toa
+  const syncSession = useCallback(() => {
+    setSession((current) => {
+      const next = readSession();
+      return JSON.stringify(next) === JSON.stringify(current) ? current : next;
+    });
   }, []);
 
-  // Atualiza o estado quando o componente monta
   useEffect(() => {
-    updateAuthState();
-  }, [updateAuthState]);
-
-  // Listener para mudanças no localStorage (para sincronizar entre abas)
-  useEffect(() => {
-    const handleStorageChange = () => {
-      updateAuthState();
-    };
-
-    const handleAuthChange = () => {
-      updateAuthState();
-    };
-
-    window.addEventListener('storage', handleStorageChange);
-    window.addEventListener(AUTH_CHANGED_EVENT, handleAuthChange);
+    // Cookies não emitem evento: ao voltar para a aba, conferimos se outra aba mudou a sessão
+    window.addEventListener(AUTH_CHANGED_EVENT, syncSession);
+    document.addEventListener('visibilitychange', syncSession);
     return () => {
-      window.removeEventListener('storage', handleStorageChange);
-      window.removeEventListener(AUTH_CHANGED_EVENT, handleAuthChange);
+      window.removeEventListener(AUTH_CHANGED_EVENT, syncSession);
+      document.removeEventListener('visibilitychange', syncSession);
     };
-  }, [updateAuthState]);
+  }, [syncSession]);
 
-  const login = useCallback((userData) => {
-    setUser(userData);
-    setIsAuthenticated(true);
-  }, []);
+  // Encerra a sessão quando o token vence
+  useEffect(() => {
+    if (!session.expiresAt) return undefined;
+    const delay = Math.min(Math.max(session.expiresAt - Date.now(), 0) + 1, MAX_TIMEOUT);
+    const timer = setTimeout(() => authService.expireSession(), delay);
+    return () => clearTimeout(timer);
+  }, [session.expiresAt]);
+
+  // Dados em cache podem ser privados: apaga tudo quando o usuário muda ou sai
+  const userId = session.user?.id;
+  useEffect(() => {
+    if (!userId) return undefined;
+    return () => queryClient.clear();
+  }, [userId, queryClient]);
 
   const logout = useCallback(() => {
     authService.logout();
-    setUser(null);
-    setIsAuthenticated(false);
   }, []);
 
   const value = {
-    isAuthenticated,
-    user,
-    login,
+    isAuthenticated: session.isAuthenticated,
+    user: session.user,
+    login: syncSession,
     logout,
-    updateAuthState,
   };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

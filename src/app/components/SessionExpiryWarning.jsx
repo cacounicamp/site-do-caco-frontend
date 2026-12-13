@@ -1,62 +1,49 @@
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { authService } from '@/shared/services/authService';
+import { useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { authService, SESSION_EXPIRED_EVENT } from '@/shared/services/authService';
+import { redirectManager } from '@/shared/services/redirectManager';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useToast } from '@/shared/ui/use-toast.jsx';
 
+const WARN_BEFORE_MS = 5 * 60 * 1000;
+
+/** Avisa antes de a sessão vencer e leva ao login quando ela vence. */
 export function SessionExpiryWarning() {
-  const [hasWarned, setHasWarned] = useState(false);
-  const [hasShownExpiryAlert, setHasShownExpiryAlert] = useState(false);
   const { isAuthenticated } = useAuth();
-  const [wasAuthenticated, setWasAuthenticated] = useState(isAuthenticated);
   const navigate = useNavigate();
+  const { pathname, search } = useLocation();
   const { toast } = useToast();
 
   useEffect(() => {
-    // Atualiza o estado inicial de autenticação
-    setWasAuthenticated(isAuthenticated);
-  }, [isAuthenticated]);
+    const handleExpired = () => {
+      if (pathname === '/login') return;
+      toast({
+        variant: 'destructive',
+        title: 'Sessão expirada',
+        description: 'Sua sessão expirou. Por favor, faça login novamente.',
+      });
+      redirectManager.saveRedirect(pathname + search, 'unauthenticated');
+      navigate('/login');
+    };
+
+    window.addEventListener(SESSION_EXPIRED_EVENT, handleExpired);
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, handleExpired);
+  }, [pathname, search, navigate, toast]);
 
   useEffect(() => {
-    // Verifica a cada minuto se a sessão está próxima de expirar
-    const interval = setInterval(() => {
-      const isCurrentlyAuthenticated = isAuthenticated;
-      
-      // Se estava autenticado e agora não está mais, a sessão expirou
-      if (wasAuthenticated && !isCurrentlyAuthenticated && !hasShownExpiryAlert) {
-        if (window.location.pathname !== '/login') {
-          toast({
-            variant: 'destructive',
-            title: 'Sessão expirada',
-            description: 'Sua sessão expirou. Por favor, faça login novamente.',
-          });
-          navigate('/login');
-          setHasShownExpiryAlert(true); // Marca que o alerta já foi mostrado
-          setWasAuthenticated(false);
-        }
-        return;
-      }
+    if (!isAuthenticated) return undefined;
 
-      // Atualiza o estado de autenticação
-      if (isCurrentlyAuthenticated && !wasAuthenticated) {
-        setWasAuthenticated(true);
-        setHasWarned(false); // Reset do aviso quando logar novamente
-        setHasShownExpiryAlert(false); // Reset do alerta de expiração quando logar novamente
-      }
+    const delay = authService.getTimeUntilExpiry() - WARN_BEFORE_MS;
+    if (delay > 2 ** 31 - 1) return undefined;
 
-      // Avisa quando faltam menos de 5 minutos (apenas se estiver autenticado)
-      if (isCurrentlyAuthenticated && authService.shouldWarnExpiry() && !hasWarned) {
-        const timeLeft = authService.getTimeUntilExpiryFormatted();
-        toast({
-          title: 'Sessão expirando',
-          description: `Sua sessão irá expirar em ${timeLeft}. Salve seu trabalho.`,
-        });
-        setHasWarned(true);
-      }
-    }, 60000); // Verifica a cada 1 minuto
+    const timer = setTimeout(() => {
+      toast({
+        title: 'Sessão expirando',
+        description: 'Sua sessão vai expirar em poucos minutos. Salve seu trabalho.',
+      });
+    }, Math.max(delay, 0));
+    return () => clearTimeout(timer);
+  }, [isAuthenticated, toast]);
 
-    return () => clearInterval(interval);
-  }, [hasWarned, wasAuthenticated, hasShownExpiryAlert, isAuthenticated, navigate, toast]);
-
-  return null; // Componente invisível
+  return null;
 }

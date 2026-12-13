@@ -5,6 +5,7 @@
 import { env } from '@/config/env';
 import { authService } from '@/shared/services/authService';
 import { ApiError } from './errors';
+import { expireIfCurrent } from './session';
 
 function buildUrl(endpoint: string): string {
   const cleanEndpoint = endpoint.startsWith('/') ? endpoint.slice(1) : endpoint;
@@ -21,6 +22,7 @@ function uploadFormData(
 ): Promise<unknown> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
+    const token = authService.getToken();
 
     if (onProgress) {
       xhr.upload.addEventListener('progress', (e) => {
@@ -40,6 +42,10 @@ function uploadFormData(
         return;
       }
 
+      if (xhr.status === 401) {
+        expireIfCurrent(token);
+      }
+
       try {
         const errorData = JSON.parse(xhr.responseText);
         reject(new ApiError(errorData.message || `Erro HTTP ${xhr.status}`, xhr.status, errorData.error));
@@ -53,7 +59,6 @@ function uploadFormData(
 
     xhr.open(method, buildUrl(endpoint));
 
-    const token = authService.getToken();
     if (token) {
       xhr.setRequestHeader('Authorization', `Bearer ${token}`);
     }

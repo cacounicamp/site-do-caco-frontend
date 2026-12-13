@@ -5,13 +5,14 @@
 import { env } from '@/config/env';
 import { authService } from '@/shared/services/authService';
 import { ApiError } from './errors';
+import { expireIfCurrent } from './session';
 
 function buildUrl(endpoint: string): string {
   const cleanEndpoint = endpoint.startsWith('/') ? endpoint.slice(1) : endpoint;
   return `${env.apiBaseUrl}/${cleanEndpoint}`;
 }
 
-function buildHeaders(customHeaders: HeadersInit = {}, isFormData: boolean): Record<string, string> {
+function buildHeaders(customHeaders: HeadersInit = {}, isFormData: boolean, token: string | null): Record<string, string> {
   const headers: Record<string, string> = { ...(customHeaders as Record<string, string>) };
 
   // Não define Content-Type para FormData (o browser define com o boundary correto)
@@ -19,7 +20,6 @@ function buildHeaders(customHeaders: HeadersInit = {}, isFormData: boolean): Rec
     headers['Content-Type'] = 'application/json';
   }
 
-  const token = authService.getToken();
   if (token) {
     headers['Authorization'] = `Bearer ${token}`;
   }
@@ -27,9 +27,13 @@ function buildHeaders(customHeaders: HeadersInit = {}, isFormData: boolean): Rec
   return headers;
 }
 
-async function handleResponse(response: Response) {
+async function handleResponse(response: Response, token: string | null) {
   if (!response.ok) {
     const error = await ApiError.fromResponse(response);
+
+    if (response.status === 401) {
+      expireIfCurrent(token);
+    }
 
     // Formulário de perfil obrigatório não preenchido.
     // Bridge temporário: o guard de rota (fase 3) vai consumir isso via ApiError.code
@@ -67,14 +71,15 @@ async function request(
   options: RequestOptions
 ) {
   const { headers, ...rest } = options;
+  const token = authService.getToken();
   const response = await fetch(buildUrl(endpoint), {
     ...rest,
     method,
-    headers: buildHeaders(headers, isFormData),
+    headers: buildHeaders(headers, isFormData, token),
     body,
   });
 
-  return handleResponse(response);
+  return handleResponse(response, token);
 }
 
 export const httpClient = {

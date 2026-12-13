@@ -10,6 +10,9 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  test: {
+    environment: 'jsdom',
+  },
   server: {
     allowedHosts: ['hypertonic-diagrammatically-mechelle.ngrok-free.dev'],
   }

@@ -144,6 +144,8 @@ npm run dev      # Desenvolvimento
 npm run build    # Build de produção
 npm run preview  # Preview da build
 npm run lint     # Linting com ESLint
+npm run typecheck # Checagem de tipos
+npm test         # Testes (Vitest)
 ```
 
 ## 🔗 Integração com Backend

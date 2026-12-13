@@ -1,4 +1,6 @@
 import { Suspense } from 'react';
+import { useLocation } from 'react-router-dom';
+import { ErrorBoundary } from '@/app/components/ErrorBoundary';
 
 function PageLoading() {
   return (
@@ -10,5 +12,11 @@ function PageLoading() {
 
 /** Mostra um indicador enquanto o código de uma página lazy é baixado. */
 export function PageSuspense({ children }) {
-  return <Suspense fallback={<PageLoading />}>{children}</Suspense>;
+  const { pathname } = useLocation();
+
+  return (
+    <ErrorBoundary resetKey={pathname}>
+      <Suspense fallback={<PageLoading />}>{children}</Suspense>
+    </ErrorBoundary>
+  );
 }

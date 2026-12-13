@@ -5,7 +5,8 @@ import { setCookie, getCookie, deleteCookie, setCookieWithTimestamp } from '@/sh
 const AUTH_TOKEN_KEY = 'caco_auth_token';
 const AUTH_USER_KEY = 'caco_auth_user';
 const AUTH_EXPIRY_KEY = 'caco_auth_expiry';
-const AUTH_CHANGED_EVENT = 'caco:auth-changed';
+export const AUTH_CHANGED_EVENT = 'caco:auth-changed';
+export const SESSION_EXPIRED_EVENT = 'caco:session-expired';
 
 // Tempo de expiração padrão: 24 horas
 const DEFAULT_TOKEN_EXPIRY_MILLISECONDS = 24 * 60 * 60 * 1000;
@@ -55,27 +56,23 @@ class AuthService {
     this.emitAuthChanged();
   }
 
+  // Encerra uma sessão que deixou de valer (prazo vencido ou 401 do servidor),
+  // avisando a interface. Para o logout pedido pelo usuário, use logout().
+  expireSession() {
+    this.logout();
+    window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
+  }
+
   setToken(token, expiryTimestamp) {
     setCookieWithTimestamp(AUTH_TOKEN_KEY, token, expiryTimestamp);
     setCookie(AUTH_EXPIRY_KEY, expiryTimestamp.toString(), 365); // 1 ano para o timestamp
     this.emitAuthChanged();
   }
 
+  // Os getters apenas leem: são chamados durante a renderização
   getToken() {
     const token = getCookie(AUTH_TOKEN_KEY);
-
-    // Sem token não há sessão ativa (evita disparar logout em loop)
-    if (!token) {
-      return null;
-    }
-
-    // Verifica se o token expirou antes de retornar
-    if (this.isTokenExpired()) {
-      this.logout();
-      return null;
-    }
-
-    return token;
+    return token && !this.isTokenExpired() ? token : null;
   }
 
   getTokenExpiry() {
@@ -96,33 +93,13 @@ class AuthService {
     return timeLeft > 0 ? timeLeft : 0;
   }
 
-  getTimeUntilExpiryFormatted() {
-    const milliseconds = this.getTimeUntilExpiry();
-    const hours = Math.floor(milliseconds / (1000 * 60 * 60));
-    const minutes = Math.floor((milliseconds % (1000 * 60 * 60)) / (1000 * 60));
-    
-    if (hours > 0) {
-      return `${hours}h ${minutes}m`;
-    }
-    return `${minutes}m`;
-  }
-
   setUser(user) {
     setCookie(AUTH_USER_KEY, JSON.stringify(user), 365); // 1 ano
     this.emitAuthChanged();
   }
 
   getUser() {
-    const token = getCookie(AUTH_TOKEN_KEY);
-
-    // Sem token, considera deslogado sem acionar logout
-    if (!token) {
-      return null;
-    }
-
-    // Verifica expiração antes de retornar usuário
-    if (this.isTokenExpired()) {
-      this.logout();
+    if (!this.getToken()) {
       return null;
     }
 
@@ -139,8 +116,7 @@ class AuthService {
   }
 
   isAuthenticated() {
-    const token = this.getToken();
-    return !!token && !this.isTokenExpired();
+    return this.getToken() !== null;
   }
 
   isAdmin() {
@@ -151,13 +127,6 @@ class AuthService {
   isSuperAdmin() {
     const user = this.getUser();
     return user?.role === 'SUPER_ADMIN';
-  }
-
-  // Avisa o usuário quando a sessão está prestes a expirar
-  shouldWarnExpiry() {
-    const timeLeft = this.getTimeUntilExpiry();
-    // Avisa quando faltam menos de 5 minutos
-    return timeLeft > 0 && timeLeft < (5 * 60 * 1000);
   }
 }
 

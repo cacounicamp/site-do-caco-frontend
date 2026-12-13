@@ -1,0 +1,70 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { createStorageItem, type StorageItemOptions } from '@/shared/lib/storage';
+
+export interface UseDraftOptions<T> extends Pick<StorageItemOptions<T>, 'version' | 'parse'> {
+  /** Identifica o formulário, ex.: `news:create`. */
+  key: string;
+  /** Valores atuais do formulário (`form.watch()` ou o estado local). */
+  values: T;
+  /** Valores do formulário em branco. Enquanto for igual a eles, não há rascunho. */
+  emptyValues: T;
+  /** Passe `false` ao editar um registro existente. */
+  enabled?: boolean;
+  delay?: number;
+}
+
+// Arquivos não sobrevivem ao JSON, então ficam fora do rascunho
+const skipFiles = (_key: string, value: unknown) => (value instanceof Blob ? undefined : value);
+
+const serialize = (value: unknown) => JSON.stringify(value, skipFiles);
+
+/**
+ * Salva o formulário no navegador enquanto a pessoa digita.
+ *
+ * `draft` é o que havia salvo ao abrir: use como valor inicial do formulário.
+ * Chame `clear` depois de salvar no servidor ou quando a pessoa descartar.
+ */
+export function useDraft<T>({ key, values, emptyValues, enabled = true, delay = 500, version, parse }: UseDraftOptions<T>) {
+  const [item] = useState(() => createStorageItem<T>(`caco:draft:${key}`, { version, parse, replacer: skipFiles }));
+  const [draft] = useState(() => (enabled ? item.get() : null));
+  const [hasDraft, setHasDraft] = useState(draft !== null);
+
+  const serialized = serialize(values);
+  const emptySerialized = serialize(emptyValues);
+  const initialSerialized = useRef(serialized);
+  const changed = useRef(false);
+  const pendingSave = useRef<(() => void) | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => {
+    if (!enabled) return undefined;
+    // Nada é gravado nem apagado antes de o formulário mudar pela primeira vez
+    if (!changed.current && serialized === initialSerialized.current) return undefined;
+    changed.current = true;
+
+    pendingSave.current = () => {
+      pendingSave.current = null;
+      if (serialized === emptySerialized) {
+        item.remove();
+        setHasDraft(false);
+      } else {
+        item.set(JSON.parse(serialized));
+        setHasDraft(true);
+      }
+    };
+    timer.current = setTimeout(() => pendingSave.current?.(), delay);
+    return () => clearTimeout(timer.current);
+  }, [serialized, emptySerialized, enabled, delay, item]);
+
+  // Fechar o formulário antes do prazo não pode perder o que foi digitado
+  useEffect(() => () => pendingSave.current?.(), []);
+
+  const clear = useCallback(() => {
+    clearTimeout(timer.current);
+    pendingSave.current = null;
+    item.remove();
+    setHasDraft(false);
+  }, [item]);
+
+  return { draft, hasDraft, clear };
+}
