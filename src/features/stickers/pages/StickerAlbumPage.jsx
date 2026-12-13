@@ -18,9 +18,16 @@ function RedeemCard() {
         <h2 className="font-semibold mb-1 flex items-center gap-2">
           <Gift className="h-5 w-5 text-primary" /> Resgatar Código
         </h2>
-        <p className="text-sm text-muted-foreground">Digite o código que você ganhou em eventos para desbloquear figurinhas</p>
+        <p className="text-sm text-muted-foreground">
+          Digite o código que você ganhou em eventos para desbloquear figurinhas
+        </p>
       </div>
-      <ClaimCodeForm value={code} onChange={setCode} pending={claim.isPending} onSubmit={(value) => claim.mutate(value, { onSuccess: () => setCode('') })} />
+      <ClaimCodeForm
+        value={code}
+        onChange={setCode}
+        pending={claim.isPending}
+        onSubmit={(value) => claim.mutate(value, { onSuccess: () => setCode('') })}
+      />
     </Card>
   );
 }
@@ -33,8 +40,12 @@ function Collection() {
   if (error) {
     return (
       <div className="space-y-3 py-12 text-center">
-        <p role="alert" className="text-destructive">Erro ao carregar o álbum: {error.message}</p>
-        <Button variant="outline" onClick={() => Promise.all([catalog.refetch(), mine.refetch()])}>Tentar novamente</Button>
+        <p role="alert" className="text-destructive">
+          Erro ao carregar o álbum: {error.message}
+        </p>
+        <Button variant="outline" onClick={() => Promise.all([catalog.refetch(), mine.refetch()])}>
+          Tentar novamente
+        </Button>
       </div>
     );
   }
@@ -43,7 +54,9 @@ function Collection() {
   const owned = new Map(mine.data.map((item) => [item.sticker.id, item]));
   return (
     <>
-      <p className="mb-4 text-sm text-muted-foreground">{owned.size} de {catalog.data.length} figurinhas</p>
+      <p className="mb-4 text-sm text-muted-foreground">
+        {owned.size} de {catalog.data.length} figurinhas
+      </p>
       <StickerGrid entries={catalog.data.map((sticker) => ({ sticker, owned: owned.get(sticker.id) }))} />
     </>
   );

@@ -12,7 +12,9 @@ export function WhatsAppGroupCard({ link }) {
           </div>
           <div>
             <p className="text-sm font-semibold">Grupo de avisos da sua sala</p>
-            <p className="text-xs text-muted-foreground mt-1">Fique por dentro dos principais comunicados da sua turma</p>
+            <p className="text-xs text-muted-foreground mt-1">
+              Fique por dentro dos principais comunicados da sua turma
+            </p>
           </div>
         </div>
 

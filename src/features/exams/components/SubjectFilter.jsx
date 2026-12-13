@@ -7,16 +7,40 @@ import { SubjectSearchInput } from './SubjectSearchInput';
 
 // Uma cor por grupo de prefixo
 const GROUP_COLORS = [
-  '37, 99, 235', '5, 150, 105', '124, 58, 237', '225, 29, 72', '245, 158, 11',
-  '8, 145, 178', '219, 39, 119', '79, 70, 229', '13, 148, 136', '234, 88, 12',
+  '37, 99, 235',
+  '5, 150, 105',
+  '124, 58, 237',
+  '225, 29, 72',
+  '245, 158, 11',
+  '8, 145, 178',
+  '219, 39, 119',
+  '79, 70, 229',
+  '13, 148, 136',
+  '234, 88, 12',
 ];
 
 // E uma paleta maior para as disciplinas do grupo aberto
 const SUBJECT_COLORS = [
-  '37, 99, 235', '219, 39, 119', '5, 150, 105', '245, 158, 11', '124, 58, 237',
-  '8, 145, 178', '220, 38, 38', '13, 148, 136', '79, 70, 229', '234, 88, 12',
-  '22, 163, 74', '225, 29, 72', '14, 165, 233', '202, 138, 4', '147, 51, 234',
-  '20, 184, 166', '249, 115, 22', '59, 130, 246', '168, 85, 247', '16, 185, 129',
+  '37, 99, 235',
+  '219, 39, 119',
+  '5, 150, 105',
+  '245, 158, 11',
+  '124, 58, 237',
+  '8, 145, 178',
+  '220, 38, 38',
+  '13, 148, 136',
+  '79, 70, 229',
+  '234, 88, 12',
+  '22, 163, 74',
+  '225, 29, 72',
+  '14, 165, 233',
+  '202, 138, 4',
+  '147, 51, 234',
+  '20, 184, 166',
+  '249, 115, 22',
+  '59, 130, 246',
+  '168, 85, 247',
+  '16, 185, 129',
 ];
 
 const pillStyle = (rgb, active, alpha = 0.15) =>
@@ -43,7 +67,10 @@ function SearchResults({ found, value, onSelect }) {
               type="button"
               aria-pressed={selected}
               onClick={() => onSelect(subject.subjectCode)}
-              className={cn('flex w-full items-baseline gap-3 px-3 py-2 text-left text-sm hover:bg-muted', selected && 'bg-muted')}
+              className={cn(
+                'flex w-full items-baseline gap-3 px-3 py-2 text-left text-sm hover:bg-muted',
+                selected && 'bg-muted',
+              )}
             >
               <span className="shrink-0 font-mono font-semibold">{subject.subjectCode}</span>
               <span className="text-muted-foreground">{subject.name}</span>
@@ -119,7 +146,10 @@ export function SubjectFilter({ subjects, value, onChange }) {
           </div>
 
           {index >= 0 && (
-            <div className="mt-3 p-3.5 rounded-xl flex flex-wrap gap-2" style={{ background: `rgba(${rgb}, 0.06)`, boxShadow: `inset 0 0 0 1px rgba(${rgb}, 0.18)` }}>
+            <div
+              className="mt-3 p-3.5 rounded-xl flex flex-wrap gap-2"
+              style={{ background: `rgba(${rgb}, 0.06)`, boxShadow: `inset 0 0 0 1px rgba(${rgb}, 0.18)` }}
+            >
               {groups[index][1].map((subject, i) => {
                 const selected = value === subject.subjectCode;
                 return (

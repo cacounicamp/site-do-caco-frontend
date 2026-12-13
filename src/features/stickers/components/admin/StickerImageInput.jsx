@@ -38,7 +38,9 @@ export function StickerImageInput({ value, onChange, currentUrl, error, disabled
         }}
         className={cn(
           'flex flex-col items-center justify-center w-64 h-64 sm:w-80 sm:h-80 border-2 border-dashed rounded-xl overflow-hidden cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-primary',
-          error ? 'border-destructive bg-destructive/5' : 'border-primary/30 hover:border-primary/50 hover:bg-primary/5',
+          error
+            ? 'border-destructive bg-destructive/5'
+            : 'border-primary/30 hover:border-primary/50 hover:bg-primary/5',
         )}
       >
         {source ? (
@@ -68,7 +70,13 @@ export function StickerImageInput({ value, onChange, currentUrl, error, disabled
       {value && (
         <div className="flex gap-2">
           {cropper.imageSrc && (
-            <Button type="button" variant="outline" size="sm" onClick={() => cropper.setIsModalOpen(true)} disabled={disabled}>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => cropper.setIsModalOpen(true)}
+              disabled={disabled}
+            >
               <Crop className="w-4 h-4 mr-1" /> Recortar
             </Button>
           )}
@@ -78,7 +86,11 @@ export function StickerImageInput({ value, onChange, currentUrl, error, disabled
           </Button>
         </div>
       )}
-      {error && <p role="alert" className="text-sm text-destructive">{error.message}</p>}
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error.message}
+        </p>
+      )}
 
       <CropDialog cropper={cropper} aspect={1} areaClassName="bg-muted" />
     </div>

@@ -28,7 +28,12 @@ export function EventPicker({ value, onChange, current }) {
   const { data, error } = useManagedEvents();
   const [page, setPage] = useState(0);
 
-  if (error && !data) return <p role="alert" className="text-sm text-destructive">Erro ao carregar eventos: {error.message}</p>;
+  if (error && !data)
+    return (
+      <p role="alert" className="text-sm text-destructive">
+        Erro ao carregar eventos: {error.message}
+      </p>
+    );
   if (!data) return <Spinner />;
 
   // O evento atual aparece mesmo que seja antigo demais para a lista
@@ -55,7 +60,9 @@ export function EventPicker({ value, onChange, current }) {
             </span>
             <span className="p-2 text-left">
               <span className="block text-sm font-medium line-clamp-2">{event.title}</span>
-              <span className="block text-xs text-muted-foreground">{new Date(event.startDate).toLocaleDateString('pt-BR')}</span>
+              <span className="block text-xs text-muted-foreground">
+                {new Date(event.startDate).toLocaleDateString('pt-BR')}
+              </span>
             </span>
           </Option>
         ))}
@@ -63,11 +70,27 @@ export function EventPicker({ value, onChange, current }) {
 
       {pages > 1 && (
         <div className="flex items-center justify-center gap-2">
-          <Button type="button" variant="outline" size="sm" aria-label="Eventos anteriores" onClick={() => setPage(page - 1)} disabled={page === 0}>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            aria-label="Eventos anteriores"
+            onClick={() => setPage(page - 1)}
+            disabled={page === 0}
+          >
             <ChevronLeft className="h-4 w-4" />
           </Button>
-          <span className="text-sm text-muted-foreground">{page + 1} de {pages}</span>
-          <Button type="button" variant="outline" size="sm" aria-label="Próximos eventos" onClick={() => setPage(page + 1)} disabled={page >= pages - 1}>
+          <span className="text-sm text-muted-foreground">
+            {page + 1} de {pages}
+          </span>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            aria-label="Próximos eventos"
+            onClick={() => setPage(page + 1)}
+            disabled={page >= pages - 1}
+          >
             <ChevronRight className="h-4 w-4" />
           </Button>
         </div>

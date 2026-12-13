@@ -49,20 +49,34 @@ export function ExamTypeFormDialog({ type, onClose, onSaved }) {
           <div className="space-y-2">
             <Label htmlFor="exam-type-name">Nome *</Label>
             <Input id="exam-type-name" autoFocus placeholder="Ex: P4" maxLength={60} {...register('name')} />
-            {errors.name && <p role="alert" className="text-sm text-destructive">{errors.name.message}</p>}
+            {errors.name && (
+              <p role="alert" className="text-sm text-destructive">
+                {errors.name.message}
+              </p>
+            )}
           </div>
           <div className="space-y-2">
             <Label htmlFor="exam-type-order">Posição na lista (opcional)</Label>
             <Input
               id="exam-type-order"
               type="number"
-              {...register('displayOrder', { setValueAs: (value) => (value === '' || value == null ? undefined : Number(value)) })}
+              {...register('displayOrder', {
+                setValueAs: (value) => (value === '' || value == null ? undefined : Number(value)),
+              })}
             />
-            {errors.displayOrder && <p role="alert" className="text-sm text-destructive">{errors.displayOrder.message}</p>}
+            {errors.displayOrder && (
+              <p role="alert" className="text-sm text-destructive">
+                {errors.displayOrder.message}
+              </p>
+            )}
           </div>
           <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={close} disabled={save.isPending}>Cancelar</Button>
-            <Button type="submit" disabled={save.isPending}>{save.isPending ? 'Salvando...' : 'Salvar'}</Button>
+            <Button type="button" variant="outline" onClick={close} disabled={save.isPending}>
+              Cancelar
+            </Button>
+            <Button type="submit" disabled={save.isPending}>
+              {save.isPending ? 'Salvando...' : 'Salvar'}
+            </Button>
           </div>
         </form>
       </DialogContent>

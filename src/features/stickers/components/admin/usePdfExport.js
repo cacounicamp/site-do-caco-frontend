@@ -13,7 +13,11 @@ export function usePdfExport(stickerName) {
       await generateQRCodesPDF(codes, stickerName, setProgress);
     } catch (error) {
       console.error('Erro ao exportar PDF:', error);
-      toast({ title: 'Erro ao gerar PDF', description: 'Não foi possível exportar os códigos.', variant: 'destructive' });
+      toast({
+        title: 'Erro ao gerar PDF',
+        description: 'Não foi possível exportar os códigos.',
+        variant: 'destructive',
+      });
     } finally {
       setProgress(null);
     }

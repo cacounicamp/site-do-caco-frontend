@@ -3,7 +3,10 @@ import { authService, SESSION_EXPIRED_EVENT } from '@/shared/lib/auth';
 import { httpClient } from './http';
 
 const respond = (status: number) =>
-  vi.stubGlobal('fetch', vi.fn(async () => new Response('{}', { status })));
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => new Response('{}', { status })),
+  );
 
 describe('sessão e 401', () => {
   const onExpired = vi.fn();

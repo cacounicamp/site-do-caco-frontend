@@ -13,11 +13,7 @@ function isValidTarget(value: string) {
 }
 
 export const bannerSchema = z.object({
-  title: z
-    .string()
-    .trim()
-    .min(1, 'Informe o título')
-    .max(100, 'O título não pode ter mais de 100 caracteres'),
+  title: z.string().trim().min(1, 'Informe o título').max(100, 'O título não pode ter mais de 100 caracteres'),
   targetLink: z
     .string()
     .trim()

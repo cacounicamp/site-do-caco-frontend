@@ -28,10 +28,10 @@ export function HomeCarousel({
 
     checkOverflow();
     window.addEventListener('resize', checkOverflow);
-    
+
     // Verifica novamente após renderizar os itens
     const timer = setTimeout(checkOverflow, 0);
-    
+
     return () => {
       window.removeEventListener('resize', checkOverflow);
       clearTimeout(timer);
@@ -57,9 +57,7 @@ export function HomeCarousel({
 
     // Detecta quando chegou próximo ao final do scroll
     const scrollThreshold = 200; // pixels do final
-    const isNearEnd =
-      node.scrollLeft + node.clientWidth >=
-      node.scrollWidth - scrollThreshold;
+    const isNearEnd = node.scrollLeft + node.clientWidth >= node.scrollWidth - scrollThreshold;
 
     if (isNearEnd && !loading && onEndReached) {
       onEndReached();
@@ -136,9 +134,7 @@ export function HomeCarousel({
 
       {!loading && !error && items.length === 0 && (
         <Card className="mx-6 sm:mx-0">
-          <CardContent className="p-6 text-sm text-muted-foreground">
-            Nenhum item encontrado nesta seção.
-          </CardContent>
+          <CardContent className="p-6 text-sm text-muted-foreground">Nenhum item encontrado nesta seção.</CardContent>
         </Card>
       )}
 
@@ -150,10 +146,7 @@ export function HomeCarousel({
             className="flex snap-x gap-4 overflow-x-auto pb-2 scroll-smooth [scrollbar-width:thin] px-6 sm:px-0 scroll-pl-6 sm:scroll-pl-0"
           >
             {items.map((item) => (
-              <div
-                key={item.id}
-                className="min-w-[85%] snap-start sm:min-w-[48%] lg:min-w-[32%]"
-              >
+              <div key={item.id} className="min-w-[85%] snap-start sm:min-w-[48%] lg:min-w-[32%]">
                 {renderItem(item)}
               </div>
             ))}

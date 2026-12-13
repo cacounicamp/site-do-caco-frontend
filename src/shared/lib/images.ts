@@ -6,9 +6,11 @@ export async function uploadImage(file: File, onProgress?: (percent: number) => 
   const data = new FormData();
   data.append('image', file);
 
-  const response = (await uploadClient.postFormDataWithProgress('admin/images', data, onProgress)) as
-    | Schema<'ImageUploadResponseDTO'>
-    | null;
+  const response = (await uploadClient.postFormDataWithProgress(
+    'admin/images',
+    data,
+    onProgress,
+  )) as Schema<'ImageUploadResponseDTO'> | null;
   if (!response?.url) throw new Error('Resposta inválida do servidor');
   return response.url;
 }

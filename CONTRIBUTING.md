@@ -3,22 +3,22 @@
 Antes de abrir um PR:
 
 ```bash
-npm run typecheck && npm test && npm run build
+npm run format && npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-O `npm run lint` ainda acusa erros no código antigo. Nos arquivos que você criar ou migrar, ele deve ficar limpo.
+O CI roda as mesmas checagens e o PR precisa passar em todas.
 
 ## Onde cada coisa mora
 
-| Pasta | O que vai nela |
-|-------|----------------|
-| `src/app` | Rotas, layouts, providers e guardas de rota |
-| `src/config` | Ambiente (`env.ts`) e constantes do site (`site.ts`) |
+| Pasta                    | O que vai nela                                           |
+| ------------------------ | -------------------------------------------------------- |
+| `src/app`                | Rotas, layouts, providers e guardas de rota              |
+| `src/config`             | Ambiente (`env.ts`) e constantes do site (`site.ts`)     |
 | `src/features/<domínio>` | Tudo de um assunto, incluindo as telas de admin e editor |
-| `src/shared` | Só o que é usado por mais de uma feature |
+| `src/shared`             | Só o que é usado por mais de uma feature                 |
 
 `app` importa de `features`, e `features` importa de `shared` e `config`. Uma feature só usa outra pelo
-`index.js` dela. O lint avisa quando essa regra é quebrada.
+`index.js` dela. O lint falha quando essa regra é quebrada.
 
 ## Estrutura de uma feature
 
@@ -44,10 +44,16 @@ Crie só as pastas de que a feature precisar.
 - **Dados do servidor:** sempre por TanStack Query. Nada de `useState` com `loading` e `try/catch`
   para buscar dados. Toda mutação invalida as consultas que ela altera; quando a consulta é de outra
   feature, a chave fica em `shared/lib/queryKeys.ts`.
+- **Filtro e busca são do backend.** Se o endpoint não filtra, peça o filtro a quem cuida do backend;
+  não baixe tudo para filtrar no navegador, nem filtre só a página atual.
 - **Componentes não chamam `httpClient`.** Eles usam os hooks da feature.
 - **Formulários:** react-hook-form com um schema zod. Em formulários de criação, use `useDraft` e
   `DraftBanner` para o rascunho.
+- **Saída sem salvar:** todo formulário chama `useUnsavedChanges(formState.isDirty)`; botões que
+  fecham o formulário passam por `confirmClose`.
+- **Contextos:** o contexto fica em um arquivo `.ts`, o hook em `shared/hooks` e o provider no `.jsx`.
 - **Linguagem:** arquivos sem JSX em TypeScript. Componentes ainda em `.jsx`, porque `shared/ui`
   não foi convertido.
+- **Ponto e vírgula:** sempre ao final dos comandos. O `npm run format` cuida disso.
 - **Botões dentro de formulário:** declare `type="button"` em todo botão que não envia o formulário.
 - **Testes:** ao lado do arquivo (`x.test.ts`), pelo menos para validação e lógica.

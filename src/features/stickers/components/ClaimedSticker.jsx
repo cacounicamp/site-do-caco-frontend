@@ -18,7 +18,11 @@ export function ClaimedSticker({ result, onClaimAnother }) {
       </CardHeader>
 
       <CardContent className="space-y-6">
-        <img src={sticker.imageUrl} alt={sticker.name} className="w-full aspect-square rounded-xl object-cover bg-muted" />
+        <img
+          src={sticker.imageUrl}
+          alt={sticker.name}
+          className="w-full aspect-square rounded-xl object-cover bg-muted"
+        />
         <div className="space-y-2">
           <h2 className="text-xl font-bold">{sticker.name}</h2>
           {sticker.description && <p className="text-sm text-muted-foreground">{sticker.description}</p>}
@@ -30,7 +34,9 @@ export function ClaimedSticker({ result, onClaimAnother }) {
               Ver Minha Coleção <ArrowRight className="w-4 h-4 ml-2" />
             </Link>
           </Button>
-          <Button variant="outline" onClick={onClaimAnother} className="w-full">Resgatar Outra Figurinha</Button>
+          <Button variant="outline" onClick={onClaimAnother} className="w-full">
+            Resgatar Outra Figurinha
+          </Button>
         </div>
       </CardContent>
     </Card>

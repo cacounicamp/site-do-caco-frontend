@@ -7,7 +7,10 @@ export function setCookie(name: string, value: string, expiresAt: number) {
 
 export function getCookie(name: string): string | null {
   const prefix = `${name}=`;
-  const cookie = document.cookie.split(';').map((c) => c.trim()).find((c) => c.startsWith(prefix));
+  const cookie = document.cookie
+    .split(';')
+    .map((c) => c.trim())
+    .find((c) => c.startsWith(prefix));
   return cookie ? decodeURIComponent(cookie.slice(prefix.length)) : null;
 }
 

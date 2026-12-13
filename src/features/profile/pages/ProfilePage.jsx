@@ -22,8 +22,12 @@ export function ProfilePage() {
     if (!error) return <Spinner className="min-h-[60vh]" />;
     return (
       <div className="space-y-3 py-20 text-center">
-        <p role="alert" className="text-destructive">Erro ao carregar perfil: {error.message}</p>
-        <Button variant="outline" onClick={() => refetch()}>Tentar novamente</Button>
+        <p role="alert" className="text-destructive">
+          Erro ao carregar perfil: {error.message}
+        </p>
+        <Button variant="outline" onClick={() => refetch()}>
+          Tentar novamente
+        </Button>
       </div>
     );
   }

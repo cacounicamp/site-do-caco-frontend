@@ -62,16 +62,26 @@ export function AdminLocationsPage() {
           {isPending ? (
             <Spinner />
           ) : error ? (
-            <p role="alert" className="text-sm text-destructive">{error.message}</p>
+            <p role="alert" className="text-sm text-destructive">
+              {error.message}
+            </p>
           ) : (
             <ul className="space-y-3">
               {locations.map((location) => (
-                <li key={location.id} className="rounded-lg border p-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <li
+                  key={location.id}
+                  className="rounded-lg border p-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+                >
                   <div className="min-w-0">
                     <p className="font-medium">{location.name}</p>
                     {location.address && <p className="text-sm text-muted-foreground">{location.address}</p>}
                     {location.locationUrl && (
-                      <a href={location.locationUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline inline-flex items-center gap-1">
+                      <a
+                        href={location.locationUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-primary hover:underline inline-flex items-center gap-1"
+                      >
                         Ver mapa <ExternalLink className="h-3 w-3" />
                       </a>
                     )}

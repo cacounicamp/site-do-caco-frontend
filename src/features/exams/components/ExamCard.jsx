@@ -33,13 +33,18 @@ export function ExamCard({ exam }) {
             {exam.year}
           </span>
           {exam.professor && (
-            <span className="text-xs font-medium text-blue-600 dark:text-blue-400 truncate max-w-[140px]">{exam.professor.name}</span>
+            <span className="text-xs font-medium text-blue-600 dark:text-blue-400 truncate max-w-[140px]">
+              {exam.professor.name}
+            </span>
           )}
         </div>
 
         <div className="flex items-center justify-end gap-2 pt-3 border-t dark:border-gray-700 text-sm text-blue-600 dark:text-blue-400 font-semibold">
           Abrir
-          <ExternalLink size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          <ExternalLink
+            size={16}
+            className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+          />
         </div>
       </div>
 

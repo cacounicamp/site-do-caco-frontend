@@ -46,7 +46,9 @@ export function CropDialog({ cropper, aspect, areaClassName = 'bg-black', cropSh
 
           <div className="space-y-2">
             <div className="flex justify-between">
-              <Label htmlFor={zoomId} className="text-sm font-medium">Zoom</Label>
+              <Label htmlFor={zoomId} className="text-sm font-medium">
+                Zoom
+              </Label>
               <span className="text-xs text-muted-foreground">{cropper.zoom.toFixed(1)}x</span>
             </div>
             <input
@@ -67,7 +69,13 @@ export function CropDialog({ cropper, aspect, areaClassName = 'bg-black', cropSh
             Voltar
           </Button>
           <Button type="button" onClick={cropper.handleCropConfirm} disabled={cropper.loading}>
-            {cropper.loading ? 'Processando...' : <><Crop className="h-4 w-4 mr-2" /> Confirmar Recorte</>}
+            {cropper.loading ? (
+              'Processando...'
+            ) : (
+              <>
+                <Crop className="h-4 w-4 mr-2" /> Confirmar Recorte
+              </>
+            )}
           </Button>
         </DialogFooter>
       </DialogContent>

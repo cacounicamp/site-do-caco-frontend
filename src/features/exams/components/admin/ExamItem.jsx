@@ -27,7 +27,12 @@ export function ExamItem({ exam, onEdit, onDelete }) {
           </Button>
         </div>
         <Button asChild variant="ghost" size="sm">
-          <a href={toExternalUrl(exam.fileUrl)} target="_blank" rel="noopener noreferrer" aria-label={`Abrir PDF de ${title}`}>
+          <a
+            href={toExternalUrl(exam.fileUrl)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Abrir PDF de ${title}`}
+          >
             <ExternalLink size={16} />
           </a>
         </Button>

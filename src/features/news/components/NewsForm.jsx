@@ -10,7 +10,7 @@ import { Separator } from '@/shared/ui/separator';
 import { Textarea } from '@/shared/ui/textarea';
 import { DraftBanner } from '@/shared/components/DraftBanner';
 import { MDXEditor } from '@/shared/components/MDXEditor';
-import { useAuth } from '@/shared/contexts/AuthContext';
+import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
@@ -20,7 +20,11 @@ import { slugify } from '@/shared/utils/slugify';
 
 function FieldError({ error }) {
   if (!error) return null;
-  return <p role="alert" className="text-sm text-destructive">{error.message}</p>;
+  return (
+    <p role="alert" className="text-sm text-destructive">
+      {error.message}
+    </p>
+  );
 }
 
 /**
@@ -133,7 +137,9 @@ export function NewsForm({ news, onSave, onClose, saving }) {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="slug" className="text-xs font-bold text-muted-foreground">Slug (URL-Friendly) *</Label>
+              <Label htmlFor="slug" className="text-xs font-bold text-muted-foreground">
+                Slug (URL-Friendly) *
+              </Label>
               <Controller
                 name="slug"
                 control={control}
@@ -175,7 +181,12 @@ export function NewsForm({ news, onSave, onClose, saving }) {
           </CardContent>
         </Card>
 
-        <CoverImageField cropper={cropper} disabled={saving} aspect={3 / 2} description="Upload de imagem em destaque (3:2, máx 5MB)" />
+        <CoverImageField
+          cropper={cropper}
+          disabled={saving}
+          aspect={3 / 2}
+          description="Upload de imagem em destaque (3:2, máx 5MB)"
+        />
 
         <Card>
           <CardHeader>

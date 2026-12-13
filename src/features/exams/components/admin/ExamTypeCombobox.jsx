@@ -36,14 +36,29 @@ export function ExamTypeCombobox({ id, value, onChange, current }) {
     <>
       {/* modal: sem isso a lista não rola dentro do diálogo */}
       <Popover modal open={open} onOpenChange={setOpen}>
-        <PopoverTrigger id={id} className="w-full flex items-center justify-between px-3 py-2 border border-input rounded-md text-sm bg-background hover:bg-accent">
+        <PopoverTrigger
+          id={id}
+          className="w-full flex items-center justify-between px-3 py-2 border border-input rounded-md text-sm bg-background hover:bg-accent"
+        >
           <span className={selected ? '' : 'text-muted-foreground'}>{selected?.name ?? 'Selecione o tipo'}</span>
           <ChevronDown size={14} className="text-muted-foreground" />
         </PopoverTrigger>
         <PopoverContent align="start" className="w-[var(--radix-popover-trigger-width)] p-0">
           <div className="p-2 border-b space-y-2">
-            <Input aria-label="Buscar tipo" placeholder="Buscar tipo..." value={search} onChange={(e) => setSearch(e.target.value)} className="h-8" />
-            <Button type="button" variant="outline" size="sm" className="w-full" onClick={() => openDialog(setEditing, null)}>
+            <Input
+              aria-label="Buscar tipo"
+              placeholder="Buscar tipo..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="h-8"
+            />
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="w-full"
+              onClick={() => openDialog(setEditing, null)}
+            >
               <Plus size={15} /> Adicionar tipo
             </Button>
           </div>
@@ -54,7 +69,13 @@ export function ExamTypeCombobox({ id, value, onChange, current }) {
               </li>
             )}
             {filtered.map((type) => (
-              <li key={type.id} className={cn('flex items-center gap-1 px-2 hover:bg-accent', value === type.id && 'bg-accent font-medium')}>
+              <li
+                key={type.id}
+                className={cn(
+                  'flex items-center gap-1 px-2 hover:bg-accent',
+                  value === type.id && 'bg-accent font-medium',
+                )}
+              >
                 <button
                   type="button"
                   aria-pressed={value === type.id}
@@ -66,10 +87,24 @@ export function ExamTypeCombobox({ id, value, onChange, current }) {
                 >
                   {type.name}
                 </button>
-                <Button type="button" variant="ghost" size="icon" className="h-7 w-7" aria-label={`Editar ${type.name}`} onClick={() => openDialog(setEditing, type)}>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7"
+                  aria-label={`Editar ${type.name}`}
+                  onClick={() => openDialog(setEditing, type)}
+                >
                   <Pencil size={15} />
                 </Button>
-                <Button type="button" variant="ghost" size="icon" className="h-7 w-7 hover:text-destructive" aria-label={`Excluir ${type.name}`} onClick={() => openDialog(setDeleting, type)}>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7 hover:text-destructive"
+                  aria-label={`Excluir ${type.name}`}
+                  onClick={() => openDialog(setDeleting, type)}
+                >
                   <Trash2 size={15} />
                 </Button>
               </li>

@@ -17,8 +17,7 @@ const getNews = (scope: NewsScope | 'public', slug: string): Promise<NewsDetail>
 export const newsApi = {
   list: listNews,
   getBySlug: getNews,
-  create: (scope: NewsScope, data: FormData): Promise<NewsDetail> =>
-    httpClient.postFormData(`${scope}/news`, data),
+  create: (scope: NewsScope, data: FormData): Promise<NewsDetail> => httpClient.postFormData(`${scope}/news`, data),
   update: (scope: NewsScope, id: string, data: FormData): Promise<NewsDetail> =>
     httpClient.putFormData(`${scope}/news/${id}`, data),
   remove: (scope: NewsScope, id: string): Promise<null> => httpClient.delete(`${scope}/news/${id}`),

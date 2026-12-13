@@ -16,8 +16,10 @@ const fields = z.object({
 export type WarningFormValues = z.input<typeof fields>;
 
 // Sem hora, o aviso começa no início do primeiro dia e termina no fim do último
-const startOf = (values: WarningFormValues) => combineDateAndTime(values.startDate as Date, values.startTime, '00:00') as Date;
-const endOf = (values: WarningFormValues) => combineDateAndTime(values.endDate as Date, values.endTime, '23:59') as Date;
+const startOf = (values: WarningFormValues) =>
+  combineDateAndTime(values.startDate as Date, values.startTime, '00:00') as Date;
+const endOf = (values: WarningFormValues) =>
+  combineDateAndTime(values.endDate as Date, values.endTime, '23:59') as Date;
 
 export const warningSchema = fields.refine(
   (values) => !values.startDate || !values.endDate || endOf(values) > startOf(values),

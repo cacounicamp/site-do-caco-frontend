@@ -59,7 +59,12 @@ function Details({ event, multipleDays }) {
               <p>{location.name}</p>
               {location.address && <p className="text-xs mt-1">{location.address}</p>}
               {location.locationUrl && !canEmbed(location.locationUrl) && (
-                <a href={location.locationUrl} target="_blank" rel="noreferrer" className="text-xs text-primary hover:underline">
+                <a
+                  href={location.locationUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs text-primary hover:underline"
+                >
                   Ver no mapa
                 </a>
               )}
@@ -82,8 +87,12 @@ function Details({ event, multipleDays }) {
 
         {multipleDays && (
           <InfoRow icon={Clock} title="Duração">
-            <p>Início: {formatDay(event.startDate, 'long')} às {formatTime(event.startDate)}</p>
-            <p>Fim: {formatDay(event.endDate, 'long')} às {formatTime(event.endDate)}</p>
+            <p>
+              Início: {formatDay(event.startDate, 'long')} às {formatTime(event.startDate)}
+            </p>
+            <p>
+              Fim: {formatDay(event.endDate, 'long')} às {formatTime(event.endDate)}
+            </p>
           </InfoRow>
         )}
       </CardContent>
@@ -142,13 +151,17 @@ export function EventPage() {
 
         <div className="bg-card rounded-xl p-6 shadow-sm border">
           <div className="flex flex-wrap gap-2 mb-3">
-            <Badge variant="outline" className={STATUS_CLASS[event.status]}>{EVENT_STATUS[event.status]}</Badge>
+            <Badge variant="outline" className={STATUS_CLASS[event.status]}>
+              {EVENT_STATUS[event.status]}
+            </Badge>
             <Badge variant="outline">
               <TypeIcon className="w-4 h-4 mr-1" />
               {typeLabel}
             </Badge>
           </div>
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4 leading-tight">{event.title}</h1>
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4 leading-tight">
+            {event.title}
+          </h1>
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-muted-foreground text-sm md:text-base">
             <span className="flex items-center gap-2">
               <Calendar className="w-5 h-5 text-primary" />
@@ -164,8 +177,14 @@ export function EventPage() {
 
         <Tabs defaultValue="about" className="w-full">
           <TabsList className="w-full justify-start border-b rounded-none h-auto p-0 bg-transparent gap-6">
-            <TabsTrigger value="about" className={TAB_CLASS}>Sobre o Evento</TabsTrigger>
-            {hasGallery && <TabsTrigger value="gallery" className={TAB_CLASS}>Galeria de Fotos e Vídeos</TabsTrigger>}
+            <TabsTrigger value="about" className={TAB_CLASS}>
+              Sobre o Evento
+            </TabsTrigger>
+            {hasGallery && (
+              <TabsTrigger value="gallery" className={TAB_CLASS}>
+                Galeria de Fotos e Vídeos
+              </TabsTrigger>
+            )}
           </TabsList>
           <TabsContent value="about" className="pt-6">
             <MarkdownContent content={event.description} />
@@ -183,13 +202,21 @@ export function EventPage() {
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-3">
               <ParticipationMenu event={event} />
-              <Button variant="outline" size="icon" className="h-10 w-10 shrink-0" onClick={share} title="Compartilhar" aria-label="Compartilhar">
+              <Button
+                variant="outline"
+                size="icon"
+                className="h-10 w-10 shrink-0"
+                onClick={share}
+                title="Compartilhar"
+                aria-label="Compartilhar"
+              >
                 <Share2 className="w-5 h-5" />
               </Button>
             </div>
             <p className="px-1 text-xs text-muted-foreground leading-relaxed">
               Sua confirmação nos ajuda a estimar o público e preparar melhor o evento. 😁 <br />
-              Ao selecionar <strong>"Vou participar"</strong>, enviaremos lembretes por e-mail para você não perder nada!
+              Ao selecionar <strong>"Vou participar"</strong>, enviaremos lembretes por e-mail para você não perder
+              nada!
             </p>
           </div>
 

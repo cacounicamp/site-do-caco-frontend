@@ -8,22 +8,22 @@
   --baseBase: hsl(var(--background));
   --baseBg: hsl(var(--background));
   --baseBgSubtle: hsl(var(--muted));
-  
+
   --baseBgHover: hsl(var(--accent));
   --baseBgActive: hsl(var(--accent));
-  
+
   --baseLine: hsl(var(--border));
   --baseBorder: hsl(var(--border));
   --baseBorderHover: hsl(var(--ring));
-  
+
   --baseText: hsl(var(--foreground));
   --baseTextContrast: hsl(var(--background));
-  
+
   --accentBase: hsl(var(--primary));
   --accentBg: hsl(var(--primary) / 0.1);
   --accentBgHover: hsl(var(--primary) / 0.2);
   --accentBgActive: hsl(var(--primary) / 0.3);
-  
+
   --accentText: hsl(var(--primary));
   --accentBorder: hsl(var(--primary));
 
@@ -58,12 +58,12 @@
 }
 
 /* Trigger do Dropdown (Paragraph, etc) */
-.mdx-editor-wrapper button[role="combobox"] {
+.mdx-editor-wrapper button[role='combobox'] {
   background-color: transparent !important;
   color: hsl(var(--foreground)) !important;
 }
 
-.mdx-editor-wrapper button[role="combobox"]:hover {
+.mdx-editor-wrapper button[role='combobox']:hover {
   background-color: hsl(var(--accent)) !important;
   color: hsl(var(--accent-foreground)) !important;
 }
@@ -107,7 +107,7 @@
 }
 
 /* O cartão do formulário (Inserir Link/Imagem) */
-.mdxeditor-popup-container [role="dialog"], 
+.mdxeditor-popup-container [role='dialog'],
 .mdxeditor-popup-container form {
   background-color: hsl(var(--popover)) !important;
   color: hsl(var(--popover-foreground)) !important;
@@ -122,7 +122,7 @@
 }
 
 /* Inputs dentro dos popups */
-.mdxeditor-popup-container input[type="text"] {
+.mdxeditor-popup-container input[type='text'] {
   background-color: hsl(var(--input)) !important;
   color: hsl(var(--foreground)) !important;
   border: 1px solid hsl(var(--border)) !important;
@@ -181,16 +181,24 @@
   text-underline-offset: 4px;
 }
 
-.mdx-editor-wrapper h1, 
-.mdx-editor-wrapper h2, 
+.mdx-editor-wrapper h1,
+.mdx-editor-wrapper h2,
 .mdx-editor-wrapper h3 {
   color: hsl(var(--foreground));
   font-weight: 600;
   line-height: 1.25;
 }
 
-.mdx-editor-wrapper h1 { font-size: 2em; margin: 0.67em 0; }
-.mdx-editor-wrapper h2 { font-size: 1.5em; margin: 0.75em 0; border-bottom: 1px solid hsl(var(--border)); padding-bottom: 0.3em;}
+.mdx-editor-wrapper h1 {
+  font-size: 2em;
+  margin: 0.67em 0;
+}
+.mdx-editor-wrapper h2 {
+  font-size: 1.5em;
+  margin: 0.75em 0;
+  border-bottom: 1px solid hsl(var(--border));
+  padding-bottom: 0.3em;
+}
 
 /* Blocos de Código */
 .mdx-editor-wrapper pre {
@@ -211,7 +219,6 @@
   border-radius: 0.25rem;
 }
 
-
 /* =========================================
    Correção: Listas (UL / OL)
    ========================================= */
@@ -231,7 +238,6 @@
 .mdx-editor-wrapper li {
   margin: 0.25rem 0;
 }
-
 
 .mdx-editor-wrapper ul ul {
   list-style: circle;

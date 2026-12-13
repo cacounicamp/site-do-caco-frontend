@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { DraftBanner } from '@/shared/components/DraftBanner';
-import { useAuth } from '@/shared/contexts/AuthContext';
+import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { useSaveExam } from '../../hooks/useExams';
@@ -24,7 +24,11 @@ import { ProfessorCombobox } from './ProfessorCombobox';
 
 function FieldError({ error }) {
   if (!error) return null;
-  return <p role="alert" className="text-sm text-destructive">{error.message}</p>;
+  return (
+    <p role="alert" className="text-sm text-destructive">
+      {error.message}
+    </p>
+  );
 }
 
 /** Monte só enquanto aberto. Sem `exam`, cria uma prova em `subject`. */
@@ -78,7 +82,9 @@ export function ExamFormDialog({ exam, subject, onClose }) {
       <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{isUpdate ? 'Editar Prova' : 'Adicionar Prova'}</DialogTitle>
-          <DialogDescription>{subject.subjectCode} - {subject.name}</DialogDescription>
+          <DialogDescription>
+            {subject.subjectCode} - {subject.name}
+          </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={submit} noValidate className="space-y-4">
@@ -107,7 +113,9 @@ export function ExamFormDialog({ exam, subject, onClose }) {
             <Controller
               name="professorId"
               control={control}
-              render={({ field }) => <ProfessorCombobox value={field.value} onChange={field.onChange} current={exam?.professor} />}
+              render={({ field }) => (
+                <ProfessorCombobox value={field.value} onChange={field.onChange} current={exam?.professor} />
+              )}
             />
           </div>
 
@@ -118,7 +126,9 @@ export function ExamFormDialog({ exam, subject, onClose }) {
           </div>
 
           <div className="flex justify-end gap-2 pt-2">
-            <Button type="button" variant="outline" onClick={close} disabled={save.isPending}>Cancelar</Button>
+            <Button type="button" variant="outline" onClick={close} disabled={save.isPending}>
+              Cancelar
+            </Button>
             <Button type="submit" disabled={save.isPending}>
               {save.isPending ? 'Salvando...' : isUpdate ? 'Atualizar Prova' : 'Adicionar Prova'}
             </Button>

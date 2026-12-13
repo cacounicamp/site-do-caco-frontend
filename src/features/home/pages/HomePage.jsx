@@ -31,7 +31,9 @@ export function HomePage() {
       <div className="flex flex-col items-center justify-center gap-3 min-h-[60vh] text-center px-4">
         <h2 className="text-2xl font-bold text-destructive">Erro</h2>
         <p className="text-muted-foreground">{error.message}</p>
-        <Button variant="outline" onClick={() => refetch()}>Tentar novamente</Button>
+        <Button variant="outline" onClick={() => refetch()}>
+          Tentar novamente
+        </Button>
       </div>
     );
   }

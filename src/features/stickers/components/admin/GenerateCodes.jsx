@@ -25,14 +25,20 @@ export function GenerateCodes({ mutation, onGenerate, onExport, exporting }) {
     const { codes } = mutation.data;
     return (
       <div className="space-y-4">
-        <p role="status" className="rounded-lg border p-3 text-sm font-medium">{codes.length} código(s) gerado(s)</p>
+        <p role="status" className="rounded-lg border p-3 text-sm font-medium">
+          {codes.length} código(s) gerado(s)
+        </p>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-64 overflow-y-auto">
           {codes.map((code) => (
-            <li key={code} className="flex"><CopyCodeButton code={code} /></li>
+            <li key={code} className="flex">
+              <CopyCodeButton code={code} />
+            </li>
           ))}
         </ul>
         <div className="flex flex-col sm:flex-row gap-2 justify-end">
-          <Button type="button" variant="ghost" onClick={mutation.reset}>Gerar mais</Button>
+          <Button type="button" variant="ghost" onClick={mutation.reset}>
+            Gerar mais
+          </Button>
           <Button type="button" variant="outline" onClick={() => onExport(codes)} disabled={exporting}>
             <FileDown className="h-4 w-4 mr-2" /> Exportar PDF
           </Button>
@@ -47,7 +53,11 @@ export function GenerateCodes({ mutation, onGenerate, onExport, exporting }) {
         <Label htmlFor="quantity">Quantidade de códigos</Label>
         <Input id="quantity" type="number" min="1" max="500" {...register('quantity', { valueAsNumber: true })} />
         <p className="text-xs text-muted-foreground">Máximo: 500 códigos por lote</p>
-        {formState.errors.quantity && <p role="alert" className="text-sm text-destructive">{formState.errors.quantity.message}</p>}
+        {formState.errors.quantity && (
+          <p role="alert" className="text-sm text-destructive">
+            {formState.errors.quantity.message}
+          </p>
+        )}
       </div>
 
       <div className="flex items-center justify-between gap-3 p-3 rounded-lg border">

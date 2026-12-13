@@ -63,7 +63,9 @@ export function AdminWhatsAppGroupsPage() {
           {isPending ? (
             <Spinner />
           ) : error ? (
-            <p role="alert" className="text-sm text-destructive">{error.message}</p>
+            <p role="alert" className="text-sm text-destructive">
+              {error.message}
+            </p>
           ) : groups.length === 0 ? (
             <p className="text-sm text-muted-foreground">
               Cadastre o primeiro grupo para que as pessoas vejam o botão na página de perfil.
@@ -71,10 +73,20 @@ export function AdminWhatsAppGroupsPage() {
           ) : (
             <ul className="space-y-3">
               {groups.map((group) => (
-                <li key={group.id} className="rounded-lg border p-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <li
+                  key={group.id}
+                  className="rounded-lg border p-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+                >
                   <div className="min-w-0">
-                    <p className="font-medium">{COURSES[group.course]} · {group.entryYear}</p>
-                    <a href={group.whatsappLink} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline break-all">
+                    <p className="font-medium">
+                      {COURSES[group.course]} · {group.entryYear}
+                    </p>
+                    <a
+                      href={group.whatsappLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-primary hover:underline break-all"
+                    >
                       {group.whatsappLink}
                     </a>
                   </div>
@@ -97,7 +109,11 @@ export function AdminWhatsAppGroupsPage() {
         open={deleting !== null}
         onOpenChange={(open) => !open && setDeleting(null)}
         title="Remover grupo de WhatsApp?"
-        description={deleting ? `O grupo de ${COURSES[deleting.course]} (${deleting.entryYear}) será removido permanentemente.` : ''}
+        description={
+          deleting
+            ? `O grupo de ${COURSES[deleting.course]} (${deleting.entryYear}) será removido permanentemente.`
+            : ''
+        }
         confirmText="Remover"
         onConfirm={remove}
       />

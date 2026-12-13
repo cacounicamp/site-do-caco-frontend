@@ -6,15 +6,25 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { DraftBanner } from '@/shared/components/DraftBanner';
-import { useAuth } from '@/shared/contexts/AuthContext';
+import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { useCreateSubject } from '../../hooks/useExams';
-import { emptySubjectForm, subjectDraftKey, subjectDraftSchema, subjectSchema, toSubjectCode } from '../../schemas/subjectSchema';
+import {
+  emptySubjectForm,
+  subjectDraftKey,
+  subjectDraftSchema,
+  subjectSchema,
+  toSubjectCode,
+} from '../../schemas/subjectSchema';
 
 function FieldError({ error }) {
   if (!error) return null;
-  return <p role="alert" className="text-sm text-destructive">{error.message}</p>;
+  return (
+    <p role="alert" className="text-sm text-destructive">
+      {error.message}
+    </p>
+  );
 }
 
 /** Monte só enquanto aberto. */
@@ -76,7 +86,14 @@ export function SubjectFormDialog({ onClose, onCreated }) {
               name="subjectCode"
               control={control}
               render={({ field }) => (
-                <Input {...field} id="subjectCode" placeholder="Ex: MC102" maxLength={20} className="font-mono" onChange={(e) => field.onChange(toSubjectCode(e.target.value))} />
+                <Input
+                  {...field}
+                  id="subjectCode"
+                  placeholder="Ex: MC102"
+                  maxLength={20}
+                  className="font-mono"
+                  onChange={(e) => field.onChange(toSubjectCode(e.target.value))}
+                />
               )}
             />
             <FieldError error={errors.subjectCode} />
@@ -89,8 +106,12 @@ export function SubjectFormDialog({ onClose, onCreated }) {
           </div>
 
           <div className="flex justify-end gap-2 pt-2">
-            <Button type="button" variant="outline" onClick={close} disabled={create.isPending}>Cancelar</Button>
-            <Button type="submit" disabled={create.isPending}>{create.isPending ? 'Criando...' : 'Criar Disciplina'}</Button>
+            <Button type="button" variant="outline" onClick={close} disabled={create.isPending}>
+              Cancelar
+            </Button>
+            <Button type="submit" disabled={create.isPending}>
+              {create.isPending ? 'Criando...' : 'Criar Disciplina'}
+            </Button>
           </div>
         </form>
       </DialogContent>

@@ -89,7 +89,9 @@ export function UnsavedChangesProvider({ children }) {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Continuar editando</AlertDialogCancel>
-            <Button type="button" variant="destructive" onClick={leave}>Sair sem salvar</Button>
+            <Button type="button" variant="destructive" onClick={leave}>
+              Sair sem salvar
+            </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

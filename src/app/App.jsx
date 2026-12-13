@@ -6,7 +6,7 @@ import { FormRequiredRedirect } from '@/app/components/FormRequiredRedirect';
 import { ScrollToTop } from '@/app/components/ScrollToTop';
 import { SessionExpiryWarning } from '@/app/components/SessionExpiryWarning';
 import { UnsavedChangesProvider } from '@/shared/components/UnsavedChangesProvider';
-import { Toaster } from '@/shared/ui/use-toast.jsx';
+import { Toaster } from '@/shared/ui/toaster';
 
 function Shell() {
   return (

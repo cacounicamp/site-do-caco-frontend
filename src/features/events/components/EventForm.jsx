@@ -16,20 +16,31 @@ import { CoverImageField } from '@/shared/components/CoverImageField';
 import { DraftBanner } from '@/shared/components/DraftBanner';
 import { DateField, TimeField } from '@/shared/components/FormDateFields';
 import { MDXEditor } from '@/shared/components/MDXEditor';
-import { useAuth } from '@/shared/contexts/AuthContext';
+import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
 import { useConfirmLeave, useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { slugify } from '@/shared/utils/slugify';
 import { useSaveEvent } from '../hooks/useEvents';
 import { EVENT_IMPORTANCE, EVENT_STATUS, EVENT_TYPES } from '../labels';
-import { emptyEventForm, eventDraftKey, eventDraftSchema, eventSchema, toEventForm, toEventFormData } from '../schemas/eventSchema';
+import {
+  emptyEventForm,
+  eventDraftKey,
+  eventDraftSchema,
+  eventSchema,
+  toEventForm,
+  toEventFormData,
+} from '../schemas/eventSchema';
 import { GalleryManager } from './GalleryManager';
 import { LocationSelect } from './LocationSelect';
 
 function FieldError({ error }) {
   if (!error) return null;
-  return <p role="alert" className="text-sm text-destructive">{error.message}</p>;
+  return (
+    <p role="alert" className="text-sm text-destructive">
+      {error.message}
+    </p>
+  );
 }
 
 /** Botões de escolha única com aparência de etiqueta. */
@@ -43,8 +54,15 @@ function ChoiceField({ control, name, label, options }) {
           <legend className="text-sm font-medium">{label}</legend>
           <div className="flex flex-wrap gap-2">
             {options.map(([value, text]) => (
-              <button key={value} type="button" aria-pressed={field.value === value} onClick={() => field.onChange(value)}>
-                <Badge variant={field.value === value ? 'default' : 'outline'} className="cursor-pointer">{text}</Badge>
+              <button
+                key={value}
+                type="button"
+                aria-pressed={field.value === value}
+                onClick={() => field.onChange(value)}
+              >
+                <Badge variant={field.value === value ? 'default' : 'outline'} className="cursor-pointer">
+                  {text}
+                </Badge>
               </button>
             ))}
           </div>
@@ -152,7 +170,9 @@ export function EventForm({ event, onClose, onDelete }) {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="slug" className="text-xs font-bold text-muted-foreground">Slug (URL-Friendly) *</Label>
+              <Label htmlFor="slug" className="text-xs font-bold text-muted-foreground">
+                Slug (URL-Friendly) *
+              </Label>
               <Controller
                 name="slug"
                 control={control}
@@ -233,7 +253,9 @@ export function EventForm({ event, onClose, onDelete }) {
         />
 
         <Card>
-          <CardHeader><CardTitle>Configurações</CardTitle></CardHeader>
+          <CardHeader>
+            <CardTitle>Configurações</CardTitle>
+          </CardHeader>
           <CardContent className="space-y-4">
             <Controller
               name="locationId"
@@ -251,21 +273,34 @@ export function EventForm({ event, onClose, onDelete }) {
               label="Tipo"
               options={Object.entries(EVENT_TYPES).map(([value, type]) => [value, type.label])}
             />
-            <ChoiceField control={control} name="importance" label="Importância" options={Object.entries(EVENT_IMPORTANCE)} />
+            <ChoiceField
+              control={control}
+              name="importance"
+              label="Importância"
+              options={Object.entries(EVENT_IMPORTANCE)}
+            />
 
             {isUpdate && (
               <div className="space-y-2 pt-2">
                 <Label htmlFor="status">Status</Label>
-                <select id="status" className="w-full border rounded-md p-2 text-sm bg-background focus-visible:outline-none focus-visible:border-ring/50" {...register('status')}>
+                <select
+                  id="status"
+                  className="w-full border rounded-md p-2 text-sm bg-background focus-visible:outline-none focus-visible:border-ring/50"
+                  {...register('status')}
+                >
                   {Object.entries(EVENT_STATUS).map(([value, label]) => (
-                    <option key={value} value={value}>{label}</option>
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
                   ))}
                 </select>
               </div>
             )}
           </CardContent>
           <CardFooter className="bg-muted/20 border-t p-4 flex justify-end gap-3">
-            <Button type="button" variant="outline" onClick={close} disabled={saving}>Cancelar</Button>
+            <Button type="button" variant="outline" onClick={close} disabled={saving}>
+              Cancelar
+            </Button>
             <Button type="submit" disabled={saving}>
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               {saving ? 'Salvando...' : 'Salvar'}
@@ -296,7 +331,9 @@ export function EventForm({ event, onClose, onDelete }) {
       {isUpdate ? (
         <Tabs defaultValue="details" className="space-y-4">
           <TabsList className="w-full justify-start rounded-lg h-auto p-1">
-            <TabsTrigger value="details" className="px-4 py-2">Dados do Evento</TabsTrigger>
+            <TabsTrigger value="details" className="px-4 py-2">
+              Dados do Evento
+            </TabsTrigger>
             <TabsTrigger value="gallery" className="px-4 py-2">
               <Images className="w-4 h-4 mr-2" /> Galeria
             </TabsTrigger>

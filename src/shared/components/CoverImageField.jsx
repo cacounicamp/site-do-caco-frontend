@@ -8,7 +8,14 @@ import { CropDialog } from '@/shared/components/CropDialog';
 export function CoverImageField({ cropper, disabled, aspect, title = 'Imagem de Destaque', description }) {
   const inputId = useId();
   const fileInput = (
-    <input id={inputId} type="file" accept="image/*" onChange={cropper.handleFileSelect} disabled={disabled} className="hidden" />
+    <input
+      id={inputId}
+      type="file"
+      accept="image/*"
+      onChange={cropper.handleFileSelect}
+      disabled={disabled}
+      className="hidden"
+    />
   );
 
   return (
@@ -41,9 +48,17 @@ export function CoverImageField({ cropper, disabled, aspect, title = 'Imagem de 
                 </Button>
               )}
               <Button asChild size="sm" variant="secondary">
-                <label htmlFor={inputId} className="cursor-pointer">Trocar</label>
+                <label htmlFor={inputId} className="cursor-pointer">
+                  Trocar
+                </label>
               </Button>
-              <Button type="button" size="sm" variant="destructive" onClick={cropper.handleRemove} aria-label="Remover capa">
+              <Button
+                type="button"
+                size="sm"
+                variant="destructive"
+                onClick={cropper.handleRemove}
+                aria-label="Remover capa"
+              >
                 <Trash2 className="h-4 w-4" />
               </Button>
             </div>

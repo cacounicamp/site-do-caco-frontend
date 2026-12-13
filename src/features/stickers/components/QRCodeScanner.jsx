@@ -83,16 +83,11 @@ export function QRCodeScanner({ onScan, onClose }) {
           <Camera className="w-5 h-5 text-primary" />
           <CardTitle className="text-lg">Escanear QR Code</CardTitle>
         </div>
-        <Button
-          variant="ghost"
-          size="sm"
-          aria-label="Fechar câmera"
-          onClick={onClose}
-        >
+        <Button variant="ghost" size="sm" aria-label="Fechar câmera" onClick={onClose}>
           <X className="w-4 h-4" />
         </Button>
       </CardHeader>
-      
+
       <CardContent className="space-y-4">
         {error ? (
           <Alert variant="destructive">
@@ -102,12 +97,7 @@ export function QRCodeScanner({ onScan, onClose }) {
         ) : (
           <>
             <div className="relative w-full aspect-square rounded-lg overflow-hidden bg-black">
-              <video
-                ref={videoRef}
-                muted
-                className="w-full h-full object-cover"
-                playsInline
-              />
+              <video ref={videoRef} muted className="w-full h-full object-cover" playsInline />
               {/* Overlay de scan */}
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="w-64 h-64 border-2 border-primary rounded-lg">
@@ -118,18 +108,12 @@ export function QRCodeScanner({ onScan, onClose }) {
                 </div>
               </div>
             </div>
-            
-            <p className="text-sm text-center text-muted-foreground">
-              Posicione o QR Code dentro do quadrado
-            </p>
+
+            <p className="text-sm text-center text-muted-foreground">Posicione o QR Code dentro do quadrado</p>
           </>
         )}
-        
-        <Button
-          variant="outline"
-          onClick={onClose}
-          className="w-full"
-        >
+
+        <Button variant="outline" onClick={onClose} className="w-full">
           Cancelar
         </Button>
       </CardContent>

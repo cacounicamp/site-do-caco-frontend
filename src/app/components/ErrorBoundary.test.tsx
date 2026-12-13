@@ -11,10 +11,18 @@ describe('ErrorBoundary', () => {
 
   it('mostra o aviso e se recupera ao trocar de rota', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    const { rerender } = render(<ErrorBoundary resetKey="/a"><Broken /></ErrorBoundary>);
+    const { rerender } = render(
+      <ErrorBoundary resetKey="/a">
+        <Broken />
+      </ErrorBoundary>,
+    );
     expect(screen.getByRole('alert')).toBeDefined();
 
-    rerender(<ErrorBoundary resetKey="/b"><p>ok</p></ErrorBoundary>);
+    rerender(
+      <ErrorBoundary resetKey="/b">
+        <p>ok</p>
+      </ErrorBoundary>,
+    );
     expect(screen.queryByRole('alert')).toBeNull();
     expect(screen.getByText('ok')).toBeDefined();
     vi.restoreAllMocks();

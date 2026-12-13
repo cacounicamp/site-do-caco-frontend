@@ -10,7 +10,10 @@ function ItemAction({ label, className, onClick, children }) {
       onClick={onClick}
       // Sem isso, Enter/Espaço no botão iniciaria o arraste
       onKeyDown={(e) => e.stopPropagation()}
-      className={cn('p-1.5 md:p-2 text-white rounded-md cursor-pointer [&_svg]:h-3 [&_svg]:w-3 md:[&_svg]:h-4 md:[&_svg]:w-4', className)}
+      className={cn(
+        'p-1.5 md:p-2 text-white rounded-md cursor-pointer [&_svg]:h-3 [&_svg]:w-3 md:[&_svg]:h-4 md:[&_svg]:w-4',
+        className,
+      )}
       title={label}
       aria-label={`${label} banner`}
     >
@@ -27,7 +30,12 @@ export function BannerItem({ banner, isActive, onEdit, onToggle, onDelete }) {
   });
 
   const dragProps = isActive
-    ? { ref: setNodeRef, style: { transform: CSS.Transform.toString(transform), transition }, ...attributes, ...listeners }
+    ? {
+        ref: setNodeRef,
+        style: { transform: CSS.Transform.toString(transform), transition },
+        ...attributes,
+        ...listeners,
+      }
     : {};
 
   return (

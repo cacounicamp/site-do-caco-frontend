@@ -64,7 +64,7 @@ export function EventSummaryCard({ event }) {
           'h-full overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg',
           isMajor
             ? 'border-primary/35 bg-gradient-to-br from-primary/10 to-card shadow-md hover:shadow-primary/20'
-            : 'border-border/80 bg-card/90 hover:border-primary/30 hover:shadow-md'
+            : 'border-border/80 bg-card/90 hover:border-primary/30 hover:shadow-md',
         )}
       >
         <CardContent className="p-0">
@@ -75,14 +75,14 @@ export function EventSummaryCard({ event }) {
                 alt={`Capa do evento ${event.title}`}
                 className={cn(
                   'w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]',
-                  isMajor ? 'h-44 sm:h-48' : 'h-36 sm:h-40'
+                  isMajor ? 'h-44 sm:h-48' : 'h-36 sm:h-40',
                 )}
               />
             ) : (
               <div
                 className={cn(
                   'w-full bg-gradient-to-br from-primary/20 via-primary/5 to-transparent',
-                  isMajor ? 'h-44 sm:h-48' : 'h-36 sm:h-40'
+                  isMajor ? 'h-44 sm:h-48' : 'h-36 sm:h-40',
                 )}
               />
             )}
@@ -95,10 +95,7 @@ export function EventSummaryCard({ event }) {
                 </Badge>
               )}
 
-              <Badge
-                variant="outline"
-                className={cn('bg-background/85 backdrop-blur-sm', STATUS_STYLE[event.status])}
-              >
+              <Badge variant="outline" className={cn('bg-background/85 backdrop-blur-sm', STATUS_STYLE[event.status])}>
                 {STATUS_LABEL[event.status] || 'Evento'}
               </Badge>
             </div>

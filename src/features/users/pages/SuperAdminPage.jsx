@@ -40,7 +40,13 @@ export function SuperAdminPage() {
             </p>
           )}
         </div>
-        <Button variant="outline" size="sm" onClick={() => list.refetch()} disabled={list.isFetching} className="self-start sm:self-auto">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => list.refetch()}
+          disabled={list.isFetching}
+          className="self-start sm:self-auto"
+        >
           <RefreshCw className={cn('w-4 h-4', list.isFetching && 'animate-spin')} />
           Atualizar
         </Button>
@@ -48,9 +54,20 @@ export function SuperAdminPage() {
 
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-        <Input aria-label="Buscar usuários" placeholder="Buscar por nome ou e-mail..." value={search} onChange={(e) => changeSearch(e.target.value)} className="pl-9 pr-9" />
+        <Input
+          aria-label="Buscar usuários"
+          placeholder="Buscar por nome ou e-mail..."
+          value={search}
+          onChange={(e) => changeSearch(e.target.value)}
+          className="pl-9 pr-9"
+        />
         {search && (
-          <button type="button" aria-label="Limpar busca" className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" onClick={() => changeSearch('')}>
+          <button
+            type="button"
+            aria-label="Limpar busca"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            onClick={() => changeSearch('')}
+          >
             <X className="w-4 h-4" />
           </button>
         )}
@@ -60,8 +77,12 @@ export function SuperAdminPage() {
         <Spinner className="py-20" />
       ) : list.error ? (
         <div className="flex flex-col items-center py-20 gap-3 text-center">
-          <p role="alert" className="text-destructive font-medium">{list.error.message}</p>
-          <Button variant="outline" onClick={() => list.refetch()}>Tentar novamente</Button>
+          <p role="alert" className="text-destructive font-medium">
+            {list.error.message}
+          </p>
+          <Button variant="outline" onClick={() => list.refetch()}>
+            Tentar novamente
+          </Button>
         </div>
       ) : list.users.length === 0 ? (
         <p className="py-20 text-center text-muted-foreground">Nenhume usuárie encontrade</p>
@@ -81,11 +102,25 @@ export function SuperAdminPage() {
 
       {list.totalPages > 1 && (
         <div className="flex items-center justify-center gap-3 pt-2">
-          <Button variant="outline" size="sm" aria-label="Página anterior" onClick={() => setPage(page - 1)} disabled={page === 0}>
+          <Button
+            variant="outline"
+            size="sm"
+            aria-label="Página anterior"
+            onClick={() => setPage(page - 1)}
+            disabled={page === 0}
+          >
             <ChevronLeft className="w-4 h-4" />
           </Button>
-          <span className="text-sm text-muted-foreground">Página {page + 1} de {list.totalPages}</span>
-          <Button variant="outline" size="sm" aria-label="Próxima página" onClick={() => setPage(page + 1)} disabled={page >= list.totalPages - 1}>
+          <span className="text-sm text-muted-foreground">
+            Página {page + 1} de {list.totalPages}
+          </span>
+          <Button
+            variant="outline"
+            size="sm"
+            aria-label="Próxima página"
+            onClick={() => setPage(page + 1)}
+            disabled={page >= list.totalPages - 1}
+          >
             <ChevronRight className="w-4 h-4" />
           </Button>
         </div>

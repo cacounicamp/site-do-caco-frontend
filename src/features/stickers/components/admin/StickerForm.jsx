@@ -8,7 +8,7 @@ import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { Textarea } from '@/shared/ui/textarea';
 import { DraftBanner } from '@/shared/components/DraftBanner';
-import { useAuth } from '@/shared/contexts/AuthContext';
+import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { useSaveSticker } from '../../hooks/useStickers';
@@ -25,7 +25,11 @@ import { StickerImageInput } from './StickerImageInput';
 
 function FieldError({ error }) {
   if (!error) return null;
-  return <p role="alert" className="text-sm text-destructive">{error.message}</p>;
+  return (
+    <p role="alert" className="text-sm text-destructive">
+      {error.message}
+    </p>
+  );
 }
 
 /** Criação (sem `sticker`) e edição. `onClose` volta para a lista. */
@@ -114,7 +118,13 @@ export function StickerForm({ sticker, onClose }) {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="description">Descrição</Label>
-                <Textarea id="description" rows={4} maxLength={600} className="resize-none" {...register('description')} />
+                <Textarea
+                  id="description"
+                  rows={4}
+                  maxLength={600}
+                  className="resize-none"
+                  {...register('description')}
+                />
                 <p className="text-xs text-muted-foreground">{description.length}/600 caracteres</p>
                 <FieldError error={errors.description} />
               </div>
@@ -139,7 +149,9 @@ export function StickerForm({ sticker, onClose }) {
         </Card>
 
         <div className="flex flex-col-reverse sm:flex-row gap-2 sm:justify-end">
-          <Button type="button" variant="outline" onClick={close} disabled={saving}>Cancelar</Button>
+          <Button type="button" variant="outline" onClick={close} disabled={saving}>
+            Cancelar
+          </Button>
           <Button type="submit" disabled={saving}>
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             {saving ? 'Salvando...' : isUpdate ? 'Salvar Alterações' : 'Criar Figurinha'}

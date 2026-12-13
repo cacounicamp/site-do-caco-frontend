@@ -39,7 +39,10 @@ export function SubjectTabs({ subjects, selected, onSelect, onAdd, onDelete }) {
               <li
                 key={subject.subjectCode}
                 ref={active ? activeRef : undefined}
-                className={cn('flex shrink-0 items-center rounded-full', active ? 'bg-blue-600 text-white' : 'bg-muted hover:bg-muted/70')}
+                className={cn(
+                  'flex shrink-0 items-center rounded-full',
+                  active ? 'bg-blue-600 text-white' : 'bg-muted hover:bg-muted/70',
+                )}
               >
                 <button
                   type="button"
@@ -53,7 +56,12 @@ export function SubjectTabs({ subjects, selected, onSelect, onAdd, onDelete }) {
                   {found.active && <span className="max-w-[12rem] truncate">{subject.name}</span>}
                 </button>
                 {active && (
-                  <button type="button" aria-label={`Excluir disciplina ${subject.subjectCode}`} onClick={() => onDelete(subject)} className="py-2 pl-1 pr-3 opacity-70 hover:opacity-100">
+                  <button
+                    type="button"
+                    aria-label={`Excluir disciplina ${subject.subjectCode}`}
+                    onClick={() => onDelete(subject)}
+                    className="py-2 pl-1 pr-3 opacity-70 hover:opacity-100"
+                  >
                     <X size={14} />
                   </button>
                 )}

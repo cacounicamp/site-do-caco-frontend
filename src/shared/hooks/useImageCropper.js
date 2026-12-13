@@ -12,11 +12,11 @@ export function useImageCropper(initialImageUrl = null, { type = 'image/jpeg', m
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
-  
+
   const [previewUrl, setPreviewUrl] = useState(initialImageUrl); // The final cropped image URL for display
   const [file, setFile] = useState(null); // The final File object to send to backend
   const [isRemoved, setIsRemoved] = useState(false); // Flag indicating if the initial image was removed
-  
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -24,19 +24,25 @@ export function useImageCropper(initialImageUrl = null, { type = 'image/jpeg', m
   // Initialize/Reset when initialImageUrl changes
   useEffect(() => {
     if (initialImageUrl) {
-        setPreviewUrl(initialImageUrl);
-        setIsRemoved(false);
+      setPreviewUrl(initialImageUrl);
+      setIsRemoved(false);
     }
   }, [initialImageUrl]);
 
   // Libera cada URL temporária só quando ela própria deixa de ser usada
-  useEffect(() => () => {
-    if (previewUrl?.startsWith('blob:')) URL.revokeObjectURL(previewUrl);
-  }, [previewUrl]);
+  useEffect(
+    () => () => {
+      if (previewUrl?.startsWith('blob:')) URL.revokeObjectURL(previewUrl);
+    },
+    [previewUrl],
+  );
 
-  useEffect(() => () => {
-    if (imageSrc?.startsWith('blob:')) URL.revokeObjectURL(imageSrc);
-  }, [imageSrc]);
+  useEffect(
+    () => () => {
+      if (imageSrc?.startsWith('blob:')) URL.revokeObjectURL(imageSrc);
+    },
+    [imageSrc],
+  );
 
   const onCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
     setCroppedAreaPixels(croppedAreaPixels);
@@ -53,19 +59,22 @@ export function useImageCropper(initialImageUrl = null, { type = 'image/jpeg', m
     reader.readAsDataURL(blob);
   }, []);
 
-  const handleFileSelect = useCallback((e) => {
-    const selectedFile = e.target.files?.[0];
-    if (!selectedFile) return;
-    loadImage(selectedFile);
-    // Permite escolher o mesmo arquivo de novo
-    e.target.value = '';
-  }, [loadImage]);
+  const handleFileSelect = useCallback(
+    (e) => {
+      const selectedFile = e.target.files?.[0];
+      if (!selectedFile) return;
+      loadImage(selectedFile);
+      // Permite escolher o mesmo arquivo de novo
+      e.target.value = '';
+    },
+    [loadImage],
+  );
 
   const handleCropConfirm = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
-      
+
       const croppedBlob = await getCroppedImg(imageSrc, croppedAreaPixels, { type, maxSize });
       const extension = type === 'image/png' ? 'png' : 'jpg';
       const newFile = new File([croppedBlob], `image-${Date.now()}.${extension}`, { type });
@@ -74,7 +83,7 @@ export function useImageCropper(initialImageUrl = null, { type = 'image/jpeg', m
       setPreviewUrl(newUrl);
       setFile(newFile);
       setIsRemoved(false); // We have a new image, so it's not "removed"
-      
+
       setIsModalOpen(false);
       onCrop?.(newFile);
     } catch (err) {
@@ -87,7 +96,7 @@ export function useImageCropper(initialImageUrl = null, { type = 'image/jpeg', m
 
   const handleRemove = useCallback(() => {
     if (previewUrl && previewUrl.startsWith('blob:')) {
-        URL.revokeObjectURL(previewUrl);
+      URL.revokeObjectURL(previewUrl);
     }
     setPreviewUrl(null);
     setFile(null);
@@ -95,16 +104,16 @@ export function useImageCropper(initialImageUrl = null, { type = 'image/jpeg', m
   }, [previewUrl]);
 
   const handleCancelCrop = useCallback(() => {
-     setIsModalOpen(false);
-     setImageSrc(null);
+    setIsModalOpen(false);
+    setImageSrc(null);
   }, []);
 
   const reset = useCallback(() => {
-      setPreviewUrl(initialImageUrl);
-      setFile(null);
-      setIsRemoved(false);
-      setImageSrc(null);
-      setIsModalOpen(false);
+    setPreviewUrl(initialImageUrl);
+    setFile(null);
+    setIsRemoved(false);
+    setImageSrc(null);
+    setIsModalOpen(false);
   }, [initialImageUrl]);
 
   return {
@@ -131,6 +140,6 @@ export function useImageCropper(initialImageUrl = null, { type = 'image/jpeg', m
     handleCropConfirm,
     handleRemove,
     handleCancelCrop,
-    reset
+    reset,
   };
 }

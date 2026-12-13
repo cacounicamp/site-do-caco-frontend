@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { DraftBanner } from '@/shared/components/DraftBanner';
-import { useAuth } from '@/shared/contexts/AuthContext';
+import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
@@ -17,7 +17,11 @@ import { BannerCropStep, BannerImageField } from './BannerImageField';
 
 function FieldError({ error }) {
   if (!error) return null;
-  return <p role="alert" className="text-sm text-destructive">{error.message}</p>;
+  return (
+    <p role="alert" className="text-sm text-destructive">
+      {error.message}
+    </p>
+  );
 }
 
 /** Criação (sem `banner`) e edição. Monte só enquanto estiver aberto. */
@@ -92,7 +96,9 @@ export function BannerFormDialog({ banner, onClose }) {
 
             <BannerImageField cropper={cropper} disabled={saving} />
             {missingImage && !cropper.file && (
-              <p role="alert" className="text-sm text-destructive">Escolha e recorte uma imagem</p>
+              <p role="alert" className="text-sm text-destructive">
+                Escolha e recorte uma imagem
+              </p>
             )}
 
             <div className="space-y-2">
@@ -103,7 +109,12 @@ export function BannerFormDialog({ banner, onClose }) {
 
             <div className="space-y-2">
               <Label htmlFor="targetLink">URL de redirecionamento *</Label>
-              <Input id="targetLink" placeholder="Ex: /eventos/123 ou https://..." disabled={saving} {...register('targetLink')} />
+              <Input
+                id="targetLink"
+                placeholder="Ex: /eventos/123 ou https://..."
+                disabled={saving}
+                {...register('targetLink')}
+              />
               <FieldError error={errors.targetLink} />
             </div>
 

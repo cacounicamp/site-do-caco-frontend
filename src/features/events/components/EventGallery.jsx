@@ -50,11 +50,25 @@ export function EventGallery({ items }) {
                 className={item.type === 'IMAGE' ? 'max-h-[70vh] !object-contain' : 'aspect-video'}
               />
               <div className="flex items-center justify-center gap-4 text-sm">
-                <Button type="button" variant="outline" size="icon" onClick={() => step(-1)} disabled={items.length < 2} aria-label="Anterior">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  onClick={() => step(-1)}
+                  disabled={items.length < 2}
+                  aria-label="Anterior"
+                >
                   <ChevronLeft className="h-5 w-5" />
                 </Button>
                 {selected + 1} / {items.length}
-                <Button type="button" variant="outline" size="icon" onClick={() => step(1)} disabled={items.length < 2} aria-label="Próximo">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  onClick={() => step(1)}
+                  disabled={items.length < 2}
+                  aria-label="Próximo"
+                >
                   <ChevronRight className="h-5 w-5" />
                 </Button>
               </div>

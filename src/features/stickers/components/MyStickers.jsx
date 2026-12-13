@@ -6,7 +6,12 @@ import { StickerGrid } from './StickerGrid';
 export function MyStickers() {
   const { data, error } = useMyStickers();
 
-  if (error && !data) return <p role="alert" className="text-center py-12 text-destructive">{error.message}</p>;
+  if (error && !data)
+    return (
+      <p role="alert" className="text-center py-12 text-destructive">
+        {error.message}
+      </p>
+    );
   if (!data) return <Spinner className="py-12" />;
   if (data.length === 0) {
     return (

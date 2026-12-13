@@ -15,7 +15,12 @@ const STATUS = {
 export function ExistingCodes({ query, onExport, exporting }) {
   const { data, error } = query;
 
-  if (error && !data) return <p role="alert" className="py-8 text-center text-destructive">Erro ao carregar códigos: {error.message}</p>;
+  if (error && !data)
+    return (
+      <p role="alert" className="py-8 text-center text-destructive">
+        Erro ao carregar códigos: {error.message}
+      </p>
+    );
   if (!data) return <Spinner />;
   if (data.length === 0) return <p className="py-12 text-center text-muted-foreground">Nenhum código gerado ainda</p>;
 
@@ -25,8 +30,8 @@ export function ExistingCodes({ query, onExport, exporting }) {
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
-        {codes.length} código(s): {available.length} disponível(is), {codes.filter((c) => c.status === 'used').length} resgatado(s),{' '}
-        {codes.filter((c) => c.status === 'expired').length} expirado(s)
+        {codes.length} código(s): {available.length} disponível(is), {codes.filter((c) => c.status === 'used').length}{' '}
+        resgatado(s), {codes.filter((c) => c.status === 'expired').length} expirado(s)
       </p>
 
       <ul className="space-y-2 max-h-96 overflow-y-auto">
@@ -43,7 +48,12 @@ export function ExistingCodes({ query, onExport, exporting }) {
       </ul>
 
       <div className="flex justify-end">
-        <Button type="button" variant="outline" onClick={() => onExport(available)} disabled={available.length === 0 || exporting}>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => onExport(available)}
+          disabled={available.length === 0 || exporting}
+        >
           <FileDown className="h-4 w-4 mr-2" /> Exportar disponíveis em PDF
         </Button>
       </div>

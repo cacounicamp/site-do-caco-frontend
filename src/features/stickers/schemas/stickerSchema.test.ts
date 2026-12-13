@@ -24,6 +24,10 @@ describe('toStickerFormData', () => {
 
   it('envia os vazios na edição, para apagar no servidor', () => {
     const data = toStickerFormData(values, true);
-    expect([...data.entries()]).toEqual([['name', 'Balão'], ['description', ''], ['originEventId', '']]);
+    expect([...data.entries()]).toEqual([
+      ['name', 'Balão'],
+      ['description', ''],
+      ['originEventId', ''],
+    ]);
   });
 });

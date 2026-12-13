@@ -1,6 +1,6 @@
 import { Sun, Moon, Monitor } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
-import { useTheme } from '@/shared/contexts/ThemeContext';
+import { useTheme } from '@/shared/hooks/useTheme';
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
@@ -25,8 +25,8 @@ export function ThemeToggle() {
   };
 
   return (
-    <Button 
-      variant="ghost" 
+    <Button
+      variant="ghost"
       size="icon"
       onClick={cycleTheme}
       title={`Tema: ${theme === 'light' ? 'Claro' : theme === 'dark' ? 'Escuro' : 'Sistema'}`}

@@ -8,7 +8,7 @@ import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import { DraftBanner } from '@/shared/components/DraftBanner';
-import { useAuth } from '@/shared/contexts/AuthContext';
+import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { COURSES } from '@/shared/utils/courses';
@@ -24,7 +24,11 @@ import {
 
 function FieldError({ error }) {
   if (!error) return null;
-  return <p role="alert" className="text-sm text-destructive">{error.message}</p>;
+  return (
+    <p role="alert" className="text-sm text-destructive">
+      {error.message}
+    </p>
+  );
 }
 
 /** Criação (sem `group`) e edição. Monte com uma `key` por grupo. */
@@ -96,7 +100,9 @@ export function WhatsAppGroupForm({ group, onClose }) {
                   </SelectTrigger>
                   <SelectContent>
                     {Object.entries(COURSES).map(([value, label]) => (
-                      <SelectItem key={value} value={value}>{label}</SelectItem>
+                      <SelectItem key={value} value={value}>
+                        {label}
+                      </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
@@ -113,16 +119,29 @@ export function WhatsAppGroupForm({ group, onClose }) {
 
           <div className="space-y-2 md:col-span-2">
             <Label htmlFor="group-link">Link do grupo</Label>
-            <Input id="group-link" type="url" placeholder="https://chat.whatsapp.com/..." {...register('whatsappLink')} />
+            <Input
+              id="group-link"
+              type="url"
+              placeholder="https://chat.whatsapp.com/..."
+              {...register('whatsappLink')}
+            />
             <FieldError error={errors.whatsappLink} />
           </div>
 
           <div className="md:col-span-4 flex flex-col sm:flex-row gap-2 justify-end pt-2">
             {isUpdate && (
-              <Button type="button" variant="ghost" onClick={() => confirmClose(onClose)}>Cancelar edição</Button>
+              <Button type="button" variant="ghost" onClick={() => confirmClose(onClose)}>
+                Cancelar edição
+              </Button>
             )}
             <Button type="submit" disabled={save.isPending}>
-              {save.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : isUpdate ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+              {save.isPending ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : isUpdate ? (
+                <Save className="h-4 w-4" />
+              ) : (
+                <Plus className="h-4 w-4" />
+              )}
               {save.isPending ? 'Salvando...' : isUpdate ? 'Salvar alterações' : 'Criar grupo'}
             </Button>
           </div>

@@ -10,7 +10,12 @@ const STATUS_VARIANT = { HAPPENING: 'default', SCHEDULED: 'secondary', ENDED: 'o
 export function AdminEventCard({ event, onEdit, onDelete }) {
   return (
     <Card className="flex flex-col overflow-hidden hover:shadow-lg transition-shadow">
-      <a href={`/eventos/${event.slug}`} target="_blank" rel="noreferrer" className="group relative block aspect-video bg-muted overflow-hidden">
+      <a
+        href={`/eventos/${event.slug}`}
+        target="_blank"
+        rel="noreferrer"
+        className="group relative block aspect-video bg-muted overflow-hidden"
+      >
         {event.coverImage ? (
           <img src={event.coverImage} alt="" className="w-full h-full object-cover" />
         ) : (
@@ -28,11 +33,17 @@ export function AdminEventCard({ event, onEdit, onDelete }) {
       </a>
 
       <CardHeader className="p-4 pb-2">
-        <h3 className="font-bold text-lg leading-tight line-clamp-2 mb-2" title={event.title}>{event.title}</h3>
+        <h3 className="font-bold text-lg leading-tight line-clamp-2 mb-2" title={event.title}>
+          {event.title}
+        </h3>
         <div className="flex flex-wrap gap-2">
-          <Badge variant="outline" className="text-[10px] px-1.5 h-5">{EVENT_TYPES[event.type].label}</Badge>
+          <Badge variant="outline" className="text-[10px] px-1.5 h-5">
+            {EVENT_TYPES[event.type].label}
+          </Badge>
           {event.importance === 'MAJOR' && (
-            <Badge variant="destructive" className="text-[10px] px-1.5 h-5">★ Importante</Badge>
+            <Badge variant="destructive" className="text-[10px] px-1.5 h-5">
+              ★ Importante
+            </Badge>
           )}
         </div>
       </CardHeader>
@@ -54,7 +65,13 @@ export function AdminEventCard({ event, onEdit, onDelete }) {
         <Button variant="secondary" size="sm" onClick={() => onEdit(event.id)}>
           <Edit2 className="w-3 h-3" /> Editar
         </Button>
-        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive" onClick={() => onDelete(event)} aria-label={`Excluir ${event.title}`}>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-8 w-8 text-destructive hover:text-destructive"
+          onClick={() => onDelete(event)}
+          aria-label={`Excluir ${event.title}`}
+        >
           <Trash2 className="w-4 h-4" />
         </Button>
       </CardFooter>

@@ -22,9 +22,14 @@ const fields = z.object({
 export type EventFormValues = z.input<typeof fields>;
 
 // Sem hora, o evento começa à meia-noite e termina no fim do dia
-const startOf = (values: EventFormValues) => combineDateAndTime(values.startDate as Date, values.startTime, '00:00') as Date;
+const startOf = (values: EventFormValues) =>
+  combineDateAndTime(values.startDate as Date, values.startTime, '00:00') as Date;
 const endOf = (values: EventFormValues) =>
-  combineDateAndTime((values.differentDay ? values.endDate : values.startDate) as Date, values.endTime, '23:59') as Date;
+  combineDateAndTime(
+    (values.differentDay ? values.endDate : values.startDate) as Date,
+    values.endTime,
+    '23:59',
+  ) as Date;
 
 export const eventSchema = fields.superRefine((values, ctx) => {
   if (values.differentDay && !values.endDate) {

@@ -31,10 +31,7 @@ export function UserCard({ user, isPending, onChangeRole, onToggleSuspend }) {
     <Card
       className={`group relative flex flex-col overflow-hidden rounded-2xl border transition-all duration-200
         hover:shadow-lg hover:-translate-y-0.5
-        ${user.suspended
-          ? 'border-destructive/30 bg-destructive/[0.03]'
-          : 'bg-card'
-        }`}
+        ${user.suspended ? 'border-destructive/30 bg-destructive/[0.03]' : 'bg-card'}`}
     >
       {/* Colored top accent bar */}
       <div className={`h-1.5 w-full ${user.suspended ? 'bg-destructive/60' : ROLES[user.role].stripe}`} />
@@ -53,9 +50,10 @@ export function UserCard({ user, isPending, onChangeRole, onToggleSuspend }) {
           ) : (
             <div
               className={`w-20 h-20 rounded-full ring-4 shadow-md flex items-center justify-center text-2xl font-bold
-                ${user.suspended
-                  ? 'ring-destructive/30 bg-destructive/10 text-destructive'
-                  : 'ring-background bg-primary/10 text-primary'
+                ${
+                  user.suspended
+                    ? 'ring-destructive/30 bg-destructive/10 text-destructive'
+                    : 'ring-background bg-primary/10 text-primary'
                 }`}
             >
               {initials}
@@ -71,10 +69,7 @@ export function UserCard({ user, isPending, onChangeRole, onToggleSuspend }) {
 
         {/* Name + role badge */}
         <div className="flex flex-col items-center gap-1.5 w-full min-w-0">
-          <p
-            className="font-semibold text-base leading-tight text-center truncate w-full"
-            title={user.name}
-          >
+          <p className="font-semibold text-base leading-tight text-center truncate w-full" title={user.name}>
             {user.name || 'Sem nome'}
           </p>
 
@@ -90,7 +85,9 @@ export function UserCard({ user, isPending, onChangeRole, onToggleSuspend }) {
         <div className="w-full space-y-1.5 text-xs text-muted-foreground">
           <div className="flex items-center gap-2 min-w-0">
             <Mail className="w-3.5 h-3.5 shrink-0 opacity-60" />
-            <span className="truncate" title={user.email}>{user.email}</span>
+            <span className="truncate" title={user.email}>
+              {user.email}
+            </span>
           </div>
           <div className="flex items-center gap-2">
             <CalendarDays className="w-3.5 h-3.5 shrink-0 opacity-60" />
@@ -110,11 +107,7 @@ export function UserCard({ user, isPending, onChangeRole, onToggleSuspend }) {
               onClick={() => onChangeRole(user)}
               disabled={isPending}
             >
-              {isPending ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <ShieldCheck className="w-4 h-4" />
-              )}
+              {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4" />}
               Alterar acesso
             </Button>
 
