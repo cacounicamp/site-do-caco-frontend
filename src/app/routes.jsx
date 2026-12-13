@@ -15,7 +15,7 @@ const NewsListPage = lazyNamed(() => import('@/features/news/pages/NewsListPage'
 const NewsDetailPage = lazyNamed(() => import('@/features/news/pages/NewsDetailPage'), 'NewsDetailPage');
 const CalendarPage = lazyNamed(() => import('@/features/calendar/pages/CalendarPage'), 'CalendarPage');
 const EventPage = lazyNamed(() => import('@/features/events/pages/EventPage'), 'EventPage');
-const ExamBankPage = lazyNamed(() => import('@/features/exams/ExamBankPage'), 'ExamBankPage');
+const ExamBankPage = lazyNamed(() => import('@/features/exams/pages/ExamBankPage'), 'ExamBankPage');
 const StickerAlbumPage = lazyNamed(() => import('@/features/stickers/pages/StickerAlbumPage'), 'StickerAlbumPage');
 const StickerClaimPage = lazyNamed(() => import('@/features/stickers/pages/StickerClaimPage'), 'StickerClaimPage');
 const ProfilePage = lazyNamed(() => import('@/features/profile/ProfilePage'), 'ProfilePage');
@@ -27,7 +27,7 @@ const ProfileFormPage = lazyNamed(() => import('@/features/profile-form/ProfileF
 const AdminLayout = lazyNamed(() => import('@/app/layouts/AdminLayout'), 'AdminLayout');
 const AdminDashboardPage = lazyNamed(() => import('@/app/pages/AdminDashboardPage'), 'AdminDashboardPage');
 const AdminNewsPage = lazyNamed(() => import('@/features/news/pages/AdminNewsPage'), 'AdminNewsPage');
-const AdminExamBankPage = lazyNamed(() => import('@/features/admin/exams/AdminExamBankPage'), 'AdminExamBankPage');
+const AdminExamBankPage = lazyNamed(() => import('@/features/exams/pages/AdminExamBankPage'), 'AdminExamBankPage');
 const AdminWhatsAppGroupsPage = lazyNamed(() => import('@/features/admin/whatsapp-groups/AdminWhatsAppGroupsPage'), 'AdminWhatsAppGroupsPage');
 const AdminEventsPage = lazyNamed(() => import('@/features/events/pages/AdminEventsPage'), 'AdminEventsPage');
 const AdminLocationsPage = lazyNamed(() => import('@/features/events/pages/AdminLocationsPage'), 'AdminLocationsPage');

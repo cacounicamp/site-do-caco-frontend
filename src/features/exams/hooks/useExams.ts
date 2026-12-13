@@ -1,0 +1,139 @@
+import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useToast } from '@/shared/ui/use-toast';
+import {
+  examsApi,
+  type CreateExamInput,
+  type ExamFilterValues,
+  type Subject,
+  type UpdateExamInput,
+} from '../api/examsApi';
+
+export const examKeys = {
+  all: ['exams'] as const,
+  search: (filters: ExamFilterValues) => ['exams', 'search', filters] as const,
+  subjects: ['exams', 'subjects'] as const,
+  years: ['exams', 'years'] as const,
+  professorSearch: (name: string) => ['exams', 'professors', name] as const,
+  managed: ['exams', 'managed'] as const,
+  managedSubjects: ['exams', 'managed', 'subjects'] as const,
+  managedProfessors: ['exams', 'managed', 'professors'] as const,
+};
+
+// ---------- Público ----------
+
+/** Uma página por vez (paginação do desktop). */
+export function useExamPage(filters: ExamFilterValues, page: number) {
+  return useQuery({
+    queryKey: [...examKeys.search(filters), 'page', page],
+    queryFn: () => examsApi.search(filters, page),
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** Páginas acumuladas (rolagem do celular). */
+export function useExamScroll(filters: ExamFilterValues) {
+  return useInfiniteQuery({
+    queryKey: [...examKeys.search(filters), 'scroll'],
+    queryFn: ({ pageParam }) => examsApi.search(filters, pageParam),
+    initialPageParam: 0,
+    getNextPageParam: (lastPage) => (lastPage.last ? undefined : lastPage.number + 1),
+    select: (data) => data.pages.flatMap((page) => page.content),
+  });
+}
+
+export function useExamSubjects() {
+  return useQuery({ queryKey: examKeys.subjects, queryFn: examsApi.listSubjects });
+}
+
+export function useExamYears() {
+  return useQuery({
+    queryKey: examKeys.years,
+    queryFn: examsApi.listYears,
+    select: (years) => [...years].sort((a, b) => b - a),
+  });
+}
+
+export function useProfessorSearch(name: string, enabled: boolean) {
+  return useInfiniteQuery({
+    queryKey: examKeys.professorSearch(name),
+    queryFn: ({ pageParam }) => examsApi.searchProfessors(name, pageParam),
+    initialPageParam: 0,
+    getNextPageParam: (lastPage) => (lastPage.last ? undefined : lastPage.number + 1),
+    select: (data) => data.pages.flatMap((page) => page.content),
+    enabled,
+  });
+}
+
+// ---------- Gerenciamento ----------
+
+const byName = <T extends { name: string }>(a: T, b: T) => a.name.localeCompare(b.name, 'pt-BR');
+
+export function useManagedSubjects() {
+  return useQuery({
+    queryKey: examKeys.managedSubjects,
+    queryFn: examsApi.listManagedSubjects,
+    select: (subjects) => [...subjects].sort((a, b) => a.subjectCode.localeCompare(b.subjectCode, 'pt-BR')),
+  });
+}
+
+export function useManagedExams() {
+  return useQuery({ queryKey: examKeys.managed, queryFn: examsApi.listManaged });
+}
+
+export function useProfessors() {
+  return useQuery({
+    queryKey: examKeys.managedProfessors,
+    queryFn: examsApi.listProfessors,
+    select: (professors) => [...professors].sort(byName),
+  });
+}
+
+function useExamMutation<T, R>(mutationFn: (variables: T) => Promise<R>, success: string, failure: string) {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn,
+    onSuccess: () => {
+      toast({ title: success });
+      return queryClient.invalidateQueries({ queryKey: examKeys.all });
+    },
+    onError: (error) => {
+      toast({ title: failure, description: error.message, variant: 'destructive' });
+    },
+  });
+}
+
+export function useCreateSubject() {
+  return useExamMutation((subject: Subject) => examsApi.createSubject(subject), 'Disciplina criada', 'Erro ao criar disciplina');
+}
+
+export function useDeleteSubject() {
+  return useExamMutation(examsApi.removeSubject, 'Disciplina e provas excluídas', 'Erro ao excluir disciplina');
+}
+
+export function useSaveExam() {
+  return useExamMutation(
+    (variables: { id: string; input: UpdateExamInput } | { id?: undefined; input: CreateExamInput }) =>
+      variables.id !== undefined ? examsApi.update(variables.id, variables.input) : examsApi.create(variables.input),
+    'Prova salva',
+    'Erro ao salvar prova',
+  );
+}
+
+export function useDeleteExam() {
+  return useExamMutation(examsApi.remove, 'Prova excluída', 'Erro ao excluir prova');
+}
+
+export function useSaveProfessor() {
+  return useExamMutation(
+    ({ id, name }: { id?: string; name: string }) =>
+      id ? examsApi.updateProfessor(id, name) : examsApi.createProfessor(name),
+    'Professorie salvo',
+    'Erro ao salvar professorie',
+  );
+}
+
+export function useDeleteProfessor() {
+  return useExamMutation(examsApi.removeProfessor, 'Professorie excluído', 'Erro ao excluir professorie');
+}
