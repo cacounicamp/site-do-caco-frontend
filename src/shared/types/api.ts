@@ -13,7 +13,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["createBanner"];
+        post: operations["homeAdminCreateBanner"];
         delete?: never;
         options?: never;
         head?: never;
@@ -28,9 +28,9 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["updateBanner"];
+        put: operations["homeAdminUpdateBanner"];
         post?: never;
-        delete: operations["deleteBanner"];
+        delete: operations["homeAdminDeleteBanner"];
         options?: never;
         head?: never;
         patch?: never;
@@ -44,7 +44,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["toggleBannerActive"];
+        put: operations["homeAdminToggleBannerActive"];
         post?: never;
         delete?: never;
         options?: never;
@@ -59,7 +59,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getActiveBanners"];
+        get: operations["homeAdminGetActiveBanners"];
         put?: never;
         post?: never;
         delete?: never;
@@ -75,7 +75,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getInactiveBanners"];
+        get: operations["homeAdminGetInactiveBanners"];
         put?: never;
         post?: never;
         delete?: never;
@@ -92,7 +92,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["reorderBanners"];
+        put: operations["homeAdminReorderBanners"];
         post?: never;
         delete?: never;
         options?: never;
@@ -109,7 +109,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["createEvent"];
+        post: operations["eventAdminCreateEvent"];
         delete?: never;
         options?: never;
         head?: never;
@@ -124,9 +124,9 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["updateEvent"];
+        put: operations["eventAdminUpdateEvent"];
         post?: never;
-        delete: operations["deleteEvent"];
+        delete: operations["eventAdminDeleteEvent"];
         options?: never;
         head?: never;
         patch?: never;
@@ -141,7 +141,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["addGalleryItem"];
+        post: operations["eventAdminAddGalleryItem"];
         delete?: never;
         options?: never;
         head?: never;
@@ -156,9 +156,9 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["updateGalleryItem"];
+        put: operations["eventAdminUpdateGalleryItem"];
         post?: never;
-        delete: operations["deleteGalleryItem"];
+        delete: operations["eventAdminDeleteGalleryItem"];
         options?: never;
         head?: never;
         patch?: never;
@@ -171,9 +171,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getAllExams"];
+        get: operations["examAdminGetAllExams"];
         put?: never;
-        post: operations["createExam"];
+        post: operations["examAdminCreateExam"];
         delete?: never;
         options?: never;
         head?: never;
@@ -187,10 +187,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getExam"];
-        put: operations["updateExam"];
+        get: operations["examAdminGetExam"];
+        put: operations["examAdminUpdateExam"];
         post?: never;
-        delete: operations["deleteExam"];
+        delete: operations["examAdminDeleteExam"];
         options?: never;
         head?: never;
         patch?: never;
@@ -203,7 +203,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getExamsBySubject_1"];
+        get: operations["examAdminGetExamsBySubject"];
         put?: never;
         post?: never;
         delete?: never;
@@ -219,9 +219,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getAllSubjects"];
+        get: operations["examAdminGetAllSubjects"];
         put?: never;
-        post: operations["createSubject"];
+        post: operations["examAdminCreateSubject"];
         delete?: never;
         options?: never;
         head?: never;
@@ -235,10 +235,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getSubject"];
+        get: operations["examAdminGetSubject"];
         put?: never;
         post?: never;
-        delete: operations["deleteSubject"];
+        delete: operations["examAdminDeleteSubject"];
         options?: never;
         head?: never;
         patch?: never;
@@ -251,9 +251,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_2"];
+        get: operations["optionSetAdminList"];
         put?: never;
-        post: operations["create_4"];
+        post: operations["optionSetAdminCreate"];
         delete?: never;
         options?: never;
         head?: never;
@@ -267,10 +267,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_1"];
-        put: operations["update_4"];
+        get: operations["optionSetAdminGet"];
+        put: operations["optionSetAdminUpdate"];
         post?: never;
-        delete: operations["delete_3"];
+        delete: operations["optionSetAdminDelete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -283,9 +283,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_1"];
+        get: operations["formAdminList"];
         put?: never;
-        post: operations["create_3"];
+        post: operations["formAdminCreate"];
         delete?: never;
         options?: never;
         head?: never;
@@ -299,10 +299,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get"];
-        put: operations["update_3"];
+        get: operations["formAdminGet"];
+        put: operations["formAdminUpdate"];
         post?: never;
-        delete: operations["delete_2"];
+        delete: operations["formAdminDelete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -317,7 +317,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["createQuestion"];
+        post: operations["formAdminCreateQuestion"];
         delete?: never;
         options?: never;
         head?: never;
@@ -332,9 +332,9 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["updateQuestion"];
+        put: operations["formAdminUpdateQuestion"];
         post?: never;
-        delete: operations["deleteQuestion"];
+        delete: operations["formAdminDeleteQuestion"];
         options?: never;
         head?: never;
         patch?: never;
@@ -348,7 +348,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["reorderQuestions"];
+        put: operations["formAdminReorderQuestions"];
         post?: never;
         delete?: never;
         options?: never;
@@ -365,7 +365,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["uploadImage"];
+        post: operations["imageAdminUploadImage"];
         delete?: never;
         options?: never;
         head?: never;
@@ -379,9 +379,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list"];
+        get: operations["locationAdminList"];
         put?: never;
-        post: operations["create_2"];
+        post: operations["locationAdminCreate"];
         delete?: never;
         options?: never;
         head?: never;
@@ -396,9 +396,9 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["update_2"];
+        put: operations["locationAdminUpdate"];
         post?: never;
-        delete: operations["delete_1"];
+        delete: operations["locationAdminDelete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -411,9 +411,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getAllNews"];
+        get: operations["newsAdminGetAllNews"];
         put?: never;
-        post: operations["createNews_1"];
+        post: operations["newsAdminCreateNews"];
         delete?: never;
         options?: never;
         head?: never;
@@ -428,9 +428,9 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["updateNews_1"];
+        put: operations["newsAdminUpdateNews"];
         post?: never;
-        delete: operations["deleteNews_1"];
+        delete: operations["newsAdminDeleteNews"];
         options?: never;
         head?: never;
         patch?: never;
@@ -443,7 +443,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getNewsBySlug_1"];
+        get: operations["newsAdminGetNewsBySlug"];
         put?: never;
         post?: never;
         delete?: never;
@@ -459,9 +459,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getAllProfessors"];
+        get: operations["professorAdminGetAllProfessors"];
         put?: never;
-        post: operations["createProfessor"];
+        post: operations["professorAdminCreateProfessor"];
         delete?: never;
         options?: never;
         head?: never;
@@ -475,10 +475,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getProfessor"];
-        put: operations["updateProfessor"];
+        get: operations["professorAdminGetProfessor"];
+        put: operations["professorAdminUpdateProfessor"];
         post?: never;
-        delete: operations["deleteProfessor"];
+        delete: operations["professorAdminDeleteProfessor"];
         options?: never;
         head?: never;
         patch?: never;
@@ -493,7 +493,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["create_1"];
+        post: operations["stickerAdminCreate"];
         delete?: never;
         options?: never;
         head?: never;
@@ -508,7 +508,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["update_1"];
+        put: operations["stickerAdminUpdate"];
         post?: never;
         delete?: never;
         options?: never;
@@ -523,9 +523,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getCodesForSticker"];
+        get: operations["stickerAdminGetCodesForSticker"];
         put?: never;
-        post: operations["generateCodes"];
+        post: operations["stickerAdminGenerateCodes"];
         delete?: never;
         options?: never;
         head?: never;
@@ -541,7 +541,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["importData"];
+        post: operations["tempImportImportData"];
         delete?: never;
         options?: never;
         head?: never;
@@ -555,9 +555,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getAllWarnings"];
+        get: operations["homeAdminGetAllWarnings"];
         put?: never;
-        post: operations["createWarning"];
+        post: operations["homeAdminCreateWarning"];
         delete?: never;
         options?: never;
         head?: never;
@@ -572,9 +572,9 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["updateWarning"];
+        put: operations["homeAdminUpdateWarning"];
         post?: never;
-        delete: operations["deleteWarning"];
+        delete: operations["homeAdminDeleteWarning"];
         options?: never;
         head?: never;
         patch?: never;
@@ -588,7 +588,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["expireWarning"];
+        put: operations["homeAdminExpireWarning"];
         post?: never;
         delete?: never;
         options?: never;
@@ -603,9 +603,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["listAll"];
+        get: operations["whatsAppGroupAdminListAll"];
         put?: never;
-        post: operations["create"];
+        post: operations["whatsAppGroupAdminCreate"];
         delete?: never;
         options?: never;
         head?: never;
@@ -620,57 +620,9 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["update"];
+        put: operations["whatsAppGroupAdminUpdate"];
         post?: never;
-        delete: operations["delete"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/dev/oauth/authorize": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["authorize"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/dev/oauth/token": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["token"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/dev/oauth/userinfo": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["userInfo"];
-        put?: never;
-        post?: never;
-        delete?: never;
+        delete: operations["whatsAppGroupAdminDelete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -683,9 +635,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getMyNews"];
+        get: operations["newsEditorGetMyNews"];
         put?: never;
-        post: operations["createNews"];
+        post: operations["newsEditorCreateNews"];
         delete?: never;
         options?: never;
         head?: never;
@@ -700,9 +652,9 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["updateNews"];
+        put: operations["newsEditorUpdateNews"];
         post?: never;
-        delete: operations["deleteNews"];
+        delete: operations["newsEditorDeleteNews"];
         options?: never;
         head?: never;
         patch?: never;
@@ -715,7 +667,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getMyNewsBySlug"];
+        get: operations["newsEditorGetMyNewsBySlug"];
         put?: never;
         post?: never;
         delete?: never;
@@ -731,7 +683,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getUserEventDetails"];
+        get: operations["userEventGetUserEventDetails"];
         put?: never;
         post?: never;
         delete?: never;
@@ -749,8 +701,8 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["saveEvent"];
-        delete: operations["unsaveEvent"];
+        post: operations["userEventSaveEvent"];
+        delete: operations["userEventUnsaveEvent"];
         options?: never;
         head?: never;
         patch?: never;
@@ -764,7 +716,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["updateParticipationStatus"];
+        put: operations["userEventUpdateParticipationStatus"];
         post?: never;
         delete?: never;
         options?: never;
@@ -779,7 +731,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getSavedEvents"];
+        get: operations["userEventGetSavedEvents"];
         put?: never;
         post?: never;
         delete?: never;
@@ -795,7 +747,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getEventById"];
+        get: operations["eventGetEventById"];
         put?: never;
         post?: never;
         delete?: never;
@@ -811,7 +763,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getEventsByMonth"];
+        get: operations["eventGetEventsByMonth"];
         put?: never;
         post?: never;
         delete?: never;
@@ -827,7 +779,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getPastEvents"];
+        get: operations["eventGetPastEvents"];
         put?: never;
         post?: never;
         delete?: never;
@@ -843,7 +795,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getEventBySlug"];
+        get: operations["eventGetEventBySlug"];
         put?: never;
         post?: never;
         delete?: never;
@@ -859,7 +811,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getUpcomingEvents"];
+        get: operations["eventGetUpcomingEvents"];
         put?: never;
         post?: never;
         delete?: never;
@@ -875,7 +827,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getAllExams_1"];
+        get: operations["examGetAllExams"];
         put?: never;
         post?: never;
         delete?: never;
@@ -891,7 +843,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getAllProfessors_1"];
+        get: operations["examGetAllProfessors"];
         put?: never;
         post?: never;
         delete?: never;
@@ -907,7 +859,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getExamsBySubject"];
+        get: operations["examGetExamsBySubject"];
         put?: never;
         post?: never;
         delete?: never;
@@ -923,7 +875,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getAllSubjects_1"];
+        get: operations["examGetAllSubjects"];
         put?: never;
         post?: never;
         delete?: never;
@@ -939,7 +891,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getAllSubjectsWithoutPagination"];
+        get: operations["examGetAllSubjectsWithoutPagination"];
         put?: never;
         post?: never;
         delete?: never;
@@ -955,7 +907,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getAllAvailableYears"];
+        get: operations["examGetAllAvailableYears"];
         put?: never;
         post?: never;
         delete?: never;
@@ -971,7 +923,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getForm"];
+        get: operations["formPublicGetForm"];
         put?: never;
         post?: never;
         delete?: never;
@@ -987,7 +939,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getHomeDashboard"];
+        get: operations["homeGetHomeDashboard"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1003,7 +955,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getAllNews_1"];
+        get: operations["newsGetAllNews"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1019,7 +971,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getNewsBySlug"];
+        get: operations["newsGetNewsBySlug"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1035,7 +987,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_3"];
+        get: operations["stickerList"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1051,7 +1003,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["listAllUsers"];
+        get: operations["superAdminListAllUsers"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1067,7 +1019,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getUserDetails"];
+        get: operations["superAdminGetUserDetails"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1084,7 +1036,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["changeRole"];
+        put: operations["superAdminChangeRole"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1100,7 +1052,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["suspendUser"];
+        put: operations["superAdminSuspendUser"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1116,7 +1068,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["unsuspendUser"];
+        put: operations["superAdminUnsuspendUser"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1133,8 +1085,8 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["uploadFile"];
-        delete: operations["removeFile"];
+        post: operations["formSubmissionUploadFile"];
+        delete: operations["formSubmissionRemoveFile"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1147,8 +1099,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getMySubmission"];
-        put: operations["submit"];
+        get: operations["formSubmissionGetMySubmission"];
+        put: operations["formSubmissionSubmit"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1163,9 +1115,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["listSubmissions"];
+        get: operations["formSubmissionListSubmissions"];
         put?: never;
-        post: operations["createSubmission"];
+        post: operations["formSubmissionCreateSubmission"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1179,10 +1131,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getSubmission"];
-        put: operations["updateSubmission"];
+        get: operations["formSubmissionGetSubmission"];
+        put: operations["formSubmissionUpdateSubmission"];
         post?: never;
-        delete: operations["deleteSubmission"];
+        delete: operations["formSubmissionDeleteSubmission"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1197,8 +1149,8 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["uploadFileToEntry"];
-        delete: operations["removeFileFromEntry"];
+        post: operations["formSubmissionUploadFileToEntry"];
+        delete: operations["formSubmissionRemoveFileFromEntry"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1211,8 +1163,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getMyProfile"];
-        put: operations["updateMyProfile"];
+        get: operations["userGetMyProfile"];
+        put: operations["userUpdateMyProfile"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1227,9 +1179,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getMyProfileForm"];
+        get: operations["userProfileGetMyProfileForm"];
         put?: never;
-        post: operations["submitForm"];
+        post: operations["userProfileSubmitForm"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1243,7 +1195,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["myStickers"];
+        get: operations["userStickerMyStickers"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1261,7 +1213,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["claim"];
+        post: operations["userStickerClaim"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1284,21 +1236,21 @@ export interface components {
             text?: string;
         };
         Banner: {
-            active?: boolean;
+            active: boolean;
             /** Format: int32 */
-            displayOrder?: number;
+            displayOrder: number;
             /** Format: uuid */
-            id?: string;
-            imageUrl?: string;
-            targetLink?: string;
-            title?: string;
+            id: string;
+            imageUrl: string | null;
+            targetLink: string;
+            title: string;
         };
         BannerDTO: {
             /** Format: uuid */
-            id?: string;
-            imageUrl?: string;
-            targetLink?: string;
-            title?: string;
+            id: string;
+            imageUrl: string | null;
+            targetLink: string;
+            title: string;
         };
         ChangeUserRoleDTO: {
             /** @enum {string} */
@@ -1313,12 +1265,12 @@ export interface components {
         };
         ClaimStickerResponseDTO: {
             /** Format: date-time */
-            obtainedAt?: string;
-            sticker?: components["schemas"]["StickerPublicDTO"];
+            obtainedAt: string;
+            sticker: components["schemas"]["StickerPublicDTO"];
         };
         ConditionDTO: {
-            option?: string;
-            question?: string;
+            option: string | null;
+            question: string;
         };
         CreateBannerDTO: {
             active?: boolean;
@@ -1387,8 +1339,12 @@ export interface components {
         };
         CreateGalleryItemDTO: {
             caption?: string;
-            /** Format: binary */
+            /**
+             * Format: binary
+             * @description Envie exatamente um entre image e mediaUrl
+             */
             image?: string;
+            /** @description Envie exatamente um entre image e mediaUrl */
             mediaUrl?: string;
             /** @enum {string} */
             type: "IMAGE" | "VIDEO";
@@ -1431,98 +1387,106 @@ export interface components {
             startsAt: string;
         };
         DashboardDTO: {
-            banners?: components["schemas"]["BannerDTO"][];
-            latestNews?: components["schemas"]["NewsSummaryDTO"][];
-            warnings?: components["schemas"]["WarningDTO"][];
+            banners: components["schemas"]["BannerDTO"][];
+            latestNews: components["schemas"]["NewsSummaryDTO"][];
+            warnings: components["schemas"]["WarningDTO"][];
+        };
+        ErrorResponseDTO: {
+            error: string;
+            message: string;
+            path: string;
+            /** Format: int32 */
+            status: number;
+            /** Format: date-time */
+            timestamp: string;
         };
         Event: {
-            coverImage?: string;
-            description?: string;
+            coverImage: string | null;
+            description: string;
             /** Format: date-time */
-            endDate?: string;
-            galleryImageUrls?: string[];
-            galleryItems?: components["schemas"]["EventGalleryItem"][];
+            endDate: string;
+            galleryImageUrls: string[];
+            galleryItems: components["schemas"]["EventGalleryItem"][];
             /** Format: uuid */
-            id?: string;
+            id: string;
             /** @enum {string} */
-            importance?: "MAJOR" | "MINOR";
-            location?: components["schemas"]["Location"];
-            slug?: string;
+            importance: "MAJOR" | "MINOR";
+            location: components["schemas"]["Location"] | null;
+            slug: string;
             /** Format: date-time */
-            startDate?: string;
+            startDate: string;
             /** @enum {string} */
-            status?: "SCHEDULED" | "HAPPENING" | "ENDED";
-            title?: string;
+            status: "SCHEDULED" | "HAPPENING" | "ENDED";
+            title: string;
             /** @enum {string} */
-            type?: "CACO" | "IC" | "FERIADO";
+            type: "CACO" | "IC" | "FERIADO";
         };
         EventGalleryItem: {
-            caption?: string;
-            event?: components["schemas"]["Event"];
+            caption: string | null;
+            event: components["schemas"]["Event"];
             /** Format: uuid */
-            id?: string;
-            mediaUrl?: string;
+            id: string;
+            mediaUrl: string;
             /** @enum {string} */
-            type?: "IMAGE" | "VIDEO";
+            type: "IMAGE" | "VIDEO";
         };
         EventGalleryItemDTO: {
-            caption?: string;
+            caption: string | null;
             /** Format: uuid */
-            id?: string;
-            mediaUrl?: string;
+            id: string;
+            mediaUrl: string;
             /** @enum {string} */
-            type?: "IMAGE" | "VIDEO";
+            type: "IMAGE" | "VIDEO";
         };
         EventResponseDTO: {
-            coverImage?: string;
-            description?: string;
+            coverImage: string | null;
+            description: string;
             /** Format: date-time */
-            endDate?: string;
-            gallery?: components["schemas"]["EventGalleryItemDTO"][];
+            endDate: string;
+            gallery: components["schemas"]["EventGalleryItemDTO"][];
             /** Format: uuid */
-            id?: string;
+            id: string;
             /** @enum {string} */
-            importance?: "MAJOR" | "MINOR";
-            location?: components["schemas"]["LocationDTO"];
-            slug?: string;
+            importance: "MAJOR" | "MINOR";
+            location: components["schemas"]["LocationDTO"] | null;
+            slug: string;
             /** Format: date-time */
-            startDate?: string;
+            startDate: string;
             /** @enum {string} */
-            status?: "SCHEDULED" | "HAPPENING" | "ENDED";
-            title?: string;
+            status: "SCHEDULED" | "HAPPENING" | "ENDED";
+            title: string;
             /** @enum {string} */
-            type?: "CACO" | "IC" | "FERIADO";
-            /** @enum {string} */
-            userParticipationStatus?: "INTERESTED" | "GOING" | "NOT_GOING";
+            type: "CACO" | "IC" | "FERIADO";
+            userParticipationStatus: ("INTERESTED" | "GOING" | "NOT_GOING") | null;
         };
         EventSummaryDTO: {
-            coverImage?: string;
+            coverImage: string | null;
             /** Format: date-time */
-            endDate?: string;
+            endDate: string;
             /** Format: uuid */
-            id?: string;
+            id: string;
             /** @enum {string} */
-            importance?: "MAJOR" | "MINOR";
-            location?: components["schemas"]["LocationDTO"];
-            slug?: string;
+            importance: "MAJOR" | "MINOR";
+            location: components["schemas"]["LocationDTO"] | null;
+            slug: string;
             /** Format: date-time */
-            startDate?: string;
+            startDate: string;
             /** @enum {string} */
-            status?: "SCHEDULED" | "HAPPENING" | "ENDED";
-            title?: string;
+            status: "SCHEDULED" | "HAPPENING" | "ENDED";
+            title: string;
             /** @enum {string} */
-            type?: "CACO" | "IC" | "FERIADO";
+            type: "CACO" | "IC" | "FERIADO";
         };
         Exam: {
-            fileUrl?: string;
+            fileUrl: string;
             /** Format: uuid */
-            id?: string;
-            professor?: components["schemas"]["Professor"];
-            subject?: components["schemas"]["Subject"];
+            id: string;
+            professor: components["schemas"]["Professor"] | null;
+            subject: components["schemas"]["Subject"];
             /** @enum {string} */
-            type?: "P1" | "P2" | "P3" | "EXAME" | "SUB" | "TESTINHO" | "OUTROS";
+            type: "P1" | "P2" | "P3" | "EXAME" | "SUB" | "TESTINHO" | "OUTROS";
             /** Format: int32 */
-            year?: number;
+            year: number;
         };
         ExamImportDTO: {
             fileUrl?: string;
@@ -1533,70 +1497,70 @@ export interface components {
             year?: number;
         };
         ExamWithoutSubjectDTO: {
-            fileUrl?: string;
+            fileUrl: string;
             /** Format: uuid */
-            id?: string;
+            id: string;
             /** @enum {string} */
-            type?: "P1" | "P2" | "P3" | "EXAME" | "SUB" | "TESTINHO" | "OUTROS";
+            type: "P1" | "P2" | "P3" | "EXAME" | "SUB" | "TESTINHO" | "OUTROS";
             /** Format: int32 */
-            year?: number;
+            year: number;
         };
         FormAdminDTO: {
-            allowEditAfterSubmit?: boolean;
-            allowMultipleSubmissions?: boolean;
+            allowEditAfterSubmit: boolean;
+            allowMultipleSubmissions: boolean;
             /** Format: date-time */
-            createdAt?: string;
-            description?: string;
+            createdAt: string;
+            description: string | null;
             /** Format: uuid */
-            id?: string;
+            id: string;
             /** Format: int32 */
-            maxSubmissionsPerUser?: number;
-            name?: string;
-            questions?: components["schemas"]["QuestionAdminDTO"][];
-            slug?: string;
+            maxSubmissionsPerUser: number | null;
+            name: string;
+            questions: components["schemas"]["QuestionAdminDTO"][];
+            slug: string;
             /** @enum {string} */
-            status?: "DRAFT" | "OPEN" | "CLOSED";
+            status: "DRAFT" | "OPEN" | "CLOSED";
             /** Format: int64 */
-            submissionCount?: number;
+            submissionCount: number;
             /** Format: date-time */
-            updatedAt?: string;
+            updatedAt: string;
         };
         FormDTO: {
-            allowEditAfterSubmit?: boolean;
-            allowMultipleSubmissions?: boolean;
-            description?: string;
+            allowEditAfterSubmit: boolean;
+            allowMultipleSubmissions: boolean;
+            description: string | null;
             /** Format: int32 */
-            maxSubmissionsPerUser?: number;
-            name?: string;
-            questions?: components["schemas"]["QuestionDTO"][];
-            slug?: string;
+            maxSubmissionsPerUser: number | null;
+            name: string;
+            questions: components["schemas"]["QuestionDTO"][];
+            slug: string;
             /** @enum {string} */
-            status?: "DRAFT" | "OPEN" | "CLOSED";
+            status: "DRAFT" | "OPEN" | "CLOSED";
         };
         FormSummaryAdminDTO: {
-            allowEditAfterSubmit?: boolean;
-            allowMultipleSubmissions?: boolean;
+            allowEditAfterSubmit: boolean;
+            allowMultipleSubmissions: boolean;
             /** Format: date-time */
-            createdAt?: string;
+            createdAt: string;
             /** Format: uuid */
-            id?: string;
+            id: string;
             /** Format: int32 */
-            maxSubmissionsPerUser?: number;
-            name?: string;
-            slug?: string;
+            maxSubmissionsPerUser: number | null;
+            name: string;
+            slug: string;
             /** @enum {string} */
-            status?: "DRAFT" | "OPEN" | "CLOSED";
+            status: "DRAFT" | "OPEN" | "CLOSED";
             /** Format: int64 */
-            submissionCount?: number;
+            submissionCount: number;
             /** Format: date-time */
-            updatedAt?: string;
+            updatedAt: string;
         };
         GenerateRedemptionCodesDTO: {
             /** Format: date-time */
             expiresAt?: string;
             oneTimeUse?: boolean;
             /** Format: int32 */
-            quantity?: number;
+            quantity: number;
         };
         ImageUploadResponseDTO: {
             url?: string;
@@ -1607,69 +1571,69 @@ export interface components {
             subjects?: components["schemas"]["CreateSubjectDTO"][];
         };
         Location: {
-            address?: string;
+            address: string;
             /** Format: uuid */
-            id?: string;
-            locationUrl?: string;
-            name?: string;
+            id: string;
+            locationUrl: string;
+            name: string;
         };
         LocationDTO: {
-            address?: string;
+            address: string | null;
             /** Format: uuid */
-            id?: string;
-            locationUrl?: string;
-            name?: string;
+            id: string;
+            locationUrl: string | null;
+            name: string;
         };
         MyStickerDTO: {
             /** Format: date-time */
-            obtainedAt?: string;
-            sticker?: components["schemas"]["StickerPublicDTO"];
+            obtainedAt: string;
+            sticker: components["schemas"]["StickerPublicDTO"];
         };
         MySubmissionDTO: {
-            answers?: {
+            answers: {
                 [key: string]: components["schemas"]["AnswerDTO"];
             };
             /** Format: uuid */
-            id?: string;
-            submitted?: boolean;
+            id: string | null;
+            submitted: boolean;
             /** Format: date-time */
-            submittedAt?: string;
+            submittedAt: string | null;
         };
         NewsDetailDTO: {
-            content?: string;
-            coverImage?: string;
+            content: string;
+            coverImage: string | null;
             /** Format: uuid */
-            id?: string;
+            id: string;
             /** Format: date-time */
-            publishDate?: string;
-            slug?: string;
-            summary?: string;
-            title?: string;
+            publishDate: string;
+            slug: string;
+            summary: string;
+            title: string;
         };
         NewsSummaryDTO: {
-            coverImage?: string;
+            coverImage: string | null;
             /** Format: uuid */
-            id?: string;
+            id: string;
             /** Format: date-time */
-            publishDate?: string;
-            slug?: string;
-            summary?: string;
-            title?: string;
+            publishDate: string;
+            slug: string;
+            summary: string;
+            title: string;
         };
         OptionAdminDTO: {
-            active?: boolean;
-            allowsFreeText?: boolean;
-            code?: string;
+            active: boolean;
+            allowsFreeText: boolean;
+            code: string;
             /** Format: int32 */
-            displayOrder?: number;
+            displayOrder: number;
             /** Format: uuid */
-            id?: string;
-            label?: string;
+            id: string;
+            label: string;
         };
         OptionDTO: {
-            allowsFreeText?: boolean;
-            code?: string;
-            label?: string;
+            allowsFreeText: boolean;
+            code: string;
+            label: string;
         };
         OptionInputDTO: {
             active?: boolean;
@@ -1679,259 +1643,250 @@ export interface components {
         };
         OptionSetDTO: {
             /** Format: uuid */
-            id?: string;
-            name?: string;
-            options?: components["schemas"]["OptionAdminDTO"][];
-            slug?: string;
-        };
-        Pageable: {
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            sort?: string[];
+            id: string;
+            name: string;
+            options: components["schemas"]["OptionAdminDTO"][];
+            slug: string;
         };
         PageableObject: {
             /** Format: int64 */
-            offset?: number;
-            paged?: boolean;
+            offset: number;
+            paged: boolean;
             /** Format: int32 */
-            pageNumber?: number;
+            pageNumber: number;
             /** Format: int32 */
-            pageSize?: number;
-            sort?: components["schemas"]["SortObject"];
-            unpaged?: boolean;
+            pageSize: number;
+            sort: components["schemas"]["SortObject"];
+            unpaged: boolean;
         };
         PageEventSummaryDTO: {
-            content?: components["schemas"]["EventSummaryDTO"][];
-            empty?: boolean;
-            first?: boolean;
-            last?: boolean;
+            content: components["schemas"]["EventSummaryDTO"][];
+            empty: boolean;
+            first: boolean;
+            last: boolean;
             /** Format: int32 */
-            number?: number;
+            number: number;
             /** Format: int32 */
-            numberOfElements?: number;
-            pageable?: components["schemas"]["PageableObject"];
+            numberOfElements: number;
+            pageable: components["schemas"]["PageableObject"];
             /** Format: int32 */
-            size?: number;
-            sort?: components["schemas"]["SortObject"];
+            size: number;
+            sort: components["schemas"]["SortObject"];
             /** Format: int64 */
-            totalElements?: number;
+            totalElements: number;
             /** Format: int32 */
-            totalPages?: number;
+            totalPages: number;
         };
         PageExam: {
-            content?: components["schemas"]["Exam"][];
-            empty?: boolean;
-            first?: boolean;
-            last?: boolean;
+            content: components["schemas"]["Exam"][];
+            empty: boolean;
+            first: boolean;
+            last: boolean;
             /** Format: int32 */
-            number?: number;
+            number: number;
             /** Format: int32 */
-            numberOfElements?: number;
-            pageable?: components["schemas"]["PageableObject"];
+            numberOfElements: number;
+            pageable: components["schemas"]["PageableObject"];
             /** Format: int32 */
-            size?: number;
-            sort?: components["schemas"]["SortObject"];
+            size: number;
+            sort: components["schemas"]["SortObject"];
             /** Format: int64 */
-            totalElements?: number;
+            totalElements: number;
             /** Format: int32 */
-            totalPages?: number;
+            totalPages: number;
         };
         PageExamWithoutSubjectDTO: {
-            content?: components["schemas"]["ExamWithoutSubjectDTO"][];
-            empty?: boolean;
-            first?: boolean;
-            last?: boolean;
+            content: components["schemas"]["ExamWithoutSubjectDTO"][];
+            empty: boolean;
+            first: boolean;
+            last: boolean;
             /** Format: int32 */
-            number?: number;
+            number: number;
             /** Format: int32 */
-            numberOfElements?: number;
-            pageable?: components["schemas"]["PageableObject"];
+            numberOfElements: number;
+            pageable: components["schemas"]["PageableObject"];
             /** Format: int32 */
-            size?: number;
-            sort?: components["schemas"]["SortObject"];
+            size: number;
+            sort: components["schemas"]["SortObject"];
             /** Format: int64 */
-            totalElements?: number;
+            totalElements: number;
             /** Format: int32 */
-            totalPages?: number;
+            totalPages: number;
         };
         PageMyStickerDTO: {
-            content?: components["schemas"]["MyStickerDTO"][];
-            empty?: boolean;
-            first?: boolean;
-            last?: boolean;
+            content: components["schemas"]["MyStickerDTO"][];
+            empty: boolean;
+            first: boolean;
+            last: boolean;
             /** Format: int32 */
-            number?: number;
+            number: number;
             /** Format: int32 */
-            numberOfElements?: number;
-            pageable?: components["schemas"]["PageableObject"];
+            numberOfElements: number;
+            pageable: components["schemas"]["PageableObject"];
             /** Format: int32 */
-            size?: number;
-            sort?: components["schemas"]["SortObject"];
+            size: number;
+            sort: components["schemas"]["SortObject"];
             /** Format: int64 */
-            totalElements?: number;
+            totalElements: number;
             /** Format: int32 */
-            totalPages?: number;
+            totalPages: number;
         };
         PageNewsSummaryDTO: {
-            content?: components["schemas"]["NewsSummaryDTO"][];
-            empty?: boolean;
-            first?: boolean;
-            last?: boolean;
+            content: components["schemas"]["NewsSummaryDTO"][];
+            empty: boolean;
+            first: boolean;
+            last: boolean;
             /** Format: int32 */
-            number?: number;
+            number: number;
             /** Format: int32 */
-            numberOfElements?: number;
-            pageable?: components["schemas"]["PageableObject"];
+            numberOfElements: number;
+            pageable: components["schemas"]["PageableObject"];
             /** Format: int32 */
-            size?: number;
-            sort?: components["schemas"]["SortObject"];
+            size: number;
+            sort: components["schemas"]["SortObject"];
             /** Format: int64 */
-            totalElements?: number;
+            totalElements: number;
             /** Format: int32 */
-            totalPages?: number;
+            totalPages: number;
         };
         PageProfessor: {
-            content?: components["schemas"]["Professor"][];
-            empty?: boolean;
-            first?: boolean;
-            last?: boolean;
+            content: components["schemas"]["Professor"][];
+            empty: boolean;
+            first: boolean;
+            last: boolean;
             /** Format: int32 */
-            number?: number;
+            number: number;
             /** Format: int32 */
-            numberOfElements?: number;
-            pageable?: components["schemas"]["PageableObject"];
+            numberOfElements: number;
+            pageable: components["schemas"]["PageableObject"];
             /** Format: int32 */
-            size?: number;
-            sort?: components["schemas"]["SortObject"];
+            size: number;
+            sort: components["schemas"]["SortObject"];
             /** Format: int64 */
-            totalElements?: number;
+            totalElements: number;
             /** Format: int32 */
-            totalPages?: number;
+            totalPages: number;
         };
         PageStickerPublicDTO: {
-            content?: components["schemas"]["StickerPublicDTO"][];
-            empty?: boolean;
-            first?: boolean;
-            last?: boolean;
+            content: components["schemas"]["StickerPublicDTO"][];
+            empty: boolean;
+            first: boolean;
+            last: boolean;
             /** Format: int32 */
-            number?: number;
+            number: number;
             /** Format: int32 */
-            numberOfElements?: number;
-            pageable?: components["schemas"]["PageableObject"];
+            numberOfElements: number;
+            pageable: components["schemas"]["PageableObject"];
             /** Format: int32 */
-            size?: number;
-            sort?: components["schemas"]["SortObject"];
+            size: number;
+            sort: components["schemas"]["SortObject"];
             /** Format: int64 */
-            totalElements?: number;
+            totalElements: number;
             /** Format: int32 */
-            totalPages?: number;
+            totalPages: number;
         };
         PageSubject: {
-            content?: components["schemas"]["Subject"][];
-            empty?: boolean;
-            first?: boolean;
-            last?: boolean;
+            content: components["schemas"]["Subject"][];
+            empty: boolean;
+            first: boolean;
+            last: boolean;
             /** Format: int32 */
-            number?: number;
+            number: number;
             /** Format: int32 */
-            numberOfElements?: number;
-            pageable?: components["schemas"]["PageableObject"];
+            numberOfElements: number;
+            pageable: components["schemas"]["PageableObject"];
             /** Format: int32 */
-            size?: number;
-            sort?: components["schemas"]["SortObject"];
+            size: number;
+            sort: components["schemas"]["SortObject"];
             /** Format: int64 */
-            totalElements?: number;
+            totalElements: number;
             /** Format: int32 */
-            totalPages?: number;
+            totalPages: number;
         };
         PageUserResponseDTO: {
-            content?: components["schemas"]["UserResponseDTO"][];
-            empty?: boolean;
-            first?: boolean;
-            last?: boolean;
+            content: components["schemas"]["UserResponseDTO"][];
+            empty: boolean;
+            first: boolean;
+            last: boolean;
             /** Format: int32 */
-            number?: number;
+            number: number;
             /** Format: int32 */
-            numberOfElements?: number;
-            pageable?: components["schemas"]["PageableObject"];
+            numberOfElements: number;
+            pageable: components["schemas"]["PageableObject"];
             /** Format: int32 */
-            size?: number;
-            sort?: components["schemas"]["SortObject"];
+            size: number;
+            sort: components["schemas"]["SortObject"];
             /** Format: int64 */
-            totalElements?: number;
+            totalElements: number;
             /** Format: int32 */
-            totalPages?: number;
+            totalPages: number;
         };
         Professor: {
             /** Format: uuid */
-            id?: string;
-            name?: string;
+            id: string;
+            name: string;
         };
         ProfessorImportDTO: {
             id?: string;
             name?: string;
         };
         QuestionAdminDTO: {
-            active?: boolean;
-            allowedExtensions?: string[];
-            code?: string;
+            active: boolean;
+            allowedExtensions: string[] | null;
+            code: string;
             /** Format: int32 */
-            displayOrder?: number;
-            hasAnswers?: boolean;
-            helpText?: string;
+            displayOrder: number;
+            hasAnswers: boolean;
+            helpText: string | null;
             /** Format: uuid */
-            id?: string;
+            id: string;
             /** Format: int32 */
-            maxFileSizeBytes?: number;
+            maxFileSizeBytes: number | null;
             /** Format: int32 */
-            maxValue?: number;
+            maxValue: number | null;
             /** Format: int32 */
-            minValue?: number;
-            optionSetSlug?: string;
-            prompt?: string;
-            required?: boolean;
-            section?: string;
-            showIf?: components["schemas"]["ConditionDTO"];
+            minValue: number | null;
+            optionSetSlug: string | null;
+            prompt: string;
+            required: boolean;
+            section: string | null;
+            showIf: components["schemas"]["ConditionDTO"] | null;
+            textFormat: ("INTEGER" | "EMAIL") | null;
             /** @enum {string} */
-            textFormat?: "INTEGER" | "EMAIL";
-            /** @enum {string} */
-            type?: "TEXT" | "LONG_TEXT" | "SINGLE_CHOICE" | "MULTIPLE_CHOICE" | "FILE";
+            type: "TEXT" | "LONG_TEXT" | "SINGLE_CHOICE" | "MULTIPLE_CHOICE" | "FILE";
         };
         QuestionDTO: {
-            allowedExtensions?: string[];
-            code?: string;
-            helpText?: string;
+            allowedExtensions: string[] | null;
+            code: string;
+            helpText: string | null;
             /** Format: int32 */
-            maxFileSizeBytes?: number;
+            maxFileSizeBytes: number | null;
             /** Format: int32 */
-            maxValue?: number;
+            maxValue: number | null;
             /** Format: int32 */
-            minValue?: number;
-            options?: components["schemas"]["OptionDTO"][];
-            prompt?: string;
-            required?: boolean;
-            section?: string;
-            showIf?: components["schemas"]["ConditionDTO"];
+            minValue: number | null;
+            options: components["schemas"]["OptionDTO"][];
+            prompt: string;
+            required: boolean;
+            section: string | null;
+            showIf: components["schemas"]["ConditionDTO"] | null;
+            textFormat: ("INTEGER" | "EMAIL") | null;
             /** @enum {string} */
-            textFormat?: "INTEGER" | "EMAIL";
-            /** @enum {string} */
-            type?: "TEXT" | "LONG_TEXT" | "SINGLE_CHOICE" | "MULTIPLE_CHOICE" | "FILE";
+            type: "TEXT" | "LONG_TEXT" | "SINGLE_CHOICE" | "MULTIPLE_CHOICE" | "FILE";
         };
         RedemptionCodeBatchResponseDTO: {
-            codes?: string[];
+            codes: string[];
             /** Format: int32 */
-            quantity?: number;
+            quantity: number;
         };
         RedemptionCodeDTO: {
-            code?: string;
+            code: string;
             /** Format: date-time */
-            expiresAt?: string;
-            oneTimeUse?: boolean;
+            expiresAt: string | null;
+            oneTimeUse: boolean;
             /** Format: uuid */
-            stickerId?: string;
-            used?: boolean;
+            stickerId: string;
+            used: boolean;
         };
         ReorderBannersDTO: {
             bannerIds: string[];
@@ -1941,7 +1896,7 @@ export interface components {
         };
         SaveEventRequestDTO: {
             /** @enum {string} */
-            status?: "INTERESTED" | "GOING" | "NOT_GOING";
+            status: "INTERESTED" | "GOING" | "NOT_GOING";
         };
         SaveLocationDTO: {
             address?: string;
@@ -1949,38 +1904,38 @@ export interface components {
             name: string;
         };
         SelectedOptionDTO: {
-            code?: string;
-            freeText?: string;
-            label?: string;
+            code: string;
+            freeText: string | null;
+            label: string;
         };
         SortObject: {
-            empty?: boolean;
-            sorted?: boolean;
-            unsorted?: boolean;
+            empty: boolean;
+            sorted: boolean;
+            unsorted: boolean;
         };
         StickerAdminDTO: {
             /** Format: date-time */
-            createdAt?: string;
-            description?: string;
+            createdAt: string;
+            description: string | null;
             /** Format: uuid */
-            id?: string;
-            imageUrl?: string;
-            name?: string;
-            originEvent?: components["schemas"]["EventSummaryDTO"];
+            id: string;
+            imageUrl: string;
+            name: string;
+            originEvent: components["schemas"]["EventSummaryDTO"] | null;
         };
         StickerPublicDTO: {
             /** Format: date-time */
-            createdAt?: string;
-            description?: string;
+            createdAt: string;
+            description: string | null;
             /** Format: uuid */
-            id?: string;
-            imageUrl?: string;
-            name?: string;
-            originEvent?: components["schemas"]["EventSummaryDTO"];
+            id: string;
+            imageUrl: string;
+            name: string;
+            originEvent: components["schemas"]["EventSummaryDTO"] | null;
         };
         Subject: {
-            name?: string;
-            subjectCode?: string;
+            name: string;
+            subjectCode: string;
         };
         SubmitFormRequestDTO: {
             answers: components["schemas"]["AnswerInputDTO"][];
@@ -2000,9 +1955,13 @@ export interface components {
             endDate?: string;
             /** @enum {string} */
             importance?: "MAJOR" | "MINOR";
-            /** Format: uuid */
+            /**
+             * Format: uuid
+             * @description Omitido mantém o local atual
+             */
             locationId?: string;
             removeCoverImage?: boolean;
+            /** @description true deixa o evento sem local */
             removeLocation?: boolean;
             slug?: string;
             /** Format: date-time */
@@ -2098,26 +2057,26 @@ export interface components {
             startsAt?: string;
         };
         User: {
-            avatarUrl?: string;
+            avatarUrl: string | null;
             /** Format: date-time */
-            createdAt?: string;
-            email?: string;
+            createdAt: string;
+            email: string;
             /** Format: uuid */
-            id?: string;
+            id: string;
             /** @enum {string} */
-            role?: "STUDENT" | "EDITOR" | "ADMIN" | "SUPER_ADMIN";
-            suspended?: boolean;
-            username?: string;
+            role: "STUDENT" | "EDITOR" | "ADMIN" | "SUPER_ADMIN";
+            suspended: boolean;
+            username: string;
         };
         UserEvent: {
-            event?: components["schemas"]["Event"];
+            event: components["schemas"]["Event"];
             /** Format: uuid */
-            id?: string;
+            id: string;
             /** Format: date-time */
-            savedAt?: string;
+            savedAt: string;
             /** @enum {string} */
-            status?: "INTERESTED" | "GOING" | "NOT_GOING";
-            user?: components["schemas"]["User"];
+            status: "INTERESTED" | "GOING" | "NOT_GOING";
+            user: components["schemas"]["User"];
         };
         UserProfileFormRequest: {
             /** @enum {string} */
@@ -2128,64 +2087,62 @@ export interface components {
         };
         UserProfileResponse: {
             /** @enum {string} */
-            course?: "CIENCIAS_DA_COMPUTACAO" | "ENGENHARIA_DA_COMPUTACAO" | "OUTRO";
+            course: "CIENCIAS_DA_COMPUTACAO" | "ENGENHARIA_DA_COMPUTACAO" | "OUTRO";
             /** Format: date-time */
-            createdAt?: string;
+            createdAt: string;
             /** Format: int32 */
-            entryYear?: number;
+            entryYear: number;
             /** Format: uuid */
-            id?: string;
-            otherCourseName?: string;
+            id: string;
+            otherCourseName: string | null;
         };
         UserResponseDTO: {
-            avatarUrl?: string;
+            avatarUrl: string | null;
             /** Format: date-time */
-            createdAt?: string;
-            email?: string;
+            createdAt: string;
+            email: string;
             /** Format: uuid */
-            id?: string;
-            name?: string;
+            id: string;
+            name: string;
             /** @enum {string} */
-            role?: "STUDENT" | "EDITOR" | "ADMIN" | "SUPER_ADMIN";
-            suspended?: boolean;
-            whatsappGroupLink?: string;
+            role: "STUDENT" | "EDITOR" | "ADMIN" | "SUPER_ADMIN";
+            suspended: boolean;
+            whatsappGroupLink: string | null;
         };
         Warning: {
             /** Format: date-time */
-            expiresAt?: string;
+            expiresAt: string;
             /** Format: uuid */
-            id?: string;
-            markdownText?: string;
-            /** @enum {string} */
-            severityLevel?: "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
+            id: string;
+            markdownText: string;
+            severityLevel: ("LOW" | "MEDIUM" | "HIGH" | "CRITICAL") | null;
             /** Format: date-time */
-            startsAt?: string;
+            startsAt: string;
         };
         WarningDTO: {
             /** Format: date-time */
-            expiresAt?: string;
+            expiresAt: string;
             /** Format: uuid */
-            id?: string;
-            markdownText?: string;
-            /** @enum {string} */
-            severityLevel?: "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
+            id: string;
+            markdownText: string;
+            severityLevel: ("LOW" | "MEDIUM" | "HIGH" | "CRITICAL") | null;
             /** Format: date-time */
-            startsAt?: string;
+            startsAt: string;
         };
         WhatsAppGroupDTO: {
             /** @enum {string} */
-            course?: "CIENCIAS_DA_COMPUTACAO" | "ENGENHARIA_DA_COMPUTACAO" | "OUTRO";
+            course: "CIENCIAS_DA_COMPUTACAO" | "ENGENHARIA_DA_COMPUTACAO" | "OUTRO";
             /** Format: int32 */
-            entryYear?: number;
+            entryYear: number;
             /** Format: uuid */
-            id?: string;
-            whatsappLink?: string;
+            id: string;
+            whatsappLink: string;
         };
         WhatsAppGroupRequest: {
             /** @enum {string} */
             course: "CIENCIAS_DA_COMPUTACAO" | "ENGENHARIA_DA_COMPUTACAO" | "OUTRO";
             /** Format: int32 */
-            entryYear?: number;
+            entryYear: number;
             whatsappLink: string;
         };
     };
@@ -2197,7 +2154,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    createBanner: {
+    homeAdminCreateBanner: {
         parameters: {
             query?: never;
             header?: never;
@@ -2219,9 +2176,18 @@ export interface operations {
                     "*/*": components["schemas"]["Banner"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    updateBanner: {
+    homeAdminUpdateBanner: {
         parameters: {
             query?: never;
             header?: never;
@@ -2245,9 +2211,18 @@ export interface operations {
                     "*/*": components["schemas"]["Banner"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    deleteBanner: {
+    homeAdminDeleteBanner: {
         parameters: {
             query?: never;
             header?: never;
@@ -2258,16 +2233,25 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    toggleBannerActive: {
+    homeAdminToggleBannerActive: {
         parameters: {
             query?: never;
             header?: never;
@@ -2287,9 +2271,18 @@ export interface operations {
                     "*/*": components["schemas"]["Banner"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getActiveBanners: {
+    homeAdminGetActiveBanners: {
         parameters: {
             query?: never;
             header?: never;
@@ -2307,9 +2300,18 @@ export interface operations {
                     "*/*": components["schemas"]["BannerDTO"][];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getInactiveBanners: {
+    homeAdminGetInactiveBanners: {
         parameters: {
             query?: never;
             header?: never;
@@ -2327,9 +2329,18 @@ export interface operations {
                     "*/*": components["schemas"]["BannerDTO"][];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    reorderBanners: {
+    homeAdminReorderBanners: {
         parameters: {
             query?: never;
             header?: never;
@@ -2342,16 +2353,25 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    createEvent: {
+    eventAdminCreateEvent: {
         parameters: {
             query?: never;
             header?: never;
@@ -2364,8 +2384,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2373,9 +2393,18 @@ export interface operations {
                     "*/*": components["schemas"]["EventResponseDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    updateEvent: {
+    eventAdminUpdateEvent: {
         parameters: {
             query?: never;
             header?: never;
@@ -2399,9 +2428,18 @@ export interface operations {
                     "*/*": components["schemas"]["EventResponseDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    deleteEvent: {
+    eventAdminDeleteEvent: {
         parameters: {
             query?: never;
             header?: never;
@@ -2419,9 +2457,18 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    addGalleryItem: {
+    eventAdminAddGalleryItem: {
         parameters: {
             query?: never;
             header?: never;
@@ -2436,8 +2483,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2445,9 +2492,18 @@ export interface operations {
                     "*/*": components["schemas"]["EventGalleryItemDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    updateGalleryItem: {
+    eventAdminUpdateGalleryItem: {
         parameters: {
             query?: never;
             header?: never;
@@ -2472,9 +2528,18 @@ export interface operations {
                     "*/*": components["schemas"]["EventGalleryItemDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    deleteGalleryItem: {
+    eventAdminDeleteGalleryItem: {
         parameters: {
             query?: never;
             header?: never;
@@ -2493,9 +2558,18 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getAllExams: {
+    examAdminGetAllExams: {
         parameters: {
             query?: never;
             header?: never;
@@ -2513,9 +2587,18 @@ export interface operations {
                     "*/*": components["schemas"]["Exam"][];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    createExam: {
+    examAdminCreateExam: {
         parameters: {
             query?: never;
             header?: never;
@@ -2528,8 +2611,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2537,9 +2620,18 @@ export interface operations {
                     "*/*": components["schemas"]["Exam"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getExam: {
+    examAdminGetExam: {
         parameters: {
             query?: never;
             header?: never;
@@ -2559,9 +2651,18 @@ export interface operations {
                     "*/*": components["schemas"]["Exam"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    updateExam: {
+    examAdminUpdateExam: {
         parameters: {
             query?: never;
             header?: never;
@@ -2585,9 +2686,18 @@ export interface operations {
                     "*/*": components["schemas"]["Exam"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    deleteExam: {
+    examAdminDeleteExam: {
         parameters: {
             query?: never;
             header?: never;
@@ -2598,16 +2708,25 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getExamsBySubject_1: {
+    examAdminGetExamsBySubject: {
         parameters: {
             query?: never;
             header?: never;
@@ -2627,9 +2746,18 @@ export interface operations {
                     "*/*": components["schemas"]["ExamWithoutSubjectDTO"][];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getAllSubjects: {
+    examAdminGetAllSubjects: {
         parameters: {
             query?: never;
             header?: never;
@@ -2647,9 +2775,18 @@ export interface operations {
                     "*/*": components["schemas"]["Subject"][];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    createSubject: {
+    examAdminCreateSubject: {
         parameters: {
             query?: never;
             header?: never;
@@ -2662,8 +2799,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2671,9 +2808,18 @@ export interface operations {
                     "*/*": components["schemas"]["Subject"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getSubject: {
+    examAdminGetSubject: {
         parameters: {
             query?: never;
             header?: never;
@@ -2693,9 +2839,18 @@ export interface operations {
                     "*/*": components["schemas"]["Subject"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    deleteSubject: {
+    examAdminDeleteSubject: {
         parameters: {
             query?: never;
             header?: never;
@@ -2706,16 +2861,25 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    list_2: {
+    optionSetAdminList: {
         parameters: {
             query?: never;
             header?: never;
@@ -2733,9 +2897,18 @@ export interface operations {
                     "*/*": components["schemas"]["OptionSetDTO"][];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    create_4: {
+    optionSetAdminCreate: {
         parameters: {
             query?: never;
             header?: never;
@@ -2748,8 +2921,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2757,9 +2930,18 @@ export interface operations {
                     "*/*": components["schemas"]["OptionSetDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    get_1: {
+    optionSetAdminGet: {
         parameters: {
             query?: never;
             header?: never;
@@ -2779,9 +2961,18 @@ export interface operations {
                     "*/*": components["schemas"]["OptionSetDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    update_4: {
+    optionSetAdminUpdate: {
         parameters: {
             query?: never;
             header?: never;
@@ -2805,9 +2996,18 @@ export interface operations {
                     "*/*": components["schemas"]["OptionSetDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    delete_3: {
+    optionSetAdminDelete: {
         parameters: {
             query?: never;
             header?: never;
@@ -2818,16 +3018,25 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    list_1: {
+    formAdminList: {
         parameters: {
             query?: never;
             header?: never;
@@ -2845,9 +3054,18 @@ export interface operations {
                     "*/*": components["schemas"]["FormSummaryAdminDTO"][];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    create_3: {
+    formAdminCreate: {
         parameters: {
             query?: never;
             header?: never;
@@ -2860,8 +3078,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2869,9 +3087,18 @@ export interface operations {
                     "*/*": components["schemas"]["FormAdminDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    get: {
+    formAdminGet: {
         parameters: {
             query?: never;
             header?: never;
@@ -2891,9 +3118,18 @@ export interface operations {
                     "*/*": components["schemas"]["FormAdminDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    update_3: {
+    formAdminUpdate: {
         parameters: {
             query?: never;
             header?: never;
@@ -2917,9 +3153,18 @@ export interface operations {
                     "*/*": components["schemas"]["FormAdminDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    delete_2: {
+    formAdminDelete: {
         parameters: {
             query?: never;
             header?: never;
@@ -2930,16 +3175,25 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    createQuestion: {
+    formAdminCreateQuestion: {
         parameters: {
             query?: never;
             header?: never;
@@ -2954,8 +3208,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2963,9 +3217,18 @@ export interface operations {
                     "*/*": components["schemas"]["QuestionAdminDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    updateQuestion: {
+    formAdminUpdateQuestion: {
         parameters: {
             query?: never;
             header?: never;
@@ -2990,9 +3253,18 @@ export interface operations {
                     "*/*": components["schemas"]["QuestionAdminDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    deleteQuestion: {
+    formAdminDeleteQuestion: {
         parameters: {
             query?: never;
             header?: never;
@@ -3004,16 +3276,25 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    reorderQuestions: {
+    formAdminReorderQuestions: {
         parameters: {
             query?: never;
             header?: never;
@@ -3037,9 +3318,18 @@ export interface operations {
                     "*/*": components["schemas"]["QuestionAdminDTO"][];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    uploadImage: {
+    imageAdminUploadImage: {
         parameters: {
             query?: never;
             header?: never;
@@ -3064,9 +3354,18 @@ export interface operations {
                     "*/*": components["schemas"]["ImageUploadResponseDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    list: {
+    locationAdminList: {
         parameters: {
             query?: never;
             header?: never;
@@ -3084,9 +3383,18 @@ export interface operations {
                     "*/*": components["schemas"]["LocationDTO"][];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    create_2: {
+    locationAdminCreate: {
         parameters: {
             query?: never;
             header?: never;
@@ -3099,8 +3407,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -3108,9 +3416,18 @@ export interface operations {
                     "*/*": components["schemas"]["LocationDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    update_2: {
+    locationAdminUpdate: {
         parameters: {
             query?: never;
             header?: never;
@@ -3134,9 +3451,18 @@ export interface operations {
                     "*/*": components["schemas"]["LocationDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    delete_1: {
+    locationAdminDelete: {
         parameters: {
             query?: never;
             header?: never;
@@ -3154,9 +3480,18 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getAllNews: {
+    newsAdminGetAllNews: {
         parameters: {
             query?: {
                 page?: number;
@@ -3177,9 +3512,18 @@ export interface operations {
                     "*/*": components["schemas"]["PageNewsSummaryDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    createNews_1: {
+    newsAdminCreateNews: {
         parameters: {
             query?: never;
             header?: never;
@@ -3192,8 +3536,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -3201,9 +3545,18 @@ export interface operations {
                     "*/*": components["schemas"]["NewsDetailDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    updateNews_1: {
+    newsAdminUpdateNews: {
         parameters: {
             query?: never;
             header?: never;
@@ -3227,9 +3580,18 @@ export interface operations {
                     "*/*": components["schemas"]["NewsDetailDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    deleteNews_1: {
+    newsAdminDeleteNews: {
         parameters: {
             query?: never;
             header?: never;
@@ -3240,16 +3602,25 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getNewsBySlug_1: {
+    newsAdminGetNewsBySlug: {
         parameters: {
             query?: never;
             header?: never;
@@ -3269,9 +3640,18 @@ export interface operations {
                     "*/*": components["schemas"]["NewsDetailDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getAllProfessors: {
+    professorAdminGetAllProfessors: {
         parameters: {
             query?: never;
             header?: never;
@@ -3289,9 +3669,18 @@ export interface operations {
                     "*/*": components["schemas"]["Professor"][];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    createProfessor: {
+    professorAdminCreateProfessor: {
         parameters: {
             query?: never;
             header?: never;
@@ -3304,8 +3693,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -3313,9 +3702,18 @@ export interface operations {
                     "*/*": components["schemas"]["Professor"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getProfessor: {
+    professorAdminGetProfessor: {
         parameters: {
             query?: never;
             header?: never;
@@ -3335,9 +3733,18 @@ export interface operations {
                     "*/*": components["schemas"]["Professor"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    updateProfessor: {
+    professorAdminUpdateProfessor: {
         parameters: {
             query?: never;
             header?: never;
@@ -3361,9 +3768,18 @@ export interface operations {
                     "*/*": components["schemas"]["Professor"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    deleteProfessor: {
+    professorAdminDeleteProfessor: {
         parameters: {
             query?: never;
             header?: never;
@@ -3374,16 +3790,25 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    create_1: {
+    stickerAdminCreate: {
         parameters: {
             query?: never;
             header?: never;
@@ -3396,8 +3821,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -3405,9 +3830,18 @@ export interface operations {
                     "*/*": components["schemas"]["StickerAdminDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    update_1: {
+    stickerAdminUpdate: {
         parameters: {
             query: {
                 dto: components["schemas"]["UpdateStickerDTO"];
@@ -3429,9 +3863,18 @@ export interface operations {
                     "*/*": components["schemas"]["StickerAdminDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getCodesForSticker: {
+    stickerAdminGetCodesForSticker: {
         parameters: {
             query?: never;
             header?: never;
@@ -3451,9 +3894,18 @@ export interface operations {
                     "*/*": components["schemas"]["RedemptionCodeDTO"][];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    generateCodes: {
+    stickerAdminGenerateCodes: {
         parameters: {
             query?: never;
             header?: never;
@@ -3468,8 +3920,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -3477,9 +3929,18 @@ export interface operations {
                     "*/*": components["schemas"]["RedemptionCodeBatchResponseDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    importData: {
+    tempImportImportData: {
         parameters: {
             query?: never;
             header?: never;
@@ -3501,9 +3962,18 @@ export interface operations {
                     "*/*": string;
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getAllWarnings: {
+    homeAdminGetAllWarnings: {
         parameters: {
             query?: never;
             header?: never;
@@ -3521,9 +3991,18 @@ export interface operations {
                     "*/*": components["schemas"]["WarningDTO"][];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    createWarning: {
+    homeAdminCreateWarning: {
         parameters: {
             query?: never;
             header?: never;
@@ -3545,9 +4024,18 @@ export interface operations {
                     "*/*": components["schemas"]["Warning"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    updateWarning: {
+    homeAdminUpdateWarning: {
         parameters: {
             query?: never;
             header?: never;
@@ -3571,9 +4059,18 @@ export interface operations {
                     "*/*": components["schemas"]["Warning"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    deleteWarning: {
+    homeAdminDeleteWarning: {
         parameters: {
             query?: never;
             header?: never;
@@ -3584,16 +4081,25 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    expireWarning: {
+    homeAdminExpireWarning: {
         parameters: {
             query?: never;
             header?: never;
@@ -3604,16 +4110,25 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    listAll: {
+    whatsAppGroupAdminListAll: {
         parameters: {
             query?: never;
             header?: never;
@@ -3631,9 +4146,18 @@ export interface operations {
                     "*/*": components["schemas"]["WhatsAppGroupDTO"][];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    create: {
+    whatsAppGroupAdminCreate: {
         parameters: {
             query?: never;
             header?: never;
@@ -3646,8 +4170,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -3655,9 +4179,18 @@ export interface operations {
                     "*/*": components["schemas"]["WhatsAppGroupDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    update: {
+    whatsAppGroupAdminUpdate: {
         parameters: {
             query?: never;
             header?: never;
@@ -3681,9 +4214,18 @@ export interface operations {
                     "*/*": components["schemas"]["WhatsAppGroupDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    delete: {
+    whatsAppGroupAdminDelete: {
         parameters: {
             query?: never;
             header?: never;
@@ -3694,87 +4236,25 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
-        };
-    };
-    authorize: {
-        parameters: {
-            query: {
-                redirect_uri: string;
-                state: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
+            /** @description Erro */
+            default: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "text/html;charset=UTF-8": string;
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
                 };
             };
         };
     };
-    token: {
-        parameters: {
-            query: {
-                code: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-        };
-    };
-    userInfo: {
-        parameters: {
-            query?: never;
-            header: {
-                Authorization: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-        };
-    };
-    getMyNews: {
+    newsEditorGetMyNews: {
         parameters: {
             query?: {
                 page?: number;
@@ -3795,9 +4275,18 @@ export interface operations {
                     "*/*": components["schemas"]["PageNewsSummaryDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    createNews: {
+    newsEditorCreateNews: {
         parameters: {
             query?: never;
             header?: never;
@@ -3810,8 +4299,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -3819,9 +4308,18 @@ export interface operations {
                     "*/*": components["schemas"]["NewsDetailDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    updateNews: {
+    newsEditorUpdateNews: {
         parameters: {
             query?: never;
             header?: never;
@@ -3845,9 +4343,18 @@ export interface operations {
                     "*/*": components["schemas"]["NewsDetailDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    deleteNews: {
+    newsEditorDeleteNews: {
         parameters: {
             query?: never;
             header?: never;
@@ -3858,16 +4365,25 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getMyNewsBySlug: {
+    newsEditorGetMyNewsBySlug: {
         parameters: {
             query?: never;
             header?: never;
@@ -3887,9 +4403,18 @@ export interface operations {
                     "*/*": components["schemas"]["NewsDetailDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getUserEventDetails: {
+    userEventGetUserEventDetails: {
         parameters: {
             query?: never;
             header?: never;
@@ -3909,9 +4434,18 @@ export interface operations {
                     "*/*": components["schemas"]["UserEvent"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    saveEvent: {
+    userEventSaveEvent: {
         parameters: {
             query?: never;
             header?: never;
@@ -3933,9 +4467,18 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    unsaveEvent: {
+    userEventUnsaveEvent: {
         parameters: {
             query?: never;
             header?: never;
@@ -3953,9 +4496,18 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    updateParticipationStatus: {
+    userEventUpdateParticipationStatus: {
         parameters: {
             query: {
                 status: "INTERESTED" | "GOING" | "NOT_GOING";
@@ -3975,12 +4527,26 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getSavedEvents: {
+    userEventGetSavedEvents: {
         parameters: {
-            query: {
-                pageable: components["schemas"]["Pageable"];
+            query?: {
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
             };
             header?: never;
             path?: never;
@@ -3997,9 +4563,18 @@ export interface operations {
                     "*/*": components["schemas"]["PageEventSummaryDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getEventById: {
+    eventGetEventById: {
         parameters: {
             query?: never;
             header?: never;
@@ -4019,14 +4594,28 @@ export interface operations {
                     "*/*": components["schemas"]["EventResponseDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getEventsByMonth: {
+    eventGetEventsByMonth: {
         parameters: {
-            query: {
+            query?: {
                 date?: string;
                 month?: number;
-                pageable: components["schemas"]["Pageable"];
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
                 year?: number;
             };
             header?: never;
@@ -4044,12 +4633,26 @@ export interface operations {
                     "*/*": components["schemas"]["PageEventSummaryDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getPastEvents: {
+    eventGetPastEvents: {
         parameters: {
-            query: {
-                pageable: components["schemas"]["Pageable"];
+            query?: {
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
             };
             header?: never;
             path?: never;
@@ -4066,9 +4669,18 @@ export interface operations {
                     "*/*": components["schemas"]["PageEventSummaryDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getEventBySlug: {
+    eventGetEventBySlug: {
         parameters: {
             query?: never;
             header?: never;
@@ -4088,12 +4700,26 @@ export interface operations {
                     "*/*": components["schemas"]["EventResponseDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getUpcomingEvents: {
+    eventGetUpcomingEvents: {
         parameters: {
-            query: {
-                pageable: components["schemas"]["Pageable"];
+            query?: {
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
             };
             header?: never;
             path?: never;
@@ -4110,13 +4736,27 @@ export interface operations {
                     "*/*": components["schemas"]["PageEventSummaryDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getAllExams_1: {
+    examGetAllExams: {
         parameters: {
-            query: {
-                pageable: components["schemas"]["Pageable"];
+            query?: {
+                /** @description Zero-based page index (0..N) */
+                page?: number;
                 professorId?: string;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
                 subjectCode?: string;
                 year?: number;
             };
@@ -4135,13 +4775,27 @@ export interface operations {
                     "*/*": components["schemas"]["PageExam"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getAllProfessors_1: {
+    examGetAllProfessors: {
         parameters: {
-            query: {
+            query?: {
                 name?: string;
-                pageable: components["schemas"]["Pageable"];
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
             };
             header?: never;
             path?: never;
@@ -4158,12 +4812,26 @@ export interface operations {
                     "*/*": components["schemas"]["PageProfessor"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getExamsBySubject: {
+    examGetExamsBySubject: {
         parameters: {
-            query: {
-                pageable: components["schemas"]["Pageable"];
+            query?: {
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
             };
             header?: never;
             path: {
@@ -4182,12 +4850,26 @@ export interface operations {
                     "*/*": components["schemas"]["PageExamWithoutSubjectDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getAllSubjects_1: {
+    examGetAllSubjects: {
         parameters: {
-            query: {
-                pageable: components["schemas"]["Pageable"];
+            query?: {
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
             };
             header?: never;
             path?: never;
@@ -4204,9 +4886,18 @@ export interface operations {
                     "*/*": components["schemas"]["PageSubject"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getAllSubjectsWithoutPagination: {
+    examGetAllSubjectsWithoutPagination: {
         parameters: {
             query?: never;
             header?: never;
@@ -4224,9 +4915,18 @@ export interface operations {
                     "*/*": components["schemas"]["Subject"][];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getAllAvailableYears: {
+    examGetAllAvailableYears: {
         parameters: {
             query?: never;
             header?: never;
@@ -4244,9 +4944,18 @@ export interface operations {
                     "*/*": number[];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getForm: {
+    formPublicGetForm: {
         parameters: {
             query?: never;
             header?: never;
@@ -4266,9 +4975,18 @@ export interface operations {
                     "*/*": components["schemas"]["FormDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getHomeDashboard: {
+    homeGetHomeDashboard: {
         parameters: {
             query?: never;
             header?: never;
@@ -4286,9 +5004,18 @@ export interface operations {
                     "*/*": components["schemas"]["DashboardDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getAllNews_1: {
+    newsGetAllNews: {
         parameters: {
             query?: {
                 page?: number;
@@ -4309,9 +5036,18 @@ export interface operations {
                     "*/*": components["schemas"]["PageNewsSummaryDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getNewsBySlug: {
+    newsGetNewsBySlug: {
         parameters: {
             query?: never;
             header?: never;
@@ -4331,9 +5067,18 @@ export interface operations {
                     "*/*": components["schemas"]["NewsDetailDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    list_3: {
+    stickerList: {
         parameters: {
             query?: {
                 page?: number;
@@ -4354,9 +5099,18 @@ export interface operations {
                     "*/*": components["schemas"]["PageStickerPublicDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    listAllUsers: {
+    superAdminListAllUsers: {
         parameters: {
             query?: {
                 direction?: string;
@@ -4379,9 +5133,18 @@ export interface operations {
                     "*/*": components["schemas"]["PageUserResponseDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getUserDetails: {
+    superAdminGetUserDetails: {
         parameters: {
             query?: never;
             header?: never;
@@ -4401,9 +5164,18 @@ export interface operations {
                     "*/*": components["schemas"]["UserResponseDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    changeRole: {
+    superAdminChangeRole: {
         parameters: {
             query?: never;
             header?: never;
@@ -4427,9 +5199,18 @@ export interface operations {
                     "*/*": components["schemas"]["UserResponseDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    suspendUser: {
+    superAdminSuspendUser: {
         parameters: {
             query?: never;
             header?: never;
@@ -4449,9 +5230,18 @@ export interface operations {
                     "*/*": components["schemas"]["UserResponseDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    unsuspendUser: {
+    superAdminUnsuspendUser: {
         parameters: {
             query?: never;
             header?: never;
@@ -4471,9 +5261,18 @@ export interface operations {
                     "*/*": components["schemas"]["UserResponseDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    uploadFile: {
+    formSubmissionUploadFile: {
         parameters: {
             query?: never;
             header?: never;
@@ -4501,9 +5300,18 @@ export interface operations {
                     "*/*": components["schemas"]["AnswerDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    removeFile: {
+    formSubmissionRemoveFile: {
         parameters: {
             query?: never;
             header?: never;
@@ -4515,16 +5323,25 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getMySubmission: {
+    formSubmissionGetMySubmission: {
         parameters: {
             query?: never;
             header?: never;
@@ -4544,9 +5361,18 @@ export interface operations {
                     "*/*": components["schemas"]["MySubmissionDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    submit: {
+    formSubmissionSubmit: {
         parameters: {
             query?: never;
             header?: never;
@@ -4570,9 +5396,18 @@ export interface operations {
                     "*/*": components["schemas"]["MySubmissionDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    listSubmissions: {
+    formSubmissionListSubmissions: {
         parameters: {
             query?: never;
             header?: never;
@@ -4592,9 +5427,18 @@ export interface operations {
                     "*/*": components["schemas"]["MySubmissionDTO"][];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    createSubmission: {
+    formSubmissionCreateSubmission: {
         parameters: {
             query?: never;
             header?: never;
@@ -4605,8 +5449,8 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -4614,9 +5458,18 @@ export interface operations {
                     "*/*": components["schemas"]["MySubmissionDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getSubmission: {
+    formSubmissionGetSubmission: {
         parameters: {
             query?: never;
             header?: never;
@@ -4637,9 +5490,18 @@ export interface operations {
                     "*/*": components["schemas"]["MySubmissionDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    updateSubmission: {
+    formSubmissionUpdateSubmission: {
         parameters: {
             query?: never;
             header?: never;
@@ -4664,9 +5526,18 @@ export interface operations {
                     "*/*": components["schemas"]["MySubmissionDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    deleteSubmission: {
+    formSubmissionDeleteSubmission: {
         parameters: {
             query?: never;
             header?: never;
@@ -4678,16 +5549,25 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    uploadFileToEntry: {
+    formSubmissionUploadFileToEntry: {
         parameters: {
             query?: never;
             header?: never;
@@ -4716,9 +5596,18 @@ export interface operations {
                     "*/*": components["schemas"]["AnswerDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    removeFileFromEntry: {
+    formSubmissionRemoveFileFromEntry: {
         parameters: {
             query?: never;
             header?: never;
@@ -4731,16 +5620,25 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getMyProfile: {
+    userGetMyProfile: {
         parameters: {
             query?: never;
             header?: never;
@@ -4758,9 +5656,18 @@ export interface operations {
                     "*/*": components["schemas"]["UserResponseDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    updateMyProfile: {
+    userUpdateMyProfile: {
         parameters: {
             query?: never;
             header?: never;
@@ -4782,9 +5689,18 @@ export interface operations {
                     "*/*": components["schemas"]["UserResponseDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    getMyProfileForm: {
+    userProfileGetMyProfileForm: {
         parameters: {
             query?: never;
             header?: never;
@@ -4802,9 +5718,18 @@ export interface operations {
                     "*/*": components["schemas"]["UserProfileResponse"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    submitForm: {
+    userProfileSubmitForm: {
         parameters: {
             query?: never;
             header?: never;
@@ -4817,8 +5742,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -4826,9 +5751,18 @@ export interface operations {
                     "*/*": components["schemas"]["UserProfileResponse"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    myStickers: {
+    userStickerMyStickers: {
         parameters: {
             query?: {
                 page?: number;
@@ -4849,9 +5783,18 @@ export interface operations {
                     "*/*": components["schemas"]["PageMyStickerDTO"];
                 };
             };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
         };
     };
-    claim: {
+    userStickerClaim: {
         parameters: {
             query?: never;
             header?: never;
@@ -4871,6 +5814,15 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ClaimStickerResponseDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
                 };
             };
         };
