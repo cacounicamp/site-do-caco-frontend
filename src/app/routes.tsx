@@ -101,7 +101,14 @@ export function AppRoutes() {
           <Route path="provas" element={<AdminExamBankPage />} />
           <Route path="grupos-whatsapp" element={<AdminWhatsAppGroupsPage />} />
           <Route path="figurinhas" element={<AdminStickersPage />} />
-          <Route path="super-admin" element={<SuperAdminPage />} />
+          <Route
+            path="super-admin"
+            element={
+              <ProtectedRoute requireSuperAdmin>
+                <SuperAdminPage />
+              </ProtectedRoute>
+            }
+          />
         </Route>
 
         {/* Editor Routes */}

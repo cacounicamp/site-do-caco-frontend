@@ -7,9 +7,15 @@ interface ProtectedRouteProps {
   children: ReactNode;
   requireAdmin?: boolean;
   requireEditor?: boolean;
+  requireSuperAdmin?: boolean;
 }
 
-export function ProtectedRoute({ children, requireAdmin = false, requireEditor = false }: ProtectedRouteProps) {
+export function ProtectedRoute({
+  children,
+  requireAdmin = false,
+  requireEditor = false,
+  requireSuperAdmin = false,
+}: ProtectedRouteProps) {
   const { isAuthenticated, user } = useAuth();
   const location = useLocation();
   const isAdmin = user?.role === 'ADMIN' || user?.role === 'SUPER_ADMIN';
@@ -31,6 +37,10 @@ export function ProtectedRoute({ children, requireAdmin = false, requireEditor =
   }
 
   if (requireEditor && !isEditor) {
+    return <Navigate to="/" replace />;
+  }
+
+  if (requireSuperAdmin && user?.role !== 'SUPER_ADMIN') {
     return <Navigate to="/" replace />;
   }
 

@@ -1,6 +1,6 @@
 import { AlertCircle, X } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
-import loginImage from '@/assets/loginImage.png';
+import loginImage from '@/assets/loginImage.webp';
 import { site } from '@/config/site';
 import { Alert, AlertDescription, AlertTitle } from '@/shared/ui/alert';
 import { Button } from '@/shared/ui/button';
