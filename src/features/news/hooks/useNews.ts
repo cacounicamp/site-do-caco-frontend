@@ -1,4 +1,5 @@
 import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { homeDashboardKey } from '@/shared/lib/queryKeys';
 import { useToast } from '@/shared/ui/use-toast';
 import { newsApi, type NewsScope } from '../api/newsApi';
 
@@ -58,7 +59,10 @@ function useNewsMutation<T>(mutationFn: (variables: T) => Promise<unknown>, succ
     mutationFn,
     onSuccess: () => {
       toast({ title: 'Sucesso', description: success });
-      return queryClient.invalidateQueries({ queryKey: newsKeys.all });
+      return Promise.all([
+        queryClient.invalidateQueries({ queryKey: newsKeys.all }),
+        queryClient.invalidateQueries({ queryKey: homeDashboardKey }),
+      ]);
     },
     onError: (error) => {
       toast({ title: 'Erro', description: error.message || failure, variant: 'destructive' });

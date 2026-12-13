@@ -27,38 +27,37 @@ export function useImageCropper(initialImageUrl = null) {
     }
   }, [initialImageUrl]);
 
-  // Cleanup object URLs to avoid memory leaks
-  useEffect(() => {
-    return () => {
-      if (previewUrl && previewUrl.startsWith('blob:')) {
-        URL.revokeObjectURL(previewUrl);
-      }
-      if (imageSrc && imageSrc.startsWith('blob:')) {
-        URL.revokeObjectURL(imageSrc);
-      }
-    };
-  }, [previewUrl, imageSrc]);
+  // Libera cada URL temporária só quando ela própria deixa de ser usada
+  useEffect(() => () => {
+    if (previewUrl?.startsWith('blob:')) URL.revokeObjectURL(previewUrl);
+  }, [previewUrl]);
+
+  useEffect(() => () => {
+    if (imageSrc?.startsWith('blob:')) URL.revokeObjectURL(imageSrc);
+  }, [imageSrc]);
 
   const onCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
     setCroppedAreaPixels(croppedAreaPixels);
   }, []);
 
-  const handleFileSelect = useCallback((e) => {
-    const selectedFile = e.target.files?.[0];
-    if (!selectedFile) return;
-
-    // TODO: Add file validation here if needed (size, type)
-
+  /** Abre o recorte para um arquivo ou uma imagem já carregada. */
+  const loadImage = useCallback((blob) => {
     const reader = new FileReader();
     reader.onload = () => {
       setImageSrc(reader.result);
       setZoom(1);
       setIsModalOpen(true);
-      // Reset input
-      e.target.value = ''; 
     };
-    reader.readAsDataURL(selectedFile);
+    reader.readAsDataURL(blob);
   }, []);
+
+  const handleFileSelect = useCallback((e) => {
+    const selectedFile = e.target.files?.[0];
+    if (!selectedFile) return;
+    loadImage(selectedFile);
+    // Permite escolher o mesmo arquivo de novo
+    e.target.value = '';
+  }, [loadImage]);
 
   const handleCropConfirm = useCallback(async () => {
     try {
@@ -123,6 +122,7 @@ export function useImageCropper(initialImageUrl = null) {
 
     // Actions
     onCropComplete,
+    loadImage,
     handleFileSelect,
     handleCropConfirm,
     handleRemove,

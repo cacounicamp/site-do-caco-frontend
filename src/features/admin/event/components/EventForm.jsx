@@ -16,8 +16,8 @@ import {
 } from 'lucide-react';
 import Cropper from 'react-easy-crop';
 import { combineDateAndTime, toLocalISOString } from '@/shared/utils/helpers';
-import { DatePicker } from '../../components/DatePicker';
-import { TimeInput } from '../../components/TimeInput';
+import { DatePicker } from '@/shared/components/DatePicker';
+import { TimeInput } from '@/shared/components/TimeInput';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { EventGalleryTab } from './EventGalleryTab';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';

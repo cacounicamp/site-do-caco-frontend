@@ -10,7 +10,7 @@ import { NotFoundPage } from '@/app/pages/NotFoundPage';
 const lazyNamed = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })));
 
 // Públicas
-const HomePage = lazyNamed(() => import('@/features/home/HomePage'), 'HomePage');
+const HomePage = lazyNamed(() => import('@/features/home/pages/HomePage'), 'HomePage');
 const NewsListPage = lazyNamed(() => import('@/features/news/pages/NewsListPage'), 'NewsListPage');
 const NewsDetailPage = lazyNamed(() => import('@/features/news/pages/NewsDetailPage'), 'NewsDetailPage');
 const CalendarPage = lazyNamed(() => import('@/features/calendar/CalendarPage'), 'CalendarPage');
@@ -25,7 +25,7 @@ const ProfileFormPage = lazyNamed(() => import('@/features/profile-form/ProfileF
 
 // Admin e editor
 const AdminLayout = lazyNamed(() => import('@/app/layouts/AdminLayout'), 'AdminLayout');
-const AdminDashboard = lazyNamed(() => import('@/features/admin/dashboard/AdminDashboard'), 'AdminDashboard');
+const AdminDashboardPage = lazyNamed(() => import('@/app/pages/AdminDashboardPage'), 'AdminDashboardPage');
 const AdminNewsPage = lazyNamed(() => import('@/features/news/pages/AdminNewsPage'), 'AdminNewsPage');
 const AdminExamBankPage = lazyNamed(() => import('@/features/admin/exams/AdminExamBankPage'), 'AdminExamBankPage');
 const AdminWhatsAppGroupsPage = lazyNamed(() => import('@/features/admin/whatsapp-groups/AdminWhatsAppGroupsPage'), 'AdminWhatsAppGroupsPage');
@@ -90,7 +90,7 @@ export function AppRoutes() {
             </ProtectedRoute>
           }
         >
-          <Route index element={<AdminDashboard />} />
+          <Route index element={<AdminDashboardPage />} />
           <Route path="noticias" element={<AdminNewsPage />} />
           <Route path="eventos" element={<AdminEventsPage />} />
           <Route path="locais" element={<AdminLocationsPage />} />

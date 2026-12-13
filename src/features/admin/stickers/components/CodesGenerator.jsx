@@ -31,7 +31,7 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/shared/ui/use-toast';
 import { stickerService } from '@/shared/services/stickerService';
-import { DatePicker } from '@/features/admin/components/DatePicker';
+import { DatePicker } from '@/shared/components/DatePicker';
 import { generateQRCodesPDF, generateQRCodesPDFChunked } from '@/shared/utils/qrCodePdfGenerator';
 
 const ErrorMessage = ({ message }) => {

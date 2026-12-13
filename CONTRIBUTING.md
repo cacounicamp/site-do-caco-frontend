@@ -42,7 +42,8 @@ Crie só as pastas de que a feature precisar.
 - **Tipos da API:** use `Schema<'NomeDoDTO'>`. Não escreva à mão o que o backend já descreve.
   Quando o backend mudar, rode `npm run api:types`.
 - **Dados do servidor:** sempre por TanStack Query. Nada de `useState` com `loading` e `try/catch`
-  para buscar dados. Toda mutação invalida as consultas que ela altera.
+  para buscar dados. Toda mutação invalida as consultas que ela altera; quando a consulta é de outra
+  feature, a chave fica em `shared/lib/queryKeys.ts`.
 - **Componentes não chamam `httpClient`.** Eles usam os hooks da feature.
 - **Formulários:** react-hook-form com um schema zod. Em formulários de criação, use `useDraft` e
   `DraftBanner` para o rascunho.
