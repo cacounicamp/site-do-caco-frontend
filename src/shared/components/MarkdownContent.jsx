@@ -2,6 +2,13 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkBreaks from 'remark-breaks';
 import rehypeRaw from 'rehype-raw';
+import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
+
+// O padrão remove <u>, que o botão de sublinhado do editor gera
+const sanitizeSchema = {
+  ...defaultSchema,
+  tagNames: [...defaultSchema.tagNames, 'u'],
+};
 
 export function MarkdownContent({ content }) {
 
@@ -14,7 +21,8 @@ export function MarkdownContent({ content }) {
     <div className="prose prose-lg max-w-none">
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkBreaks]}
-        rehypePlugins={[rehypeRaw]}
+        // A sanitização precisa vir depois do rehypeRaw, que transforma o HTML em elementos
+        rehypePlugins={[rehypeRaw, [rehypeSanitize, sanitizeSchema]]}
         components={{
           h1: ({ node, ...props }) => (
             <h1 className="text-4xl font-bold mt-8 mb-4" {...props} />
