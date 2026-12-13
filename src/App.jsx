@@ -5,6 +5,7 @@ import { ProtectedRoute } from '@/shared/components/ProtectedRoute';
 import { SessionExpiryWarning } from '@/shared/components/SessionExpiryWarning';
 import { ScrollToTop } from '@/shared/components/ScrollToTop';
 import { UnderConstructionPage } from '@/shared/components/UnderConstructionPage';
+import { NotFoundPage } from '@/shared/components/NotFoundPage';
 import { Toaster } from '@/components/ui/use-toast.jsx';
 import { ThemeProvider } from '@/shared/contexts/ThemeContext';
 import { AuthProvider } from '@/shared/contexts/AuthContext';
@@ -115,6 +116,8 @@ function App() {
               </ProtectedRoute>
             }
           />
+
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
 
         {/* Formulário de perfil — fora do MainLayout para tela dedicada */}
