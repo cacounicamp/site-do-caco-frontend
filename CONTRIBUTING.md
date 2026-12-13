@@ -51,7 +51,8 @@ Crie só as pastas de que a feature precisar.
   `DraftBanner` para o rascunho.
 - **Saída sem salvar:** todo formulário chama `useUnsavedChanges(formState.isDirty)`; botões que
   fecham o formulário passam por `confirmClose`.
-- **Contextos:** o contexto fica em um arquivo `.ts`, o hook em `shared/hooks` e o provider no `.jsx`.
+- **Contextos:** o contexto fica em um arquivo `.ts`, o hook em `shared/hooks` e o provider em um `.tsx` de nome diferente
+  (`themeContext.ts` e `ThemeProvider.tsx`): nomes que só mudam na maiúscula quebram no macOS e no Windows.
 - **Linguagem:** arquivos sem JSX em TypeScript. Componentes ainda em `.jsx`, porque `shared/ui`
   não foi convertido.
 - **Ponto e vírgula:** sempre ao final dos comandos. O `npm run format` cuida disso.

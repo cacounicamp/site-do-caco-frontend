@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
-import { ThemeContext } from './themeContext';
+import { useEffect, useState, type ReactNode } from 'react';
+import { ThemeContext, type Theme, type ThemeContextValue } from './themeContext';
 
 const THEME_KEY = 'caco_theme_preference';
 
-export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    const savedTheme = localStorage.getItem(THEME_KEY);
-    return savedTheme || 'light';
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const [theme, setTheme] = useState<Theme>(() => {
+    const saved = localStorage.getItem(THEME_KEY);
+    return saved === 'dark' || saved === 'system' ? saved : 'light';
   });
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export function ThemeProvider({ children }) {
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, [theme]);
 
-  const value = {
+  const value: ThemeContextValue = {
     theme,
     setTheme,
   };

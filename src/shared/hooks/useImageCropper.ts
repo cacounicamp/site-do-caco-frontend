@@ -1,25 +1,33 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, type ChangeEvent } from 'react';
+import type { Area, Point } from 'react-easy-crop';
 import { getCroppedImg } from '@/shared/utils/imageCrop';
 
-/**
- * Hook to manage image uploading, cropping and removal.
- * @param {string|null} initialImageUrl - Initial URL of the image (for editing mode)
- * @param {{type?: string, maxSize?: number, onCrop?: (file: File) => void}} [options]
- *   Formato e maior lado do recorte, e aviso de quando ele fica pronto.
- */
-export function useImageCropper(initialImageUrl = null, { type = 'image/jpeg', maxSize, onCrop } = {}) {
-  const [imageSrc, setImageSrc] = useState(null); // The source image for cropping (Base64)
-  const [crop, setCrop] = useState({ x: 0, y: 0 });
+interface ImageCropperOptions {
+  /** Formato do recorte. Use `image/png` para manter a transparência. */
+  type?: string;
+  /** Maior lado do resultado, em pixels. */
+  maxSize?: number;
+  /** Chamado quando o recorte fica pronto. */
+  onCrop?: (file: File) => void;
+}
+
+/** Escolha, recorte e remoção de uma imagem. `initialImageUrl` é a que já está salva, na edição. */
+export function useImageCropper(
+  initialImageUrl: string | null = null,
+  { type = 'image/jpeg', maxSize, onCrop }: ImageCropperOptions = {},
+) {
+  const [imageSrc, setImageSrc] = useState<string | null>(null); // The source image for cropping (Base64)
+  const [crop, setCrop] = useState<Point>({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
-  const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);
 
   const [previewUrl, setPreviewUrl] = useState(initialImageUrl); // The final cropped image URL for display
-  const [file, setFile] = useState(null); // The final File object to send to backend
+  const [file, setFile] = useState<File | null>(null); // The final File object to send to backend
   const [isRemoved, setIsRemoved] = useState(false); // Flag indicating if the initial image was removed
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
   // Initialize/Reset when initialImageUrl changes
   useEffect(() => {
@@ -44,14 +52,15 @@ export function useImageCropper(initialImageUrl = null, { type = 'image/jpeg', m
     [imageSrc],
   );
 
-  const onCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
-    setCroppedAreaPixels(croppedAreaPixels);
+  const onCropComplete = useCallback((_area: Area, pixels: Area) => {
+    setCroppedAreaPixels(pixels);
   }, []);
 
   /** Abre o recorte para um arquivo ou uma imagem já carregada. */
-  const loadImage = useCallback((blob) => {
+  const loadImage = useCallback((blob: Blob) => {
     const reader = new FileReader();
     reader.onload = () => {
+      if (typeof reader.result !== 'string') return;
       setImageSrc(reader.result);
       setZoom(1);
       setIsModalOpen(true);
@@ -60,7 +69,7 @@ export function useImageCropper(initialImageUrl = null, { type = 'image/jpeg', m
   }, []);
 
   const handleFileSelect = useCallback(
-    (e) => {
+    (e: ChangeEvent<HTMLInputElement>) => {
       const selectedFile = e.target.files?.[0];
       if (!selectedFile) return;
       loadImage(selectedFile);
@@ -74,6 +83,7 @@ export function useImageCropper(initialImageUrl = null, { type = 'image/jpeg', m
     try {
       setLoading(true);
       setError(null);
+      if (!imageSrc || !croppedAreaPixels) throw new Error('Nada para recortar');
 
       const croppedBlob = await getCroppedImg(imageSrc, croppedAreaPixels, { type, maxSize });
       const extension = type === 'image/png' ? 'png' : 'jpg';

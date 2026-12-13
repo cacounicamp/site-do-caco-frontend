@@ -1,12 +1,14 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { authService, AUTH_CHANGED_EVENT } from '@/shared/lib/auth';
-import { AuthContext } from './authContext';
+import { AuthContext, type AuthContextValue } from './authContext';
 
 // Maior atraso aceito por setTimeout
 const MAX_TIMEOUT = 2 ** 31 - 1;
 
-function readSession() {
+type Session = Pick<AuthContextValue, 'isAuthenticated' | 'user'> & { expiresAt: number | null };
+
+function readSession(): Session {
   const isAuthenticated = authService.isAuthenticated();
   return {
     isAuthenticated,
@@ -15,7 +17,7 @@ function readSession() {
   };
 }
 
-export function AuthProvider({ children }) {
+export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState(readSession);
   const queryClient = useQueryClient();
 
@@ -56,7 +58,7 @@ export function AuthProvider({ children }) {
     authService.logout();
   }, []);
 
-  const value = {
+  const value: AuthContextValue = {
     isAuthenticated: session.isAuthenticated,
     user: session.user,
     login: syncSession,

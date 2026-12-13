@@ -58,5 +58,7 @@ export default defineConfig([
     languageOptions: { globals: globals.browser },
     rules: { 'react-hooks/exhaustive-deps': 'error' },
   },
+  // Componentes em TypeScript seguem a mesma regra de recarga dos .jsx
+  { files: ['**/*.tsx'], extends: [reactRefresh.configs.vite] },
   ...boundaries,
 ]);
