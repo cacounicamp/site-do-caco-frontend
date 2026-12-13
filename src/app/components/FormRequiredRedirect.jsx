@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { redirectManager } from '@/shared/services/redirectManager';
+import { saveRedirect } from '@/shared/lib/redirect';
 
 /**
  * Componente que escuta o evento global 'caco:form-required' emitido pelo
@@ -13,13 +13,10 @@ export function FormRequiredRedirect() {
   useEffect(() => {
     const handler = () => {
       const currentPath = window.location.pathname + window.location.search;
-      
-      // Não salva se já estamos na página do formulário
-      if (!currentPath.startsWith('/formulario-perfil')) {
-        // Salva o caminho atual para redirecionamento após o formulário
-        redirectManager.saveFormRedirect(currentPath);
-        navigate('/formulario-perfil', { replace: true });
-      }
+      // O callback do login trata esse caso sozinho, sem perder o destino salvo
+      if (currentPath.startsWith('/formulario-perfil') || currentPath.startsWith('/auth/')) return;
+      saveRedirect(currentPath);
+      navigate('/formulario-perfil', { replace: true });
     };
 
     window.addEventListener('caco:form-required', handler);

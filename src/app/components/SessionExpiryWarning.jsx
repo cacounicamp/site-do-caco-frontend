@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { authService, SESSION_EXPIRED_EVENT } from '@/shared/services/authService';
-import { redirectManager } from '@/shared/services/redirectManager';
+import { authService, SESSION_EXPIRED_EVENT } from '@/shared/lib/auth';
+import { saveRedirect } from '@/shared/lib/redirect';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useToast } from '@/shared/ui/use-toast.jsx';
 
@@ -22,7 +22,7 @@ export function SessionExpiryWarning() {
         title: 'Sessão expirada',
         description: 'Sua sessão expirou. Por favor, faça login novamente.',
       });
-      redirectManager.saveRedirect(pathname + search, 'unauthenticated');
+      saveRedirect(pathname + search);
       navigate('/login');
     };
 

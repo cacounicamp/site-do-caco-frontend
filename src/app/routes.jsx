@@ -18,10 +18,10 @@ const EventPage = lazyNamed(() => import('@/features/events/pages/EventPage'), '
 const ExamBankPage = lazyNamed(() => import('@/features/exams/pages/ExamBankPage'), 'ExamBankPage');
 const StickerAlbumPage = lazyNamed(() => import('@/features/stickers/pages/StickerAlbumPage'), 'StickerAlbumPage');
 const StickerClaimPage = lazyNamed(() => import('@/features/stickers/pages/StickerClaimPage'), 'StickerClaimPage');
-const ProfilePage = lazyNamed(() => import('@/features/profile/ProfilePage'), 'ProfilePage');
-const LoginPage = lazyNamed(() => import('@/features/auth/LoginPage'), 'LoginPage');
-const CallbackPage = lazyNamed(() => import('@/features/auth/CallbackPage'), 'CallbackPage');
-const ProfileFormPage = lazyNamed(() => import('@/features/profile-form/ProfileFormPage'), 'ProfileFormPage');
+const ProfilePage = lazyNamed(() => import('@/features/profile/pages/ProfilePage'), 'ProfilePage');
+const LoginPage = lazyNamed(() => import('@/features/auth/pages/LoginPage'), 'LoginPage');
+const CallbackPage = lazyNamed(() => import('@/features/auth/pages/CallbackPage'), 'CallbackPage');
+const ProfileFormPage = lazyNamed(() => import('@/features/profile/pages/ProfileFormPage'), 'ProfileFormPage');
 
 // Admin e editor
 const AdminLayout = lazyNamed(() => import('@/app/layouts/AdminLayout'), 'AdminLayout');

@@ -7,7 +7,7 @@ import { Label } from '@/shared/ui/label';
 import { cn } from '@/shared/lib/utils';
 
 /** Janela de recorte. `cropper` vem de `useImageCropper`; `areaClassName` é o fundo atrás da imagem. */
-export function CropDialog({ cropper, aspect, areaClassName = 'bg-black' }) {
+export function CropDialog({ cropper, aspect, areaClassName = 'bg-black', cropShape = 'rect' }) {
   const zoomId = useId();
   const cropperRef = useRef(null);
 
@@ -35,6 +35,8 @@ export function CropDialog({ cropper, aspect, areaClassName = 'bg-black' }) {
                 crop={cropper.crop}
                 zoom={cropper.zoom}
                 aspect={aspect}
+                cropShape={cropShape}
+                showGrid={cropShape === 'rect'}
                 onCropChange={cropper.setCrop}
                 onZoomChange={cropper.setZoom}
                 onCropComplete={cropper.onCropComplete}

@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/sha
 import { useToast } from '@/shared/ui/use-toast';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
-import { redirectToLogin } from '@/shared/utils/redirectToLogin';
+import { saveRedirect } from '@/shared/lib/redirect';
 import { ClaimCodeForm } from '../components/ClaimCodeForm';
 import { ClaimedSticker } from '../components/ClaimedSticker';
 import { QRCodeScanner } from '../components/QRCodeScanner';
@@ -25,7 +25,10 @@ export function StickerClaimPage() {
 
   const claim = useCallback(
     (value) => {
-      const login = () => redirectToLogin(navigate, { from: `/figurinhas/resgatar/${value}` });
+      const login = () => {
+        saveRedirect(`/figurinhas/resgatar/${value}`);
+        navigate('/login', { replace: true });
+      };
       if (!isAuthenticated) return login();
       mutate(value, { onError: (error) => error.status === 401 && login() });
     },

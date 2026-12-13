@@ -3,7 +3,7 @@
  * XMLHttpRequest (fetch não expõe evento de progresso de upload).
  */
 import { env } from '@/config/env';
-import { authService } from '@/shared/services/authService';
+import { authService } from '@/shared/lib/auth';
 import { ApiError } from './errors';
 import { expireIfCurrent } from './session';
 

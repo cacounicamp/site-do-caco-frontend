@@ -1,4 +1,4 @@
-import { authService } from '@/shared/services/authService';
+import { authService } from '@/shared/lib/auth';
 
 /**
  * Chamada quando o servidor responde 401. Só encerra a sessão se o token recusado

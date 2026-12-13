@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { authService, AUTH_CHANGED_EVENT } from '@/shared/services/authService';
+import { authService, AUTH_CHANGED_EVENT } from '@/shared/lib/auth';
 
 const AuthContext = createContext();
 

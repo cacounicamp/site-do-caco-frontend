@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { authService, SESSION_EXPIRED_EVENT } from '@/shared/services/authService';
+import { authService, SESSION_EXPIRED_EVENT } from '@/shared/lib/auth';
 import { httpClient } from './http';
 
 const respond = (status: number) =>

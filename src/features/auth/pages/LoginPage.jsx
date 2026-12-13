@@ -1,79 +1,30 @@
-import { useState, useEffect } from 'react';
-import { usePageTitle } from '@/shared/hooks/usePageTitle';
-import loginImage from '@/assets/loginImage.png';
-import { useSearchParams, useLocation } from 'react-router-dom';
-import { authService } from '@/shared/services/authService';
-import { redirectManager } from '@/shared/services/redirectManager';
-import { site } from '@/config/site';
-import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
-import { Button } from '@/shared/ui/button';
-import { Alert, AlertDescription, AlertTitle } from '@/shared/ui/alert';
 import { AlertCircle, X } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import loginImage from '@/assets/loginImage.png';
+import { site } from '@/config/site';
+import { Alert, AlertDescription, AlertTitle } from '@/shared/ui/alert';
+import { Button } from '@/shared/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
+import { usePageTitle } from '@/shared/hooks/usePageTitle';
+import { goToGoogleLogin } from '../api/authApi';
+
+const ERRORS = {
+  access_denied: ['Acesso negado', 'Você cancelou o login com o Google. Tente novamente quando estiver pronte.'],
+  invalid_account: ['Conta inválida', 'A conta selecionada não é válida. Use uma conta institucional que termine com @dac.unicamp.br'],
+  invalid_domain: ['E-mail não autorizado', 'Apenas contas @dac.unicamp.br são permitidas para fazer login.'],
+  server_error: ['Erro no servidor', 'Ocorreu um erro no servidor. Por favor, tente novamente mais tarde.'],
+  authentication_failed: ['Autenticação falhou', 'Não foi possível completar a autenticação. Verifique sua conexão e tente novamente.'],
+  token_expired: ['Sessão expirada', 'Sua sessão expirou durante o processo de login. Por favor, tente novamente.'],
+};
 
 export function LoginPage() {
   usePageTitle('Entrar');
   const [searchParams, setSearchParams] = useSearchParams();
-  const location = useLocation();
-  const [errorMessage, setErrorMessage] = useState(null);
+  // O erro vem do backend pela URL
+  const error = searchParams.get('error');
+  const message = error && (ERRORS[error] ?? ['Erro desconhecido', `Ocorreu um erro durante o login. Código: ${error}`]);
 
-  useEffect(() => {
-    // Verifica se há erro na URL
-    const error = searchParams.get('error');
-    if (error) {
-      const errorMessages = {
-        'access_denied': {
-          title: 'Acesso negado',
-          description: 'Você cancelou o login com o Google. Tente novamente quando estiver pronte.',
-        },
-        'invalid_account': {
-          title: 'Conta inválida',
-          description: 'A conta selecionada não é válida. Use uma conta institucional que termine com @dac.unicamp.br',
-        },
-        'invalid_domain': {
-          title: 'E-mail não autorizado',
-          description: 'Apenas contas @dac.unicamp.br são permitidas para fazer login.',
-        },
-        'server_error': {
-          title: 'Erro no servidor',
-          description: 'Ocorreu um erro no servidor. Por favor, tente novamente mais tarde.',
-        },
-        'authentication_failed': {
-          title: 'Autenticação falhou',
-          description: 'Não foi possível completar a autenticação. Verifique sua conexão e tente novamente.',
-        },
-        'token_expired': {
-          title: 'Sessão expirada',
-          description: 'Sua sessão expirou durante o processo de login. Por favor, tente novamente.',
-        },
-      };
-      
-      setErrorMessage(errorMessages[error] || {
-        title: 'Erro desconhecido',
-        description: 'Ocorreu um erro durante o login. Código: ' + error,
-      });
-    }
-
-    // Salva o redirecionamento se vier do location.state
-    if (location.state?.from) {
-      redirectManager.saveRedirect(location.state.from, 'unauthenticated');
-    }
-
-    // Migra dados antigos se necessário
-    redirectManager.migrateOldRedirects();
-  }, [searchParams, location]);
-
-  const handleGoogleLogin = () => {
-    // Limpa o erro ao tentar novamente
-    setErrorMessage(null);
-    
-    // O redirecionamento já foi salvo no useEffect ou pelo ProtectedRoute
-    // Apenas redireciona para o OAuth
-    authService.redirectToGoogleLogin();
-  };
-
-  const handleCloseError = () => {
-    setErrorMessage(null);
-    // Remove o parâmetro error da URL
+  const closeError = () => {
     searchParams.delete('error');
     setSearchParams(searchParams);
   };
@@ -81,14 +32,15 @@ export function LoginPage() {
   return (
     <div className="container mx-auto px-4 py-6 md:py-16">
       {/* Alerta de Erro Persistente */}
-      {errorMessage && (
+      {message && (
         <div className="max-w-6xl mx-auto mb-4 md:mb-6">
           <Alert variant="destructive" className="relative pr-12">
             <AlertCircle className="h-4 w-4" />
-            <AlertTitle>{errorMessage.title}</AlertTitle>
-            <AlertDescription>{errorMessage.description}</AlertDescription>
+            <AlertTitle>{message[0]}</AlertTitle>
+            <AlertDescription>{message[1]}</AlertDescription>
             <button
-              onClick={handleCloseError}
+              type="button"
+              onClick={closeError}
               className="absolute right-3 top-3 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none disabled:pointer-events-none"
               aria-label="Fechar alerta"
             >
@@ -130,7 +82,7 @@ export function LoginPage() {
 
               {/* Botão Google OAuth */}
               <Button
-                onClick={handleGoogleLogin}
+                onClick={goToGoogleLogin}
                 className="w-full flex items-center justify-center gap-3 bg-white hover:bg-gray-50 text-gray-900 border border-gray-300"
                 variant="outline"
               >
