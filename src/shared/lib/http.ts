@@ -2,14 +2,13 @@
  * Cliente HTTP centralizado para todas as chamadas à API.
  * Substitui `shared/services/apiClient.js`.
  */
+import { env } from '@/config/env';
 import { authService } from '@/shared/services/authService';
 import { ApiError } from './errors';
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8080') + '/api';
-
 function buildUrl(endpoint: string): string {
   const cleanEndpoint = endpoint.startsWith('/') ? endpoint.slice(1) : endpoint;
-  return `${API_BASE_URL}/${cleanEndpoint}`;
+  return `${env.apiBaseUrl}/${cleanEndpoint}`;
 }
 
 function buildHeaders(customHeaders: HeadersInit = {}, isFormData: boolean): Record<string, string> {

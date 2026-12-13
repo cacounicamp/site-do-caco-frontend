@@ -1,3 +1,4 @@
+import { env } from '@/config/env';
 import { httpClient } from '@/shared/lib/http';
 import { setCookie, getCookie, deleteCookie, setCookieWithTimestamp } from '@/shared/utils/cookies';
 
@@ -44,8 +45,7 @@ class AuthService {
 
   // Redireciona para o fluxo OAuth do Google no backend
   redirectToGoogleLogin() {
-    const backendUrl = (import.meta.env.VITE_API_URL || 'http://localhost:8080') + '/api';
-    window.location.href = `${backendUrl}/oauth2/authorization/google`;
+    window.location.href = `${env.apiBaseUrl}/oauth2/authorization/google`;
   }
 
   logout() {
