@@ -146,9 +146,14 @@ npm run preview  # Preview da build
 npm run lint     # Linting com ESLint
 npm run typecheck # Checagem de tipos
 npm test         # Testes (Vitest)
+npm run api:types # Gera os tipos da API (backend precisa estar rodando)
 ```
 
 ## 🔗 Integração com Backend
+
+Os tipos das respostas e requisições são gerados a partir do OpenAPI do backend e ficam em
+`src/shared/types/api.ts`. Não edite esse arquivo: quando o backend mudar, rode
+`npm run api:types` e depois `npm run typecheck`. Use-os com `Schema<'NomeDoDTO'>`.
 
 O frontend espera uma API REST com os seguintes endpoints:
 

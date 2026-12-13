@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "api:types": "npx --yes -p typescript@5 -p openapi-typescript@7 openapi-typescript http://localhost:8080/api/v3/api-docs --alphabetize --output src/shared/types/api.ts",
     "preview": "vite preview"
   },
   "dependencies": {
