@@ -131,10 +131,13 @@ export function EventPreviewModal({ event, open, onClose }) {
                         <MapPin className="w-5 h-5 text-muted-foreground shrink-0 mt-0.5" />
                         <div>
                             <div className="font-medium">Localização</div>
-                            <div className="text-muted-foreground">{event.location}</div>
-                            {event.locationUrl && (
+                            <div className="text-muted-foreground">{event.location.name}</div>
+                            {event.location.address && (
+                                <div className="text-muted-foreground text-xs">{event.location.address}</div>
+                            )}
+                            {event.location.locationUrl && (
                                 <a 
-                                    href={event.locationUrl} 
+                                    href={event.location.locationUrl} 
                                     target="_blank" 
                                     rel="noreferrer"
                                     className="text-primary hover:underline text-xs inline-flex items-center gap-1 mt-1"

@@ -54,7 +54,7 @@ const EventCard = ({ event, isSelected, onSelect, isLoading }) => {
           {new Date(event.startDate).toLocaleDateString('pt-BR')}
         </p>
         {event.location && (
-          <p className="text-xs text-muted-foreground truncate">{event.location}</p>
+          <p className="text-xs text-muted-foreground truncate">{event.location.name}</p>
         )}
       </div>
 

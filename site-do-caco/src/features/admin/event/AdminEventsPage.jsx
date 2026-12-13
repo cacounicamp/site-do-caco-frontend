@@ -72,7 +72,7 @@ export function AdminEventsPage() {
         <div className="relative max-w-md">
             <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input 
-                placeholder="Buscar por título ou local..." 
+                placeholder="Buscar por título, local ou endereço..." 
                 className="pl-8"
                 value={vm.searchTerm}
                 onChange={(e) => vm.setSearchTerm(e.target.value)}

@@ -234,13 +234,21 @@
 // ============= STICKER DTOs =============
 
 /**
+ * @typedef {Object} LocationDTO
+ * @property {string} id - UUID do local
+ * @property {string} name - Nome do local
+ * @property {string|null} address - Endereço por extenso
+ * @property {string|null} locationUrl - Link do mapa
+ */
+
+/**
  * @typedef {Object} EventSummaryDTO
  * @property {string} id - UUID do evento
  * @property {string} title - Título do evento
  * @property {string} slug - Slug para URL
  * @property {string} startDate - Data de início (ISO string)
  * @property {string} endDate - Data de término (ISO string)
- * @property {string} location - Local do evento
+ * @property {LocationDTO|null} location - Local do evento
  * @property {string} coverImage - URL da imagem de capa
  * @property {'CACO' | 'IC' | 'FERIADO'} type - Tipo do evento
  * @property {'MAJOR' | 'MINOR'} importance - Importância do evento

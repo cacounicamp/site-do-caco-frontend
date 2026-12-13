@@ -129,7 +129,7 @@ export function EventSummaryCard({ event }) {
               {event.location && (
                 <div className="flex items-start gap-2">
                   <MapPin className="mt-0.5 h-4 w-4 text-primary" />
-                  <span className="line-clamp-2">{event.location}</span>
+                  <span className="line-clamp-2">{event.location.name}</span>
                 </div>
               )}
 

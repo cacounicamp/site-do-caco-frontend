@@ -102,7 +102,7 @@ export function StickersList({
                       </p>
                       {sticker.originEvent.location && (
                         <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">
-                          📍 {sticker.originEvent.location}
+                          📍 {sticker.originEvent.location.name}
                         </p>
                       )}
                       {sticker.originEvent.startDate && (

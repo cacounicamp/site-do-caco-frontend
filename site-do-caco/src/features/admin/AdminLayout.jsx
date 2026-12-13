@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { LayoutDashboard, FileText, Calendar, BookOpen, Image, Menu, X, GraduationCap, Store, ShieldAlert, MessageCircle } from 'lucide-react';
+import { LayoutDashboard, FileText, Calendar, BookOpen, Image, Menu, X, GraduationCap, Store, ShieldAlert, MessageCircle, MapPin } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { authService } from '@/shared/services/authService';
 
@@ -8,6 +8,7 @@ const baseNavItems = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/admin/noticias', label: 'Notícias', icon: FileText },
   { to: '/admin/eventos', label: 'Eventos', icon: Calendar },
+  { to: '/admin/locais', label: 'Locais', icon: MapPin },
   { to: '/admin/manual', label: 'Manual', icon: BookOpen },
   { to: '/admin/provas', label: 'Banco de Provas', icon: GraduationCap },
   { to: '/admin/grupos-whatsapp', label: 'Grupos de WhatsApp', icon: MessageCircle },

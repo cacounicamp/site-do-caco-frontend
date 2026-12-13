@@ -308,12 +308,17 @@ export function EventPage() {
                               <div>
                                 <h4 className="font-semibold text-sm mb-1">Localização</h4>
                                 <p className="text-sm text-muted-foreground leading-relaxed">
-                                    {event.location}
+                                    {event.location.name}
                                 </p>
+                                {event.location.address && (
+                                  <p className="text-xs text-muted-foreground leading-relaxed mt-1">
+                                      {event.location.address}
+                                  </p>
+                                )}
                               </div>
                           </div>
 
-                          {(event.locationUrl) && (
+                          {event.location.locationUrl && (
                               <div className="rounded-lg overflow-hidden border bg-muted h-[200px] shadow-sm relative group w-full">
                                 <iframe 
                                     width="100%" 
@@ -323,7 +328,7 @@ export function EventPage() {
                                     title="Mapa do evento"
                                     allowFullScreen
                                     referrerPolicy="no-referrer-when-downgrade"
-                                    src={event.locationUrl}
+                                    src={event.location.locationUrl}
                                     className="grayscale-[20%] hover:grayscale-0 transition-all duration-500"
                                 />
                               </div>
