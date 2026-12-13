@@ -26,7 +26,7 @@ import {
 } from '@mdxeditor/editor';
 import '@mdxeditor/editor/style.css';
 import './MDXEditor.css';
-import { useToast } from '@/components/ui/use-toast';
+import { useToast } from '@/shared/ui/use-toast';
 import { ImageUploadDialog } from './ImageUploadDialog';
 import { useTheme } from '../contexts/ThemeContext';
 
@@ -82,7 +82,10 @@ export const MDXEditor = ({
       <BaseMDXEditor
         key={editorKey}
         markdown={value}
-        onChange={onChange}
+        // Ao abrir, o editor pode só reformatar o texto: isso não é uma edição
+        onChange={(markdown, initialNormalize) => {
+          if (!initialNormalize) onChange?.(markdown);
+        }}
         placeholder={placeholder}
         readOnly={readOnly}
         // Aplica a classe 'dark-theme' se o tema for escuro. 

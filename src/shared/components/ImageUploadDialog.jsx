@@ -10,11 +10,11 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { imageUploadService } from '../services/imageUploadService';
-import { useToast } from '@/components/ui/use-toast';
+} from '@/shared/ui/dialog';
+import { Button } from '@/shared/ui/button';
+import { Input } from '@/shared/ui/input';
+import { uploadImage } from '../lib/images';
+import { useToast } from '@/shared/ui/use-toast';
 
 export const ImageUploadDialog = ({ isOpen, onClose, onImageUploaded, imageFile }) => {
   const [selectedFile, setSelectedFile] = useState(null);
@@ -73,12 +73,7 @@ export const ImageUploadDialog = ({ isOpen, onClose, onImageUploaded, imageFile 
     setUploadProgress(0);
 
     try {
-      const url = await imageUploadService.uploadImageWithProgress(
-        selectedFile,
-        (progress) => {
-          setUploadProgress(progress);
-        }
-      );
+      const url = await uploadImage(selectedFile, setUploadProgress);
 
       toast({
         title: 'Imagem enviada',

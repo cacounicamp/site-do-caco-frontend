@@ -1,155 +1,82 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import { ChevronDown, Loader2, X } from 'lucide-react';
-import { Input } from '@/components/ui/input';
+import { Input } from '@/shared/ui/input';
+import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/popover';
+import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
+import { cn } from '@/shared/lib/utils';
+import { useProfessorSearch } from '../hooks/useExams';
 
-/**
- * Combobox de professor somente-leitura para a página pública.
- * Sem opções de criação/edição/exclusão.
- */
-export function ProfessorFilter({
-  professors,
-  professorSearchSettledTerm,
-  selectedProfessorId,
-  onSelect,
-  loading,
-  loadingMore,
-  hasMore,
-  onLoadMore,
-  onSearchChange,
-}) {
+function Note({ children }) {
+  return <li className="px-3 py-2 text-sm text-muted-foreground text-center">{children}</li>;
+}
+
+function Results({ search, value, onSelect }) {
+  const term = useDebouncedValue(search.trim());
+  const professors = useProfessorSearch(term, true);
+  const searching = term !== search.trim() || professors.isPending;
+
+  const loadOnBottom = (e) => {
+    const list = e.currentTarget;
+    const atBottom = list.scrollTop + list.clientHeight >= list.scrollHeight - 24;
+    if (atBottom && professors.hasNextPage && !professors.isFetchingNextPage) professors.fetchNextPage();
+  };
+
+  return (
+    <ul className="max-h-48 overflow-y-auto py-1" onScroll={loadOnBottom}>
+      {searching ? (
+        <Note><Loader2 size={16} className="inline-block animate-spin" aria-label="Carregando" /></Note>
+      ) : professors.error && !professors.data ? (
+        <Note>Erro ao buscar professories</Note>
+      ) : professors.data.length === 0 ? (
+        <Note>Nenhume professorie encontrade</Note>
+      ) : (
+        professors.data.map((professor) => (
+          <li key={professor.id}>
+            <button
+              type="button"
+              aria-pressed={value?.id === professor.id}
+              onClick={() => onSelect(value?.id === professor.id ? null : professor)}
+              className={cn('w-full px-3 py-2 text-sm text-left hover:bg-muted', value?.id === professor.id && 'bg-muted font-medium')}
+            >
+              {professor.name}
+            </button>
+          </li>
+        ))
+      )}
+      {professors.isFetchingNextPage && <Note>Carregando mais...</Note>}
+    </ul>
+  );
+}
+
+/** `value` é o professor (`{ id, name }`) ou `null`. */
+export function ProfessorFilter({ value, onChange }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
-  const containerRef = useRef(null);
 
-  const selectedProfessor = professors.find((p) => p.id === selectedProfessorId) || null;
-  const isSearching =
-    search.trim().length > 0 && (loading || search !== (professorSearchSettledTerm || ''));
-
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (containerRef.current && !containerRef.current.contains(e.target)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  useEffect(() => {
-    onSearchChange(search);
-  }, [search, onSearchChange]);
-
-  const handleSelect = (professor) => {
-    onSelect(professor.id === selectedProfessorId ? null : professor.id);
+  const select = (professor) => {
+    onChange(professor);
     setOpen(false);
     setSearch('');
   };
 
-  const handleClear = (e) => {
-    e.stopPropagation();
-    onSelect(null);
-  };
-
-  const handleScroll = (e) => {
-    const element = e.currentTarget;
-    const reachedBottom = element.scrollTop + element.clientHeight >= element.scrollHeight - 24;
-
-    if (reachedBottom && hasMore && !loadingMore && !loading) {
-      onLoadMore();
-    }
-  };
-
   return (
-    <div ref={containerRef} className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center justify-between px-3 py-2 border-2 border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-800 hover:border-blue-500 dark:hover:border-blue-400 focus:outline-none transition-colors shadow-sm"
-      >
-        <span
-          className={
-            selectedProfessor
-              ? 'text-gray-900 dark:text-gray-100 font-medium'
-              : 'text-gray-500 dark:text-gray-400'
-          }
-        >
-          {selectedProfessor ? selectedProfessor.name : 'Todos os professores'}
-        </span>
-        <div className="flex items-center gap-1 ml-2 flex-shrink-0">
-          {selectedProfessor && (
-            <span
-              role="button"
-              onClick={handleClear}
-              className="p-0.5 rounded hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-400 hover:text-gray-600 transition-colors"
-            >
-              <X size={13} />
-            </span>
-          )}
-          <ChevronDown
-            size={13}
-            className={`text-gray-400 transition-transform ${open ? 'rotate-180' : ''}`}
-          />
-        </div>
-      </button>
-
-      {open && (
-        <div className="absolute z-50 mt-1 w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg">
-          <div className="p-2 border-b dark:border-gray-700">
-            <Input
-              autoFocus
-              placeholder="Buscar professor..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="h-8 text-sm"
-              onClick={(e) => e.stopPropagation()}
-            />
+    <div className="flex items-center gap-1">
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger className="flex-1 flex items-center justify-between px-3 py-2 border rounded-lg text-sm bg-background hover:border-blue-500">
+          <span className={value ? 'font-medium' : 'text-muted-foreground'}>{value?.name ?? 'Todos os professores'}</span>
+          <ChevronDown size={14} className={cn('text-muted-foreground transition-transform', open && 'rotate-180')} />
+        </PopoverTrigger>
+        <PopoverContent align="start" className="w-[var(--radix-popover-trigger-width)] p-0">
+          <div className="p-2 border-b">
+            <Input aria-label="Buscar professorie" placeholder="Buscar professorie..." value={search} onChange={(e) => setSearch(e.target.value)} className="h-8" />
           </div>
-          <ul className="max-h-48 overflow-y-auto py-1" onScroll={handleScroll}>
-            {isSearching ? (
-              <li className="px-3 py-4 text-center">
-                <Loader2
-                  size={16}
-                  className="inline-block text-gray-400 animate-spin"
-                  aria-label="Carregando"
-                />
-              </li>
-            ) : loading && professors.length === 0 ? (
-              <li className="px-3 py-2 text-sm text-gray-400 dark:text-gray-500 text-center">
-                Carregando professores...
-              </li>
-            ) : professors.length === 0 ? (
-              <li className="px-3 py-2 text-sm text-gray-400 dark:text-gray-500 text-center">
-                Nenhum professor encontrado
-              </li>
-            ) : (
-              professors.map((professor) => (
-                <li
-                  key={professor.id}
-                  onClick={() => handleSelect(professor)}
-                  className={`px-3 py-2 text-sm cursor-pointer transition-colors ${
-                    selectedProfessorId === professor.id
-                      ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-medium'
-                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
-                  }`}
-                >
-                  {professor.name}
-                </li>
-              ))
-            )}
-
-            {loadingMore && (
-              <li className="px-3 py-2 text-xs text-gray-400 dark:text-gray-500 text-center">
-                Carregando mais...
-              </li>
-            )}
-
-            {!hasMore && professors.length > 0 && !loadingMore && !loading && (
-              <li className="px-3 py-2 text-xs text-gray-400 dark:text-gray-500 text-center">
-                Fim da lista
-              </li>
-            )}
-          </ul>
-        </div>
+          <Results search={search} value={value} onSelect={select} />
+        </PopoverContent>
+      </Popover>
+      {value && (
+        <button type="button" onClick={() => onChange(null)} aria-label="Remover professorie" className="p-1 rounded text-muted-foreground hover:bg-muted">
+          <X size={14} />
+        </button>
       )}
     </div>
   );

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/ui/button';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { ProfilePopover } from './ProfilePopover';
 import { NavigationMenu } from './NavigationMenu';

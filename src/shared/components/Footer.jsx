@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
 import { Mail, Instagram } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { env } from '@/shared/config/env';
+import { Button } from '@/shared/ui/button';
+import { site } from '@/config/site';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
-  const email = env.email;
-  const instagramUrl = env.instagramUrl;
-  const whatsappUrl = env.whatsappCommunityUrl;
+  const email = site.email;
+  const instagramUrl = site.instagramUrl;
+  const whatsappUrl = site.whatsappCommunityUrl;
 
   return (
     <footer className="border-t bg-muted/40 mt-auto">
@@ -23,11 +23,6 @@ export function Footer() {
           <div>
             <h3 className="font-bold mb-3">Links Rápidos</h3>
             <ul className="space-y-2 text-sm">
-              <li>
-                <Link to="/manual" className="text-muted-foreground hover:text-primary">
-                  Manual dê Ingressante
-                </Link>
-              </li>
               <li>
                 <Link to="/noticias" className="text-muted-foreground hover:text-primary">
                   Notícias

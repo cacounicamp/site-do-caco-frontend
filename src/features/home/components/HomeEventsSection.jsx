@@ -1,20 +1,26 @@
 import { CalendarClock, History } from 'lucide-react';
-import { EventSummaryCard } from './EventSummaryCard';
-import { CarouselSection } from './CarouselSection';
+import { EventSummaryCard } from '@/features/events';
+import { HomeCarousel } from './HomeCarousel';
 
-export function HomeEventsSection({
-  upcomingPage,
-  pastPage,
-  loading,
-  error,
-  onChangeUpcomingPage,
-  onChangePastPage,
-  onRetryUpcoming,
-  onRetryPast,
-}) {
-  const upcomingEvents = upcomingPage?.content || [];
-  const pastEvents = pastPage?.content || [];
+/** `events` é o resultado de `useEventTimeline`: rolar até o fim busca a próxima página. */
+function EventsCarousel({ events, errorMessage, ...props }) {
+  const items = events.data?.pages.flatMap((page) => page.content ?? []) ?? [];
 
+  return (
+    <HomeCarousel
+      items={items}
+      renderItem={(event) => <EventSummaryCard event={event} />}
+      onEndReached={() => events.hasNextPage && !events.isFetchingNextPage && events.fetchNextPage()}
+      loading={events.isFetching}
+      // Se só a página seguinte falhou, os eventos já carregados continuam na tela
+      error={events.isError && items.length === 0 ? events.error.message || errorMessage : null}
+      onRetry={() => events.refetch()}
+      {...props}
+    />
+  );
+}
+
+export function HomeEventsSection({ upcoming, past }) {
   return (
     <section className="space-y-5">
       <div className="space-y-1">
@@ -25,28 +31,19 @@ export function HomeEventsSection({
       </div>
 
       <div className="space-y-5">
-        <CarouselSection
-          items={upcomingEvents}
-          renderItem={(event) => <EventSummaryCard event={event} />}
-          onEndReached={onChangeUpcomingPage}
+        <EventsCarousel
+          events={upcoming}
+          errorMessage="Erro ao carregar próximos eventos"
           title="Próximos eventos"
           subtitle="Novidades e eventos em breve"
           icon={<CalendarClock className="h-5 w-5 text-primary" />}
-          loading={loading.upcoming}
-          error={error.upcoming}
-          onRetry={onRetryUpcoming}
         />
-
-        <CarouselSection
-          items={pastEvents}
-          renderItem={(event) => <EventSummaryCard event={event} />}
-          onEndReached={onChangePastPage}
+        <EventsCarousel
+          events={past}
+          errorMessage="Erro ao carregar eventos anteriores"
           title="Eventos anteriores"
           subtitle="Confira os eventos já encerrados"
           icon={<History className="h-5 w-5 text-primary" />}
-          loading={loading.past}
-          error={error.past}
-          onRetry={onRetryPast}
         />
       </div>
     </section>

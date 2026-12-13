@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
-import { cn } from '@/lib/utils';
+import { formatTime } from '@/features/events';
+import { cn } from '@/shared/lib/utils';
 import { Clock, ChevronDown } from 'lucide-react';
 
 export function CalendarDay({ date, events, isToday, onEventClick, topSpacerHeight = 0 }) {
@@ -42,22 +43,10 @@ export function CalendarDay({ date, events, isToday, onEventClick, topSpacerHeig
         return 'bg-primary text-primary-foreground hover:bg-primary/90 font-semibold shadow-sm border-primary/20';
     }
     
-    switch (event.type) {
-      case 'ONLINE':
-        return 'bg-blue-100 text-blue-700 hover:bg-blue-200 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800';
-      case 'HYBRID':
-        return 'bg-purple-100 text-purple-700 hover:bg-purple-200 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-800';
-      default: 
-        return 'bg-primary/10 text-primary hover:bg-primary/20 border-primary/20';
-    }
+    return 'bg-primary/10 text-primary hover:bg-primary/20 border-primary/20';
   };
 
-  const formatTimeRange = (startDate, endDate) => {
-    const start = new Date(startDate).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-    if (!endDate) return start;
-    const end = new Date(endDate).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-    return `${start} - ${end}`;
-  };
+  const formatTimeRange = (startDate, endDate) => `${formatTime(startDate)} - ${formatTime(endDate)}`;
 
   return (
     <div
@@ -97,6 +86,7 @@ export function CalendarDay({ date, events, isToday, onEventClick, topSpacerHeig
           
           return (
             <button
+              type="button"
               key={event.id}
               onClick={(e) => { e.stopPropagation(); onEventClick(event); }}
               className={cn(

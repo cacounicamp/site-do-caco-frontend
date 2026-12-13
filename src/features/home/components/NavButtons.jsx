@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Newspaper, BookOpen, Calendar, GraduationCap, ShoppingBag, MessageSquare, Archive } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
+import { Newspaper, Calendar, GraduationCap, ShoppingBag, MessageSquare, Archive } from 'lucide-react';
+import { Badge } from '@/shared/ui/badge';
 
 export function NavButtons() {
   const navItems = [
@@ -9,13 +9,6 @@ export function NavButtons() {
       label: 'Notícias',
       icon: Newspaper,
       color: 'bg-red-300 hover:bg-red-400 text-red-900',
-    },
-    {
-      to: '/manual',
-      label: 'Manual',
-      icon: BookOpen,
-      color: 'bg-yellow-300 hover:bg-yellow-400 text-yellow-900',
-      underConstruction: true,
     },
     {
       to: '/calendario',

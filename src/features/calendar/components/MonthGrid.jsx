@@ -1,7 +1,6 @@
-import { useNavigate } from 'react-router-dom';
 import { CalendarDay } from './CalendarDay';
 import { useMemo } from 'react';
-import { cn } from '@/lib/utils';
+import { cn } from '@/shared/lib/utils';
 
 const WEEKDAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 

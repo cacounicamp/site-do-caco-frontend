@@ -1,6 +1,6 @@
 # Site do CACo - Frontend
 
-Frontend do site do CACo (Centro Acadêmico da Computação - Unicamp) desenvolvido com React, Vite e arquitetura MVVM.
+Frontend do site do CACo (Centro Acadêmico da Computação - Unicamp) desenvolvido com React e Vite.
 
 ## 🚀 Tecnologias
 
@@ -18,25 +18,23 @@ Frontend do site do CACo (Centro Acadêmico da Computação - Unicamp) desenvolv
 
 ```
 src/
+├── app/                   # Montagem da aplicação
+│   ├── App.jsx            # Providers + router
+│   ├── routes.jsx         # Todas as rotas
+│   ├── layouts/           # Layout público, admin e editor
+│   ├── components/        # Guardas e comportamentos de rota
+│   └── pages/             # 404 e "em construção"
+├── config/                # env.ts (ambiente) e site.ts (constantes)
 ├── features/              # Features organizadas por domínio
-│   ├── home/             # Página inicial
-│   ├── news/             # Notícias (lista e detalhe)
-│   ├── manual/           # Manual do calouro
-│   ├── calendar/         # Calendário de eventos
-│   ├── events/           # Página de evento
-│   ├── exams/            # Banco de provas
-│   ├── stickers/         # Álbum de figurinhas
-│   ├── admin/            # Painel administrativo
-│   └── auth/             # Autenticação
-├── shared/               # Código compartilhado
-│   ├── components/       # Componentes reutilizáveis
-│   ├── services/         # Serviços (API, analytics)
-│   ├── hooks/            # Hooks customizados
-│   ├── utils/            # Funções utilitárias
-│   └── types/            # Tipos/interfaces
-├── components/           # Componentes UI base (shadcn)
-│   └── ui/
-└── lib/                  # Configurações e utils
+└── shared/                # Código usado por mais de uma feature
+    ├── ui/                # Componentes base (shadcn)
+    ├── components/        # Componentes reutilizáveis
+    ├── contexts/          # Auth e tema
+    ├── services/          # Serviços de API
+    ├── hooks/             # Hooks customizados
+    ├── lib/               # http, upload, utils
+    ├── utils/             # Funções utilitárias
+    └── types/             # Tipos
 ```
 
 ## 🎨 Features Implementadas
@@ -45,7 +43,6 @@ src/
 
 - **Home**: Busca, banners rotativos, avisos, links rápidos, últimas notícias
 - **Notícias**: Lista com paginação/infinite scroll e página de detalhe com Markdown
-- **Manual**: Layout 2 colunas, sidebar com acordeão, breadcrumb, feedback widget
 - **Calendário**: Grid mensal, navegação, modal para eventos menores
 - **Evento**: Countdown, informações, mapa do Google, galeria (eventos finalizados)
 - **Banco de Provas**: Filtro instantâneo em memória, organizado por disciplina e tipo
@@ -77,34 +74,11 @@ npm run build
 npm run preview
 ```
 
-## 🏗️ Arquitetura MVVM
+## 🏗️ Arquitetura
 
-Cada feature segue o padrão MVVM:
-
-- **View**: Componentes React (`.jsx`)
-- **ViewModel**: Hooks customizados (`use*VM.js`) que gerenciam estado e lógica
-- **Model**: Serviços que fazem chamadas à API
-
-Exemplo:
-```javascript
-// useHomeVM.js (ViewModel)
-export function useHomeVM() {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  
-  useEffect(() => {
-    contentService.getDashboard().then(setData);
-  }, []);
-  
-  return { data, loading };
-}
-
-// HomePage.jsx (View)
-export function HomePage() {
-  const { data, loading } = useHomeVM();
-  return <div>{/* UI */}</div>;
-}
-```
+O projeto é organizado por feature, com TanStack Query para os dados do servidor. O padrão está
+descrito em [CONTRIBUTING.md](CONTRIBUTING.md). As features que ainda usam hooks `use*VM` serão
+migradas uma a uma.
 
 ## 🎨 Tema
 
@@ -116,7 +90,8 @@ O projeto usa um tema customizado com **verde escuro** como cor primária:
 ## 📝 Variáveis de Ambiente
 
 - `VITE_API_URL`: URL base da API backend
-- `VITE_GOOGLE_MAPS_API_KEY`: Chave da API do Google Maps (para localização de eventos)
+
+Contatos e links públicos do site ficam em `src/config/site.ts`.
 
 ## 🔒 Autenticação
 
@@ -146,17 +121,22 @@ npm run dev      # Desenvolvimento
 npm run build    # Build de produção
 npm run preview  # Preview da build
 npm run lint     # Linting com ESLint
+npm run typecheck # Checagem de tipos
+npm test         # Testes (Vitest)
+npm run api:types # Gera os tipos da API (backend precisa estar rodando)
 ```
 
 ## 🔗 Integração com Backend
+
+Os tipos das respostas e requisições são gerados a partir do OpenAPI do backend e ficam em
+`src/shared/types/api.ts`. Não edite esse arquivo: quando o backend mudar, rode
+`npm run api:types` e depois `npm run typecheck`. Use-os com `Schema<'NomeDoDTO'>`.
 
 O frontend espera uma API REST com os seguintes endpoints:
 
 - `GET /api/content/dashboard` - Dados da home
 - `GET /api/news` - Lista de notícias
 - `GET /api/news/:slug` - Detalhes de notícia
-- `GET /api/manual/tree` - Árvore do manual
-- `GET /api/manual/articles/:id` - Artigo do manual
 - `GET /api/events/calendar` - Eventos do calendário
 - `GET /api/events/:id` - Detalhes do evento
 - `GET /api/exams` - Banco de provas
