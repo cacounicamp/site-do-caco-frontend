@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/shared/ui/dialog';
+import { MarkdownContent } from '@/shared/components/MarkdownContent';
 import { GalleryMedia } from './GalleryMedia';
 
 /** Grade de fotos e vídeos com visualização ampliada. */
@@ -36,7 +37,7 @@ export function EventGallery({ items }) {
       </div>
 
       <Dialog open={item !== null} onOpenChange={(open) => !open && setSelected(null)}>
-        <DialogContent className="max-w-[95vw] md:max-w-4xl p-4 pt-12">
+        <DialogContent className="max-w-[95vw] md:max-w-4xl max-h-[95vh] overflow-y-auto p-4 pt-12">
           <DialogTitle className="sr-only">Galeria</DialogTitle>
           <DialogDescription className="sr-only">Item ampliado da galeria do evento</DialogDescription>
           {item && (
@@ -57,6 +58,11 @@ export function EventGallery({ items }) {
                   <ChevronRight className="h-5 w-5" />
                 </Button>
               </div>
+              {item.caption && (
+                <div className="text-sm [&_.prose]:max-w-none [&_p:last-child]:mb-0">
+                  <MarkdownContent content={item.caption} />
+                </div>
+              )}
             </div>
           )}
         </DialogContent>
