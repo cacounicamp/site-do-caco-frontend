@@ -20,27 +20,19 @@ export interface ExamFilterValues {
 
 export const EXAMS_PAGE_SIZE = 20;
 const PROFESSORS_PAGE_SIZE = 20;
-// O backend não filtra por tipo: nesse caso vêm todas de uma vez
-const ALL_AT_ONCE = 2000;
 
 export const examsApi = {
-  async search({ subjectCode, year, typeId, professor }: ExamFilterValues, page: number): Promise<ExamPage> {
-    const params = new URLSearchParams({
-      page: String(typeId ? 0 : page),
-      size: String(typeId ? ALL_AT_ONCE : EXAMS_PAGE_SIZE),
-    });
+  search({ subjectCode, year, typeId, professor }: ExamFilterValues, page: number): Promise<ExamPage> {
+    const params = new URLSearchParams({ page: String(page), size: String(EXAMS_PAGE_SIZE) });
     // O id desempata, para a paginação não repetir nem pular provas
     params.append('sort', 'year,desc');
     params.append('sort', 'id');
     if (subjectCode) params.set('subjectCode', subjectCode);
     if (year) params.set('year', String(year));
     if (professor) params.set('professorId', professor.id);
+    if (typeId) params.set('typeId', typeId);
 
-    const result = (await httpClient.get(`public/exams?${params}`)) as unknown as ExamPage;
-    if (!typeId) return result;
-
-    const content = result.content.filter((exam) => exam.type.id === typeId);
-    return { ...result, content, number: 0, totalPages: 1, last: true };
+    return httpClient.get(`public/exams?${params}`);
   },
 
   listTypes: (): Promise<ExamType[]> => httpClient.get('public/exams/types'),
