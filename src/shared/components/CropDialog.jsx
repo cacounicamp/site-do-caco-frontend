@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 import Cropper from 'react-easy-crop';
 import { Crop } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
@@ -9,26 +9,37 @@ import { cn } from '@/shared/lib/utils';
 /** Janela de recorte. `cropper` vem de `useImageCropper`; `areaClassName` é o fundo atrás da imagem. */
 export function CropDialog({ cropper, aspect, areaClassName = 'bg-black' }) {
   const zoomId = useId();
+  const cropperRef = useRef(null);
+
+  // O recortador mede a área já com o zoom da animação de abertura (95%), e o quadro fica
+  // menor que a imagem. Ao fim da animação, mede de novo.
+  const measureAgain = (event) => {
+    if (event.target === event.currentTarget) cropperRef.current?.computeSizes();
+  };
 
   return (
     <Dialog open={cropper.isModalOpen} onOpenChange={cropper.setIsModalOpen}>
-      <DialogContent className="max-w-3xl">
+      <DialogContent className="max-w-3xl" onAnimationEnd={measureAgain}>
         <DialogHeader>
           <DialogTitle>Ajustar Imagem</DialogTitle>
           <DialogDescription>Recorte e ajuste a imagem para melhor visualização.</DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4">
-          <div className={cn('relative h-96 rounded-lg overflow-hidden border', areaClassName)}>
-            <Cropper
-              image={cropper.imageSrc}
-              crop={cropper.crop}
-              zoom={cropper.zoom}
-              aspect={aspect}
-              onCropChange={cropper.setCrop}
-              onZoomChange={cropper.setZoom}
-              onCropComplete={cropper.onCropComplete}
-            />
+          {/* A borda fica por fora: dentro, entraria na medida do recortador */}
+          <div className="rounded-lg overflow-hidden border">
+            <div className={cn('relative h-96', areaClassName)}>
+              <Cropper
+                ref={cropperRef}
+                image={cropper.imageSrc}
+                crop={cropper.crop}
+                zoom={cropper.zoom}
+                aspect={aspect}
+                onCropChange={cropper.setCrop}
+                onZoomChange={cropper.setZoom}
+                onCropComplete={cropper.onCropComplete}
+              />
+            </div>
           </div>
 
           <div className="space-y-2">
@@ -41,7 +52,7 @@ export function CropDialog({ cropper, aspect, areaClassName = 'bg-black' }) {
               type="range"
               min={1}
               max={3}
-              step={0.1}
+              step="any"
               value={cropper.zoom}
               onChange={(e) => cropper.setZoom(Number(e.target.value))}
               className="w-full h-2 bg-secondary rounded-lg appearance-none cursor-pointer accent-primary"

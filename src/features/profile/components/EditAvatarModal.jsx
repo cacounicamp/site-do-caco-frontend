@@ -184,7 +184,7 @@ export function EditAvatarModal({ open, onClose, onSave, currentAvatarUrl }) {
                 type="range"
                 min={1}
                 max={3}
-                step={0.1}
+                step="any"
                 value={zoom}
                 onChange={(e) => setZoom(Number(e.target.value))}
                 className="w-full"

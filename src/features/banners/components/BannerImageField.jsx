@@ -26,7 +26,7 @@ export function BannerCropStep({ cropper }) {
           type="range"
           min={1}
           max={3}
-          step={0.1}
+          step="any"
           value={cropper.zoom}
           onChange={(e) => cropper.setZoom(Number(e.target.value))}
           className="w-full"
