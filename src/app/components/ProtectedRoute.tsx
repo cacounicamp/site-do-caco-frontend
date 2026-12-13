@@ -1,9 +1,15 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { saveRedirect } from '@/shared/lib/redirect';
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 
-export function ProtectedRoute({ children, requireAdmin = false, requireEditor = false }) {
+interface ProtectedRouteProps {
+  children: ReactNode;
+  requireAdmin?: boolean;
+  requireEditor?: boolean;
+}
+
+export function ProtectedRoute({ children, requireAdmin = false, requireEditor = false }: ProtectedRouteProps) {
   const { isAuthenticated, user } = useAuth();
   const location = useLocation();
   const isAdmin = user?.role === 'ADMIN' || user?.role === 'SUPER_ADMIN';

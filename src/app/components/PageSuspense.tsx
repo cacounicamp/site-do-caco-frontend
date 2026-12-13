@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { Suspense, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ErrorBoundary } from '@/app/components/ErrorBoundary';
 
@@ -11,7 +11,7 @@ function PageLoading() {
 }
 
 /** Mostra um indicador enquanto o código de uma página lazy é baixado. */
-export function PageSuspense({ children }) {
+export function PageSuspense({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
 
   return (

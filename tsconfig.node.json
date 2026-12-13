@@ -1,0 +1,8 @@
+{
+  // Os arquivos de configuração rodam no Node, fora do navegador
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["vite.config.ts", "tailwind.config.ts"]
+}

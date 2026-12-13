@@ -20,7 +20,7 @@ function Shell() {
   );
 }
 
-// Uma rota só: as de verdade ficam em routes.jsx. O data router é o que permite
+// Uma rota só: as de verdade ficam em routes.tsx. O data router é o que permite
 // segurar a navegação quando há mudanças não salvas.
 const createRouter = () => createBrowserRouter([{ path: '*', element: <Shell /> }]);
 

@@ -1,18 +1,23 @@
-import { Component } from 'react';
+import { Component, type ReactNode } from 'react';
 import { Button } from '@/shared/ui/button';
 
 /**
  * Evita a tela branca quando uma página quebra, inclusive quando o arquivo dela
  * sumiu do servidor depois de um deploy. Trocar de rota (`resetKey`) limpa o erro.
  */
-export class ErrorBoundary extends Component {
+interface ErrorBoundaryProps {
+  resetKey: string;
+  children: ReactNode;
+}
+
+export class ErrorBoundary extends Component<ErrorBoundaryProps, { hasError: boolean }> {
   state = { hasError: false };
 
   static getDerivedStateFromError() {
     return { hasError: true };
   }
 
-  componentDidUpdate(previousProps) {
+  componentDidUpdate(previousProps: ErrorBoundaryProps) {
     if (this.state.hasError && previousProps.resetKey !== this.props.resetKey) {
       this.setState({ hasError: false });
     }

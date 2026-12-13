@@ -2,7 +2,7 @@
 
 Frontend do site do CACo (Centro Acadêmico da Computação — Unicamp).
 
-React 19, Vite, React Router, TanStack Query, react-hook-form + zod, Tailwind CSS e shadcn/ui.
+React 19, TypeScript, Vite, React Router, TanStack Query, react-hook-form + zod, Tailwind CSS e shadcn/ui.
 O backend (Java/Spring) fica em um repositório separado.
 
 ## Rodando

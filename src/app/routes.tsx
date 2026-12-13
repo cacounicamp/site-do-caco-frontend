@@ -1,5 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
-import { lazy } from 'react';
+import { lazy, type ComponentType } from 'react';
 import { MainLayout } from '@/app/layouts/MainLayout';
 import { PageSuspense } from '@/app/components/PageSuspense';
 import { ProtectedRoute } from '@/app/components/ProtectedRoute';
@@ -7,7 +7,8 @@ import { UnderConstructionPage } from '@/app/pages/UnderConstructionPage';
 import { NotFoundPage } from '@/app/pages/NotFoundPage';
 
 // Cada página é um chunk separado, baixado só quando a rota é acessada
-const lazyNamed = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })));
+const lazyNamed = <Name extends string>(load: () => Promise<Record<Name, ComponentType>>, name: Name) =>
+  lazy(() => load().then((m) => ({ default: m[name] })));
 
 // Públicas
 const HomePage = lazyNamed(() => import('@/features/home/pages/HomePage'), 'HomePage');
