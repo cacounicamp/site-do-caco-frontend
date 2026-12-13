@@ -8,7 +8,8 @@ import {
 } from '@/shared/ui/dialog';
 import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
-import { MapPin, Calendar, Clock, ExternalLink, GraduationCap, Landmark } from 'lucide-react';
+import { MapPin, Calendar, Clock, ExternalLink } from 'lucide-react';
+import { EVENT_STATUS, EVENT_TYPES, formatDay, formatTime, isSameDay } from '@/features/events';
 import { cn } from '@/shared/lib/utils';
 
 export function EventPreviewModal({ event, open, onClose }) {
@@ -16,57 +17,27 @@ export function EventPreviewModal({ event, open, onClose }) {
 
   if (!event) return null;
 
-  const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('pt-BR', {
-      day: '2-digit',
-      month: 'long',
-      year: 'numeric',
-    });
-  };
-
-  const formatTime = (dateString) => {
-    return new Date(dateString).toLocaleTimeString('pt-BR', {
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-  };
-
   const handleViewDetails = () => {
     navigate(`/eventos/${event.slug}`);
     onClose();
   };
 
-  const getStatusBadge = (status) => {
-    switch (status) {
-      case 'HAPPENING':
-        return <Badge className="bg-green-600 animate-pulse border-0">Acontecendo Agora</Badge>;
-      case 'ENDED':
-        return <Badge variant="secondary">Encerrado</Badge>;
-      default:
-        return null;
-    }
-  };
-  
-  const getTypeLabel = (type) => {
-    switch (type) {
-      case 'CACO': return <span className="flex items-center gap-1"><GraduationCap className="w-3 h-3"/> CACo</span>;
-      case 'IC': return <span className="flex items-center gap-1"><Landmark className="w-3 h-3"/> IC</span>;
-      case 'FERIADO': return <span className="flex items-center gap-1"><Calendar className="w-3 h-3"/> Feriado</span>;
-      default: return type?.replace('_', ' ');
-    }
-  };
-
-  const isMultiDay = () => {
-    const start = new Date(event.startDate);
-    const end = new Date(event.endDate);
-    start.setHours(0, 0, 0, 0);
-    end.setHours(0, 0, 0, 0);
-    return end > start;
-  };
+  const { label: typeLabel, icon: TypeIcon } = EVENT_TYPES[event.type];
+  const typeTag = (
+    <span className="flex items-center gap-1">
+      <TypeIcon className="w-3 h-3" /> {typeLabel}
+    </span>
+  );
+  const statusBadge = event.status !== 'SCHEDULED' && (
+    <Badge variant={event.status === 'ENDED' ? 'secondary' : 'default'} className={cn(event.status === 'HAPPENING' && 'bg-green-600 animate-pulse border-0')}>
+      {EVENT_STATUS[event.status]}
+    </Badge>
+  );
+  const multiDay = !isSameDay(event.startDate, event.endDate);
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-lg p-0 overflow-hidden gap-0">
+      <DialogContent className="max-w-lg p-0 overflow-hidden gap-0" aria-describedby={undefined}>
         {/* Imagem de capa */}
         {event.coverImage && (
           <div className="relative w-full h-56 overflow-hidden bg-muted">
@@ -77,17 +48,17 @@ export function EventPreviewModal({ event, open, onClose }) {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
             <div className="absolute top-4 right-4 flex gap-2">
-                 {getStatusBadge(event.status)}
+                 {statusBadge}
             </div>
             <div className="absolute bottom-4 left-4 right-4 text-white">
                  <div className="flex gap-2 mb-2">
                     <Badge variant="secondary" className="bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm border-0">
-                        {getTypeLabel(event.type)}
+                        {typeTag}
                     </Badge>
                  </div>
-                 <h2 className="text-2xl font-bold leading-tight shadow-sm">
+                 <DialogTitle className="text-2xl font-bold leading-tight shadow-sm">
                     {event.title}
-                 </h2>
+                 </DialogTitle>
             </div>
           </div>
         )}
@@ -97,9 +68,9 @@ export function EventPreviewModal({ event, open, onClose }) {
                 <div className="space-y-4">
                     <div className="flex gap-2 items-center">
                         <Badge variant="outline" className="gap-1">
-                            {getTypeLabel(event.type)}
+                            {typeTag}
                         </Badge>
-                        {getStatusBadge(event.status)}
+                        {statusBadge}
                     </div>
                 </div>
             )}
@@ -114,13 +85,13 @@ export function EventPreviewModal({ event, open, onClose }) {
                     <Calendar className="w-5 h-5 text-muted-foreground shrink-0 mt-0.5" />
                     <div className="space-y-1">
                         <div className="font-medium">
-                            {formatDate(event.startDate)}
-                            {isMultiDay() && ` - ${formatDate(event.endDate)}`}
+                            {formatDay(event.startDate, 'long')}
+                            {multiDay && ` - ${formatDay(event.endDate, 'long')}`}
                         </div>
                         <div className="text-muted-foreground flex items-center gap-1">
                             <Clock className="w-3.5 h-3.5" />
                             {formatTime(event.startDate)}
-                            {!isMultiDay() && ` - ${formatTime(event.endDate)}`}
+                            {!multiDay && ` - ${formatTime(event.endDate)}`}
                         </div>
                     </div>
                  </div>
@@ -151,7 +122,7 @@ export function EventPreviewModal({ event, open, onClose }) {
             </div>
             
             <DialogFooter className="gap-2 sm:gap-0 pt-2">
-                <Button variant="outline" onClick={onClose}>Cancelar</Button>
+                <Button variant="outline" onClick={onClose}>Fechar</Button>
                 <Button onClick={handleViewDetails}>Ver Detalhes Completos</Button>
             </DialogFooter>
         </div>

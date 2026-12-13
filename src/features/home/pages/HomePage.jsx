@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Newspaper } from 'lucide-react';
 import { BannerCarousel } from '@/features/banners';
+import { useEventTimeline } from '@/features/events';
 import { NewsCard } from '@/features/news';
 import { WarningAlert } from '@/features/warnings';
 import { Button } from '@/shared/ui/button';
@@ -9,12 +10,14 @@ import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { HomeCarousel } from '../components/HomeCarousel';
 import { HomeEventsSection } from '../components/HomeEventsSection';
 import { NavButtons } from '../components/NavButtons';
-import { useDashboard, useHomeEvents } from '../hooks/useHome';
+import { useDashboard } from '../hooks/useHome';
+
+const EVENTS_PAGE_SIZE = 6;
 
 export function HomePage() {
   const { data, error, isPending, refetch } = useDashboard();
-  const upcoming = useHomeEvents('upcoming');
-  const past = useHomeEvents('past');
+  const upcoming = useEventTimeline('upcoming', EVENTS_PAGE_SIZE);
+  const past = useEventTimeline('past', EVENTS_PAGE_SIZE);
   // Fechar um aviso vale só até a página ser recarregada
   const [dismissed, setDismissed] = useState([]);
   usePageTitle('Início');

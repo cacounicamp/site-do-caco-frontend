@@ -3,62 +3,18 @@ import { Calendar } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
 import { Badge } from '@/shared/ui/badge';
 
-/**
- * Mobile-friendly calendar view
- * Groups events by date in a list format
- */
-export function MobileCalendarView({ currentDate, events }) {
-  // Sort events by date
-  const sortedEvents = [...events].sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
-  
-  // Group events by date (group by start date for simplicity in this improved view, 
-  // or keeping the logic of showing on every day specific, but usually users want to see when it starts)
-  // The user complained about "gambiarra", duplicating events for every day they occur might be cluttered.
-  // Standard agenda view: List events by start date. If it spans, the card shows the date range.
-  
-  // Let's change the grouping strategy to unique events sorted by start date, grouped by Day.
-  // If an event is long running, it appears on the start day.
-  
+/** Agenda em lista, para telas pequenas. */
+export function MobileCalendarView({ events }) {
+  // Cada evento aparece uma vez, no dia em que começa
   const eventsByDate = {};
-  
-  sortedEvents.forEach(event => {
-    const startDate = new Date(event.startDate);
-    // Adjust logic if you want to show it on the current month view properly
-    // even if it started last month.
-    // The VM returns events for the specific month window.
-    
-    // Let's stick to "Start Date" grouping.
-    const dateKey = startDate.toDateString();
-    if (!eventsByDate[dateKey]) {
-      eventsByDate[dateKey] = [];
-    }
-    eventsByDate[dateKey].push(event);
-  });
-
-  const sortedDates = Object.keys(eventsByDate).sort((a, b) => new Date(a) - new Date(b));
-  
-  const formatDate = (dateStr) => {
-    const date = new Date(dateStr);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    
-    const tomorrow = new Date(today);
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    
-    if (date.toDateString() === today.toDateString()) {
-      return 'Hoje';
-    }
-    if (date.toDateString() === tomorrow.toDateString()) {
-      return 'Amanhã';
-    }
-    
-    return date.toLocaleDateString('pt-BR', { 
-      weekday: 'long', 
-      day: 'numeric', 
-      month: 'long' 
+  [...events]
+    .sort((a, b) => new Date(a.startDate) - new Date(b.startDate))
+    .forEach((event) => {
+      const dateKey = new Date(event.startDate).toDateString();
+      (eventsByDate[dateKey] ??= []).push(event);
     });
-  };
-  
+  const sortedDates = Object.keys(eventsByDate);
+
   if (events.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">

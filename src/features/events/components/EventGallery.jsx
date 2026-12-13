@@ -1,97 +1,61 @@
 import { useState } from 'react';
-import { Dialog, DialogContent } from '@/shared/ui/dialog';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/shared/ui/dialog';
+import { GalleryMedia } from './GalleryMedia';
 
-export function EventGallery({ images }) {
-  const [selectedIndex, setSelectedIndex] = useState(null);
+/** Grade de fotos e vídeos com visualização ampliada. */
+export function EventGallery({ items }) {
+  const [selected, setSelected] = useState(null);
+  const item = selected === null ? null : items[selected];
 
-  if (!images || images.length === 0) return null;
-
-  const openLightbox = (index) => {
-    setSelectedIndex(index);
-  };
-
-  const closeLightbox = () => {
-    setSelectedIndex(null);
-  };
-
-  const goToNext = () => {
-    setSelectedIndex((prev) => (prev + 1) % images.length);
-  };
-
-  const goToPrevious = () => {
-    setSelectedIndex((prev) => (prev - 1 + images.length) % images.length);
-  };
+  const step = (delta) => setSelected((index) => (index + delta + items.length) % items.length);
 
   return (
     <>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {images.map((item, index) => (
+        {items.map((media, index) => (
           <button
-            key={item.id}
-            onClick={() => openLightbox(index)}
-            className="relative aspect-square overflow-hidden rounded-lg hover:opacity-90 transition-opacity group"
+            key={media.id}
+            type="button"
+            onClick={() => setSelected(index)}
+            aria-label={`Abrir item ${index + 1} da galeria`}
+            className="relative aspect-square overflow-hidden rounded-lg bg-muted hover:opacity-90 transition-opacity group"
           >
-            <img
-              src={item.mediaUrl}
-              alt={`Galeria ${index + 1}`}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-            />
+            {media.type === 'IMAGE' ? (
+              <img
+                src={media.mediaUrl}
+                alt=""
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            ) : (
+              <Play className="mx-auto h-10 w-10 text-muted-foreground" />
+            )}
           </button>
         ))}
       </div>
 
-      {/* Lightbox */}
-      <Dialog open={selectedIndex !== null} onOpenChange={closeLightbox}>
-        <DialogContent className="max-w-[95vw] max-h-[95vh] p-0">
-          {selectedIndex !== null && (
-            <div className="relative w-full h-full flex items-center justify-center bg-black">
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={closeLightbox}
-                className="absolute top-4 right-4 z-50 text-white hover:bg-white/20"
-              >
-                <X className="h-6 w-6" />
-              </Button>
-
-              {images.length > 1 && (
-                <>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      goToPrevious();
-                    }}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 z-50 text-white hover:bg-white/20"
-                  >
-                    <ChevronLeft className="h-8 w-8" />
-                  </Button>
-
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      goToNext();
-                    }}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 z-50 text-white hover:bg-white/20"
-                  >
-                    <ChevronRight className="h-8 w-8" />
-                  </Button>
-                </>
-              )}
-
-              <img
-                src={images[selectedIndex].mediaUrl}
-                alt={`Galeria ${selectedIndex + 1}`}
-                className="max-w-full max-h-[90vh] object-contain"
+      <Dialog open={item !== null} onOpenChange={(open) => !open && setSelected(null)}>
+        <DialogContent className="max-w-[95vw] md:max-w-4xl p-4 pt-12">
+          <DialogTitle className="sr-only">Galeria</DialogTitle>
+          <DialogDescription className="sr-only">Item ampliado da galeria do evento</DialogDescription>
+          {item && (
+            <div className="space-y-3">
+              <GalleryMedia
+                key={item.id}
+                type={item.type}
+                url={item.mediaUrl}
+                alt={`Galeria ${selected + 1}`}
+                className={item.type === 'IMAGE' ? 'max-h-[70vh] !object-contain' : 'aspect-video'}
               />
-
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white text-sm bg-black/50 px-3 py-1 rounded">
-                {selectedIndex + 1} / {images.length}
+              <div className="flex items-center justify-center gap-4 text-sm">
+                <Button type="button" variant="outline" size="icon" onClick={() => step(-1)} disabled={items.length < 2} aria-label="Anterior">
+                  <ChevronLeft className="h-5 w-5" />
+                </Button>
+                {selected + 1} / {items.length}
+                <Button type="button" variant="outline" size="icon" onClick={() => step(1)} disabled={items.length < 2} aria-label="Próximo">
+                  <ChevronRight className="h-5 w-5" />
+                </Button>
               </div>
             </div>
           )}

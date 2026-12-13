@@ -1,0 +1,96 @@
+import { useState } from 'react';
+import { ExternalLink, MapPin, Pencil, RefreshCw, Trash2 } from 'lucide-react';
+import { Button } from '@/shared/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
+import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
+import { Spinner } from '@/shared/components/Spinner';
+import { usePageTitle } from '@/shared/hooks/usePageTitle';
+import { cn } from '@/shared/lib/utils';
+import { LocationForm } from '../components/LocationForm';
+import { useDeleteLocation, useLocations } from '../hooks/useLocations';
+
+export function AdminLocationsPage() {
+  usePageTitle('Locais');
+  const { data: locations = [], error, isPending, isFetching, refetch } = useLocations();
+  const deleteLocation = useDeleteLocation();
+  const [editing, setEditing] = useState(null);
+  const [deleting, setDeleting] = useState(null);
+
+  const edit = (location) => {
+    setEditing(location);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const remove = () =>
+    deleteLocation.mutate(deleting.id, {
+      onSuccess: () => setEditing((current) => (current?.id === deleting.id ? null : current)),
+    });
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
+            <MapPin className="h-7 w-7 text-primary" />
+            Locais
+          </h1>
+          <p className="text-sm text-muted-foreground mt-1">Cadastre os locais que podem ser escolhidos nos eventos.</p>
+        </div>
+        <Button variant="outline" onClick={() => refetch()} disabled={isFetching} className="w-full sm:w-auto">
+          <RefreshCw className={cn('h-4 w-4', isFetching && 'animate-spin')} />
+          Atualizar
+        </Button>
+      </div>
+
+      <LocationForm key={editing?.id ?? 'new'} location={editing} onClose={() => setEditing(null)} />
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Locais cadastrados</CardTitle>
+          <CardDescription>
+            {locations.length > 0 ? `${locations.length} local(is) cadastrado(s)` : 'Nenhum local cadastrado ainda'}
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          {isPending ? (
+            <Spinner />
+          ) : error ? (
+            <p role="alert" className="text-sm text-destructive">{error.message}</p>
+          ) : (
+            <ul className="space-y-3">
+              {locations.map((location) => (
+                <li key={location.id} className="rounded-lg border p-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="min-w-0">
+                    <p className="font-medium">{location.name}</p>
+                    {location.address && <p className="text-sm text-muted-foreground">{location.address}</p>}
+                    {location.locationUrl && (
+                      <a href={location.locationUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline inline-flex items-center gap-1">
+                        Ver mapa <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2 self-end sm:self-auto">
+                    <Button variant="outline" size="sm" onClick={() => edit(location)}>
+                      <Pencil className="h-4 w-4" /> Editar
+                    </Button>
+                    <Button variant="destructive" size="sm" onClick={() => setDeleting(location)}>
+                      <Trash2 className="h-4 w-4" /> Excluir
+                    </Button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </CardContent>
+      </Card>
+
+      <ConfirmDeleteDialog
+        open={deleting !== null}
+        onOpenChange={(open) => !open && setDeleting(null)}
+        title="Excluir local?"
+        description={`"${deleting?.name}" será removido permanentemente. Locais usados por eventos não podem ser excluídos.`}
+        onConfirm={remove}
+      />
+    </div>
+  );
+}

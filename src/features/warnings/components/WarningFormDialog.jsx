@@ -5,9 +5,8 @@ import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
 import { Label } from '@/shared/ui/label';
 import { Textarea } from '@/shared/ui/textarea';
-import { DatePicker } from '@/shared/components/DatePicker';
 import { DraftBanner } from '@/shared/components/DraftBanner';
-import { TimeInput } from '@/shared/components/TimeInput';
+import { DateField, TimeField } from '@/shared/components/FormDateFields';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useSaveWarning } from '../hooks/useWarnings';
@@ -56,37 +55,6 @@ export function WarningFormDialog({ warning, onClose }) {
 
   const saving = saveWarning.isPending;
 
-  const dateField = (name, label) => (
-    <Controller
-      name={name}
-      control={control}
-      render={({ field }) => (
-        <DatePicker
-          label={label}
-          value={field.value}
-          onChange={(date) => field.onChange(date ?? null)}
-          error={errors[name]?.message}
-        />
-      )}
-    />
-  );
-
-  const timeField = (name, label, placeholder) => (
-    <Controller
-      name={name}
-      control={control}
-      render={({ field }) => (
-        <TimeInput
-          label={label}
-          placeholder={placeholder}
-          value={field.value}
-          onChange={field.onChange}
-          error={errors[name]?.message}
-        />
-      )}
-    />
-  );
-
   return (
     <Dialog open onOpenChange={(open) => !open && !saving && onClose()}>
       <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto w-[95vw] sm:w-full">
@@ -126,13 +94,13 @@ export function WarningFormDialog({ warning, onClose }) {
           />
 
           <div className="grid md:grid-cols-2 gap-4">
-            {dateField('startDate', 'Data de início')}
-            {timeField('startTime', 'Hora de início (opcional)', '00:00')}
+            <DateField control={control} name="startDate" label="Data de início" />
+            <TimeField control={control} name="startTime" label="Hora de início (opcional)" placeholder="00:00" />
           </div>
 
           <div className="grid md:grid-cols-2 gap-4">
-            {dateField('endDate', 'Data de término')}
-            {timeField('endTime', 'Hora de término (opcional)', '23:59')}
+            <DateField control={control} name="endDate" label="Data de término" />
+            <TimeField control={control} name="endTime" label="Hora de término (opcional)" placeholder="23:59" />
           </div>
 
           {values.markdownText && (

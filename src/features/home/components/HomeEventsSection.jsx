@@ -1,8 +1,8 @@
 import { CalendarClock, History } from 'lucide-react';
-import { EventSummaryCard } from './EventSummaryCard';
+import { EventSummaryCard } from '@/features/events';
 import { HomeCarousel } from './HomeCarousel';
 
-/** `events` é o resultado de `useHomeEvents`: rolar até o fim busca a próxima página. */
+/** `events` é o resultado de `useEventTimeline`: rolar até o fim busca a próxima página. */
 function EventsCarousel({ events, errorMessage, ...props }) {
   const items = events.data?.pages.flatMap((page) => page.content ?? []) ?? [];
 

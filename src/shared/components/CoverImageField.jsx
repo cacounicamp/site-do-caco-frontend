@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import Cropper from 'react-easy-crop';
 import { Crop, Trash2, Upload } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
@@ -5,7 +6,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/sha
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
 import { Label } from '@/shared/ui/label';
 
-function CropDialog({ cropper }) {
+function CropDialog({ cropper, aspect }) {
+  const zoomId = useId();
+
   return (
     <Dialog open={cropper.isModalOpen} onOpenChange={cropper.setIsModalOpen}>
       <DialogContent className="max-w-3xl">
@@ -20,7 +23,7 @@ function CropDialog({ cropper }) {
               image={cropper.imageSrc}
               crop={cropper.crop}
               zoom={cropper.zoom}
-              aspect={3 / 2}
+              aspect={aspect}
               onCropChange={cropper.setCrop}
               onZoomChange={cropper.setZoom}
               onCropComplete={cropper.onCropComplete}
@@ -29,11 +32,11 @@ function CropDialog({ cropper }) {
 
           <div className="space-y-2">
             <div className="flex justify-between">
-              <Label htmlFor="zoom" className="text-sm font-medium">Zoom</Label>
+              <Label htmlFor={zoomId} className="text-sm font-medium">Zoom</Label>
               <span className="text-xs text-muted-foreground">{cropper.zoom.toFixed(1)}x</span>
             </div>
             <input
-              id="zoom"
+              id={zoomId}
               type="range"
               min={1}
               max={3}
@@ -59,26 +62,27 @@ function CropDialog({ cropper }) {
 }
 
 /** Escolha, recorte e remoção da capa. `cropper` vem de `useImageCropper`. */
-export function CoverImageField({ cropper, disabled }) {
+export function CoverImageField({ cropper, disabled, aspect, title = 'Imagem de Destaque', description }) {
+  const inputId = useId();
   const fileInput = (
-    <input id="coverImage" type="file" accept="image/*" onChange={cropper.handleFileSelect} disabled={disabled} className="hidden" />
+    <input id={inputId} type="file" accept="image/*" onChange={cropper.handleFileSelect} disabled={disabled} className="hidden" />
   );
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Imagem de Destaque</CardTitle>
-        <CardDescription>Upload de imagem em destaque (3:2, máx 5MB)</CardDescription>
+        <CardTitle>{title}</CardTitle>
+        <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent>
         {!cropper.previewUrl ? (
           <label
-            htmlFor="coverImage"
+            htmlFor={inputId}
             className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-muted-foreground/25 rounded-lg cursor-pointer hover:bg-muted/50 transition-colors"
           >
             <Upload className="w-8 h-8 text-muted-foreground/50 mb-2" />
             <span className="text-sm text-muted-foreground">Clique para fazer upload de uma imagem</span>
-            <span className="text-xs text-muted-foreground">PNG, JPG, WebP (máx 5MB)</span>
+            <span className="text-xs text-muted-foreground">PNG, JPG, WebP</span>
             {fileInput}
           </label>
         ) : (
@@ -94,7 +98,7 @@ export function CoverImageField({ cropper, disabled }) {
                 </Button>
               )}
               <Button asChild size="sm" variant="secondary">
-                <label htmlFor="coverImage" className="cursor-pointer">Trocar</label>
+                <label htmlFor={inputId} className="cursor-pointer">Trocar</label>
               </Button>
               <Button type="button" size="sm" variant="destructive" onClick={cropper.handleRemove} aria-label="Remover capa">
                 <Trash2 className="h-4 w-4" />
@@ -105,7 +109,7 @@ export function CoverImageField({ cropper, disabled }) {
         )}
       </CardContent>
 
-      <CropDialog cropper={cropper} />
+      <CropDialog cropper={cropper} aspect={aspect} />
     </Card>
   );
 }

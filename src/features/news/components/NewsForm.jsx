@@ -13,9 +13,9 @@ import { MDXEditor } from '@/shared/components/MDXEditor';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
-import { CoverImageField } from './CoverImageField';
+import { CoverImageField } from '@/shared/components/CoverImageField';
 import { emptyNewsForm, newsDraftSchema, newsSchema, toNewsFormData } from '../schemas/newsSchema';
-import { slugify } from '../utils/slugify';
+import { slugify } from '@/shared/utils/slugify';
 
 function FieldError({ error }) {
   if (!error) return null;
@@ -169,7 +169,7 @@ export function NewsForm({ news, onSave, onClose, saving }) {
           </CardContent>
         </Card>
 
-        <CoverImageField cropper={cropper} disabled={saving} />
+        <CoverImageField cropper={cropper} disabled={saving} aspect={3 / 2} description="Upload de imagem em destaque (3:2, máx 5MB)" />
 
         <Card>
           <CardHeader>

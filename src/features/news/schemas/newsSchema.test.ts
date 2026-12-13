@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { slugify } from '../utils/slugify';
+import { slugify } from '@/shared/utils/slugify';
 import { newsSchema, toNewsFormData } from './newsSchema';
 
 const valid = { title: 'Título', slug: 'titulo', summary: 'Resumo', content: 'Texto' };

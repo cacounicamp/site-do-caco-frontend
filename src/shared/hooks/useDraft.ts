@@ -18,6 +18,12 @@ const skipFiles = (_key: string, value: unknown) => (value instanceof Blob ? und
 
 const serialize = (value: unknown) => JSON.stringify(value, skipFiles);
 
+const storageKey = (key: string) => `caco:draft:${key}`;
+
+/** Para telas que só avisam que há um rascunho, sem abrir o formulário. */
+export const hasStoredDraft = (key: string) => createStorageItem(storageKey(key)).get() !== null;
+export const removeStoredDraft = (key: string) => createStorageItem(storageKey(key)).remove();
+
 /**
  * Salva o formulário no navegador enquanto a pessoa digita.
  *
@@ -25,7 +31,7 @@ const serialize = (value: unknown) => JSON.stringify(value, skipFiles);
  * Chame `clear` depois de salvar no servidor ou quando a pessoa descartar.
  */
 export function useDraft<T>({ key, values, emptyValues, enabled = true, delay = 500, version, parse }: UseDraftOptions<T>) {
-  const [item] = useState(() => createStorageItem<T>(`caco:draft:${key}`, { version, parse, replacer: skipFiles }));
+  const [item] = useState(() => createStorageItem<T>(storageKey(key), { version, parse, replacer: skipFiles }));
   const [draft] = useState(() => (enabled ? item.get() : null));
   const [hasDraft, setHasDraft] = useState(draft !== null);
 

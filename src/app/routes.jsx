@@ -13,8 +13,8 @@ const lazyNamed = (load, name) => lazy(() => load().then((m) => ({ default: m[na
 const HomePage = lazyNamed(() => import('@/features/home/pages/HomePage'), 'HomePage');
 const NewsListPage = lazyNamed(() => import('@/features/news/pages/NewsListPage'), 'NewsListPage');
 const NewsDetailPage = lazyNamed(() => import('@/features/news/pages/NewsDetailPage'), 'NewsDetailPage');
-const CalendarPage = lazyNamed(() => import('@/features/calendar/CalendarPage'), 'CalendarPage');
-const EventPage = lazyNamed(() => import('@/features/events/EventPage'), 'EventPage');
+const CalendarPage = lazyNamed(() => import('@/features/calendar/pages/CalendarPage'), 'CalendarPage');
+const EventPage = lazyNamed(() => import('@/features/events/pages/EventPage'), 'EventPage');
 const ExamBankPage = lazyNamed(() => import('@/features/exams/ExamBankPage'), 'ExamBankPage');
 const StickerAlbumPage = lazyNamed(() => import('@/features/stickers/StickerAlbumPage'), 'StickerAlbumPage');
 const StickerClaimPage = lazyNamed(() => import('@/features/stickers/StickerClaimPage'), 'StickerClaimPage');
@@ -29,8 +29,8 @@ const AdminDashboardPage = lazyNamed(() => import('@/app/pages/AdminDashboardPag
 const AdminNewsPage = lazyNamed(() => import('@/features/news/pages/AdminNewsPage'), 'AdminNewsPage');
 const AdminExamBankPage = lazyNamed(() => import('@/features/admin/exams/AdminExamBankPage'), 'AdminExamBankPage');
 const AdminWhatsAppGroupsPage = lazyNamed(() => import('@/features/admin/whatsapp-groups/AdminWhatsAppGroupsPage'), 'AdminWhatsAppGroupsPage');
-const AdminEventsPage = lazyNamed(() => import('@/features/admin/event/AdminEventsPage'), 'AdminEventsPage');
-const AdminLocationsPage = lazyNamed(() => import('@/features/admin/location/AdminLocationsPage'), 'AdminLocationsPage');
+const AdminEventsPage = lazyNamed(() => import('@/features/events/pages/AdminEventsPage'), 'AdminEventsPage');
+const AdminLocationsPage = lazyNamed(() => import('@/features/events/pages/AdminLocationsPage'), 'AdminLocationsPage');
 const AdminStickersPage = lazyNamed(() => import('@/features/admin/stickers/AdminStickersPage'), 'AdminStickersPage');
 const SuperAdminPage = lazyNamed(() => import('@/features/admin/super-admin/SuperAdminPage'), 'SuperAdminPage');
 const EditorLayout = lazyNamed(() => import('@/app/layouts/EditorLayout'), 'EditorLayout');
