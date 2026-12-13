@@ -2,7 +2,7 @@ import { MessageCircle } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';
 
-export function WhatsAppGroupCard({ link }) {
+export function WhatsAppGroupCard({ link }: { link: string }) {
   return (
     <Card className="border-green-200 bg-green-50 dark:border-green-900/30 dark:bg-green-950/20">
       <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">

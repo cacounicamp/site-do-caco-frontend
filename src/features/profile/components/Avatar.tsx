@@ -1,6 +1,11 @@
 import { User } from 'lucide-react';
 
-export function Avatar({ url, name }) {
+interface AvatarProps {
+  url: string | null;
+  name: string;
+}
+
+export function Avatar({ url, name }: AvatarProps) {
   if (url) return <img src={url} alt={name} className="w-32 h-32 rounded-full object-cover border-4 border-primary" />;
 
   return (

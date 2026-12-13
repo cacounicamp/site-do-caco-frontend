@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Camera, Save } from 'lucide-react';
+import type { User } from '@/shared/lib/auth';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
@@ -15,7 +16,12 @@ import { Avatar } from './Avatar';
 
 const AVATAR_SIDE = 512;
 
-export function ProfileEditForm({ user, onClose }) {
+interface ProfileEditFormProps {
+  user: User;
+  onClose: () => void;
+}
+
+export function ProfileEditForm({ user, onClose }: ProfileEditFormProps) {
   const fileId = useId();
   const update = useUpdateProfile();
   const cropper = useImageCropper(null, { maxSize: AVATAR_SIDE });

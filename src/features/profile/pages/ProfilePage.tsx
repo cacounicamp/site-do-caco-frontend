@@ -6,12 +6,13 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { MyStickers } from '@/features/stickers';
+import type { User as SessionUser } from '@/shared/lib/auth';
 import { Avatar } from '../components/Avatar';
 import { ProfileEditForm } from '../components/ProfileEditForm';
 import { WhatsAppGroupCard } from '../components/WhatsAppGroupCard';
 import { useMe } from '../hooks/useProfile';
 
-const ROLE_LABELS = { ADMIN: 'Admin', SUPER_ADMIN: 'Super Admin' };
+const ROLE_LABELS: Partial<Record<SessionUser['role'], string>> = { ADMIN: 'Admin', SUPER_ADMIN: 'Super Admin' };
 
 export function ProfilePage() {
   usePageTitle('Meu Perfil');

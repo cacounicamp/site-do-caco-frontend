@@ -1,9 +1,17 @@
 import { CalendarClock, History } from 'lucide-react';
-import { EventSummaryCard } from '@/features/events';
-import { HomeCarousel } from './HomeCarousel';
+import { EventSummaryCard, type useEventTimeline } from '@/features/events';
+import { HomeCarousel, type HomeCarouselProps } from './HomeCarousel';
+
+type Timeline = ReturnType<typeof useEventTimeline>;
+type Event = NonNullable<Timeline['data']>['pages'][number]['content'][number];
+
+interface EventsCarouselProps extends Pick<HomeCarouselProps<Event>, 'title' | 'subtitle' | 'icon'> {
+  events: Timeline;
+  errorMessage: string;
+}
 
 /** `events` é o resultado de `useEventTimeline`: rolar até o fim busca a próxima página. */
-function EventsCarousel({ events, errorMessage, ...props }) {
+function EventsCarousel({ events, errorMessage, ...props }: EventsCarouselProps) {
   const items = events.data?.pages.flatMap((page) => page.content ?? []) ?? [];
 
   return (
@@ -20,7 +28,12 @@ function EventsCarousel({ events, errorMessage, ...props }) {
   );
 }
 
-export function HomeEventsSection({ upcoming, past }) {
+interface HomeEventsSectionProps {
+  upcoming: Timeline;
+  past: Timeline;
+}
+
+export function HomeEventsSection({ upcoming, past }: HomeEventsSectionProps) {
   return (
     <section className="space-y-5">
       <div className="space-y-1">

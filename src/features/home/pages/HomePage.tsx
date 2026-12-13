@@ -19,7 +19,7 @@ export function HomePage() {
   const upcoming = useEventTimeline('upcoming', EVENTS_PAGE_SIZE);
   const past = useEventTimeline('past', EVENTS_PAGE_SIZE);
   // Fechar um aviso vale só até a página ser recarregada
-  const [dismissed, setDismissed] = useState([]);
+  const [dismissed, setDismissed] = useState<string[]>([]);
   usePageTitle('Início');
 
   if (isPending) {

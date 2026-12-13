@@ -1,4 +1,4 @@
-import { Controller, useForm, useWatch } from 'react-hook-form';
+import { Controller, useForm, useWatch, type FieldError as FormError } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { AlertCircle, GraduationCap, Loader2 } from 'lucide-react';
@@ -15,9 +15,9 @@ import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { takeRedirect } from '@/shared/lib/redirect';
 import { COURSES } from '@/shared/utils/courses';
 import { useSubmitProfileForm } from '../hooks/useProfile';
-import { profileFormSchema, toProfileFormInput, yearOptions } from '../schemas/profileFormSchema';
+import { emptyProfileForm, profileFormSchema, toProfileFormInput, yearOptions } from '../schemas/profileFormSchema';
 
-function FieldError({ error }) {
+function FieldError({ error }: { error?: FormError }) {
   if (!error) return null;
   return (
     <p role="alert" className="text-sm text-destructive">
@@ -31,7 +31,7 @@ function ProfileForm() {
   const submitForm = useSubmitProfileForm();
   const { register, control, handleSubmit, formState } = useForm({
     resolver: zodResolver(profileFormSchema),
-    defaultValues: { course: '', otherCourseName: '', entryYear: '' },
+    defaultValues: emptyProfileForm,
   });
   const { errors } = formState;
   const course = useWatch({ control, name: 'course' });

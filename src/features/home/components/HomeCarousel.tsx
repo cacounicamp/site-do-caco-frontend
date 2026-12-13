@@ -1,9 +1,22 @@
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, RefreshCcw } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';
 
-export function HomeCarousel({
+export interface HomeCarouselProps<T> {
+  items?: T[];
+  renderItem: (item: T) => ReactNode;
+  onEndReached?: () => void;
+  title: string;
+  subtitle?: string;
+  icon?: ReactNode;
+  loading?: boolean;
+  error?: string | null;
+  onRetry?: () => void;
+  skeletonCount?: number;
+}
+
+export function HomeCarousel<T extends { id: string }>({
   items = [],
   renderItem,
   onEndReached,
@@ -14,8 +27,8 @@ export function HomeCarousel({
   error = null,
   onRetry,
   skeletonCount = 3,
-}) {
-  const carouselRef = useRef(null);
+}: HomeCarouselProps<T>) {
+  const carouselRef = useRef<HTMLDivElement>(null);
   const [hasOverflow, setHasOverflow] = useState(false);
 
   useEffect(() => {
@@ -40,7 +53,7 @@ export function HomeCarousel({
 
   if (items.length === 0 && !loading && !error) return null;
 
-  const scrollCarousel = (direction) => {
+  const scrollCarousel = (direction: 'prev' | 'next') => {
     const node = carouselRef.current;
     if (!node) return;
 
