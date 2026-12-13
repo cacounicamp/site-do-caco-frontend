@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight, RefreshCw, Search, Users, X } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
@@ -10,24 +9,18 @@ import { cn } from '@/shared/lib/utils';
 import { ChangeRoleDialog } from '../components/ChangeRoleDialog';
 import { UserCard } from '../components/UserCard';
 import { useSetSuspended, useUsers } from '../hooks/useUsers';
-import { ROLES } from '../labels';
 
 export function SuperAdminPage() {
   usePageTitle('Gerenciar Usuários');
   const [search, setSearch] = useState('');
-  const [role, setRole] = useState(null);
   const [page, setPage] = useState(0);
   const [changingRole, setChangingRole] = useState(null);
   const [suspending, setSuspending] = useState(null);
-  const list = useUsers({ search, role, page });
+  const list = useUsers({ search, page });
   const setSuspended = useSetSuspended();
 
   const changeSearch = (value) => {
     setSearch(value);
-    setPage(0);
-  };
-  const changeRoleFilter = (value) => {
-    setRole(value === 'ALL' ? null : value);
     setPage(0);
   };
 
@@ -43,7 +36,7 @@ export function SuperAdminPage() {
           </h1>
           {!list.isPending && (
             <p className="text-sm text-muted-foreground mt-1">
-              {list.filtering ? `${list.total} resultado(s)` : `${list.total} usuárie(s) cadastrade(s)`}
+              {list.searching ? `${list.total} resultado(s)` : `${list.total} usuárie(s) cadastrade(s)`}
             </p>
           )}
         </div>
@@ -53,27 +46,14 @@ export function SuperAdminPage() {
         </Button>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-3">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input aria-label="Buscar usuários" placeholder="Buscar por nome ou e-mail..." value={search} onChange={(e) => changeSearch(e.target.value)} className="pl-9 pr-9" />
-          {search && (
-            <button type="button" aria-label="Limpar busca" className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" onClick={() => changeSearch('')}>
-              <X className="w-4 h-4" />
-            </button>
-          )}
-        </div>
-        <Select value={role ?? 'ALL'} onValueChange={changeRoleFilter}>
-          <SelectTrigger aria-label="Filtrar por acesso" className="w-full sm:w-48">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="ALL">Todos os acessos</SelectItem>
-            {Object.entries(ROLES).map(([value, { label }]) => (
-              <SelectItem key={value} value={value}>{label}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+        <Input aria-label="Buscar usuários" placeholder="Buscar por nome ou e-mail..." value={search} onChange={(e) => changeSearch(e.target.value)} className="pl-9 pr-9" />
+        {search && (
+          <button type="button" aria-label="Limpar busca" className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" onClick={() => changeSearch('')}>
+            <X className="w-4 h-4" />
+          </button>
+        )}
       </div>
 
       {list.isPending ? (
