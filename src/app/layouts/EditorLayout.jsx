@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
+import { PageSuspense } from '@/app/components/PageSuspense';
 import { FileText, Menu, X } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
 
@@ -105,7 +106,9 @@ export function EditorLayout() {
         </div>
         
         <div className="p-4 md:p-8">
-          <Outlet />
+          <PageSuspense>
+            <Outlet />
+          </PageSuspense>
         </div>
       </main>
     </div>
