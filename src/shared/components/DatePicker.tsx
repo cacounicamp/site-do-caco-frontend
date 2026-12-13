@@ -34,7 +34,13 @@ export function DatePicker({ value, onChange, error, label, placeholder = 'Selec
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align="start">
-          <Calendar mode="single" selected={value ?? undefined} onSelect={onChange} initialFocus />
+          <Calendar
+            mode="single"
+            selected={value ?? undefined}
+            defaultMonth={value ?? undefined}
+            onSelect={onChange}
+            autoFocus
+          />
         </PopoverContent>
       </Popover>
       {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
