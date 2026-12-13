@@ -11,7 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { MDXEditor } from '@/shared/components/MDXEditor';
 import { useToast } from '@/components/ui/use-toast';
 import {
-    CalendarIcon, Upload, MapPin, Type, AlertCircle, Link as LinkIcon,
+    CalendarIcon, Upload, MapPin, Type, AlertCircle,
     Save, Trash2, ArrowLeft, Image as ImageIcon, ExternalLink, Eraser, Crop, Images
 } from 'lucide-react';
 import Cropper from 'react-easy-crop';
@@ -22,7 +22,7 @@ import { ConfirmDeleteDialog } from '../../components/ConfirmDeleteDialog';
 import { EventGalleryTab } from './EventGalleryTab';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
 import { useFormDraft } from '@/shared/hooks/useFormDraft';
-import { extractUrlFromIframe } from '@/lib/utils';
+import { LocationSelect } from './LocationSelect';
 
 const DRAFT_KEY = 'event-draft';
 
@@ -109,8 +109,7 @@ export function EventForm({
          draftValues.endTime || ''
     );
     
-    const [location, setLocation] = useState(initialData?.location || draftValues.location || '');
-    const [locationUrl, setLocationUrl] = useState(initialData?.locationUrl || draftValues.locationUrl || '');
+    const [locationId, setLocationId] = useState(initialData ? initialData.location?.id || '' : draftValues.locationId || '');
     const [type, setType] = useState(initialData?.type || draftValues.type || 'CACO');
     const [importance, setImportance] = useState(initialData?.importance || draftValues.importance || 'MINOR');
     const [status, setStatus] = useState(initialData?.status || 'SCHEDULED');
@@ -136,8 +135,7 @@ export function EventForm({
              setDescription((prev) => draftValues.description !== prev ? draftValues.description : prev);
              if (draftValues.description) setEditorKey(p => p + 1);
              
-             setLocation(draftValues.location || '');
-             setLocationUrl(draftValues.locationUrl || '');
+             setLocationId(draftValues.locationId || '');
              setType(draftValues.type || 'CACO');
              setImportance(draftValues.importance || 'MINOR');
              
@@ -155,14 +153,14 @@ export function EventForm({
             const timeoutId = setTimeout(() => {
                 if (title || description || startDate) {
                     saveDraft({
-                        title, slug, description, location, locationUrl,
+                        title, slug, description, locationId,
                         type, importance, startDate, endDate, startTime, endTime, differentDay
                     });
                 }
             }, 2000);
             return () => clearTimeout(timeoutId);
         }
-    }, [initialData, title, slug, description, location, locationUrl, type, importance, startDate, endDate, startTime, endTime, differentDay, saveDraft]);
+    }, [initialData, title, slug, description, locationId, type, importance, startDate, endDate, startTime, endTime, differentDay, saveDraft]);
 
     const handleDiscardDraft = () => {
         discardDraft();
@@ -171,8 +169,7 @@ export function EventForm({
         setSlug('');
         setDescription('');
         setEditorKey(prev => prev + 1);
-        setLocation('');
-        setLocationUrl(''); 
+        setLocationId('');
         setStartDate(null);
         setEndDate(null);
         setStartTime('');
@@ -204,19 +201,6 @@ export function EventForm({
         } else {
             onCancel();
         }
-    };
-
-    const handleLocationUrlChange = (e) => {
-        let value = e.target.value;
-        const extracted = extractUrlFromIframe(value);
-        if (extracted !== value) {
-            toast({
-                title: "Link do mapa detectado",
-                description: "O link foi extraído automaticamente do código iframe.",
-            });
-            value = extracted;
-        }
-        setLocationUrl(value);
     };
 
     const validateForm = () => {
@@ -277,8 +261,8 @@ export function EventForm({
         if (startDateTime) formData.append('startDate', toLocalISOString(startDateTime));
         if (endDateTime) formData.append('endDate', toLocalISOString(endDateTime));
 
-        formData.append('location', location);
-        formData.append('locationUrl', locationUrl);
+        if (locationId) formData.append('locationId', locationId);
+        else if (initialData) formData.append('removeLocation', 'true');
         formData.append('type', type);
         formData.append('importance', importance);
 
@@ -516,18 +500,11 @@ export function EventForm({
                     <Card>
                         <CardHeader><CardTitle>Configurações</CardTitle></CardHeader>
                         <CardContent className="space-y-4">
-                            <div className="space-y-2">
-                                <Label><MapPin className="w-4 h-4 inline mr-1" /> Local (Nome)</Label>
-                                <Input value={location} onChange={e => setLocation(e.target.value)} placeholder="Ex: Auditório Central" />
-                            </div>
-
-                            <div className="space-y-2">
-                                <Label><LinkIcon className="w-4 h-4 inline mr-1" /> Link do Mapa</Label>
-                                <div className="flex gap-2">
-                                    <Input value={locationUrl} onChange={handleLocationUrlChange} placeholder="Cole o link ou iframe do Google Maps" />
-                                    {locationUrl && <Button variant="outline" size="icon" asChild><a href={locationUrl} target="_blank" rel="noreferrer"><ExternalLink className="w-4 h-4" /></a></Button>}
-                                </div>
-                            </div>
+                            <LocationSelect
+                                value={locationId}
+                                onChange={setLocationId}
+                                currentLocation={initialData?.location}
+                            />
 
                             <Separator />
 

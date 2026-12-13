@@ -95,7 +95,7 @@ export function EventCard({ event, className }) {
             {event.location && (
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 shrink-0 text-primary/70" />
-                <span className="line-clamp-1">{event.location}</span>
+                <span className="line-clamp-1">{event.location.name}</span>
               </div>
             )}
           </div>

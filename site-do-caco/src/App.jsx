@@ -34,6 +34,7 @@ const AdminExamBankPage = lazy(() => import('@/features/admin/exams/AdminExamBan
 const AdminWhatsAppGroupsPage = lazy(() => import('@/features/admin/whatsapp-groups/AdminWhatsAppGroupsPage').then((m) => ({ default: m.AdminWhatsAppGroupsPage })));
 const AdminStorePage = lazy(() => import('@/features/admin/store/AdminStorePage').then((m) => ({ default: m.AdminStorePage })));
 const AdminEventsPage = lazy(() => import('@/features/admin/event/AdminEventsPage').then((m) => ({ default: m.AdminEventsPage })));
+const AdminLocationsPage = lazy(() => import('@/features/admin/location/AdminLocationsPage').then((m) => ({ default: m.AdminLocationsPage })));
 const AdminStickersPage = lazy(() => import('@/features/admin/stickers/AdminStickersPage').then((m) => ({ default: m.AdminStickersPage })));
 const SuperAdminPage = lazy(() => import('@/features/admin/super-admin/SuperAdminPage').then((m) => ({ default: m.SuperAdminPage })));
 const EditorLayout = lazy(() => import('@/features/editor/EditorLayout').then((m) => ({ default: m.EditorLayout })));
@@ -138,6 +139,7 @@ function App() {
           <Route index element={<AdminDashboard />} />
           <Route path="noticias" element={<AdminNewsPage />} />
           <Route path="eventos" element={<AdminEventsPage />} />
+          <Route path="locais" element={<AdminLocationsPage />} />
           <Route path="manual" element={<AdminManualPage />} />
           <Route path="provas" element={<AdminExamBankPage />} />
           <Route path="grupos-whatsapp" element={<AdminWhatsAppGroupsPage />} />

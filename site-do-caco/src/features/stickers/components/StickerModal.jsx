@@ -60,7 +60,7 @@ export function StickerModal({ sticker, open, onClose }) {
                     <MapPin className="h-4 w-4 text-primary" />
                     <span className="font-medium">Local:</span>
                     <span className="text-muted-foreground">
-                      {sticker.originEvent.location}
+                      {sticker.originEvent.location.name}
                     </span>
                   </div>
                 )}

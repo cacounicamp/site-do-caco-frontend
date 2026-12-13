@@ -100,7 +100,7 @@ export function EventItem({ event, onUpdate, onDelete }) {
             {event.location && (
                 <div className="flex items-center gap-2">
                     <MapPin className="w-4 h-4 shrink-0" />
-                    <span className="line-clamp-1">{event.location}</span>
+                    <span className="line-clamp-1">{event.location.name}</span>
                 </div>
             )}
         </CardContent>

@@ -166,7 +166,8 @@ export function useAdminEventsVM() {
       const searchLower = searchTerm.toLowerCase();
       const matchesSearch =
         event.title.toLowerCase().includes(searchLower) ||
-        (event.location && event.location.toLowerCase().includes(searchLower));
+        [event.location?.name, event.location?.address]
+          .some(text => text?.toLowerCase().includes(searchLower));
 
       if (!matchesSearch) return false;
       if (filters.type !== 'ALL' && event.type !== filters.type) return false;
