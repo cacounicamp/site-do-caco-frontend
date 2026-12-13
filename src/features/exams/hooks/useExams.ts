@@ -1,4 +1,5 @@
 import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
 import { useToast } from '@/shared/ui/use-toast';
 import {
   examsApi,
@@ -13,6 +14,7 @@ export const examKeys = {
   all: ['exams'] as const,
   search: (filters: ExamFilterValues) => ['exams', 'search', filters] as const,
   subjects: ['exams', 'subjects'] as const,
+  subjectSearch: (term: string) => ['exams', 'subjectSearch', term] as const,
   years: ['exams', 'years'] as const,
   types: ['exams', 'types'] as const,
   professorSearch: (name: string) => ['exams', 'professors', name] as const,
@@ -53,6 +55,24 @@ export function useExamTypes() {
     queryFn: examsApi.listTypes,
     select: (types) => [...types].sort((a, b) => a.displayOrder - b.displayOrder || byName(a, b)),
   });
+}
+
+/** Busca disciplinas enquanto a pessoa digita. `active` é falso com o campo vazio. */
+export function useSubjectSearch(search: string) {
+  const typed = search.trim();
+  const term = useDebouncedValue(typed);
+  const query = useQuery({
+    queryKey: examKeys.subjectSearch(term),
+    queryFn: () => examsApi.searchSubjects(term),
+    enabled: term !== '',
+  });
+
+  return {
+    active: typed !== '',
+    loading: typed !== term || query.isLoading,
+    results: query.data ?? [],
+    error: query.error,
+  };
 }
 
 export function useExamYears() {

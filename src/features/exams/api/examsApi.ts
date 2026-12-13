@@ -45,6 +45,9 @@ export const examsApi = {
 
   listTypes: (): Promise<ExamType[]> => httpClient.get('public/exams/types'),
   listSubjects: (): Promise<Subject[]> => httpClient.get('public/exams/subjects/all'),
+  /** Trecho do código ou do nome, sem diferenciar acentos nem maiúsculas. */
+  searchSubjects: (term: string): Promise<Subject[]> =>
+    httpClient.get(`public/exams/subjects/search?${new URLSearchParams({ q: term })}`),
   listYears: (): Promise<number[]> => httpClient.get('public/exams/years'),
   searchProfessors(name: string, page: number): Promise<ProfessorPage> {
     const params = new URLSearchParams({ page: String(page), size: String(PROFESSORS_PAGE_SIZE), sort: 'name' });

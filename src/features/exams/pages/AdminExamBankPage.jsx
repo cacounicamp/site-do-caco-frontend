@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FileQuestion, Plus, Tags } from 'lucide-react';
+import { FileQuestion, Plus } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
@@ -7,7 +7,6 @@ import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { ExamFormDialog } from '../components/admin/ExamFormDialog';
 import { ExamItem } from '../components/admin/ExamItem';
 import { SubjectFormDialog } from '../components/admin/SubjectFormDialog';
-import { ExamTypesDialog } from '../components/admin/ExamTypesDialog';
 import { SubjectTabs } from '../components/admin/SubjectTabs';
 import { useDeleteExam, useDeleteSubject, useManagedExams, useManagedSubjects } from '../hooks/useExams';
 
@@ -66,7 +65,6 @@ export function AdminExamBankPage() {
 
   const [selectedCode, setSelectedCode] = useState(null);
   const [creatingSubject, setCreatingSubject] = useState(false);
-  const [managingTypes, setManagingTypes] = useState(false);
   // undefined: fechado; null: criando; prova: editando
   const [editingExam, setEditingExam] = useState(undefined);
   const [deletingExam, setDeletingExam] = useState(null);
@@ -80,14 +78,9 @@ export function AdminExamBankPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Banco de Provas</h1>
-          <p className="text-muted-foreground">Gerencie as disciplinas e adicione provas por matéria.</p>
-        </div>
-        <Button variant="outline" onClick={() => setManagingTypes(true)}>
-          <Tags size={16} /> Tipos de prova
-        </Button>
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight">Banco de Provas</h1>
+        <p className="text-muted-foreground">Gerencie as disciplinas e adicione provas por matéria.</p>
       </div>
 
       <SubjectTabs
@@ -103,8 +96,6 @@ export function AdminExamBankPage() {
       ) : (
         <p className="text-center py-12 text-muted-foreground">Cadastre uma disciplina para começar.</p>
       )}
-
-      {managingTypes && <ExamTypesDialog onClose={() => setManagingTypes(false)} />}
 
       {creatingSubject && <SubjectFormDialog onClose={() => setCreatingSubject(false)} onCreated={setSelectedCode} />}
 

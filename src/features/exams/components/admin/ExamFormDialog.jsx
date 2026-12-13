@@ -9,7 +9,7 @@ import { DraftBanner } from '@/shared/components/DraftBanner';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
-import { useExamTypes, useSaveExam } from '../../hooks/useExams';
+import { useSaveExam } from '../../hooks/useExams';
 import {
   emptyExamForm,
   examDraftKey,
@@ -19,6 +19,7 @@ import {
   toExamForm,
   toUpdateExam,
 } from '../../schemas/examSchema';
+import { ExamTypeCombobox } from './ExamTypeCombobox';
 import { ProfessorCombobox } from './ProfessorCombobox';
 
 function FieldError({ error }) {
@@ -31,9 +32,6 @@ export function ExamFormDialog({ exam, subject, onClose }) {
   const isUpdate = Boolean(exam);
   const { user } = useAuth();
   const save = useSaveExam();
-  const types = useExamTypes();
-  // Na edição, o tipo atual já aparece antes de a lista carregar
-  const typeOptions = types.data ?? (exam ? [exam.type] : []);
 
   const [emptyValues] = useState(emptyExamForm);
   const [initialValues] = useState(() => (exam ? toExamForm(exam) : emptyValues));
@@ -98,17 +96,9 @@ export function ExamFormDialog({ exam, subject, onClose }) {
               name="typeId"
               control={control}
               render={({ field }) => (
-                <select {...field} id="typeId" className="w-full border rounded-md p-2 text-sm bg-background">
-                  <option value="">{types.isPending ? 'Carregando...' : 'Selecione o tipo'}</option>
-                  {typeOptions.map((type) => (
-                    <option key={type.id} value={type.id}>{type.name}</option>
-                  ))}
-                </select>
+                <ExamTypeCombobox id="typeId" value={field.value} onChange={field.onChange} current={exam?.type} />
               )}
             />
-            {types.error && !types.data && (
-              <p role="alert" className="text-sm text-destructive">Erro ao carregar os tipos de prova</p>
-            )}
             <FieldError error={errors.typeId} />
           </div>
 
