@@ -1,9 +1,18 @@
+import type { ReactNode } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { Edit, Power, PowerOff, Trash2 } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
+import type { BannerSummary } from '../api/bannersApi';
 
-function ItemAction({ label, className, onClick, children }) {
+interface ItemActionProps {
+  label: string;
+  className: string;
+  onClick: () => void;
+  children: ReactNode;
+}
+
+function ItemAction({ label, className, onClick, children }: ItemActionProps) {
   return (
     <button
       type="button"
@@ -22,8 +31,16 @@ function ItemAction({ label, className, onClick, children }) {
   );
 }
 
+interface BannerItemProps {
+  banner: BannerSummary;
+  isActive: boolean;
+  onEdit: (banner: BannerSummary) => void;
+  onToggle: (id: string) => void;
+  onDelete: (id: string) => void;
+}
+
 /** Miniatura com ações. Só banners ativos podem ser arrastados. */
-export function BannerItem({ banner, isActive, onEdit, onToggle, onDelete }) {
+export function BannerItem({ banner, isActive, onEdit, onToggle, onDelete }: BannerItemProps) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: banner.id,
     disabled: !isActive,

@@ -11,11 +11,12 @@ import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
+import type { BannerSummary } from '../api/bannersApi';
 import { useSaveBanner } from '../hooks/useBanners';
 import { bannerDraftSchema, bannerSchema, emptyBannerForm, toBannerFormData } from '../schemas/bannerSchema';
 import { BannerCropStep, BannerImageField } from './BannerImageField';
 
-function FieldError({ error }) {
+function FieldError({ error }: { error?: { message?: string } }) {
   if (!error) return null;
   return (
     <p role="alert" className="text-sm text-destructive">
@@ -24,8 +25,13 @@ function FieldError({ error }) {
   );
 }
 
+interface BannerFormDialogProps {
+  banner: BannerSummary | null;
+  onClose: () => void;
+}
+
 /** Criação (sem `banner`) e edição. Monte só enquanto estiver aberto. */
-export function BannerFormDialog({ banner, onClose }) {
+export function BannerFormDialog({ banner, onClose }: BannerFormDialogProps) {
   const isUpdate = Boolean(banner);
   const { user } = useAuth();
   const cropper = useImageCropper(banner?.imageUrl ?? null);

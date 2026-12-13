@@ -1,10 +1,18 @@
 import ReactMarkdown from 'react-markdown';
 import { X } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
+import type { Warning } from '../api/warningsApi';
 import { severityOf } from '../severity';
 
+interface WarningAlertProps {
+  /** A prévia do formulário ainda não tem `id`. */
+  warning: Partial<Warning>;
+  onDismiss?: (id: string) => void;
+}
+
 /** O aviso como aparece no site. Sem `onDismiss`, não há botão de fechar. */
-export function WarningAlert({ warning, onDismiss }) {
+export function WarningAlert({ warning, onDismiss }: WarningAlertProps) {
+  const { id } = warning;
   const { icon: Icon, iconColor, alert } = severityOf(warning.severityLevel);
 
   return (
@@ -16,10 +24,10 @@ export function WarningAlert({ warning, onDismiss }) {
             <ReactMarkdown>{warning.markdownText}</ReactMarkdown>
           </div>
         </div>
-        {onDismiss && (
+        {onDismiss && id && (
           <button
             type="button"
-            onClick={() => onDismiss(warning.id)}
+            onClick={() => onDismiss(id)}
             className="p-0.5 hover:bg-black/10 rounded transition-colors flex-shrink-0"
             aria-label="Fechar aviso"
           >

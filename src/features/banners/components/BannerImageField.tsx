@@ -1,16 +1,18 @@
+import type { ChangeEvent } from 'react';
 import Cropper from 'react-easy-crop';
 import { Crop, Upload } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { useToast } from '@/shared/ui/use-toast';
+import type { ImageCropper } from '@/shared/hooks/useImageCropper';
 import { MAX_BANNER_IMAGE_BYTES } from '../schemas/bannerSchema';
 
 /** Recorte 21:9 mostrado no lugar do formulário, sem abrir um segundo diálogo. */
-export function BannerCropStep({ cropper }) {
+export function BannerCropStep({ cropper }: { cropper: ImageCropper }) {
   return (
     <div className="space-y-4">
       <div className="relative h-96 bg-black rounded-lg overflow-hidden">
         <Cropper
-          image={cropper.imageSrc}
+          image={cropper.imageSrc ?? undefined}
           crop={cropper.crop}
           zoom={cropper.zoom}
           aspect={21 / 9}
@@ -53,10 +55,10 @@ export function BannerCropStep({ cropper }) {
 }
 
 /** Escolha da imagem do banner. `cropper` vem de `useImageCropper`. */
-export function BannerImageField({ cropper, disabled }) {
+export function BannerImageField({ cropper, disabled }: { cropper: ImageCropper; disabled?: boolean }) {
   const { toast } = useToast();
 
-  const selectFile = (e) => {
+  const selectFile = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -76,6 +78,7 @@ export function BannerImageField({ cropper, disabled }) {
       cropper.setIsModalOpen(true);
       return;
     }
+    if (!cropper.previewUrl) return;
     try {
       const response = await fetch(cropper.previewUrl);
       cropper.loadImage(await response.blob());

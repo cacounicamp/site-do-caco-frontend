@@ -1,10 +1,10 @@
-import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
+import type { User } from '../api/usersApi';
 import { ROLES } from '../labels';
 import { ShieldCheck, ShieldOff, UserCheck, UserX, Loader2, CalendarDays, Mail } from 'lucide-react';
 
-function getInitials(name) {
+function getInitials(name: string | null | undefined) {
   if (!name) return '?';
   return name
     .split(' ')
@@ -14,7 +14,7 @@ function getInitials(name) {
     .join('');
 }
 
-function formatDate(dateStr) {
+function formatDate(dateStr: string | null | undefined) {
   if (!dateStr) return '—';
   return new Date(dateStr).toLocaleDateString('pt-BR', {
     day: '2-digit',
@@ -23,7 +23,14 @@ function formatDate(dateStr) {
   });
 }
 
-export function UserCard({ user, isPending, onChangeRole, onToggleSuspend }) {
+interface UserCardProps {
+  user: User;
+  isPending: boolean;
+  onChangeRole: (user: User) => void;
+  onToggleSuspend: (user: User) => void;
+}
+
+export function UserCard({ user, isPending, onChangeRole, onToggleSuspend }: UserCardProps) {
   const initials = getInitials(user.name);
   const isSuperAdmin = user.role === 'SUPER_ADMIN';
 

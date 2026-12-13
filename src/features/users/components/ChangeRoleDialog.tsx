@@ -5,13 +5,20 @@ import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
 import { Label } from '@/shared/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
+import type { User } from '../api/usersApi';
 import { useChangeRole } from '../hooks/useUsers';
 import { ASSIGNABLE_ROLES, ROLES } from '../labels';
 
 /** Monte só enquanto aberto. */
-export function ChangeRoleDialog({ user, onClose }) {
+export function ChangeRoleDialog({ user, onClose }: { user: User; onClose: () => void }) {
   const changeRole = useChangeRole();
   const [role, setRole] = useState(user.role);
+
+  // O Select entrega texto: só aceita um dos acessos oferecidos
+  const selectRole = (value: string) => {
+    const next = ASSIGNABLE_ROLES.find((option) => option === value);
+    if (next) setRole(next);
+  };
 
   const confirm = () => changeRole.mutate({ id: user.id, role }, { onSuccess: onClose });
 
@@ -36,7 +43,7 @@ export function ChangeRoleDialog({ user, onClose }) {
 
           <div className="space-y-1.5">
             <Label htmlFor="new-role">Novo acesso</Label>
-            <Select value={role} onValueChange={setRole}>
+            <Select value={role} onValueChange={selectRole}>
               <SelectTrigger id="new-role">
                 <SelectValue />
               </SelectTrigger>

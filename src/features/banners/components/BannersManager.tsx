@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import { closestCenter, DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
+import {
+  closestCenter,
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from '@dnd-kit/core';
 import { arrayMove, rectSortingStrategy, SortableContext, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { Plus } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/ui/accordion';
@@ -7,6 +15,7 @@ import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
+import type { BannerSummary } from '../api/bannersApi';
 import {
   useActiveBanners,
   useDeleteBanner,
@@ -28,8 +37,8 @@ export function BannersManager() {
   const remove = useDeleteBanner();
 
   // undefined: formulário fechado; null: criando; objeto: editando
-  const [editing, setEditing] = useState(undefined);
-  const [deleting, setDeleting] = useState(null);
+  const [editing, setEditing] = useState<BannerSummary | null | undefined>(undefined);
+  const [deleting, setDeleting] = useState<string | null>(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
@@ -39,7 +48,7 @@ export function BannersManager() {
   const activeBanners = active.data ?? [];
   const inactiveBanners = inactive.data ?? [];
 
-  const handleDragEnd = ({ active: dragged, over }) => {
+  const handleDragEnd = ({ active: dragged, over }: DragEndEvent) => {
     if (!over || dragged.id === over.id) return;
     const from = activeBanners.findIndex((banner) => banner.id === dragged.id);
     const to = activeBanners.findIndex((banner) => banner.id === over.id);
@@ -147,7 +156,7 @@ export function BannersManager() {
       <ConfirmDeleteDialog
         open={deleting !== null}
         onOpenChange={(open) => !open && setDeleting(null)}
-        onConfirm={() => remove.mutate(deleting)}
+        onConfirm={() => deleting && remove.mutate(deleting)}
         description="Tem certeza que deseja excluir este banner? Esta ação não pode ser desfeita."
       />
 

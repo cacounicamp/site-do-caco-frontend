@@ -10,6 +10,7 @@ import { DateField, TimeField } from '@/shared/components/FormDateFields';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
+import type { Warning } from '../api/warningsApi';
 import { useSaveWarning } from '../hooks/useWarnings';
 import {
   emptyWarningForm,
@@ -21,8 +22,13 @@ import {
 import { SeveritySelector } from './SeveritySelector';
 import { WarningAlert } from './WarningAlert';
 
+interface WarningFormDialogProps {
+  warning: Warning | null;
+  onClose: () => void;
+}
+
 /** Criação (sem `warning`) e edição. Monte só enquanto estiver aberto. */
-export function WarningFormDialog({ warning, onClose }) {
+export function WarningFormDialog({ warning, onClose }: WarningFormDialogProps) {
   const isUpdate = Boolean(warning);
   const { user } = useAuth();
   const saveWarning = useSaveWarning();

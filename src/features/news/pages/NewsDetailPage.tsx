@@ -7,7 +7,8 @@ import { formatDate } from '@/shared/utils/dates';
 import { useNewsArticle } from '../hooks/useNews';
 
 export function NewsDetailPage() {
-  const { slug } = useParams();
+  // A rota só existe com slug
+  const { slug = '' } = useParams();
   const { data: article, isPending, error } = useNewsArticle(slug);
 
   if (isPending) return <Spinner className="min-h-[60vh]" />;

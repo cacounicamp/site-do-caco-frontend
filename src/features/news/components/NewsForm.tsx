@@ -17,8 +17,9 @@ import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { CoverImageField } from '@/shared/components/CoverImageField';
 import { emptyNewsForm, newsDraftSchema, newsSchema, toNewsFormData } from '../schemas/newsSchema';
 import { slugify } from '@/shared/utils/slugify';
+import type { NewsDetail } from '../api/newsApi';
 
-function FieldError({ error }) {
+function FieldError({ error }: { error?: { message?: string } }) {
   if (!error) return null;
   return (
     <p role="alert" className="text-sm text-destructive">
@@ -27,16 +28,23 @@ function FieldError({ error }) {
   );
 }
 
+interface NewsFormProps {
+  news?: NewsDetail;
+  onSave: (data: FormData) => Promise<unknown>;
+  onClose: () => void;
+  saving: boolean;
+}
+
 /**
  * Formulário de criação (sem `news`) e edição. `onSave` recebe o FormData e deve
  * rejeitar em caso de erro; `onClose` volta para a lista.
  */
-export function NewsForm({ news, onSave, onClose, saving }) {
+export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
   const isUpdate = Boolean(news);
   const { user } = useAuth();
   const cropper = useImageCropper(news?.coverImage ?? null);
 
-  const initialValues = isUpdate
+  const initialValues = news
     ? {
         title: news.title ?? '',
         slug: news.slug ?? '',
@@ -65,7 +73,7 @@ export function NewsForm({ news, onSave, onClose, saving }) {
 
   // O slug acompanha o título até a pessoa editá-lo
   const [slugEdited, setSlugEdited] = useState(() =>
-    isUpdate ? Boolean(news.slug) : Boolean(draft && draft.slug !== slugify(draft.title)),
+    news ? Boolean(news.slug) : Boolean(draft && draft.slug !== slugify(draft.title ?? '')),
   );
   // O editor de markdown só lê o valor ao montar; trocar a key o recria
   const [editorKey, setEditorKey] = useState(0);

@@ -1,7 +1,13 @@
 import { cn } from '@/shared/lib/utils';
+import type { SeverityLevel } from '../api/warningsApi';
 import { SEVERITY, SEVERITY_LEVELS } from '../severity';
 
-export function SeveritySelector({ value, onChange }) {
+interface SeveritySelectorProps {
+  value: SeverityLevel;
+  onChange: (level: SeverityLevel) => void;
+}
+
+export function SeveritySelector({ value, onChange }: SeveritySelectorProps) {
   return (
     <fieldset>
       <legend className="block text-sm font-medium mb-2">Nível de severidade</legend>

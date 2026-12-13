@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { goToGoogleLogin } from '../api/authApi';
 
-const ERRORS = {
+const ERRORS: Record<string, [title: string, description: string]> = {
   access_denied: ['Acesso negado', 'Você cancelou o login com o Google. Tente novamente quando estiver pronte.'],
   invalid_account: [
     'Conta inválida',

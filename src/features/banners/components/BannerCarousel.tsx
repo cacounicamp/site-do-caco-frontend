@@ -1,17 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type TouchEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
+import type { BannerSummary } from '../api/bannersApi';
 
-export function BannerCarousel({ banners = [] }) {
+export function BannerCarousel({ banners = [] }: { banners?: BannerSummary[] }) {
   const [position, setCurrent] = useState(0);
   // A lista pode encolher depois de atualizada
   const current = banners.length ? position % banners.length : 0;
   const [isManualInteraction, setIsManualInteraction] = useState(false);
-  const [touchStart, setTouchStart] = useState(null);
-  const [touchEnd, setTouchEnd] = useState(null);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const [showTitle, setShowTitle] = useState(false);
-  const [hoverTimeout, setHoverTimeout] = useState(null);
+  const [hoverTimeout, setHoverTimeout] = useState<ReturnType<typeof setTimeout> | null>(null);
   const navigate = useNavigate();
 
   // Mínima distância de swipe (em px)
@@ -31,7 +32,7 @@ export function BannerCarousel({ banners = [] }) {
     return () => clearInterval(timer);
   }, [banners.length, current, isManualInteraction]); // Reseta quando current ou isManualInteraction muda
 
-  const handleBannerClick = (targetLink) => {
+  const handleBannerClick = (targetLink: string) => {
     if (!targetLink) return;
 
     // Verifica se é link externo (começa com http:// ou https://)
@@ -68,17 +69,17 @@ export function BannerCarousel({ banners = [] }) {
     setIsManualInteraction(true); // Marca como interação manual
   };
 
-  const goToIndex = (index) => {
+  const goToIndex = (index: number) => {
     setCurrent(index);
     setIsManualInteraction(true); // Marca como interação manual
   };
 
-  const onTouchStart = (e) => {
+  const onTouchStart = (e: TouchEvent<HTMLDivElement>) => {
     setTouchEnd(null);
     setTouchStart(e.targetTouches[0].clientX);
   };
 
-  const onTouchMove = (e) => {
+  const onTouchMove = (e: TouchEvent<HTMLDivElement>) => {
     setTouchEnd(e.targetTouches[0].clientX);
   };
 
@@ -127,7 +128,7 @@ export function BannerCarousel({ banners = [] }) {
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
-          <img src={banner.imageUrl} alt={banner.title} className="w-full h-full object-cover" />
+          <img src={banner.imageUrl ?? undefined} alt={banner.title} className="w-full h-full object-cover" />
           {/* Gradiente e título aparecem apenas com hover prolongado */}
           <div
             className={`absolute inset-0 bg-gradient-to-t from-black/60 to-transparent transition-opacity duration-300 ${

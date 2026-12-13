@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useToast } from '@/shared/ui/use-toast';
 import { Spinner } from '@/shared/components/Spinner';
 import { useAuth } from '@/shared/hooks/useAuth';
+import { ApiError } from '@/shared/lib/errors';
 import { takeRedirect } from '@/shared/lib/redirect';
 import { completeLogin } from '../api/authApi';
 
@@ -19,7 +20,7 @@ export function CallbackPage() {
     if (started.current) return;
     started.current = true;
 
-    const go = (path) => navigate(path, { replace: true });
+    const go = (path: string) => navigate(path, { replace: true });
 
     const run = async () => {
       const token = searchParams.get('token');
@@ -29,11 +30,15 @@ export function CallbackPage() {
         await completeLogin(token, Number(searchParams.get('expiresIn')) || undefined);
       } catch (error) {
         // O destino salvo continua guardado para depois do formulário
-        if (error.code === 'form_required') {
+        if (error instanceof ApiError && error.code === 'form_required') {
           login();
           return go('/formulario-perfil');
         }
-        toast({ title: 'Erro na autenticação', description: error.message, variant: 'destructive' });
+        toast({
+          title: 'Erro na autenticação',
+          description: error instanceof Error ? error.message : String(error),
+          variant: 'destructive',
+        });
         return go('/login?error=server_error');
       }
 

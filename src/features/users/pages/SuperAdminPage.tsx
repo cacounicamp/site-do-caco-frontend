@@ -6,6 +6,7 @@ import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { cn } from '@/shared/lib/utils';
+import type { User } from '../api/usersApi';
 import { ChangeRoleDialog } from '../components/ChangeRoleDialog';
 import { UserCard } from '../components/UserCard';
 import { useSetSuspended, useUsers } from '../hooks/useUsers';
@@ -14,12 +15,12 @@ export function SuperAdminPage() {
   usePageTitle('Gerenciar Usuários');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
-  const [changingRole, setChangingRole] = useState(null);
-  const [suspending, setSuspending] = useState(null);
+  const [changingRole, setChangingRole] = useState<User | null>(null);
+  const [suspending, setSuspending] = useState<User | null>(null);
   const list = useUsers({ search, page });
   const setSuspended = useSetSuspended();
 
-  const changeSearch = (value) => {
+  const changeSearch = (value: string) => {
     setSearch(value);
     setPage(0);
   };
@@ -139,7 +140,7 @@ export function SuperAdminPage() {
         }
         confirmText={suspended ? 'Reativar' : 'Suspender'}
         variant={suspended ? 'bg-primary text-primary-foreground hover:bg-primary/90' : undefined}
-        onConfirm={() => setSuspended.mutate({ id: suspending.id, suspended: !suspending.suspended })}
+        onConfirm={() => suspending && setSuspended.mutate({ id: suspending.id, suspended: !suspending.suspended })}
       />
     </div>
   );

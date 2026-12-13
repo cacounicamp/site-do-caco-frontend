@@ -5,12 +5,13 @@ import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
+import type { Warning } from '../api/warningsApi';
 import { useDeleteWarning, useExpireWarning, useWarnings } from '../hooks/useWarnings';
 import { WarningFormDialog } from './WarningFormDialog';
 import { WarningList } from './WarningList';
 
 // Os mais recentes primeiro
-const byStartDesc = (a, b) => new Date(b.startsAt) - new Date(a.startsAt);
+const byStartDesc = (a: Warning, b: Warning) => new Date(b.startsAt).getTime() - new Date(a.startsAt).getTime();
 
 /** Seção de avisos do painel: criar, editar, expirar e excluir. */
 export function WarningsManager() {
@@ -19,8 +20,8 @@ export function WarningsManager() {
   const expire = useExpireWarning();
 
   // undefined: formulário fechado; null: criando; objeto: editando
-  const [editing, setEditing] = useState(undefined);
-  const [deleting, setDeleting] = useState(null);
+  const [editing, setEditing] = useState<Warning | null | undefined>(undefined);
+  const [deleting, setDeleting] = useState<string | null>(null);
 
   if (isPending) {
     return <Spinner className="py-12" />;
@@ -104,7 +105,7 @@ export function WarningsManager() {
       <ConfirmDeleteDialog
         open={deleting !== null}
         onOpenChange={(open) => !open && setDeleting(null)}
-        onConfirm={() => remove.mutate(deleting)}
+        onConfirm={() => deleting && remove.mutate(deleting)}
         description="Tem certeza que deseja excluir este aviso? Esta ação não pode ser desfeita."
       />
 

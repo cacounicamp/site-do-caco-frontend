@@ -1,15 +1,21 @@
-import { useState } from 'react';
+import { useState, type ComponentProps } from 'react';
 import { ChevronLeft, ChevronRight, Edit, FileText, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Input } from '@/shared/ui/input';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
+import type { NewsScope, NewsSummary } from '../api/newsApi';
 import { useDeleteNews, useManagedNews, useNewsToEdit, useSaveNews } from '../hooks/useNews';
 import { NewsCard } from './NewsCard';
 import { NewsForm } from './NewsForm';
 
-function EditNews({ scope, article, onSave, onClose, saving }) {
+interface EditNewsProps extends Omit<ComponentProps<typeof NewsForm>, 'news'> {
+  scope: NewsScope;
+  article: NewsSummary;
+}
+
+function EditNews({ scope, article, onSave, onClose, saving }: EditNewsProps) {
   const { data, isPending, error } = useNewsToEdit(scope, article.slug);
 
   if (isPending) return <Spinner />;
@@ -28,12 +34,18 @@ function EditNews({ scope, article, onSave, onClose, saving }) {
   return <NewsForm news={data} onSave={onSave} onClose={onClose} saving={saving} />;
 }
 
+interface NewsManagementProps {
+  scope: NewsScope;
+  title: string;
+  emptyMessage: string;
+}
+
 /** Listagem, criação, edição e exclusão de notícias (admin e editor). */
-export function NewsManagement({ scope, title, emptyMessage }) {
+export function NewsManagement({ scope, title, emptyMessage }: NewsManagementProps) {
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState('');
-  const [editing, setEditing] = useState(null); // null | 'new' | notícia da lista
-  const [toDelete, setToDelete] = useState(null);
+  const [editing, setEditing] = useState<NewsSummary | 'new' | null>(null);
+  const [toDelete, setToDelete] = useState<NewsSummary | null>(null);
 
   const { data, isPending, isPlaceholderData, error } = useManagedNews(scope, page);
   const save = useSaveNews(scope);
@@ -47,13 +59,14 @@ export function NewsManagement({ scope, title, emptyMessage }) {
     (article) => article.title?.toLowerCase().includes(term) || article.slug?.toLowerCase().includes(term),
   );
 
-  const openForm = (target) => {
+  const openForm = (target: NewsSummary | 'new') => {
     setEditing(target);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   const closeForm = () => setEditing(null);
 
   const confirmDelete = () => {
+    if (!toDelete) return;
     const wasLastOfPage = news.length === 1 && page > 0;
     remove.mutate(toDelete.id, { onSuccess: () => wasLastOfPage && setPage(page - 1) });
     setToDelete(null);

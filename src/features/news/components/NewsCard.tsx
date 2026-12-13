@@ -1,11 +1,13 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar } from 'lucide-react';
 import { Card, CardContent } from '@/shared/ui/card';
 import { formatDate } from '@/shared/utils/dates';
 import { cn } from '@/shared/lib/utils';
+import type { NewsSummary } from '../api/newsApi';
 
 /** Card de notícia. Com `actions` (gerenciamento) não vira link; sem, leva à notícia. */
-export function NewsCard({ article, actions }) {
+export function NewsCard({ article, actions }: { article: NewsSummary; actions?: ReactNode }) {
   const card = (
     <Card className="overflow-hidden h-full border-border/60 hover:border-primary/30 hover:shadow-md transition-all duration-300 flex flex-col">
       {article.coverImage ? (

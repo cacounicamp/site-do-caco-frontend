@@ -12,6 +12,7 @@ import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { COURSES } from '@/shared/utils/courses';
+import type { WhatsAppGroup } from '../api/whatsappGroupsApi';
 import { useSaveWhatsAppGroup } from '../hooks/useWhatsAppGroups';
 import {
   emptyWhatsAppGroupForm,
@@ -22,7 +23,7 @@ import {
   whatsappGroupSchema,
 } from '../schemas/whatsappGroupSchema';
 
-function FieldError({ error }) {
+function FieldError({ error }: { error?: { message?: string } }) {
   if (!error) return null;
   return (
     <p role="alert" className="text-sm text-destructive">
@@ -31,8 +32,13 @@ function FieldError({ error }) {
   );
 }
 
+interface WhatsAppGroupFormProps {
+  group: WhatsAppGroup | null;
+  onClose: () => void;
+}
+
 /** Criação (sem `group`) e edição. Monte com uma `key` por grupo. */
-export function WhatsAppGroupForm({ group, onClose }) {
+export function WhatsAppGroupForm({ group, onClose }: WhatsAppGroupFormProps) {
   const isUpdate = Boolean(group);
   const { user } = useAuth();
   const save = useSaveWhatsAppGroup();

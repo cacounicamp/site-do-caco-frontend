@@ -4,11 +4,19 @@ import { AlertTriangle, Clock, Edit2, Trash2, XCircle } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';
 import { cn } from '@/shared/lib/utils';
+import type { Warning } from '../api/warningsApi';
 import { severityOf } from '../severity';
 
-const formatDateTime = (value) => format(new Date(value), 'dd/MM/yyyy HH:mm');
+const formatDateTime = (value: string) => format(new Date(value), 'dd/MM/yyyy HH:mm');
 
-export function WarningItem({ warning, onEdit, onDelete, onExpire }) {
+interface WarningItemProps {
+  warning: Warning;
+  onEdit: (warning: Warning) => void;
+  onDelete: (id: string) => void;
+  onExpire?: (id: string) => void;
+}
+
+export function WarningItem({ warning, onEdit, onDelete, onExpire }: WarningItemProps) {
   const severity = severityOf(warning.severityLevel);
   const now = new Date();
   const isActive = now >= new Date(warning.startsAt) && now <= new Date(warning.expiresAt);

@@ -8,6 +8,7 @@ import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { useConfirmLeave } from '@/shared/hooks/useUnsavedChanges';
 import { cn } from '@/shared/lib/utils';
 import { COURSES } from '@/shared/utils/courses';
+import type { WhatsAppGroup } from '../api/whatsappGroupsApi';
 import { WhatsAppGroupForm } from '../components/WhatsAppGroupForm';
 import { useDeleteWhatsAppGroup, useWhatsAppGroups } from '../hooks/useWhatsAppGroups';
 
@@ -16,11 +17,11 @@ export function AdminWhatsAppGroupsPage() {
   const { data: groups = [], error, isPending, isFetching, refetch } = useWhatsAppGroups();
   const deleteGroup = useDeleteWhatsAppGroup();
   const confirmLeave = useConfirmLeave();
-  const [editing, setEditing] = useState(null);
-  const [deleting, setDeleting] = useState(null);
+  const [editing, setEditing] = useState<WhatsAppGroup | null>(null);
+  const [deleting, setDeleting] = useState<WhatsAppGroup | null>(null);
 
   // Trocar o grupo em edição descarta o que está no formulário
-  const edit = (group) => {
+  const edit = (group: WhatsAppGroup) => {
     const open = () => {
       setEditing(group);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -30,6 +31,7 @@ export function AdminWhatsAppGroupsPage() {
   };
 
   const remove = () =>
+    deleting &&
     deleteGroup.mutate(deleting.id, {
       onSuccess: () => setEditing((current) => (current?.id === deleting.id ? null : current)),
     });

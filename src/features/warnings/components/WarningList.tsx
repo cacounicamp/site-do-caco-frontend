@@ -1,16 +1,22 @@
-import { useState } from 'react';
+import { useState, type ComponentProps } from 'react';
 import { cn } from '@/shared/lib/utils';
+import type { Warning, SeverityLevel } from '../api/warningsApi';
 import { SEVERITY, SEVERITY_LEVELS } from '../severity';
 import { WarningItem } from './WarningItem';
 
+interface WarningListProps extends Omit<ComponentProps<typeof WarningItem>, 'warning'> {
+  warnings: Warning[];
+  emptyMessage: string;
+}
+
 /** Lista de avisos com filtro por severidade. */
-export function WarningList({ warnings, emptyMessage, onEdit, onDelete, onExpire }) {
-  const [filter, setFilter] = useState('ALL');
+export function WarningList({ warnings, emptyMessage, onEdit, onDelete, onExpire }: WarningListProps) {
+  const [filter, setFilter] = useState<SeverityLevel | 'ALL'>('ALL');
   const visible = filter === 'ALL' ? warnings : warnings.filter((warning) => warning.severityLevel === filter);
 
   const options = [
     {
-      value: 'ALL',
+      value: 'ALL' as const,
       label: 'Todos',
       count: warnings.length,
       active: 'bg-primary text-primary-foreground',
