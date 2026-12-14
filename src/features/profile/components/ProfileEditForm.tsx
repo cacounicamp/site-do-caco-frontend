@@ -1,13 +1,13 @@
-import { useId } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Camera, Save } from 'lucide-react';
 import type { User } from '@/shared/lib/auth';
 import { Button } from '@/shared/ui/button';
+import { FileButton } from '@/shared/ui/file-picker';
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { Progress } from '@/shared/ui/progress';
-import { CropDialog } from '@/shared/components/CropDialog';
+import { CropDialog } from '@/shared/components/form/CropDialog';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { useUpdateProfile } from '../hooks/useProfile';
@@ -22,7 +22,6 @@ interface ProfileEditFormProps {
 }
 
 export function ProfileEditForm({ user, onClose }: ProfileEditFormProps) {
-  const fileId = useId();
   const update = useUpdateProfile();
   const cropper = useImageCropper(null, { maxSize: AVATAR_SIDE });
   const { register, handleSubmit, formState } = useForm({
@@ -30,7 +29,7 @@ export function ProfileEditForm({ user, onClose }: ProfileEditFormProps) {
     defaultValues: { name: user.name },
   });
 
-  const { confirmClose } = useUnsavedChanges(formState.isDirty || Boolean(cropper.file));
+  const { confirmClose, release } = useUnsavedChanges(formState.isDirty || Boolean(cropper.file));
 
   const submit = handleSubmit(async ({ name }) => {
     try {
@@ -38,6 +37,7 @@ export function ProfileEditForm({ user, onClose }: ProfileEditFormProps) {
     } catch {
       return; // o erro já foi mostrado; mantém o formulário
     }
+    release();
     onClose();
   });
 
@@ -45,21 +45,16 @@ export function ProfileEditForm({ user, onClose }: ProfileEditFormProps) {
     <form onSubmit={submit} noValidate className="flex flex-col items-center gap-4">
       <div className="relative">
         <Avatar url={cropper.previewUrl ?? user.avatarUrl} name="Sua foto" />
-        <input
-          id={fileId}
-          type="file"
+        <FileButton
           accept="image/*"
-          className="sr-only peer"
-          onChange={cropper.handleFileSelect}
+          onFiles={([file]) => cropper.loadImage(file)}
           disabled={update.isPending}
-        />
-        <label
-          htmlFor={fileId}
+          size="icon"
           aria-label="Trocar foto"
-          className="absolute bottom-0 right-0 bg-primary text-primary-foreground rounded-full p-2 cursor-pointer hover:bg-primary/90 peer-focus-visible:ring-2 peer-focus-visible:ring-ring"
+          className="absolute bottom-0 right-0 rounded-full [&_svg]:size-5"
         >
-          <Camera className="h-5 w-5" />
-        </label>
+          <Camera />
+        </FileButton>
       </div>
 
       <div className="w-full max-w-md space-y-4">

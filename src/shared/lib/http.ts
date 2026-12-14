@@ -1,15 +1,9 @@
 /**
  * Cliente HTTP centralizado para todas as chamadas à API.
  */
-import { env } from '@/config/env';
 import { authService } from '@/shared/lib/auth';
+import { buildUrl, handleRejection } from './apiCommon';
 import { ApiError } from './errors';
-import { expireIfCurrent } from './session';
-
-function buildUrl(endpoint: string): string {
-  const cleanEndpoint = endpoint.startsWith('/') ? endpoint.slice(1) : endpoint;
-  return `${env.apiBaseUrl}/${cleanEndpoint}`;
-}
 
 function buildHeaders(
   customHeaders: HeadersInit = {},
@@ -34,16 +28,7 @@ async function handleResponse(response: Response, token: string | null) {
   if (!response.ok) {
     const error = await ApiError.fromResponse(response);
 
-    if (response.status === 401) {
-      expireIfCurrent(token);
-    }
-
-    // Formulário de perfil obrigatório não preenchido.
-    // Bridge temporário: o guard de rota (fase 3) vai consumir isso via ApiError.code
-    // diretamente; até lá, mantemos o evento global que o FormRequiredRedirect já escuta.
-    if (response.status === 403 && error.code === 'form_required' && typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('caco:form-required'));
-    }
+    handleRejection(error, token);
 
     throw error;
   }

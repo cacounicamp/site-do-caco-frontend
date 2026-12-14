@@ -8,7 +8,7 @@ import type { EventDetail, ParticipationStatus } from '../api/eventsApi';
 import { useParticipation } from '../hooks/useEvents';
 
 const OPTIONS: { status: ParticipationStatus; label: string; icon: LucideIcon; color: string }[] = [
-  { status: 'GOING', label: 'Vou participar', icon: Check, color: 'text-green-500' },
+  { status: 'GOING', label: 'Vou participar', icon: Check, color: 'text-success' },
   { status: 'INTERESTED', label: 'Tenho interesse', icon: Heart, color: 'text-primary' },
   { status: 'NOT_GOING', label: 'Não vou participar', icon: X, color: 'text-destructive' },
 ];
@@ -32,7 +32,7 @@ export function ParticipationMenu({ event }: { event: EventDetail }) {
       <DropdownMenuTrigger asChild>
         <Button size="lg" className="flex-1 gap-2 font-semibold" disabled={participation.isPending}>
           <Bookmark className={cn('w-5 h-5', current && 'fill-current')} />
-          {current?.label ?? 'Quer participar?'}
+          {current?.label ?? 'Quero participar'}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">

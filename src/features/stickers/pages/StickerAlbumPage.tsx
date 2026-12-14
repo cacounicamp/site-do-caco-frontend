@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Gift } from 'lucide-react';
-import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { ClaimCodeForm } from '../components/ClaimCodeForm';
 import { StickerGrid } from '../components/StickerGrid';
 import { useClaimSticker, useMyStickers, useStickerCatalog } from '../hooks/useStickers';
+import { LoadError } from '@/shared/components/LoadError';
 
 function RedeemCard() {
   const [code, setCode] = useState('');
@@ -38,16 +38,7 @@ function Collection() {
   const error = (!catalog.data && catalog.error) || (!mine.data && mine.error);
 
   if (error) {
-    return (
-      <div className="space-y-3 py-12 text-center">
-        <p role="alert" className="text-destructive">
-          Erro ao carregar o álbum: {error.message}
-        </p>
-        <Button variant="outline" onClick={() => Promise.all([catalog.refetch(), mine.refetch()])}>
-          Tentar novamente
-        </Button>
-      </div>
-    );
+    return <LoadError message={error.message} onRetry={() => Promise.all([catalog.refetch(), mine.refetch()])} />;
   }
   if (!catalog.data || !mine.data) return <Spinner className="py-12" />;
 
@@ -66,16 +57,13 @@ export function StickerAlbumPage() {
   usePageTitle('Álbum de Figurinhas');
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8">
-      <div>
-        <h1 className="text-4xl font-bold mb-2">Álbum de Figurinhas</h1>
-        <p className="text-muted-foreground">Colecione figurinhas participando dos eventos do CACo</p>
-      </div>
+    <div className="container space-y-6 py-8">
+      <h1 className="text-3xl font-bold">Álbum de figurinhas</h1>
 
       <RedeemCard />
 
       <section>
-        <h2 className="text-2xl font-bold mb-2">Minha Coleção</h2>
+        <h2 className="mb-1 text-xl font-bold">Minha coleção</h2>
         <Collection />
       </section>
     </div>

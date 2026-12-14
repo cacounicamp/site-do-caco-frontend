@@ -3,5 +3,5 @@
  * própria feature.
  */
 
-/** A home junta banners, avisos e notícias: quem altera um deles deve invalidá-la. */
+/** A home junta banners, avisos e informes: quem altera um deles deve invalidá-la. */
 export const homeDashboardKey = ['home', 'dashboard'] as const;

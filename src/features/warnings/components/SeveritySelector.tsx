@@ -21,7 +21,7 @@ export function SeveritySelector({ value, onChange }: SeveritySelectorProps) {
               aria-pressed={value === level}
               onClick={() => onChange(level)}
               className={cn(
-                'flex flex-col items-center justify-center gap-1 px-3 py-2.5 rounded-lg font-medium transition-colors',
+                'flex flex-col items-center justify-center gap-1 px-3 py-2.5 rounded-lg font-medium',
                 value === level ? solid : soft,
               )}
             >

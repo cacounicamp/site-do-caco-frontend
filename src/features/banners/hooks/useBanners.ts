@@ -1,7 +1,8 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient, type InvalidateQueryFilters } from '@tanstack/react-query';
 import { homeDashboardKey } from '@/shared/lib/queryKeys';
 import { useToast } from '@/shared/ui/use-toast';
 import { bannersApi, type BannerSummary, type ProgressCallback } from '../api/bannersApi';
+import { useToastMutation } from '@/shared/hooks/useToastMutation';
 
 export const bannerKeys = {
   all: ['banners'] as const,
@@ -17,29 +18,21 @@ export function useInactiveBanners() {
   return useQuery({ queryKey: bannerKeys.inactive, queryFn: bannersApi.listInactive });
 }
 
+// Os banners ativos também aparecem na home
+const changedByBanners: InvalidateQueryFilters[] = [{ queryKey: bannerKeys.all }, { queryKey: homeDashboardKey }];
+
 function useInvalidateBanners() {
   const queryClient = useQueryClient();
 
-  return () =>
-    Promise.all([
-      queryClient.invalidateQueries({ queryKey: bannerKeys.all }),
-      queryClient.invalidateQueries({ queryKey: homeDashboardKey }),
-    ]);
+  return () => Promise.all(changedByBanners.map((filters) => queryClient.invalidateQueries(filters)));
 }
 
 function useBannerMutation<T>(mutationFn: (variables: T) => Promise<unknown>, success: string, failure: string) {
-  const invalidate = useInvalidateBanners();
-  const { toast } = useToast();
-
-  return useMutation({
+  return useToastMutation({
     mutationFn,
-    onSuccess: () => {
-      toast({ title: success });
-      return invalidate();
-    },
-    onError: (error) => {
-      toast({ title: failure, description: error.message, variant: 'destructive' });
-    },
+    success,
+    failure,
+    invalidate: changedByBanners,
   });
 }
 

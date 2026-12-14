@@ -62,7 +62,7 @@ export function StickerClaimPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-primary/5 via-background to-primary/10">
+    <div className="flex min-h-[70vh] items-center justify-center p-4">
       {result ? (
         <ClaimedSticker result={result} onClaimAnother={claimAnother} />
       ) : (
@@ -108,8 +108,8 @@ export function StickerClaimPage() {
 
           <div className="text-center">
             <Link
-              to="/perfil"
-              className="text-sm text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1"
+              to="/album"
+              className="text-sm text-muted-foreground hover:text-primary inline-flex items-center gap-1"
             >
               Ver minha coleção <ArrowRight className="w-3 h-3" />
             </Link>

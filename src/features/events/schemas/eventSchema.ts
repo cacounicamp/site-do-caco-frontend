@@ -13,9 +13,7 @@ const fields = z.object({
   endDate: z.date().nullable(),
   endTime: timeField,
   locationId: z.string(),
-  type: z.enum(['CACO', 'IC', 'FERIADO']),
   importance: z.enum(['MAJOR', 'MINOR']),
-  status: z.enum(['SCHEDULED', 'HAPPENING', 'ENDED']),
 });
 
 /** Valores do formulário: as datas começam vazias. */
@@ -57,9 +55,7 @@ export const emptyEventForm: EventFormValues = {
   endDate: null,
   endTime: '',
   locationId: '',
-  type: 'CACO',
   importance: 'MINOR',
-  status: 'SCHEDULED',
 };
 
 export const eventDraftSchema = fields.extend({
@@ -85,9 +81,7 @@ export function toEventForm(event: EventDetail): EventFormValues {
     endDate: end,
     endTime: toTimeValue(end),
     locationId: event.location?.id ?? '',
-    type: event.type,
     importance: event.importance,
-    status: event.status,
   };
 }
 
@@ -106,7 +100,6 @@ export function toEventFormData(
   data.append('description', values.description);
   data.append('startDate', toLocalISOString(startOf(values)) as string);
   data.append('endDate', toLocalISOString(endOf(values)) as string);
-  data.append('type', values.type);
   data.append('importance', values.importance);
 
   // Omitir o local na edição mantém o atual
@@ -114,7 +107,6 @@ export function toEventFormData(
   else if (isUpdate) data.append('removeLocation', 'true');
 
   if (isUpdate) {
-    data.append('status', values.status);
     data.append('removeCoverImage', String(cover.removed));
   }
   if (cover.file) data.append('coverImage', cover.file);

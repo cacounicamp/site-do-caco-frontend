@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Plus, X } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
+import { Tooltip } from '@/shared/ui/tooltip';
 import { cn } from '@/shared/lib/utils';
 import type { Subject } from '../../api/examsApi';
 import { useSubjectSearch } from '../../hooks/useExams';
@@ -50,20 +51,21 @@ export function SubjectTabs({ subjects, selected, onSelect, onAdd, onDelete }: S
                 ref={active ? activeRef : undefined}
                 className={cn(
                   'flex shrink-0 items-center rounded-full',
-                  active ? 'bg-blue-600 text-white' : 'bg-muted hover:bg-muted/70',
+                  active ? 'bg-info text-info-foreground' : 'bg-muted hover:bg-muted/70',
                 )}
               >
-                <button
-                  type="button"
-                  aria-pressed={active}
-                  title={subject.name}
-                  onClick={() => onSelect(subject.subjectCode)}
-                  className={cn('flex items-center gap-2 py-2 pl-4 text-sm', active ? 'pr-1.5' : 'pr-4')}
-                >
-                  <span className="font-mono font-semibold">{subject.subjectCode}</span>
-                  {/* Na busca o nome aparece, para dar para ver o que foi encontrado */}
-                  {found.active && <span className="max-w-[12rem] truncate">{subject.name}</span>}
-                </button>
+                <Tooltip content={subject.name}>
+                  <button
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onSelect(subject.subjectCode)}
+                    className={cn('flex items-center gap-2 py-2 pl-4 text-sm', active ? 'pr-1.5' : 'pr-4')}
+                  >
+                    <span className="font-mono font-semibold">{subject.subjectCode}</span>
+                    {/* Na busca o nome aparece, para dar para ver o que foi encontrado */}
+                    {found.active && <span className="max-w-[12rem] truncate">{subject.name}</span>}
+                  </button>
+                </Tooltip>
                 {active && (
                   <button
                     type="button"

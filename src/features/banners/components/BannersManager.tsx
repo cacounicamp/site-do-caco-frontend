@@ -1,3 +1,6 @@
+import { useCloseIfMissing } from '@/shared/hooks/useCloseIfMissing';
+import { useRecord } from '@/shared/hooks/useRecord';
+import { useEditRoute } from '@/shared/hooks/useEditRoute';
 import { useState } from 'react';
 import {
   closestCenter,
@@ -11,7 +14,6 @@ import {
 import { arrayMove, rectSortingStrategy, SortableContext, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { Plus } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/ui/accordion';
-import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
@@ -25,8 +27,9 @@ import {
 } from '../hooks/useBanners';
 import { BannerFormDialog } from './BannerFormDialog';
 import { BannerItem } from './BannerItem';
+import { LoadErrorCard } from '@/shared/components/LoadError';
 
-const GRID = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 md:gap-4 pb-4';
+const GRID = 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 pb-4';
 
 /** Seção de banners do painel: criar, editar, ativar, reordenar e excluir. */
 export function BannersManager() {
@@ -36,8 +39,10 @@ export function BannersManager() {
   const toggle = useToggleBanner();
   const remove = useDeleteBanner();
 
-  // undefined: formulário fechado; null: criando; objeto: editando
-  const [editing, setEditing] = useState<BannerSummary | null | undefined>(undefined);
+  const { editing, create, edit, close } = useEditRoute('/admin/banners', { list: '/admin', overlay: true });
+  const loaded = active.data && inactive.data ? [...active.data, ...inactive.data] : undefined;
+  const edited = useRecord(editing, loaded, (banner) => banner.id);
+  useCloseIfMissing(edited.missing, close, 'Banner não encontrado');
   const [deleting, setDeleting] = useState<string | null>(null);
 
   const sensors = useSensors(
@@ -63,27 +68,21 @@ export function BannersManager() {
   const error = active.error ?? inactive.error;
   if (error) {
     return (
-      <Card>
-        <CardContent className="flex flex-wrap items-center justify-between gap-3 p-6">
-          <p role="alert" className="text-sm text-destructive">
-            Erro ao carregar banners: {error.message}
-          </p>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              active.refetch();
-              inactive.refetch();
-            }}
-          >
-            Tentar novamente
-          </Button>
-        </CardContent>
-      </Card>
+      <LoadErrorCard
+        message={`Erro ao carregar banners: ${error.message}`}
+        onRetry={() => {
+          active.refetch();
+          inactive.refetch();
+        }}
+      />
     );
   }
 
-  const itemProps = { onEdit: setEditing, onToggle: toggle.mutate, onDelete: setDeleting };
+  const itemProps = {
+    onEdit: (banner: BannerSummary) => edit(banner.id),
+    onToggle: toggle.mutate,
+    onDelete: setDeleting,
+  };
 
   return (
     <>
@@ -91,9 +90,7 @@ export function BannersManager() {
         <Card>
           <CardHeader>
             <CardTitle className="text-lg md:text-xl">Banners Ativos</CardTitle>
-            <p className="text-xs md:text-sm text-muted-foreground">
-              Arraste para reordenar. Use o botão para desativar.
-            </p>
+            <p className="text-xs md:text-sm text-muted-foreground">Arraste a imagem para reordenar.</p>
           </CardHeader>
           <CardContent>
             <SortableContext items={activeBanners.map((banner) => banner.id)} strategy={rectSortingStrategy}>
@@ -104,11 +101,11 @@ export function BannersManager() {
 
                 <button
                   type="button"
-                  onClick={() => setEditing(null)}
+                  onClick={() => create()}
                   aria-label="Criar banner"
-                  className="w-full aspect-[21/9] rounded-lg border-2 border-dashed border-primary/30 hover:border-primary hover:bg-primary/5 transition-colors flex items-center justify-center group"
+                  className="flex min-h-32 w-full items-center justify-center rounded-lg border-2 border-dashed border-input hover:border-primary hover:bg-muted"
                 >
-                  <Plus className="h-8 w-8 md:h-12 md:w-12 text-primary/50 group-hover:text-primary transition-colors" />
+                  <Plus className="h-8 w-8 text-muted-foreground" />
                 </button>
               </div>
             </SortableContext>
@@ -129,7 +126,7 @@ export function BannersManager() {
                       Banners Inativos ({inactiveBanners.length})
                     </CardTitle>
                     <p className="text-xs md:text-sm text-muted-foreground text-left">
-                      Use o botão para ativar. Banners ativados vão para o final da lista ativa.
+                      Banners ativados vão para o final da lista ativa.
                     </p>
                   </div>
                 </AccordionTrigger>
@@ -157,10 +154,12 @@ export function BannersManager() {
         open={deleting !== null}
         onOpenChange={(open) => !open && setDeleting(null)}
         onConfirm={() => deleting && remove.mutate(deleting)}
-        description="Tem certeza que deseja excluir este banner? Esta ação não pode ser desfeita."
+        description={`Excluir o banner "${loaded?.find((banner) => banner.id === deleting)?.title ?? ''}"? Essa ação não pode ser desfeita.`}
       />
 
-      {editing !== undefined && <BannerFormDialog banner={editing} onClose={() => setEditing(undefined)} />}
+      {(editing === null || edited.record) && (
+        <BannerFormDialog key={editing ?? 'new'} banner={edited.record ?? null} onClose={close} />
+      )}
     </>
   );
 }

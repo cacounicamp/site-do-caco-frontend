@@ -1,7 +1,7 @@
 /**
  * Atalho para os tipos gerados a partir do backend (`npm run api:types`).
  *
- * @example type News = Schema<'NewsDetailDTO'>;
+ * @example type Bulletin = Schema<'BulletinDetailDTO'>;
  */
 import type { components } from './api';
 

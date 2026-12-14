@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useMatch } from 'react-router-dom';
 import { User } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Spinner } from '@/shared/components/Spinner';
+import { useFormNavigation } from '@/shared/hooks/useEditRoute';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { MyStickers } from '@/features/stickers';
 import type { User as SessionUser } from '@/shared/lib/auth';
@@ -11,26 +11,19 @@ import { Avatar } from '../components/Avatar';
 import { ProfileEditForm } from '../components/ProfileEditForm';
 import { WhatsAppGroupCard } from '../components/WhatsAppGroupCard';
 import { useMe } from '../hooks/useProfile';
+import { LoadError } from '@/shared/components/LoadError';
 
 const ROLE_LABELS: Partial<Record<SessionUser['role'], string>> = { ADMIN: 'Admin', SUPER_ADMIN: 'Super Admin' };
 
 export function ProfilePage() {
   usePageTitle('Meu Perfil');
   const { data: user, error, refetch } = useMe();
-  const [editing, setEditing] = useState(false);
+  const editing = useMatch('/perfil/editar') !== null;
+  const { open, close } = useFormNavigation('/perfil');
 
   if (!user) {
     if (!error) return <Spinner className="min-h-[60vh]" />;
-    return (
-      <div className="space-y-3 py-20 text-center">
-        <p role="alert" className="text-destructive">
-          Erro ao carregar perfil: {error.message}
-        </p>
-        <Button variant="outline" onClick={() => refetch()}>
-          Tentar novamente
-        </Button>
-      </div>
-    );
+    return <LoadError className="py-20" message={`Erro ao carregar perfil: ${error.message}`} onRetry={refetch} />;
   }
 
   return (
@@ -43,7 +36,7 @@ export function ProfilePage() {
         </CardHeader>
         <CardContent>
           {editing ? (
-            <ProfileEditForm user={user} onClose={() => setEditing(false)} />
+            <ProfileEditForm user={user} onClose={close} />
           ) : (
             <div className="flex flex-col items-center gap-4">
               <Avatar url={user.avatarUrl} name={user.name} />
@@ -56,7 +49,7 @@ export function ProfilePage() {
                   </span>
                 )}
               </div>
-              <Button onClick={() => setEditing(true)}>Editar Perfil</Button>
+              <Button onClick={() => open('/perfil/editar')}>Editar Perfil</Button>
             </div>
           )}
         </CardContent>
@@ -67,7 +60,11 @@ export function ProfilePage() {
       <Card>
         <CardHeader className="pb-4">
           <div className="flex flex-col gap-3 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
-            <CardTitle className="text-xl sm:text-2xl">Meu Álbum de Figurinhas</CardTitle>
+            <CardTitle className="text-xl sm:text-2xl">
+              <Link to="/album" className="hover:underline">
+                Meu álbum de figurinhas
+              </Link>
+            </CardTitle>
             <Button asChild className="w-full sm:w-auto">
               <Link to="/figurinhas/resgatar">Adicionar figurinha</Link>
             </Button>

@@ -1,0 +1,264 @@
+/* Estilos do editor de markdown */
+
+/* =========================================
+   1. Variáveis e Escopo Principal
+   ========================================= */
+/*
+ * A biblioteca declara as próprias cores na raiz do editor e das janelas dele. A classe repetida
+ * ganha dessas regras, e o editor passa a seguir o tema do site, claro ou escuro.
+ */
+.caco-editor.caco-editor {
+  --basePageBg: hsl(var(--background));
+  --baseBase: hsl(var(--background));
+  --baseBg: hsl(var(--background));
+  --baseBgSubtle: hsl(var(--muted));
+  --baseBgHover: hsl(var(--accent));
+  --baseBgActive: hsl(var(--accent));
+  --baseLine: hsl(var(--border));
+  --baseBorder: hsl(var(--border));
+  --baseBorderHover: hsl(var(--ring));
+  --baseSolid: hsl(var(--muted-foreground));
+  --baseSolidHover: hsl(var(--foreground));
+  --baseText: hsl(var(--foreground));
+  --baseTextContrast: hsl(var(--foreground));
+
+  --accentBase: hsl(var(--primary));
+  --accentBg: hsl(var(--primary) / 0.1);
+  --accentBgSubtle: hsl(var(--primary) / 0.05);
+  --accentBgHover: hsl(var(--primary) / 0.2);
+  --accentBgActive: hsl(var(--primary) / 0.3);
+  --accentLine: hsl(var(--primary) / 0.4);
+  --accentBorder: hsl(var(--primary));
+  --accentBorderHover: hsl(var(--primary));
+  --accentSolid: hsl(var(--primary));
+  --accentSolidHover: hsl(var(--primary) / 0.9);
+  --accentText: hsl(var(--primary));
+  --accentTextContrast: hsl(var(--primary-foreground));
+}
+
+.mdx-editor-wrapper {
+  font-family: inherit;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background-color: hsl(var(--background));
+}
+
+/* =========================================
+   2. Toolbar e Botões
+   ========================================= */
+.mdx-editor-wrapper .mdxeditor-toolbar {
+  /* Em telas estreitas os botões descem de linha em vez de rolar para o lado */
+  flex-wrap: wrap;
+  background-color: hsl(var(--muted)) !important;
+  border-bottom: 1px solid hsl(var(--border));
+  padding: 0.5rem;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+}
+
+.mdx-editor-wrapper .mdxeditor-toolbar button {
+  cursor: pointer !important;
+  color: hsl(var(--foreground));
+}
+
+.mdx-editor-wrapper .mdxeditor-toolbar button:hover {
+  background-color: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+/* Trigger do Dropdown (Paragraph, etc) */
+.mdx-editor-wrapper button[role='combobox'] {
+  background-color: transparent !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.mdx-editor-wrapper button[role='combobox']:hover {
+  background-color: hsl(var(--accent)) !important;
+  color: hsl(var(--accent-foreground)) !important;
+}
+
+/* =========================================
+   3. Elementos Globais / Portals (CORREÇÃO AQUI)
+   Estes elementos ficam fora do .mdx-editor-wrapper no DOM
+   ========================================= */
+
+/* --- Dropdowns (Selects) --- */
+.mdxeditor-select-content {
+  background-color: hsl(var(--popover)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  padding: 4px !important;
+  z-index: 50 !important;
+}
+
+.mdxeditor-select-item {
+  color: hsl(var(--popover-foreground)) !important;
+  border-radius: 2px !important;
+  cursor: pointer !important;
+  outline: none !important;
+}
+
+.mdxeditor-select-item[data-highlighted] {
+  background-color: hsl(var(--accent)) !important;
+  color: hsl(var(--accent-foreground)) !important;
+}
+
+.mdxeditor-select-item-indicator {
+  color: hsl(var(--primary)) !important;
+}
+
+/* --- Popups e Dialogs (Link, Imagem) --- */
+/* Removemos o aninhamento .mdx-editor-wrapper para funcionar globalmente */
+
+.mdxeditor-popup-container {
+  z-index: 50 !important;
+}
+
+/* O cartão do formulário (Inserir Link/Imagem) */
+.mdxeditor-popup-container [role='dialog'],
+.mdxeditor-popup-container form {
+  background-color: hsl(var(--popover)) !important;
+  color: hsl(var(--popover-foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1) !important;
+}
+
+/* Botões dentro dos popups (Salvar/Cancelar) */
+.mdxeditor-popup-container button {
+  cursor: pointer !important;
+}
+
+/* Inputs dentro dos popups */
+.mdxeditor-popup-container input[type='text'] {
+  background-color: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+}
+
+/* =========================================
+   4. Área de Edição (Conteúdo)
+   ========================================= */
+.mdx-editor-wrapper .mdxeditor-root-contenteditable {
+  padding: 1rem;
+  min-height: 300px;
+  max-height: 600px;
+  overflow-y: auto;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+  border-bottom-left-radius: var(--radius);
+  border-bottom-right-radius: var(--radius);
+}
+
+/* O texto de exemplo da biblioteca passava da caixa e criava rolagem lateral */
+.mdx-editor-wrapper .mdxeditor-root-contenteditable > [class*='_placeholder_'] {
+  max-width: calc(100% - 2rem);
+}
+
+.mdx-editor-wrapper .mdxeditor-root-contenteditable:focus {
+  outline: none;
+}
+
+/* =========================================
+   5. Estilização do Markdown Renderizado
+   ========================================= */
+.mdx-editor-wrapper img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  margin: 1rem 0;
+  border: 1px solid hsl(var(--border));
+}
+
+.mdx-editor-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.mdx-editor-wrapper th,
+.mdx-editor-wrapper td {
+  border: 1px solid hsl(var(--border));
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.mdx-editor-wrapper th {
+  background-color: hsl(var(--muted));
+  font-weight: 600;
+}
+
+.mdx-editor-wrapper a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.mdx-editor-wrapper h1,
+.mdx-editor-wrapper h2,
+.mdx-editor-wrapper h3 {
+  color: hsl(var(--foreground));
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.mdx-editor-wrapper h1 {
+  font-size: 2em;
+  margin: 0.67em 0;
+}
+.mdx-editor-wrapper h2 {
+  font-size: 1.5em;
+  margin: 0.75em 0;
+  border-bottom: 1px solid hsl(var(--border));
+  padding-bottom: 0.3em;
+}
+
+/* Blocos de Código */
+.mdx-editor-wrapper pre {
+  background-color: hsl(var(--secondary));
+  padding: 1rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+
+.mdx-editor-wrapper code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+.mdx-editor-wrapper :not(pre) > code {
+  background-color: hsl(var(--muted));
+  padding: 0.2em 0.4em;
+  border-radius: 0.25rem;
+}
+
+/* =========================================
+   Correção: Listas (UL / OL)
+   ========================================= */
+
+.mdx-editor-wrapper ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+.mdx-editor-wrapper ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+.mdx-editor-wrapper li {
+  margin: 0.25rem 0;
+}
+
+.mdx-editor-wrapper ul ul {
+  list-style: circle;
+}
+
+.mdx-editor-wrapper ul ul ul {
+  list-style: square;
+}

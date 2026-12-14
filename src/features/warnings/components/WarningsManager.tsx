@@ -1,3 +1,6 @@
+import { useCloseIfMissing } from '@/shared/hooks/useCloseIfMissing';
+import { useRecord } from '@/shared/hooks/useRecord';
+import { useEditRoute } from '@/shared/hooks/useEditRoute';
 import { useState } from 'react';
 import { AlertTriangle, Plus } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/ui/accordion';
@@ -9,6 +12,7 @@ import type { Warning } from '../api/warningsApi';
 import { useDeleteWarning, useExpireWarning, useWarnings } from '../hooks/useWarnings';
 import { WarningFormDialog } from './WarningFormDialog';
 import { WarningList } from './WarningList';
+import { LoadErrorCard } from '@/shared/components/LoadError';
 
 // Os mais recentes primeiro
 const byStartDesc = (a: Warning, b: Warning) => new Date(b.startsAt).getTime() - new Date(a.startsAt).getTime();
@@ -19,8 +23,9 @@ export function WarningsManager() {
   const remove = useDeleteWarning();
   const expire = useExpireWarning();
 
-  // undefined: formulário fechado; null: criando; objeto: editando
-  const [editing, setEditing] = useState<Warning | null | undefined>(undefined);
+  const { editing, create, edit, close } = useEditRoute('/admin/avisos', { list: '/admin', overlay: true });
+  const edited = useRecord(editing, data, (warning) => warning.id);
+  useCloseIfMissing(edited.missing, close, 'Aviso não encontrado');
   const [deleting, setDeleting] = useState<string | null>(null);
 
   if (isPending) {
@@ -28,18 +33,7 @@ export function WarningsManager() {
   }
 
   if (error) {
-    return (
-      <Card>
-        <CardContent className="flex flex-wrap items-center justify-between gap-3 p-6">
-          <p role="alert" className="text-sm text-destructive">
-            Erro ao carregar avisos: {error.message}
-          </p>
-          <Button variant="outline" size="sm" onClick={() => refetch()}>
-            Tentar novamente
-          </Button>
-        </CardContent>
-      </Card>
-    );
+    return <LoadErrorCard message={`Erro ao carregar avisos: ${error.message}`} onRetry={refetch} />;
   }
 
   const now = new Date();
@@ -47,7 +41,7 @@ export function WarningsManager() {
   const current = sorted.filter((warning) => new Date(warning.expiresAt) > now);
   const expired = sorted.filter((warning) => new Date(warning.expiresAt) <= now);
 
-  const listProps = { onEdit: setEditing, onDelete: setDeleting };
+  const listProps = { onEdit: (warning: Warning) => edit(warning.id), onDelete: setDeleting };
 
   return (
     <>
@@ -61,7 +55,7 @@ export function WarningsManager() {
               </CardTitle>
               <p className="text-xs md:text-sm text-muted-foreground mt-1">Avisos que ainda não expiraram</p>
             </div>
-            <Button onClick={() => setEditing(null)} size="sm">
+            <Button onClick={() => create()} size="sm">
               <Plus className="h-4 w-4" />
               Novo Aviso
             </Button>
@@ -109,7 +103,9 @@ export function WarningsManager() {
         description="Tem certeza que deseja excluir este aviso? Esta ação não pode ser desfeita."
       />
 
-      {editing !== undefined && <WarningFormDialog warning={editing} onClose={() => setEditing(undefined)} />}
+      {(editing === null || edited.record) && (
+        <WarningFormDialog key={editing ?? 'new'} warning={edited.record ?? null} onClose={close} />
+      )}
     </>
   );
 }

@@ -1,51 +1,84 @@
 import { useState } from 'react';
+import { ArrowLeft, Upload } from 'lucide-react';
 import { site } from '@/config/site';
-import { useMediaQuery } from '@/shared/hooks/useMediaQuery';
+import { useIsMobile } from '@/shared/hooks/useMediaQuery';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
+import { Button } from '@/shared/ui/button';
+import { SearchInput } from '@/shared/ui/search-input';
 import type { ExamFilterValues } from '../api/examsApi';
 import { ExamFilters } from '../components/ExamFilters';
 import { PagedResults, ScrollResults } from '../components/ExamResults';
+import { SubjectGrid } from '../components/SubjectGrid';
+import { useExamFilterParams } from '../hooks/useExamFilterParams';
+import { useExamSubjects } from '../hooks/useExams';
 
 const NO_FILTERS: ExamFilterValues = { subjectCode: null, year: null, typeId: null, professor: null };
 
 export function ExamBankPage() {
-  usePageTitle('Banco de Provas');
-  const isMobile = useMediaQuery('(max-width: 767px)');
-  const [filters, setFilters] = useState(NO_FILTERS);
-  const [page, setPage] = useState(0);
+  const isMobile = useIsMobile();
+  const { filters, page, setFilters, setPage } = useExamFilterParams();
+  const [search, setSearch] = useState('');
+  const subjects = useExamSubjects();
+  // Sem filtro nenhum, a página é a grade de disciplinas
   const filtered = Object.values(filters).some(Boolean);
+  const subject = subjects.data?.find((item) => item.subjectCode === filters.subjectCode);
+  const title = filters.subjectCode ?? 'Banco de Provas';
+  usePageTitle(title);
 
-  const changeFilters = (next: ExamFilterValues) => {
-    setFilters(next);
-    setPage(0);
+  const pickSubject = (subjectCode: string) => {
+    setSearch('');
+    setFilters({ ...filters, subjectCode });
+    window.scrollTo({ top: 0 });
   };
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="max-w-5xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-2">Banco de Provas</h1>
-          <p className="text-muted-foreground">Acesse provas anteriores organizadas por disciplina, ano e tipo</p>
+    <div className="container py-8">
+      <div className="mx-auto max-w-4xl">
+        {/* Enviar uma prova fica no alto, à direita, com ou sem filtro */}
+        <div className="mb-4 flex items-center justify-between gap-3">
+          {filtered ? (
+            <button
+              type="button"
+              onClick={() => setFilters(NO_FILTERS)}
+              className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
+            >
+              <ArrowLeft className="h-4 w-4" /> Disciplinas
+            </button>
+          ) : (
+            <h1 className="text-3xl font-bold">{title}</h1>
+          )}
+          <Button asChild variant="outline" className="shrink-0 max-md:h-11">
+            <a href={site.adicionarProvaUrl} target="_blank" rel="noopener noreferrer">
+              <Upload /> Enviar prova
+            </a>
+          </Button>
         </div>
 
-        <ExamFilters filters={filters} onChange={changeFilters} onClear={() => changeFilters(NO_FILTERS)} />
+        {/* Com filtro, o botão fica ao lado do título; sem filtro, ao lado da busca */}
+        <ExamFilters filters={filters} onChange={setFilters}>
+          {filtered ? (
+            <div className="mr-auto min-w-0">
+              <h1 className="text-3xl font-bold">{title}</h1>
+              {subject && <p className="text-lg text-muted-foreground">{subject.name}</p>}
+            </div>
+          ) : (
+            <SearchInput
+              aria-label="Buscar disciplina"
+              placeholder="Buscar disciplina por código ou nome..."
+              value={search}
+              onChange={setSearch}
+              className="flex-1"
+            />
+          )}
+        </ExamFilters>
 
-        {isMobile ? (
+        {!filtered ? (
+          <SubjectGrid search={search} onSelect={pickSubject} />
+        ) : isMobile ? (
           <ScrollResults filters={filters} filtered={filtered} />
         ) : (
           <PagedResults filters={filters} filtered={filtered} page={page} onPageChange={setPage} />
         )}
-
-        <div className="mt-12 pt-8 border-t text-center">
-          <a
-            href={site.adicionarProvaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
-          >
-            Quer adicionar uma prova? Clique aqui
-          </a>
-        </div>
       </div>
     </div>
   );

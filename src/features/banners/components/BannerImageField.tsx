@@ -1,12 +1,13 @@
-import type { ChangeEvent } from 'react';
 import Cropper from 'react-easy-crop';
 import { Crop, Upload } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
+import { FileButton, FileDropzone } from '@/shared/ui/file-picker';
+import { ZoomSlider } from '@/shared/components/form/ZoomSlider';
 import { useToast } from '@/shared/ui/use-toast';
 import type { ImageCropper } from '@/shared/hooks/useImageCropper';
 import { MAX_BANNER_IMAGE_BYTES } from '../schemas/bannerSchema';
 
-/** Recorte 21:9 mostrado no lugar do formulário, sem abrir um segundo diálogo. */
+/** Recorte 16:9 mostrado no lugar do formulário, sem abrir um segundo diálogo. */
 export function BannerCropStep({ cropper }: { cropper: ImageCropper }) {
   return (
     <div className="space-y-4">
@@ -15,25 +16,14 @@ export function BannerCropStep({ cropper }: { cropper: ImageCropper }) {
           image={cropper.imageSrc ?? undefined}
           crop={cropper.crop}
           zoom={cropper.zoom}
-          aspect={21 / 9}
+          aspect={16 / 9}
           onCropChange={cropper.setCrop}
           onZoomChange={cropper.setZoom}
           onCropComplete={cropper.onCropComplete}
         />
       </div>
 
-      <label className="block space-y-2 text-sm font-medium">
-        Zoom
-        <input
-          type="range"
-          min={1}
-          max={3}
-          step="any"
-          value={cropper.zoom}
-          onChange={(e) => cropper.setZoom(Number(e.target.value))}
-          className="w-full"
-        />
-      </label>
+      <ZoomSlider value={cropper.zoom} onChange={cropper.setZoom} />
 
       {cropper.error && (
         <p role="alert" className="text-sm text-destructive">
@@ -58,19 +48,12 @@ export function BannerCropStep({ cropper }: { cropper: ImageCropper }) {
 export function BannerImageField({ cropper, disabled }: { cropper: ImageCropper; disabled?: boolean }) {
   const { toast } = useToast();
 
-  const selectFile = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const problem =
-      (!file.type.startsWith('image/') && 'Selecione um arquivo de imagem.') ||
-      (file.size > MAX_BANNER_IMAGE_BYTES && 'A imagem deve ter no máximo 8 MB.');
-    if (problem) {
-      toast({ title: 'Imagem não aceita', description: problem, variant: 'destructive' });
-      e.target.value = '';
+  const selectFile = ([file]: File[]) => {
+    if (file.size > MAX_BANNER_IMAGE_BYTES) {
+      toast({ title: 'Imagem não aceita', description: 'A imagem deve ter no máximo 8 MB.', variant: 'destructive' });
       return;
     }
-    cropper.handleFileSelect(e);
+    cropper.loadImage(file);
   };
 
   const recrop = async () => {
@@ -87,45 +70,27 @@ export function BannerImageField({ cropper, disabled }: { cropper: ImageCropper;
     }
   };
 
-  const fileInput = (
-    <input
-      id="bannerImage"
-      type="file"
-      accept="image/*"
-      onChange={selectFile}
-      disabled={disabled}
-      className="sr-only"
-    />
-  );
-
   if (!cropper.previewUrl) {
     return (
-      <label
-        htmlFor="bannerImage"
-        className="flex flex-col items-center gap-2 border-2 border-dashed border-primary/30 rounded-lg p-10 cursor-pointer hover:border-primary/50 transition-colors"
-      >
+      <FileDropzone accept="image/*" onFiles={selectFile} disabled={disabled} className="p-10">
         <Upload className="h-10 w-10 text-muted-foreground" />
-        <span className="text-sm text-muted-foreground">Clique para escolher a imagem do banner (máx. 8 MB)</span>
-        {fileInput}
-      </label>
+        <span className="text-sm text-muted-foreground">Clique ou arraste a imagem do banner (máx. 8 MB)</span>
+      </FileDropzone>
     );
   }
 
   return (
     <div className="space-y-2">
-      <div className="w-full aspect-[21/9] rounded-lg overflow-hidden bg-muted">
-        <img src={cropper.previewUrl} alt="Prévia do banner" className="w-full h-full object-cover" />
+      <div className="w-full aspect-video rounded-lg overflow-hidden bg-muted">
+        <img src={cropper.previewUrl} alt="Prévia do banner" className="w-full h-full object-contain" />
       </div>
       <div className="flex gap-2">
         <Button type="button" variant="ghost" size="sm" onClick={recrop} disabled={disabled}>
           Recortar novamente
         </Button>
-        <Button asChild variant="outline" size="sm">
-          <label htmlFor="bannerImage" className="cursor-pointer">
-            Trocar imagem
-          </label>
-        </Button>
-        {fileInput}
+        <FileButton accept="image/*" onFiles={selectFile} disabled={disabled} variant="outline" size="sm">
+          Trocar imagem
+        </FileButton>
       </div>
     </div>
   );

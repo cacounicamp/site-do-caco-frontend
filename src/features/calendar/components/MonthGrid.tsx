@@ -1,7 +1,7 @@
+import { isSameDay, lastDay, type EventSummary } from '@/features/events';
 import { CalendarDay } from './CalendarDay';
 import { useMemo } from 'react';
 import { cn } from '@/shared/lib/utils';
-import type { Schema } from '@/shared/types/schemas';
 
 const WEEKDAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
@@ -12,13 +12,6 @@ function normalizeDate(dateStr: string | Date) {
   const d = new Date(dateStr);
   d.setHours(0, 0, 0, 0);
   return d;
-}
-
-/**
- * Verifica se dois dias são iguais (apenas data)
- */
-function isSameDay(d1: Date, d2: Date) {
-  return d1.getFullYear() === d2.getFullYear() && d1.getMonth() === d2.getMonth() && d1.getDate() === d2.getDate();
 }
 
 /**
@@ -56,8 +49,8 @@ function getWeeksForMonth(year: number, month: number) {
 
 interface MonthGridProps {
   currentDate: Date;
-  events: Schema<'EventSummaryDTO'>[];
-  onEventClick: (event: Schema<'EventSummaryDTO'>) => void;
+  events: EventSummary[];
+  onEventClick: (event: EventSummary) => void;
 }
 
 export function MonthGrid({ currentDate, events, onEventClick }: MonthGridProps) {
@@ -75,7 +68,8 @@ export function MonthGrid({ currentDate, events, onEventClick }: MonthGridProps)
 
     return events.filter((e) => {
       const start = normalizeDate(e.startDate);
-      const end = normalizeDate(e.endDate);
+      // Um evento que só atravessa a meia-noite não ocupa o dia seguinte
+      const end = normalizeDate(lastDay(e.startDate, e.endDate));
 
       // Se é evento de um dia: start == target
       // Se é multi-day: target >= start AND target <= end
@@ -108,13 +102,12 @@ export function MonthGrid({ currentDate, events, onEventClick }: MonthGridProps)
               const daysEvents = getEventsForDay(date);
 
               return (
-                <div key={dIndex} className={cn(!isCurrentMonth && 'bg-muted/10 opacity-60')}>
+                <div key={dIndex} className={cn(!isCurrentMonth && 'bg-muted opacity-60')}>
                   <CalendarDay
                     date={date.getDate()}
                     events={daysEvents}
                     isToday={isTodayDate}
                     onEventClick={onEventClick}
-                    // Sem espaçadores complexos, apenas grid normal
                   />
                 </div>
               );

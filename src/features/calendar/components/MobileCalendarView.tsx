@@ -1,74 +1,49 @@
-import { EventCard } from './EventCard';
-import { Calendar } from 'lucide-react';
-import { cn } from '@/shared/lib/utils';
-import type { Schema } from '@/shared/types/schemas';
+import { EventRow, type EventSummary } from '@/features/events';
+import { EmptyState } from '@/shared/components/EmptyState';
+import { Button } from '@/shared/ui/button';
 
-/** Agenda em lista, para telas pequenas. */
-export function MobileCalendarView({ events }: { events: Schema<'EventSummaryDTO'>[] }) {
-  // Cada evento aparece uma vez, no dia em que começa
-  const eventsByDate: Record<string, Schema<'EventSummaryDTO'>[]> = {};
-  [...events]
-    .sort((a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime())
-    .forEach((event) => {
-      const dateKey = new Date(event.startDate).toDateString();
-      (eventsByDate[dateKey] ??= []).push(event);
-    });
-  const sortedDates = Object.keys(eventsByDate);
+function EventList({ events }: { events: EventSummary[] }) {
+  return (
+    <ul className="divide-y overflow-hidden rounded-xl border bg-card">
+      {events.map((event) => (
+        <li key={event.id}>
+          <EventRow event={event} />
+        </li>
+      ))}
+    </ul>
+  );
+}
 
+/** Agenda em lista, para telas pequenas: o que vem primeiro, o que passou depois. */
+export function MobileCalendarView({ events, onNextMonth }: { events: EventSummary[]; onNextMonth: () => void }) {
   if (events.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 text-center">
-        <div className="bg-muted rounded-full p-6 mb-4">
-          <Calendar className="h-10 w-10 text-muted-foreground" />
-        </div>
-        <h3 className="text-lg font-semibold mb-1">Sem eventos</h3>
-        <p className="text-muted-foreground max-w-xs">Nenhum evento encontrado para este mês.</p>
-      </div>
+      <EmptyState
+        title="Nenhum evento neste mês"
+        action={
+          <Button variant="outline" onClick={onNextMonth}>
+            Ver o mês seguinte
+          </Button>
+        }
+      >
+        O brejo está quieto.
+      </EmptyState>
     );
   }
 
+  const sorted = [...events].sort((a, b) => Date.parse(a.startDate) - Date.parse(b.startDate));
+  const coming = sorted.filter((event) => event.status !== 'ENDED');
+  const ended = sorted.filter((event) => event.status === 'ENDED').reverse();
+
   return (
-    <div className="space-y-8 pb-10">
-      {sortedDates.map((dateStr) => {
-        const dateEvents = eventsByDate[dateStr];
-        const date = new Date(dateStr);
-        const isToday = date.toDateString() === new Date().toDateString();
-
-        return (
-          <div key={dateStr} className="space-y-4">
-            {/* Date Header */}
-            <div className="flex items-center gap-3">
-              <div
-                className={cn(
-                  'flex flex-col items-center justify-center w-12 h-14 rounded-lg bg-card border shadow-sm shrink-0',
-                  isToday && 'bg-primary text-primary-foreground border-primary',
-                )}
-              >
-                <span className="text-xs font-medium uppercase opacity-80">
-                  {date.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}
-                </span>
-                <span className="text-xl font-bold">{date.getDate()}</span>
-              </div>
-
-              <div className="flex flex-col">
-                {isToday && <span className="text-sm font-semibold text-primary uppercase tracking-wider">Hoje</span>}
-                <h3 className="text-lg font-semibold capitalize leading-none">
-                  {date.toLocaleDateString('pt-BR', { weekday: 'long' })}
-                </h3>
-              </div>
-            </div>
-
-            {/* Events Grid for this date */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pl-0 md:pl-16">
-              {dateEvents.map((event) => (
-                <div key={event.id} className="w-full">
-                  <EventCard event={event} />
-                </div>
-              ))}
-            </div>
-          </div>
-        );
-      })}
+    <div className="space-y-6">
+      {coming.length > 0 && <EventList events={coming} />}
+      {ended.length > 0 && (
+        <section className="space-y-2">
+          <h3 className="text-sm font-bold text-muted-foreground">Já aconteceram</h3>
+          <EventList events={ended} />
+        </section>
+      )}
     </div>
   );
 }

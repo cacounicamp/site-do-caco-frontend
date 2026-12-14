@@ -32,7 +32,6 @@ describe('toEventFormData', () => {
 
     expect(data.get('startDate')).toBe('2026-03-10T00:00:00');
     expect(data.get('endDate')).toBe('2026-03-10T23:59:00');
-    expect(data.has('status')).toBe(false);
     expect(data.has('removeLocation')).toBe(false);
   });
 
@@ -40,7 +39,6 @@ describe('toEventFormData', () => {
     const data = toEventFormData(valid, noCover, true);
 
     expect(data.get('removeLocation')).toBe('true');
-    expect(data.get('status')).toBe('SCHEDULED');
   });
 });
 
@@ -55,7 +53,6 @@ describe('toEventForm', () => {
       endDate: '2026-03-11T18:00:00',
       location: null,
       coverImage: null,
-      type: 'IC',
       importance: 'MAJOR',
       status: 'ENDED',
       gallery: [],

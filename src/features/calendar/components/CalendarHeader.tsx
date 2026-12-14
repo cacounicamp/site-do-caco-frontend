@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
+import { Tooltip } from '@/shared/ui/tooltip';
 
 const MONTHS = [
   'Janeiro',
@@ -36,15 +37,21 @@ export function CalendarHeader({ currentDate, onChangeMonth }: CalendarHeaderPro
       </h2>
 
       <div className="flex items-center justify-center sm:justify-end gap-2 w-full order-2 sm:order-none">
-        <Button variant="outline" size="icon" onClick={() => onChangeMonth(-1)} title="Mês anterior">
-          <ChevronLeft className="h-4 w-4" />
-        </Button>
-        <Button variant="outline" className="px-6" onClick={handleTodayClick} title="Ir para o mês atual">
-          Hoje
-        </Button>
-        <Button variant="outline" size="icon" onClick={() => onChangeMonth(1)} title="Próximo mês">
-          <ChevronRight className="h-4 w-4" />
-        </Button>
+        <Tooltip content="Mês anterior">
+          <Button variant="outline" size="icon" onClick={() => onChangeMonth(-1)} aria-label="Mês anterior">
+            <ChevronLeft className="h-4 w-4" />
+          </Button>
+        </Tooltip>
+        <Tooltip content="Ir para o mês atual">
+          <Button variant="outline" className="px-6" onClick={handleTodayClick}>
+            Hoje
+          </Button>
+        </Tooltip>
+        <Tooltip content="Próximo mês">
+          <Button variant="outline" size="icon" onClick={() => onChangeMonth(1)} aria-label="Próximo mês">
+            <ChevronRight className="h-4 w-4" />
+          </Button>
+        </Tooltip>
       </div>
     </div>
   );

@@ -1,10 +1,8 @@
-import { useId } from 'react';
 import { Crop, Undo2, Upload } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
-import { useToast } from '@/shared/ui/use-toast';
-import { CropDialog } from '@/shared/components/CropDialog';
+import { FileDropzone } from '@/shared/ui/file-picker';
+import { CropDialog } from '@/shared/components/form/CropDialog';
 import { useImageCropper } from '@/shared/hooks/useImageCropper';
-import { cn } from '@/shared/lib/utils';
 
 // Basta para a tela e mantém o PNG bem abaixo do limite de envio
 const MAX_SIDE = 1024;
@@ -19,40 +17,24 @@ interface StickerImageInputProps {
 
 /** Escolhe a imagem por clique ou arrastando e a recorta. `currentUrl` é a imagem já salva. */
 export function StickerImageInput({ value, onChange, currentUrl, error, disabled }: StickerImageInputProps) {
-  const inputId = useId();
-  const { toast } = useToast();
   // PNG mantém o fundo transparente
   const cropper = useImageCropper(null, { type: 'image/png', maxSize: MAX_SIDE, onCrop: onChange });
 
-  const select = (file: File | undefined) => {
-    if (!file || disabled) return;
-    if (!file.type.startsWith('image/')) {
-      toast({ title: 'Selecione um arquivo de imagem', variant: 'destructive' });
-      return;
-    }
-    cropper.loadImage(file);
-  };
+  const select = ([file]: File[]) => cropper.loadImage(file);
 
   const source = value ? cropper.previewUrl : currentUrl;
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <label
-        htmlFor={inputId}
-        onDragOver={(e) => e.preventDefault()}
-        onDrop={(e) => {
-          e.preventDefault();
-          select(e.dataTransfer.files[0]);
-        }}
-        className={cn(
-          'flex flex-col items-center justify-center w-64 h-64 sm:w-80 sm:h-80 border-2 border-dashed rounded-xl overflow-hidden cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-primary',
-          error
-            ? 'border-destructive bg-destructive/5'
-            : 'border-primary/30 hover:border-primary/50 hover:bg-primary/5',
-        )}
+      <FileDropzone
+        accept="image/*"
+        onFiles={select}
+        disabled={disabled}
+        invalid={Boolean(error)}
+        className="h-64 w-64 gap-0 rounded-xl sm:h-80 sm:w-80"
       >
         {source ? (
-          <img src={source ?? undefined} alt="Prévia da figurinha" className="w-full h-full object-cover" />
+          <img src={source} alt="Prévia da figurinha" className="w-full h-full object-cover" />
         ) : (
           <>
             <Upload className="w-10 h-10 text-primary mb-2" />
@@ -60,19 +42,7 @@ export function StickerImageInput({ value, onChange, currentUrl, error, disabled
             <span className="text-xs text-muted-foreground">PNG, JPG ou WEBP</span>
           </>
         )}
-        <input
-          id={inputId}
-          type="file"
-          accept="image/*"
-          className="sr-only"
-          disabled={disabled}
-          onChange={(e) => {
-            select(e.target.files?.[0]);
-            // Permite escolher o mesmo arquivo de novo
-            e.target.value = '';
-          }}
-        />
-      </label>
+      </FileDropzone>
 
       {source && <p className="text-xs text-muted-foreground">Clique na imagem para trocar</p>}
       {value && (

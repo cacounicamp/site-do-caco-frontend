@@ -1,12 +1,12 @@
 import { useState, type ReactNode } from 'react';
-import { ChevronDown, SlidersHorizontal, X } from 'lucide-react';
+import { SlidersHorizontal, X } from 'lucide-react';
+import { IconButton } from '@/shared/ui/icon-button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import { cn } from '@/shared/lib/utils';
 import type { ExamFilterValues } from '../api/examsApi';
-import { useExamSubjects, useExamTypes, useExamYears } from '../hooks/useExams';
+import { useExamTypes, useExamYears } from '../hooks/useExams';
 import { examTypeStyle } from '../labels';
 import { ProfessorFilter } from './ProfessorFilter';
-import { SubjectFilter } from './SubjectFilter';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -20,16 +20,16 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 interface ExamFiltersProps {
   filters: ExamFilterValues;
   onChange: (filters: ExamFilterValues) => void;
-  onClear: () => void;
+  /** O que fica à esquerda do botão de filtros. */
+  children?: ReactNode;
 }
 
-/** `filters`: `{ subjectCode, year, typeId, professor }`, com `null` onde não há filtro. */
-export function ExamFilters({ filters, onChange, onClear }: ExamFiltersProps) {
+/** Tipo de prova, ano e professorie. A disciplina é escolhida na grade. */
+export function ExamFilters({ filters, onChange, children }: ExamFiltersProps) {
   const [open, setOpen] = useState(false);
-  const subjects = useExamSubjects();
   const years = useExamYears();
   const types = useExamTypes();
-  const count = Object.values(filters).filter(Boolean).length;
+  const count = [filters.typeId, filters.year, filters.professor].filter(Boolean).length;
   const set =
     <Key extends keyof ExamFilterValues>(key: Key) =>
     (value: ExamFilterValues[Key]) =>
@@ -37,55 +37,28 @@ export function ExamFilters({ filters, onChange, onClear }: ExamFiltersProps) {
 
   return (
     <div className="mb-6">
-      <div className="flex items-center gap-2 mb-3">
-        <button
-          type="button"
+      <div className="mb-3 flex items-center justify-end gap-2">
+        {children}
+        <IconButton
+          label={count > 0 ? `Filtros (${count} em uso)` : 'Filtros'}
+          variant={open || count > 0 ? 'default' : 'outline'}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
-          className={cn(
-            'flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-all',
-            open ? 'bg-blue-600 text-white border-blue-600 shadow-md' : 'bg-background hover:border-blue-500',
-          )}
         >
-          <SlidersHorizontal size={15} />
-          Filtros
-          {count > 0 && (
-            <span
-              className={cn(
-                'min-w-[18px] h-[18px] text-[11px] font-bold rounded-full flex items-center justify-center px-1',
-                open ? 'bg-white text-blue-600' : 'bg-blue-600 text-white',
-              )}
-            >
-              {count}
-            </span>
-          )}
-          <ChevronDown size={14} className={cn('transition-transform', open && 'rotate-180')} />
-        </button>
-
+          <SlidersHorizontal />
+        </IconButton>
         {count > 0 && (
-          <button
-            type="button"
-            onClick={onClear}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-destructive border-2 border-destructive/30 hover:bg-destructive/10"
+          <IconButton
+            label="Limpar filtros"
+            onClick={() => onChange({ ...filters, typeId: null, year: null, professor: null })}
           >
-            <X size={13} />
-            Limpar filtros
-          </button>
+            <X />
+          </IconButton>
         )}
       </div>
 
       {open && (
-        <div className="rounded-2xl border bg-card p-5 md:p-6 shadow-sm space-y-6 divide-y [&>*+*]:pt-6">
-          <Section title="Disciplina">
-            {subjects.error && !subjects.data ? (
-              <p role="alert" className="text-sm text-destructive">
-                Erro ao carregar disciplinas
-              </p>
-            ) : (
-              <SubjectFilter subjects={subjects.data ?? []} value={filters.subjectCode} onChange={set('subjectCode')} />
-            )}
-          </Section>
-
+        <div className="space-y-6 divide-y rounded-xl border bg-card p-4 [&>*+*]:pt-6">
           <Section title="Tipo de prova">
             {types.error && !types.data ? (
               <p role="alert" className="text-sm text-destructive">
@@ -99,9 +72,7 @@ export function ExamFilters({ filters, onChange, onClear }: ExamFiltersProps) {
                   onClick={() => set('typeId')(null)}
                   className={cn(
                     'px-3 py-1 rounded-full text-xs font-semibold',
-                    filters.typeId
-                      ? 'bg-muted text-muted-foreground'
-                      : 'bg-gray-700 dark:bg-gray-200 text-white dark:text-gray-800',
+                    filters.typeId ? 'bg-muted text-muted-foreground' : 'bg-foreground text-background',
                   )}
                 >
                   Todos
@@ -115,7 +86,7 @@ export function ExamFilters({ filters, onChange, onClear }: ExamFiltersProps) {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => set('typeId')(type.id)}
-                      className="px-3 py-1 rounded-full text-xs font-semibold transition-all hover:scale-105"
+                      className="px-3 py-1 rounded-full text-xs font-semibold"
                       style={
                         selected
                           ? { backgroundColor: `rgb(${rgb})`, color: 'white' }
@@ -149,7 +120,7 @@ export function ExamFilters({ filters, onChange, onClear }: ExamFiltersProps) {
                 </SelectContent>
               </Select>
             </Section>
-            <Section title="Professor">
+            <Section title="Professorie">
               <ProfessorFilter value={filters.professor} onChange={set('professor')} />
             </Section>
           </div>

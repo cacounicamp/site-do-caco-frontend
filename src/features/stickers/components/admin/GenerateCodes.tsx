@@ -5,7 +5,7 @@ import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { Switch } from '@/shared/ui/switch';
-import { DateField } from '@/shared/components/FormDateFields';
+import { DateField } from '@/shared/components/form/FormDateFields';
 import type { CodeBatchInput } from '../../api/stickersApi';
 import type { useGenerateCodes } from '../../hooks/useStickers';
 import { codeSchema } from '../../schemas/codeSchema';

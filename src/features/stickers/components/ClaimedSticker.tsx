@@ -16,8 +16,8 @@ export function ClaimedSticker({ result, onClaimAnother }: ClaimedStickerProps) 
   return (
     <Card className="max-w-md w-full">
       <CardHeader className="text-center">
-        <div className="mx-auto mb-4 w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
-          <Check className="w-8 h-8 text-green-600 dark:text-green-400" />
+        <div className="mx-auto mb-4 w-16 h-16 rounded-full bg-success/10 flex items-center justify-center">
+          <Check className="w-8 h-8 text-success" />
         </div>
         <CardTitle className="text-2xl">Figurinha Resgatada!</CardTitle>
         <CardDescription>Resgatada em {new Date(obtainedAt).toLocaleString('pt-BR')}</CardDescription>
@@ -36,7 +36,7 @@ export function ClaimedSticker({ result, onClaimAnother }: ClaimedStickerProps) 
         <OriginEventInfo event={sticker.originEvent} />
         <div className="space-y-2">
           <Button asChild className="w-full">
-            <Link to="/perfil">
+            <Link to="/album">
               Ver Minha Coleção <ArrowRight className="w-4 h-4 ml-2" />
             </Link>
           </Button>

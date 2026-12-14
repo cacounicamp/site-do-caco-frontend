@@ -1,14 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import { Dialog, DialogContent, DialogTitle, DialogFooter } from '@/shared/ui/dialog';
 import { Button } from '@/shared/ui/button';
-import { Badge } from '@/shared/ui/badge';
-import { MapPin, Calendar, Clock, ExternalLink } from 'lucide-react';
-import { EVENT_STATUS, EVENT_TYPES, formatDay, formatTime, isSameDay } from '@/features/events';
-import { cn } from '@/shared/lib/utils';
-import type { Schema } from '@/shared/types/schemas';
+import { MapPin, Calendar, ExternalLink } from 'lucide-react';
+import { EventTags, formatSchedule, type EventSummary } from '@/features/events';
 
 interface EventPreviewModalProps {
-  event: Schema<'EventSummaryDTO'> | null;
+  event: EventSummary | null;
   open: boolean;
   onClose: () => void;
 }
@@ -23,74 +20,32 @@ export function EventPreviewModal({ event, open, onClose }: EventPreviewModalPro
     onClose();
   };
 
-  const { label: typeLabel, icon: TypeIcon } = EVENT_TYPES[event.type];
-  const typeTag = (
-    <span className="flex items-center gap-1">
-      <TypeIcon className="w-3 h-3" /> {typeLabel}
-    </span>
-  );
-  const statusBadge = event.status !== 'SCHEDULED' && (
-    <Badge
-      variant={event.status === 'ENDED' ? 'secondary' : 'default'}
-      className={cn(event.status === 'HAPPENING' && 'bg-green-600 animate-pulse border-0')}
-    >
-      {EVENT_STATUS[event.status]}
-    </Badge>
-  );
-  const multiDay = !isSameDay(event.startDate, event.endDate);
+  const tags = <EventTags status={event.status} importance={event.importance} />;
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-lg p-0 overflow-hidden gap-0" aria-describedby={undefined}>
+      <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto p-0 gap-0" aria-describedby={undefined}>
         {/* Imagem de capa */}
         {event.coverImage && (
-          <div className="relative w-full h-56 overflow-hidden bg-muted">
+          <div className="relative w-full aspect-[4/3] overflow-hidden bg-muted">
             <img src={event.coverImage} alt={event.title} className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-            <div className="absolute top-4 right-4 flex gap-2">{statusBadge}</div>
+            <div className="absolute left-4 top-4">{tags}</div>
             <div className="absolute bottom-4 left-4 right-4 text-white">
-              <div className="flex gap-2 mb-2">
-                <Badge
-                  variant="secondary"
-                  className="bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm border-0"
-                >
-                  {typeTag}
-                </Badge>
-              </div>
               <DialogTitle className="text-2xl font-bold leading-tight shadow-sm">{event.title}</DialogTitle>
             </div>
           </div>
         )}
 
         <div className="p-6 space-y-6">
-          {!event.coverImage && (
-            <div className="space-y-4">
-              <div className="flex gap-2 items-center">
-                <Badge variant="outline" className="gap-1">
-                  {typeTag}
-                </Badge>
-                {statusBadge}
-              </div>
-            </div>
-          )}
+          {!event.coverImage && tags}
 
           {!event.coverImage && <DialogTitle className="text-2xl font-bold">{event.title}</DialogTitle>}
 
           <div className="grid gap-4">
-            {/* Date & Time */}
-            <div className="flex items-start gap-3 text-sm">
-              <Calendar className="w-5 h-5 text-muted-foreground shrink-0 mt-0.5" />
-              <div className="space-y-1">
-                <div className="font-medium">
-                  {formatDay(event.startDate, 'long')}
-                  {multiDay && ` - ${formatDay(event.endDate, 'long')}`}
-                </div>
-                <div className="text-muted-foreground flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5" />
-                  {formatTime(event.startDate)}
-                  {!multiDay && ` - ${formatTime(event.endDate)}`}
-                </div>
-              </div>
+            <div className="flex items-center gap-3 text-sm">
+              <Calendar className="h-5 w-5 shrink-0 text-muted-foreground" />
+              <span className="font-medium">{formatSchedule(event.startDate, event.endDate)}</span>
             </div>
 
             {/* Location */}
@@ -98,8 +53,7 @@ export function EventPreviewModal({ event, open, onClose }: EventPreviewModalPro
               <div className="flex items-start gap-3 text-sm">
                 <MapPin className="w-5 h-5 text-muted-foreground shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-medium">Localização</div>
-                  <div className="text-muted-foreground">{event.location.name}</div>
+                  <div className="font-medium">{event.location.name}</div>
                   {event.location.address && (
                     <div className="text-muted-foreground text-xs">{event.location.address}</div>
                   )}
@@ -118,11 +72,8 @@ export function EventPreviewModal({ event, open, onClose }: EventPreviewModalPro
             )}
           </div>
 
-          <DialogFooter className="gap-2 sm:gap-0 pt-2">
-            <Button variant="outline" onClick={onClose}>
-              Fechar
-            </Button>
-            <Button onClick={handleViewDetails}>Ver Detalhes Completos</Button>
+          <DialogFooter className="pt-2">
+            <Button onClick={handleViewDetails}>Ver detalhes</Button>
           </DialogFooter>
         </div>
       </DialogContent>

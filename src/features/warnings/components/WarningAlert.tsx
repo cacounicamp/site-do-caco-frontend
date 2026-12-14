@@ -13,28 +13,24 @@ interface WarningAlertProps {
 /** O aviso como aparece no site. Sem `onDismiss`, não há botão de fechar. */
 export function WarningAlert({ warning, onDismiss }: WarningAlertProps) {
   const { id } = warning;
-  const { icon: Icon, iconColor, alert } = severityOf(warning.severityLevel);
+  const { icon: Icon, label, alert } = severityOf(warning.severityLevel);
 
   return (
-    <div className={cn('rounded-lg border-2 p-3 shadow-sm', alert)}>
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex gap-2 flex-1">
-          <Icon className={cn('h-4 w-4 flex-shrink-0 mt-0.5', iconColor)} />
-          <div className="flex-1 min-w-0 prose prose-sm max-w-none [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&>p]:leading-relaxed [&_a]:text-primary [&_a]:font-semibold [&_a]:hover:underline text-sm">
-            <ReactMarkdown>{warning.markdownText}</ReactMarkdown>
-          </div>
-        </div>
-        {onDismiss && id && (
-          <button
-            type="button"
-            onClick={() => onDismiss(id)}
-            className="p-0.5 hover:bg-black/10 rounded transition-colors flex-shrink-0"
-            aria-label="Fechar aviso"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        )}
+    <div className={cn('flex items-center gap-3 rounded-lg py-1.5 pl-3.5 pr-1.5 text-sm', alert)}>
+      <Icon className="h-5 w-5 shrink-0" role="img" aria-label={`Aviso de nível ${label.toLowerCase()}`} />
+      <div className="min-w-0 flex-1 py-1.5 [&_a]:font-semibold [&_a]:underline [&_p+p]:mt-2">
+        <ReactMarkdown>{warning.markdownText}</ReactMarkdown>
       </div>
+      {onDismiss && id && (
+        <button
+          type="button"
+          onClick={() => onDismiss(id)}
+          className="flex h-9 w-9 shrink-0 items-center justify-center self-start rounded-md hover:bg-black/10"
+          aria-label="Fechar aviso"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      )}
     </div>
   );
 }

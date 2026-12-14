@@ -14,7 +14,4 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
   },
-  server: {
-    allowedHosts: ['hypertonic-diagrammatically-mechelle.ngrok-free.dev'],
-  },
 });

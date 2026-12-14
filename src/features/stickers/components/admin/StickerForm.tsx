@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/sha
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { Textarea } from '@/shared/ui/textarea';
-import { DraftBanner } from '@/shared/components/DraftBanner';
+import { DraftBanner } from '@/shared/components/form/DraftBanner';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
@@ -23,15 +23,7 @@ import {
 } from '../../schemas/stickerSchema';
 import { EventPicker } from './EventPicker';
 import { StickerImageInput } from './StickerImageInput';
-
-function FieldError({ error }: { error?: { message?: string } }) {
-  if (!error) return null;
-  return (
-    <p role="alert" className="text-sm text-destructive">
-      {error.message}
-    </p>
-  );
-}
+import { FieldError } from '@/shared/components/form/FieldError';
 
 interface StickerFormProps {
   sticker?: Sticker;
@@ -52,18 +44,16 @@ export function StickerForm({ sticker, onClose }: StickerFormProps) {
   const { errors } = formState;
   const { name = '', description = '', originEventId = '' } = useWatch({ control });
 
-  const { draft, hasDraft, clear } = useDraft({
+  const { hasDraft, clear } = useDraft({
     key: stickerDraftKey(user?.id),
     values: { name, description, originEventId },
     emptyValues: emptyStickerDraft,
     enabled: !isUpdate,
     parse: stickerDraftSchema.parse,
+    onRestore: (saved) => reset({ ...saved, image: null }, { keepDefaultValues: true }),
   });
 
-  // Restaura o rascunho uma única vez, na abertura
-  useState(() => draft && reset({ ...draft, image: null }, { keepDefaultValues: true }));
-
-  const { confirmClose } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
+  const { confirmClose, release } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
   const close = () => confirmClose(onClose);
 
   const discardDraft = () => {
@@ -78,6 +68,7 @@ export function StickerForm({ sticker, onClose }: StickerFormProps) {
       return; // o erro já foi mostrado; mantém o formulário e o rascunho
     }
     clear();
+    release();
     onClose();
   });
 

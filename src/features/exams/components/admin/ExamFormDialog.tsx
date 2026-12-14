@@ -5,7 +5,7 @@ import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
-import { DraftBanner } from '@/shared/components/DraftBanner';
+import { DraftBanner } from '@/shared/components/form/DraftBanner';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
@@ -22,15 +22,7 @@ import {
 } from '../../schemas/examSchema';
 import { ExamTypeCombobox } from './ExamTypeCombobox';
 import { ProfessorCombobox } from './ProfessorCombobox';
-
-function FieldError({ error }: { error?: { message?: string } }) {
-  if (!error) return null;
-  return (
-    <p role="alert" className="text-sm text-destructive">
-      {error.message}
-    </p>
-  );
-}
+import { FieldError } from '@/shared/components/form/FieldError';
 
 interface ExamFormDialogProps {
   exam?: Exam;
@@ -53,18 +45,16 @@ export function ExamFormDialog({ exam, subject, onClose }: ExamFormDialogProps) 
   const { errors } = formState;
   const values = useWatch({ control });
 
-  const { draft, hasDraft, clear } = useDraft({
+  const { hasDraft, clear } = useDraft({
     key: examDraftKey(user?.id),
     values,
     emptyValues,
     enabled: !isUpdate,
     parse: examDraftSchema.parse,
+    onRestore: (saved) => reset(saved, { keepDefaultValues: true }),
   });
 
-  // Restaura o rascunho uma única vez, na abertura
-  useState(() => draft && reset(draft, { keepDefaultValues: true }));
-
-  const { confirmClose } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
+  const { confirmClose, release } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
   const close = () => confirmClose(onClose);
 
   const discardDraft = () => {
@@ -81,6 +71,7 @@ export function ExamFormDialog({ exam, subject, onClose }: ExamFormDialogProps) 
       return; // o erro já foi mostrado; mantém o formulário e o rascunho
     }
     clear();
+    release();
     onClose();
   });
 

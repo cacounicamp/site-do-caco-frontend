@@ -10,16 +10,23 @@ export function useConfirmLeave() {
   return useCallback((action: () => void) => (registry ? registry.confirm(action) : action()), [registry]);
 }
 
+/** Para quando o que estava sendo editado deixa de existir: nada a confirmar. */
+export function useDiscardChanges() {
+  const registry = useContext(UnsavedChangesContext);
+  return useCallback(() => registry?.discard(), [registry]);
+}
+
 /**
  * Marca um formulário com mudanças não salvas: trocar de página ou fechar a aba
  * passa a pedir confirmação.
  */
 export function useUnsavedChanges(dirty: boolean, { draft = false }: { draft?: boolean } = {}) {
   const registry = useContext(UnsavedChangesContext);
-  const entry = useRef<UnsavedEntry>({ dirty: false, draft: false });
+  const entry = useRef<UnsavedEntry>({ dirty: false, draft: false, released: false });
 
   useLayoutEffect(() => {
-    entry.current.dirty = dirty;
+    if (!dirty) entry.current.released = false;
+    entry.current.dirty = dirty && !entry.current.released;
     entry.current.draft = draft;
   });
   useLayoutEffect(() => registry?.register(entry.current), [registry]);
@@ -32,6 +39,7 @@ export function useUnsavedChanges(dirty: boolean, { draft = false }: { draft?: b
 
   /** Chame logo depois de salvar, antes de navegar para outra página. */
   const release = useCallback(() => {
+    entry.current.released = true;
     entry.current.dirty = false;
   }, []);
 

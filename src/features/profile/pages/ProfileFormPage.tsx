@@ -1,12 +1,12 @@
-import { Controller, useForm, useWatch, type FieldError as FormError } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { AlertCircle, GraduationCap, Loader2 } from 'lucide-react';
 import { Alert, AlertDescription } from '@/shared/ui/alert';
-import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Input } from '@/shared/ui/input';
+import { ChoiceChips } from '@/shared/ui/choice-chips';
 import { Label } from '@/shared/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import { useAuth } from '@/shared/hooks/useAuth';
@@ -16,15 +16,7 @@ import { takeRedirect } from '@/shared/lib/redirect';
 import { COURSES } from '@/shared/utils/courses';
 import { useSubmitProfileForm } from '../hooks/useProfile';
 import { emptyProfileForm, profileFormSchema, toProfileFormInput, yearOptions } from '../schemas/profileFormSchema';
-
-function FieldError({ error }: { error?: FormError }) {
-  if (!error) return null;
-  return (
-    <p role="alert" className="text-sm text-destructive">
-      {error.message}
-    </p>
-  );
-}
+import { FieldError } from '@/shared/components/form/FieldError';
 
 function ProfileForm() {
   const navigate = useNavigate();
@@ -62,23 +54,12 @@ function ProfileForm() {
         render={({ field }) => (
           <fieldset className="space-y-2">
             <legend className="text-sm font-medium">Curso</legend>
-            <div className="flex flex-wrap gap-2 justify-center">
-              {Object.entries(COURSES).map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={field.value === value}
-                  onClick={() => field.onChange(value)}
-                >
-                  <Badge
-                    variant={field.value === value ? 'default' : 'outline'}
-                    className="cursor-pointer px-4 py-1.5 text-sm"
-                  >
-                    {label}
-                  </Badge>
-                </button>
-              ))}
-            </div>
+            <ChoiceChips
+              options={Object.entries(COURSES)}
+              value={field.value}
+              onChange={field.onChange}
+              className="justify-center"
+            />
             <FieldError error={errors.course} />
           </fieldset>
         )}

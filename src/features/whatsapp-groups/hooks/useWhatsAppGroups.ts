@@ -1,7 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useToast } from '@/shared/ui/use-toast';
+import { useQuery } from '@tanstack/react-query';
 import { COURSES } from '@/shared/utils/courses';
 import { whatsappGroupsApi, type WhatsAppGroup, type WhatsAppGroupInput } from '../api/whatsappGroupsApi';
+import { useToastMutation } from '@/shared/hooks/useToastMutation';
 
 export const whatsappGroupKeys = { all: ['whatsapp-groups'] as const };
 
@@ -18,18 +18,11 @@ export function useWhatsAppGroups() {
 }
 
 function useGroupMutation<T>(mutationFn: (variables: T) => Promise<unknown>, success: string, failure: string) {
-  const queryClient = useQueryClient();
-  const { toast } = useToast();
-
-  return useMutation({
+  return useToastMutation({
     mutationFn,
-    onSuccess: () => {
-      toast({ title: success });
-      return queryClient.invalidateQueries({ queryKey: whatsappGroupKeys.all });
-    },
-    onError: (error) => {
-      toast({ title: failure, description: error.message, variant: 'destructive' });
-    },
+    success,
+    failure,
+    invalidate: [{ queryKey: whatsappGroupKeys.all }],
   });
 }
 

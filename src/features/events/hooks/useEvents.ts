@@ -4,15 +4,17 @@ import {
   useMutation,
   useQuery,
   useQueryClient,
-  type QueryClient,
+  type InvalidateQueryFilters,
 } from '@tanstack/react-query';
 import { track } from '@/shared/lib/analytics';
 import { useToast } from '@/shared/ui/use-toast';
 import { eventsApi, type EventDetail, type EventPeriod, type ParticipationStatus } from '../api/eventsApi';
+import { useToastMutation } from '@/shared/hooks/useToastMutation';
 
 export const eventKeys = {
   all: ['events'] as const,
   timeline: (period: EventPeriod, size: number) => ['events', 'timeline', period, size] as const,
+  list: (period: EventPeriod) => ['events', 'list', period] as const,
   month: (year: number, month: number) => ['events', 'month', year, month] as const,
   detail: (slug: string) => ['events', 'detail', slug] as const,
   managed: ['events', 'managed'] as const,
@@ -108,25 +110,17 @@ export function useEventToEdit(id: string) {
 }
 
 // O evento aberto no formulário fica de fora, para não ser buscado de novo após ser excluído
-const invalidateLists = (queryClient: QueryClient) =>
-  queryClient.invalidateQueries({
-    queryKey: eventKeys.all,
-    predicate: (query) => query.queryKey[1] !== 'editing',
-  });
+const eventLists: InvalidateQueryFilters = {
+  queryKey: eventKeys.all,
+  predicate: (query) => query.queryKey[1] !== 'editing',
+};
 
 function useEventMutation<T>(mutationFn: (variables: T) => Promise<unknown>, success: string, failure: string) {
-  const queryClient = useQueryClient();
-  const { toast } = useToast();
-
-  return useMutation({
+  return useToastMutation({
     mutationFn,
-    onSuccess: () => {
-      toast({ title: success });
-      return invalidateLists(queryClient);
-    },
-    onError: (error) => {
-      toast({ title: failure, description: error.message, variant: 'destructive' });
-    },
+    success,
+    failure,
+    invalidate: [eventLists],
   });
 }
 
@@ -144,14 +138,13 @@ export function useDeleteEvent() {
 
 // ---------- Galeria ----------
 
+// A galeria aparece no evento aberto e nas listas
+const changedByGallery = (eventId: string) => [{ queryKey: eventKeys.editing(eventId) }, eventLists];
+
 function useInvalidateGallery(eventId: string) {
   const queryClient = useQueryClient();
 
-  return () =>
-    Promise.all([
-      queryClient.invalidateQueries({ queryKey: eventKeys.editing(eventId) }),
-      invalidateLists(queryClient),
-    ]);
+  return () => Promise.all(changedByGallery(eventId).map((filters) => queryClient.invalidateQueries(filters)));
 }
 
 /**
@@ -185,34 +178,20 @@ export function useAddGalleryItems(eventId: string) {
 }
 
 export function useUpdateGalleryCaption(eventId: string) {
-  const invalidate = useInvalidateGallery(eventId);
-  const { toast } = useToast();
-
-  return useMutation({
+  return useToastMutation({
     mutationFn: ({ itemId, caption }: { itemId: string; caption: string }) =>
       eventsApi.updateGalleryCaption(eventId, itemId, caption),
-    onSuccess: () => {
-      toast({ title: 'Legenda atualizada' });
-      return invalidate();
-    },
-    onError: (error) => {
-      toast({ title: 'Erro ao salvar legenda', description: error.message, variant: 'destructive' });
-    },
+    success: 'Legenda atualizada',
+    failure: 'Erro ao salvar legenda',
+    invalidate: changedByGallery(eventId),
   });
 }
 
 export function useDeleteGalleryItem(eventId: string) {
-  const invalidate = useInvalidateGallery(eventId);
-  const { toast } = useToast();
-
-  return useMutation({
+  return useToastMutation({
     mutationFn: (itemId: string) => eventsApi.removeGalleryItem(eventId, itemId),
-    onSuccess: () => {
-      toast({ title: 'Item removido' });
-      return invalidate();
-    },
-    onError: (error) => {
-      toast({ title: 'Erro ao remover', description: error.message, variant: 'destructive' });
-    },
+    success: 'Item removido',
+    failure: 'Erro ao remover',
+    invalidate: changedByGallery(eventId),
   });
 }

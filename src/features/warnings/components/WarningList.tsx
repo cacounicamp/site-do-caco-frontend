@@ -19,12 +19,14 @@ export function WarningList({ warnings, emptyMessage, onEdit, onDelete, onExpire
       value: 'ALL' as const,
       label: 'Todos',
       count: warnings.length,
+      icon: null,
       active: 'bg-primary text-primary-foreground',
-      inactive: 'bg-gray-100 text-gray-700 hover:bg-gray-200',
+      inactive: 'bg-muted text-muted-foreground',
     },
     ...SEVERITY_LEVELS.map((level) => ({
       value: level,
       label: SEVERITY[level].label,
+      icon: SEVERITY[level].icon,
       count: warnings.filter((warning) => warning.severityLevel === level).length,
       active: SEVERITY[level].solid,
       inactive: SEVERITY[level].soft,
@@ -39,13 +41,14 @@ export function WarningList({ warnings, emptyMessage, onEdit, onDelete, onExpire
             key={option.value}
             type="button"
             aria-pressed={filter === option.value}
+            aria-label={option.icon ? `Nível ${option.label.toLowerCase()} (${option.count})` : undefined}
             onClick={() => setFilter(option.value)}
             className={cn(
-              'px-3 py-1.5 rounded-full text-sm font-medium transition-colors',
+              'flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium',
               filter === option.value ? option.active : option.inactive,
             )}
           >
-            {option.label} ({option.count})
+            {option.icon ? <option.icon className="h-4 w-4" /> : option.label} {option.count}
           </button>
         ))}
       </div>

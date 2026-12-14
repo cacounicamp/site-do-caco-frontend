@@ -1,3 +1,4 @@
+import { RenamedRoute } from '@/app/components/RenamedRoute';
 import { Routes, Route } from 'react-router-dom';
 import { lazy, type ComponentType } from 'react';
 import { MainLayout } from '@/app/layouts/MainLayout';
@@ -12,10 +13,14 @@ const lazyNamed = <Name extends string>(load: () => Promise<Record<Name, Compone
 
 // Públicas
 const HomePage = lazyNamed(() => import('@/features/home/pages/HomePage'), 'HomePage');
-const NewsListPage = lazyNamed(() => import('@/features/news/pages/NewsListPage'), 'NewsListPage');
-const NewsDetailPage = lazyNamed(() => import('@/features/news/pages/NewsDetailPage'), 'NewsDetailPage');
+const BulletinListPage = lazyNamed(() => import('@/features/bulletins/pages/BulletinListPage'), 'BulletinListPage');
+const BulletinDetailPage = lazyNamed(
+  () => import('@/features/bulletins/pages/BulletinDetailPage'),
+  'BulletinDetailPage',
+);
 const CalendarPage = lazyNamed(() => import('@/features/calendar/pages/CalendarPage'), 'CalendarPage');
 const EventPage = lazyNamed(() => import('@/features/events/pages/EventPage'), 'EventPage');
+const EventsPage = lazyNamed(() => import('@/features/events/pages/EventsPage'), 'EventsPage');
 const ExamBankPage = lazyNamed(() => import('@/features/exams/pages/ExamBankPage'), 'ExamBankPage');
 const StickerAlbumPage = lazyNamed(() => import('@/features/stickers/pages/StickerAlbumPage'), 'StickerAlbumPage');
 const StickerClaimPage = lazyNamed(() => import('@/features/stickers/pages/StickerClaimPage'), 'StickerClaimPage');
@@ -27,7 +32,10 @@ const ProfileFormPage = lazyNamed(() => import('@/features/profile/pages/Profile
 // Admin e editor
 const AdminLayout = lazyNamed(() => import('@/app/layouts/AdminLayout'), 'AdminLayout');
 const AdminDashboardPage = lazyNamed(() => import('@/app/pages/AdminDashboardPage'), 'AdminDashboardPage');
-const AdminNewsPage = lazyNamed(() => import('@/features/news/pages/AdminNewsPage'), 'AdminNewsPage');
+const AdminBulletinsPage = lazyNamed(
+  () => import('@/features/bulletins/pages/AdminBulletinsPage'),
+  'AdminBulletinsPage',
+);
 const AdminExamBankPage = lazyNamed(() => import('@/features/exams/pages/AdminExamBankPage'), 'AdminExamBankPage');
 const AdminWhatsAppGroupsPage = lazyNamed(
   () => import('@/features/whatsapp-groups/pages/AdminWhatsAppGroupsPage'),
@@ -38,7 +46,10 @@ const AdminLocationsPage = lazyNamed(() => import('@/features/events/pages/Admin
 const AdminStickersPage = lazyNamed(() => import('@/features/stickers/pages/AdminStickersPage'), 'AdminStickersPage');
 const SuperAdminPage = lazyNamed(() => import('@/features/users/pages/SuperAdminPage'), 'SuperAdminPage');
 const EditorLayout = lazyNamed(() => import('@/app/layouts/EditorLayout'), 'EditorLayout');
-const EditorNewsPage = lazyNamed(() => import('@/features/news/pages/EditorNewsPage'), 'EditorNewsPage');
+const EditorBulletinsPage = lazyNamed(
+  () => import('@/features/bulletins/pages/EditorBulletinsPage'),
+  'EditorBulletinsPage',
+);
 
 export function AppRoutes() {
   return (
@@ -46,9 +57,12 @@ export function AppRoutes() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/noticias" element={<NewsListPage />} />
-          <Route path="/noticias/:slug" element={<NewsDetailPage />} />
+          <Route path="/informes" element={<BulletinListPage />} />
+          <Route path="/informes/:slug" element={<BulletinDetailPage />} />
+          {/* Endereços antigos, de quando a página se chamava Notícias */}
+          <Route path="/noticias/*" element={<RenamedRoute from="/noticias" to="/informes" />} />
           <Route path="/calendario" element={<CalendarPage />} />
+          <Route path="/eventos" element={<EventsPage />} />
           <Route path="/eventos/:slug" element={<EventPage />} />
           <Route path="/provas" element={<ExamBankPage />} />
           <Route path="/loja" element={<UnderConstructionPage />} />
@@ -63,7 +77,7 @@ export function AppRoutes() {
 
           {/* Protected Routes */}
           <Route
-            path="/perfil"
+            path="/perfil/*"
             element={
               <ProtectedRoute>
                 <ProfilePage />
@@ -94,14 +108,25 @@ export function AppRoutes() {
             </ProtectedRoute>
           }
         >
+          {/* Os endereços terminados em /* têm formulários próprios (veja useEditRoute) */}
           <Route index element={<AdminDashboardPage />} />
-          <Route path="noticias" element={<AdminNewsPage />} />
-          <Route path="eventos" element={<AdminEventsPage />} />
-          <Route path="locais" element={<AdminLocationsPage />} />
-          <Route path="provas" element={<AdminExamBankPage />} />
-          <Route path="grupos-whatsapp" element={<AdminWhatsAppGroupsPage />} />
-          <Route path="figurinhas" element={<AdminStickersPage />} />
-          <Route path="super-admin" element={<SuperAdminPage />} />
+          <Route path="banners/*" element={<AdminDashboardPage />} />
+          <Route path="avisos/*" element={<AdminDashboardPage />} />
+          <Route path="informes/*" element={<AdminBulletinsPage />} />
+          <Route path="noticias/*" element={<RenamedRoute from="/admin/noticias" to="/admin/informes" />} />
+          <Route path="eventos/*" element={<AdminEventsPage />} />
+          <Route path="locais/*" element={<AdminLocationsPage />} />
+          <Route path="provas/*" element={<AdminExamBankPage />} />
+          <Route path="grupos-whatsapp/*" element={<AdminWhatsAppGroupsPage />} />
+          <Route path="figurinhas/*" element={<AdminStickersPage />} />
+          <Route
+            path="super-admin"
+            element={
+              <ProtectedRoute requireSuperAdmin>
+                <SuperAdminPage />
+              </ProtectedRoute>
+            }
+          />
         </Route>
 
         {/* Editor Routes */}
@@ -113,7 +138,9 @@ export function AppRoutes() {
             </ProtectedRoute>
           }
         >
-          <Route index element={<EditorNewsPage />} />
+          {/* As duas: a segunda sozinha não vale para o endereço exato /editor */}
+          <Route index element={<EditorBulletinsPage />} />
+          <Route path="*" element={<EditorBulletinsPage />} />
         </Route>
       </Routes>
     </PageSuspense>

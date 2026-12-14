@@ -72,8 +72,4 @@ export const authService = {
   isAuthenticated() {
     return authService.getToken() !== null;
   },
-
-  isSuperAdmin() {
-    return authService.getUser()?.role === 'SUPER_ADMIN';
-  },
 };

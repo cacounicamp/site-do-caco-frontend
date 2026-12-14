@@ -17,7 +17,7 @@ export function ClaimCodeForm({ value, onChange, onSubmit, pending }: ClaimCodeF
   };
 
   return (
-    <form onSubmit={submit} className="space-y-2">
+    <form onSubmit={submit} noValidate className="space-y-2">
       <div className="flex gap-2">
         <Input
           aria-label="Código de resgate"

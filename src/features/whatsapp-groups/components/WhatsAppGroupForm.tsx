@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/sha
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
-import { DraftBanner } from '@/shared/components/DraftBanner';
+import { DraftBanner } from '@/shared/components/form/DraftBanner';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
@@ -22,15 +22,7 @@ import {
   whatsappGroupDraftSchema,
   whatsappGroupSchema,
 } from '../schemas/whatsappGroupSchema';
-
-function FieldError({ error }: { error?: { message?: string } }) {
-  if (!error) return null;
-  return (
-    <p role="alert" className="text-sm text-destructive">
-      {error.message}
-    </p>
-  );
-}
+import { FieldError } from '@/shared/components/form/FieldError';
 
 interface WhatsAppGroupFormProps {
   group: WhatsAppGroup | null;
@@ -52,18 +44,16 @@ export function WhatsAppGroupForm({ group, onClose }: WhatsAppGroupFormProps) {
   const { errors } = formState;
   const values = useWatch({ control });
 
-  const { draft, hasDraft, clear } = useDraft({
+  const { hasDraft, clear } = useDraft({
     key: whatsappGroupDraftKey(user?.id),
     values,
     emptyValues,
     enabled: !isUpdate,
     parse: whatsappGroupDraftSchema.parse,
+    onRestore: (saved) => reset(saved, { keepDefaultValues: true }),
   });
 
-  // Restaura o rascunho uma única vez, na abertura
-  useState(() => draft && reset(draft, { keepDefaultValues: true }));
-
-  const { confirmClose } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
+  const { confirmClose, release } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
 
   const discardDraft = () => {
     clear();
@@ -76,8 +66,9 @@ export function WhatsAppGroupForm({ group, onClose }: WhatsAppGroupFormProps) {
     } catch {
       return; // o erro já foi mostrado; mantém o formulário preenchido
     }
-    if (isUpdate) onClose();
-    else discardDraft();
+    if (!isUpdate) return discardDraft();
+    release();
+    onClose();
   });
 
   return (

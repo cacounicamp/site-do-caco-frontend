@@ -1,18 +1,20 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, RefreshCw, Search, Users, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, RefreshCw, Users } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
-import { Input } from '@/shared/ui/input';
+import { SearchInput } from '@/shared/ui/search-input';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
+import { InfiniteSentinel } from '@/shared/components/InfiniteSentinel';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { cn } from '@/shared/lib/utils';
 import type { User } from '../api/usersApi';
 import { ChangeRoleDialog } from '../components/ChangeRoleDialog';
-import { UserCard } from '../components/UserCard';
+import { AdminList } from '@/shared/components/AdminList';
+import { UserRow } from '../components/UserRow';
 import { useSetSuspended, useUsers } from '../hooks/useUsers';
 
 export function SuperAdminPage() {
-  usePageTitle('Gerenciar Usuários');
+  usePageTitle('Gerenciar usuáries');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
   const [changingRole, setChangingRole] = useState<User | null>(null);
@@ -33,7 +35,7 @@ export function SuperAdminPage() {
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
             <Users className="w-7 h-7 text-primary" />
-            Gerenciar Usuários
+            Gerenciar usuáries
           </h1>
           {!list.isPending && (
             <p className="text-sm text-muted-foreground mt-1">
@@ -53,26 +55,12 @@ export function SuperAdminPage() {
         </Button>
       </div>
 
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-        <Input
-          aria-label="Buscar usuários"
-          placeholder="Buscar por nome ou e-mail..."
-          value={search}
-          onChange={(e) => changeSearch(e.target.value)}
-          className="pl-9 pr-9"
-        />
-        {search && (
-          <button
-            type="button"
-            aria-label="Limpar busca"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-            onClick={() => changeSearch('')}
-          >
-            <X className="w-4 h-4" />
-          </button>
-        )}
-      </div>
+      <SearchInput
+        aria-label="Buscar usuáries"
+        placeholder="Buscar por nome ou e-mail..."
+        value={search}
+        onChange={changeSearch}
+      />
 
       {list.isPending ? (
         <Spinner className="py-20" />
@@ -88,9 +76,9 @@ export function SuperAdminPage() {
       ) : list.users.length === 0 ? (
         <p className="py-20 text-center text-muted-foreground">Nenhume usuárie encontrade</p>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <AdminList>
           {list.users.map((user) => (
-            <UserCard
+            <UserRow
               key={user.id}
               user={user}
               isPending={setSuspended.isPending && setSuspended.variables.id === user.id}
@@ -98,10 +86,12 @@ export function SuperAdminPage() {
               onToggleSuspend={setSuspending}
             />
           ))}
-        </div>
+        </AdminList>
       )}
 
-      {list.totalPages > 1 && (
+      {list.scrolling && <InfiniteSentinel {...list.more} />}
+
+      {!list.scrolling && list.totalPages > 1 && (
         <div className="flex items-center justify-center gap-3 pt-2">
           <Button
             variant="outline"

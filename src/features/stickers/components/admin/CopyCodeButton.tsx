@@ -26,7 +26,7 @@ export function CopyCodeButton({ code }: { code: string }) {
     >
       <code className="text-sm font-mono font-semibold truncate">{code}</code>
       {copied ? (
-        <Check className="h-4 w-4 text-green-600 shrink-0" />
+        <Check className="h-4 w-4 text-success shrink-0" />
       ) : (
         <Copy className="h-4 w-4 text-muted-foreground shrink-0" />
       )}

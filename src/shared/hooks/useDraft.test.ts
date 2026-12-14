@@ -7,8 +7,8 @@ type Values = { title: string; image?: Blob | null };
 const emptyValues: Values = { title: '' };
 const STORAGE_KEY = 'caco:draft:teste';
 
-function render(initial: Values = emptyValues, enabled = true) {
-  return renderHook(({ values }) => useDraft<Values>({ key: 'teste', values, emptyValues, enabled }), {
+function render(initial: Values = emptyValues, enabled = true, onRestore = vi.fn()) {
+  return renderHook(({ values }) => useDraft<Values>({ key: 'teste', values, emptyValues, enabled, onRestore }), {
     initialProps: { values: initial },
   });
 }
@@ -43,6 +43,14 @@ describe('useDraft', () => {
     expect(stored()).toEqual({ title: 'salvo' });
   });
 
+  it('entrega o rascunho ao formulário uma única vez', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, data: { title: 'salvo' } }));
+    const onRestore = vi.fn();
+    const { rerender } = render(emptyValues, true, onRestore);
+    rerender({ values: { title: 'salvo' } });
+    expect(onRestore.mock.calls).toEqual([[{ title: 'salvo' }]]);
+  });
+
   it('não perde o texto se o formulário fechar antes do prazo', () => {
     const { rerender, unmount } = render();
     rerender({ values: { title: 'rápido' } });
@@ -69,10 +77,13 @@ describe('useDraft', () => {
   });
 
   it('desativado, não lê nem grava', () => {
-    const { result, rerender } = render(emptyValues, false);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, data: { title: 'salvo' } }));
+    const onRestore = vi.fn();
+    const { result, rerender } = render(emptyValues, false, onRestore);
     rerender({ values: { title: 'edição' } });
     wait();
+    expect(onRestore).not.toHaveBeenCalled();
     expect(result.current.draft).toBeNull();
-    expect(stored()).toBeNull();
+    expect(stored()).toEqual({ title: 'salvo' });
   });
 });

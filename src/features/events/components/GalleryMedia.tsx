@@ -26,6 +26,8 @@ export function GalleryMedia({ type, url, alt = '', className }: GalleryMediaPro
         title={alt || 'Vídeo'}
         className={box}
         loading="lazy"
+        // O site não manda referrer, mas o YouTube exige a origem para tocar (erro 153)
+        referrerPolicy="strict-origin-when-cross-origin"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen
       />
