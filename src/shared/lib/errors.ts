@@ -18,6 +18,13 @@ interface SpringErrorBody {
   errors?: Array<{ field?: string; defaultMessage?: string; message?: string }>;
 }
 
+function fallbackMessage(status: number, statusText: string) {
+  if (status >= 500) return 'O servidor teve um problema. Tente de novo em instantes.';
+  if (status === 404) return 'Não encontramos o que você procurava.';
+  if (status === 403) return 'Você não tem permissão para fazer isso.';
+  return `Erro HTTP ${status}: ${statusText}`;
+}
+
 export class ApiError extends Error {
   status: number;
   code?: string;
@@ -44,7 +51,7 @@ export class ApiError extends Error {
     }
 
     if (!body) {
-      return new ApiError(`Erro HTTP ${status}: ${statusText}`, status);
+      return new ApiError(fallbackMessage(status, statusText), status);
     }
 
     const details: ApiErrorDetail[] = Array.isArray(body.errors)
@@ -54,10 +61,11 @@ export class ApiError extends Error {
         }))
       : [];
 
+    // Em falha do servidor, o texto dele é técnico e não ajuda quem está no site
     const message =
       details.length > 0
         ? details.map((d) => d.message).join(' | ')
-        : body.message || body.error || `Erro HTTP ${status}`;
+        : (status < 500 && body.message) || fallbackMessage(status, statusText);
 
     return new ApiError(message, status, body.error, details);
   }

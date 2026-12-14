@@ -1,6 +1,6 @@
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';
-import { cn } from '@/shared/lib/utils';
+import { EmptyState } from '@/shared/components/EmptyState';
 
 interface LoadErrorProps {
   message: string;
@@ -11,14 +11,13 @@ interface LoadErrorProps {
 /** Uma busca falhou: o motivo e o botão para tentar de novo. */
 export function LoadError({ message, onRetry, className }: LoadErrorProps) {
   return (
-    <div className={cn('space-y-3 py-12 text-center', className)}>
-      <p role="alert" className="text-destructive">
-        {message}
-      </p>
-      <Button variant="outline" onClick={() => onRetry()}>
-        Tentar novamente
-      </Button>
-    </div>
+    <EmptyState
+      className={className}
+      title="Não deu para carregar"
+      action={<Button onClick={() => onRetry()}>Tentar novamente</Button>}
+    >
+      <p role="alert">{message}</p>
+    </EmptyState>
   );
 }
 

@@ -1,17 +1,15 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { User, LogOut, Shield, Sun, Moon, Monitor, ShoppingCart, FileText } from 'lucide-react';
+import { User, LogOut, Shield, ShoppingCart, FileText, Sticker } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/popover';
 import { useAuth } from '@/shared/hooks/useAuth';
-import { useTheme } from '@/shared/hooks/useTheme';
 import { isAdmin } from '@/shared/lib/roles';
 
 export function ProfilePopover() {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
-  const { theme, setTheme } = useTheme();
 
   const handleLogout = () => {
     setOpen(false);
@@ -23,42 +21,10 @@ export function ProfilePopover() {
     setOpen(false);
   };
 
-  const getThemeIcon = () => {
-    switch (theme) {
-      case 'light':
-        return <Sun className="h-4 w-4" />;
-      case 'dark':
-        return <Moon className="h-4 w-4" />;
-      case 'system':
-        return <Monitor className="h-4 w-4" />;
-      default:
-        return <Sun className="h-4 w-4" />;
-    }
-  };
-
-  const getThemeLabel = () => {
-    switch (theme) {
-      case 'light':
-        return 'Claro';
-      case 'dark':
-        return 'Escuro';
-      case 'system':
-        return 'Sistema';
-      default:
-        return 'Claro';
-    }
-  };
-
-  const cycleTheme = () => {
-    if (theme === 'light') setTheme('dark');
-    else if (theme === 'dark') setTheme('system');
-    else setTheme('light');
-  };
-
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="sm" className="rounded-full p-0 h-10 w-10">
+        <Button variant="ghost" size="sm" className="h-10 w-10 rounded-full p-0" aria-label="Sua conta">
           {user?.avatarUrl ? (
             <img
               src={user.avatarUrl}
@@ -103,6 +69,13 @@ export function ProfilePopover() {
             </Button>
 
             <Button variant="ghost" className="w-full justify-start" size="sm" asChild>
+              <Link to="/album" onClick={handleNavigate}>
+                <Sticker className="h-4 w-4 mr-2" />
+                Álbum de figurinhas
+              </Link>
+            </Button>
+
+            <Button variant="ghost" className="w-full justify-start" size="sm" asChild>
               <Link to="/carrinho" onClick={handleNavigate}>
                 <ShoppingCart className="h-4 w-4 mr-2" />
                 Minhas comprinhas
@@ -126,14 +99,6 @@ export function ProfilePopover() {
                 </Link>
               </Button>
             )}
-
-            {/* Theme Toggle */}
-            <div className="pt-2 border-t">
-              <Button variant="ghost" className="w-full justify-start" size="sm" onClick={cycleTheme}>
-                {getThemeIcon()}
-                <span className="ml-2">Tema: {getThemeLabel()}</span>
-              </Button>
-            </div>
 
             <Button
               variant="ghost"

@@ -3,6 +3,8 @@ import { Mail, Instagram } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Tooltip } from '@/shared/ui/tooltip';
 import { site } from '@/config/site';
+import { ArtPlaceholder } from '@/shared/components/ArtPlaceholder';
+import { RainbowStrip } from '@/shared/components/RainbowStrip';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -11,8 +13,9 @@ export function Footer() {
   const whatsappUrl = site.whatsappCommunityUrl;
 
   return (
-    <footer className="border-t bg-muted/40 mt-auto">
-      <div className="container mx-auto px-4 py-8">
+    <footer className="mt-auto bg-card">
+      <RainbowStrip />
+      <div className="container py-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
             <h3 className="font-bold mb-3">CACo</h3>
@@ -41,14 +44,11 @@ export function Footer() {
               {/* Email com texto explícito */}
               <div className="flex items-center gap-2">
                 <Button variant="outline" size="icon" className="h-9 w-9 shrink-0" asChild>
-                  <a href={`mailto:${email}`} target="_blank" rel="noopener noreferrer">
+                  <a href={`mailto:${email}`} target="_blank" rel="noopener noreferrer" aria-label="Enviar e-mail">
                     <Mail className="h-4 w-4" />
                   </a>
                 </Button>
-                <a
-                  href={`mailto:${email}`}
-                  className="text-sm text-muted-foreground hover:text-primary"
-                >
+                <a href={`mailto:${email}`} className="text-sm text-muted-foreground hover:text-primary">
                   {email}
                 </a>
               </div>
@@ -76,11 +76,8 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Espaço para arte decorativa */}
-          <div className="hidden md:flex items-center justify-end">
-            <div className="w-32 h-32 rounded-lg bg-gradient-to-br from-primary/10 to-primary/5 border-2 border-dashed border-primary/20 flex items-center justify-center">
-              <p className="text-xs text-muted-foreground text-center px-4">Arte decorativa</p>
-            </div>
+          <div className="hidden items-center justify-end md:flex">
+            <ArtPlaceholder className="h-32 w-32" />
           </div>
         </div>
 

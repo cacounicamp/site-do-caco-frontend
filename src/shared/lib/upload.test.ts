@@ -55,7 +55,7 @@ describe('upload', () => {
 
   it('usa o status quando o corpo não é JSON', async () => {
     respond(500, '<html>');
-    await expect(send()).rejects.toMatchObject({ message: 'Erro HTTP 500: Recusado' });
+    await expect(send()).rejects.toMatchObject({ message: 'O servidor teve um problema. Tente de novo em instantes.' });
   });
 
   it('encerra a sessão no 401', async () => {
