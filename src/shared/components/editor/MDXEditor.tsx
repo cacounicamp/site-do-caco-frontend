@@ -26,6 +26,7 @@ import {
 } from '@mdxeditor/editor';
 import '@mdxeditor/editor/style.css';
 import './MDXEditor.css';
+import { editorTranslation } from './editorTranslation';
 import { ImageUploadDialog } from './ImageUploadDialog';
 
 interface MDXEditorProps {
@@ -78,6 +79,7 @@ export const MDXEditor = ({
     <div className={`mdx-editor-wrapper ${className}`}>
       <BaseMDXEditor
         key={editorKey}
+        translation={editorTranslation}
         markdown={value}
         // Ao abrir, o editor pode só reformatar o texto: isso não é uma edição
         onChange={(markdown, initialNormalize) => {

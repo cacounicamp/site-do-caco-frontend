@@ -36,6 +36,8 @@ import {
 import { GalleryManager } from './GalleryManager';
 import { LocationSelect } from './LocationSelect';
 import { FieldError } from '@/shared/components/form/FieldError';
+import { AddressSection } from '@/shared/components/form/AddressSection';
+import { PreviewDialog } from '@/shared/components/PreviewDialog';
 
 interface ChoiceFieldProps {
   control: Control<EventFormValues>;
@@ -162,31 +164,31 @@ export function EventForm({ event, onClose, onDelete }: EventFormProps) {
               <FieldError error={errors.title} />
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="slug" className="text-xs font-bold text-muted-foreground">
-                Slug (URL-Friendly) *
-              </Label>
-              <Controller
-                name="slug"
-                control={control}
-                render={({ field }) => (
-                  <Input
-                    {...field}
-                    id="slug"
-                    placeholder="Ex: recepcao-de-caloures"
-                    className="font-mono text-sm"
-                    onChange={(e) => {
-                      setSlugEdited(true);
-                      field.onChange(slugify(e.target.value));
-                    }}
-                  />
-                )}
-              />
-              <FieldError error={errors.slug} />
-            </div>
+            <AddressSection invalid={Boolean(errors.slug)}>
+              <div className="space-y-2">
+                <Label htmlFor="slug">Endereço *</Label>
+                <Controller
+                  name="slug"
+                  control={control}
+                  render={({ field }) => (
+                    <Input
+                      {...field}
+                      id="slug"
+                      placeholder="Ex: recepcao-de-caloures"
+                      className="font-mono text-sm"
+                      onChange={(e) => {
+                        setSlugEdited(true);
+                        field.onChange(slugify(e.target.value));
+                      }}
+                    />
+                  )}
+                />
+                <FieldError error={errors.slug} />
+              </div>
+            </AddressSection>
 
             <div className="space-y-2">
-              <p className="text-sm font-medium">Descrição (Markdown) *</p>
+              <p className="text-sm font-medium">Descrição *</p>
               <Controller
                 name="description"
                 control={control}
@@ -271,6 +273,7 @@ export function EventForm({ event, onClose, onDelete }: EventFormProps) {
             <Button type="button" variant="outline" onClick={close} disabled={saving}>
               Cancelar
             </Button>
+            <PreviewDialog title={values.title ?? ''} image={cropper.previewUrl} content={values.description ?? ''} />
             <Button type="submit" disabled={saving}>
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               {saving ? 'Salvando...' : 'Salvar'}

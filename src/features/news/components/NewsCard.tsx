@@ -1,54 +1,30 @@
-import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar } from 'lucide-react';
-import { Card, CardContent } from '@/shared/ui/card';
 import { formatDate } from '@/shared/utils/dates';
-import { cn } from '@/shared/lib/utils';
 import type { NewsSummary } from '../api/newsApi';
 
-/** Card de notícia. Com `actions` (gerenciamento) não vira link; sem, leva à notícia. */
-export function NewsCard({ article, actions }: { article: NewsSummary; actions?: ReactNode }) {
-  const card = (
-    <Card className="overflow-hidden h-full border-border/60 hover:border-primary/30 hover:shadow-md flex flex-col">
-      {article.coverImage ? (
-        <div className="aspect-[3/2] w-full overflow-hidden bg-muted">
-          <img src={article.coverImage} alt={article.title} className="w-full h-full object-cover" loading="lazy" />
-        </div>
-      ) : (
-        <div className="aspect-[3/2] w-full bg-muted/60 flex items-center justify-center text-muted-foreground text-sm">
-          Sem imagem de capa
-        </div>
-      )}
-
-      <CardContent className="p-5 flex flex-col flex-1">
-        <h3
-          className={cn(
-            'text-lg font-semibold line-clamp-2 leading-tight h-14 mb-2',
-            !actions && 'group-hover:text-primary',
-          )}
-        >
-          {article.title}
-        </h3>
-
-        <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed flex-grow mb-3">
-          {article.summary?.trim() || 'Sem resumo disponível.'}
-        </p>
-
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-auto pt-3 border-t border-border/50">
-          <Calendar className="h-3.5 w-3.5" />
-          <span>{formatDate(article.publishDate) || 'Data não informada'}</span>
-        </div>
-
-        {actions && <div className="flex gap-2 pt-2">{actions}</div>}
-      </CardContent>
-    </Card>
-  );
-
-  if (actions) return card;
-
+/** Card compacto: deitado no celular, em pé nas grades maiores. */
+export function NewsCard({ article }: { article: NewsSummary }) {
   return (
-    <Link to={`/noticias/${article.slug}`} className="group block h-full">
-      {card}
+    <Link
+      to={`/noticias/${article.slug}`}
+      className="group flex h-full overflow-hidden rounded-xl border bg-card hover:border-primary sm:flex-col"
+    >
+      {article.coverImage ? (
+        <img
+          src={article.coverImage}
+          alt=""
+          loading="lazy"
+          className="w-28 shrink-0 bg-muted object-cover sm:aspect-[3/2] sm:w-full"
+        />
+      ) : (
+        <span aria-hidden className="w-28 shrink-0 bg-rainbow-rose-fill sm:aspect-[3/2] sm:w-full" />
+      )}
+      <span className="block min-w-0 p-3">
+        <span className="line-clamp-2 font-display text-[17px] font-semibold leading-snug group-hover:underline">
+          {article.title}
+        </span>
+        <span className="mt-1 block text-sm text-muted-foreground">{formatDate(article.publishDate)}</span>
+      </span>
     </Link>
   );
 }

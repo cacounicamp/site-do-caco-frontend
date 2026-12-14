@@ -19,6 +19,8 @@ import { emptyNewsForm, newsDraftSchema, newsSchema, toNewsFormData } from '../s
 import { slugify } from '@/shared/utils/slugify';
 import type { NewsDetail } from '../api/newsApi';
 import { FieldError } from '@/shared/components/form/FieldError';
+import { AddressSection } from '@/shared/components/form/AddressSection';
+import { PreviewDialog } from '@/shared/components/PreviewDialog';
 
 interface NewsFormProps {
   news?: NewsDetail;
@@ -135,29 +137,29 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
               <FieldError error={errors.title} />
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="slug" className="text-xs font-bold text-muted-foreground">
-                Slug (URL-Friendly) *
-              </Label>
-              <Controller
-                name="slug"
-                control={control}
-                render={({ field }) => (
-                  <Input
-                    {...field}
-                    id="slug"
-                    placeholder="Ex: minha-noticia-importante"
-                    disabled={saving}
-                    className="font-mono text-sm"
-                    onChange={(e) => {
-                      setSlugEdited(true);
-                      field.onChange(slugify(e.target.value));
-                    }}
-                  />
-                )}
-              />
-              <FieldError error={errors.slug} />
-            </div>
+            <AddressSection invalid={Boolean(errors.slug)}>
+              <div className="space-y-2">
+                <Label htmlFor="slug">Endereço *</Label>
+                <Controller
+                  name="slug"
+                  control={control}
+                  render={({ field }) => (
+                    <Input
+                      {...field}
+                      id="slug"
+                      placeholder="Ex: minha-noticia-importante"
+                      disabled={saving}
+                      className="font-mono text-sm"
+                      onChange={(e) => {
+                        setSlugEdited(true);
+                        field.onChange(slugify(e.target.value));
+                      }}
+                    />
+                  )}
+                />
+                <FieldError error={errors.slug} />
+              </div>
+            </AddressSection>
 
             <div className="space-y-2">
               <Label htmlFor="summary">Resumo *</Label>
@@ -190,7 +192,6 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
         <Card>
           <CardHeader>
             <CardTitle>Conteúdo da Notícia *</CardTitle>
-            <CardDescription>Escreva o conteúdo em Markdown</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="border rounded-lg overflow-hidden">
@@ -218,10 +219,13 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
           <Button type="button" variant="outline" onClick={close} disabled={saving}>
             Cancelar
           </Button>
-          <Button type="submit" disabled={saving} size="lg">
-            {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            {saving ? 'Salvando...' : 'Salvar Notícia'}
-          </Button>
+          <div className="flex gap-2">
+            <PreviewDialog title={values.title ?? ''} image={cropper.previewUrl} content={values.content ?? ''} />
+            <Button type="submit" disabled={saving}>
+              {saving && <Loader2 className="animate-spin" />}
+              {saving ? 'Salvando...' : 'Salvar notícia'}
+            </Button>
+          </div>
         </div>
       </form>
     </div>

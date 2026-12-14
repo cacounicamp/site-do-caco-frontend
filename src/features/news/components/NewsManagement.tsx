@@ -1,15 +1,16 @@
 import { MissingRecord } from '@/shared/components/MissingRecord';
 import { useEditRoute } from '@/shared/hooks/useEditRoute';
 import { useState, type ComponentProps } from 'react';
-import { ChevronLeft, ChevronRight, Edit, FileText, Plus, Trash2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
-import { Input } from '@/shared/ui/input';
+import { IconButton } from '@/shared/ui/icon-button';
+import { SearchInput } from '@/shared/ui/search-input';
+import { AdminList, AdminRow, AdminThumb } from '@/shared/components/AdminList';
+import { formatDate } from '@/shared/utils/dates';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
 import type { NewsScope, NewsSummary } from '../api/newsApi';
 import { useDeleteNews, useManagedNews, useNewsToEdit, useSaveNews } from '../hooks/useNews';
-import { NewsCard } from './NewsCard';
 import { NewsForm } from './NewsForm';
 
 interface EditNewsProps extends Omit<ComponentProps<typeof NewsForm>, 'news' | 'onSave'> {
@@ -83,80 +84,65 @@ export function NewsManagement({ scope, title, emptyMessage }: NewsManagementPro
   if (isPending) return <Spinner />;
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
-          <FileText className="h-8 w-8 text-primary" />
-          <div>
-            <h1 className="text-3xl font-bold">{title}</h1>
-            <p className="text-sm text-muted-foreground">
-              Total: {totalElements} notícia{totalElements !== 1 ? 's' : ''}
-            </p>
-          </div>
-        </div>
-        <Button onClick={() => create()} size="lg">
-          <Plus className="mr-2 h-4 w-4" />
-          Nova Notícia
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold">{title}</h1>
+        <Button onClick={() => create()}>
+          <Plus />
+          Nova notícia
         </Button>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Pesquisar</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Input
-            aria-label="Buscar por título ou slug"
-            placeholder="Buscar por título ou slug..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="max-w-md"
-          />
-        </CardContent>
-      </Card>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <SearchInput
+          aria-label="Buscar por título ou endereço"
+          placeholder="Buscar..."
+          value={search}
+          onChange={setSearch}
+          className="w-full max-w-md"
+        />
+        <p className="text-sm text-muted-foreground">
+          {totalElements} notícia{totalElements !== 1 ? 's' : ''}
+        </p>
+      </div>
 
-      <Card>
-        <CardContent className="p-4 sm:p-6">
-          {filtered.length === 0 ? (
-            <p className="p-8 text-center text-muted-foreground">
-              {error ? error.message : search ? 'Nenhuma notícia encontrada' : emptyMessage}
-            </p>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-              {filtered.map((article) => (
-                <NewsCard
-                  key={article.id}
-                  article={article}
-                  actions={
-                    <>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="flex-1"
-                        onClick={() => edit(article.slug)}
-                        disabled={remove.isPending}
-                      >
-                        <Edit className="h-4 w-4 mr-2" />
-                        Editar
-                      </Button>
-                      <Button
-                        variant="destructive"
-                        size="sm"
-                        className="flex-1"
-                        onClick={() => setToDelete(article)}
-                        disabled={remove.isPending}
-                      >
-                        <Trash2 className="h-4 w-4 mr-2" />
-                        Excluir
-                      </Button>
-                    </>
-                  }
-                />
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
+      {filtered.length === 0 ? (
+        <p className="rounded-xl border border-dashed p-8 text-center text-muted-foreground">
+          {error ? error.message : search ? 'Nenhuma notícia encontrada' : emptyMessage}
+        </p>
+      ) : (
+        <AdminList>
+          {filtered.map((article) => (
+            <AdminRow
+              key={article.id}
+              image={<AdminThumb src={article.coverImage} />}
+              title={article.title}
+              onEdit={() => edit(article.slug)}
+              meta={formatDate(article.publishDate)}
+              actions={
+                <>
+                  <IconButton label="Ver no site" asChild>
+                    <a href={`/noticias/${article.slug}`} target="_blank" rel="noreferrer">
+                      <ExternalLink />
+                    </a>
+                  </IconButton>
+                  <IconButton label="Editar" onClick={() => edit(article.slug)} disabled={remove.isPending}>
+                    <Pencil />
+                  </IconButton>
+                  <IconButton
+                    label="Excluir"
+                    className="text-destructive hover:text-destructive"
+                    onClick={() => setToDelete(article)}
+                    disabled={remove.isPending}
+                  >
+                    <Trash2 />
+                  </IconButton>
+                </>
+              }
+            />
+          ))}
+        </AdminList>
+      )}
 
       {totalPages > 1 && (
         <div className="flex items-center justify-between">
@@ -164,24 +150,22 @@ export function NewsManagement({ scope, title, emptyMessage }: NewsManagementPro
             Página {page + 1} de {totalPages}
           </span>
           <div className="flex gap-2">
-            <Button
+            <IconButton
+              label="Página anterior"
               variant="outline"
-              size="sm"
               onClick={() => setPage(page - 1)}
               disabled={page === 0 || isPlaceholderData}
             >
-              <ChevronLeft className="h-4 w-4" />
-              Anterior
-            </Button>
-            <Button
+              <ChevronLeft />
+            </IconButton>
+            <IconButton
+              label="Próxima página"
               variant="outline"
-              size="sm"
               onClick={() => setPage(page + 1)}
               disabled={page >= totalPages - 1 || isPlaceholderData}
             >
-              Próxima
-              <ChevronRight className="h-4 w-4" />
-            </Button>
+              <ChevronRight />
+            </IconButton>
           </div>
         </div>
       )}
@@ -190,9 +174,9 @@ export function NewsManagement({ scope, title, emptyMessage }: NewsManagementPro
         open={Boolean(toDelete)}
         onOpenChange={(open) => !open && setToDelete(null)}
         onConfirm={confirmDelete}
-        title="Deletar notícia"
-        description={`Tem certeza que deseja deletar a notícia "${toDelete?.title}"? Esta ação não pode ser desfeita.`}
-        confirmText="Deletar"
+        title="Excluir notícia?"
+        description={`Excluir "${toDelete?.title}"? Essa ação não pode ser desfeita.`}
+        confirmText="Excluir notícia"
       />
     </div>
   );
