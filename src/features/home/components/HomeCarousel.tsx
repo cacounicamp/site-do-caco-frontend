@@ -159,7 +159,7 @@ export function HomeCarousel<T extends { id: string }>({
             className="flex snap-x gap-4 overflow-x-auto pb-2 scroll-smooth [scrollbar-width:thin] px-6 sm:px-0 scroll-pl-6 sm:scroll-pl-0"
           >
             {items.map((item) => (
-              <div key={item.id} className="min-w-[85%] snap-start sm:min-w-[48%] lg:min-w-[32%]">
+              <div key={item.id} className="w-[85%] shrink-0 snap-start sm:w-[48%] lg:w-[32%]">
                 {renderItem(item)}
               </div>
             ))}

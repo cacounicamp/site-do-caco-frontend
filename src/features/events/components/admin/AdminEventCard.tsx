@@ -4,7 +4,7 @@ import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardFooter, CardHeader } from '@/shared/ui/card';
 import { Tooltip } from '@/shared/ui/tooltip';
 import type { EventSummary } from '../../api/eventsApi';
-import { EVENT_STATUS, EVENT_TYPES } from '../../labels';
+import { EVENT_STATUS } from '../../labels';
 import { formatDay, formatTime } from '../../utils/dates';
 
 const STATUS_VARIANT = { HAPPENING: 'default', SCHEDULED: 'secondary', ENDED: 'outline' } as const;
@@ -22,7 +22,7 @@ export function AdminEventCard({ event, onEdit, onDelete }: AdminEventCardProps)
         href={`/eventos/${event.slug}`}
         target="_blank"
         rel="noreferrer"
-        className="group relative block aspect-video bg-muted overflow-hidden"
+        className="group relative block aspect-[4/3] bg-muted overflow-hidden"
       >
         {event.coverImage ? (
           <img src={event.coverImage} alt="" className="w-full h-full object-cover" />
@@ -45,9 +45,6 @@ export function AdminEventCard({ event, onEdit, onDelete }: AdminEventCardProps)
           <h3 className="font-bold text-lg leading-tight line-clamp-2 mb-2">{event.title}</h3>
         </Tooltip>
         <div className="flex flex-wrap gap-2">
-          <Badge variant="outline" className="text-[10px] px-1.5 h-5">
-            {EVENT_TYPES[event.type].label}
-          </Badge>
           {event.importance === 'MAJOR' && (
             <Badge variant="destructive" className="text-[10px] px-1.5 h-5">
               ★ Importante

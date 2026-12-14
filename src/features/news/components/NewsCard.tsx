@@ -11,11 +11,11 @@ export function NewsCard({ article, actions }: { article: NewsSummary; actions?:
   const card = (
     <Card className="overflow-hidden h-full border-border/60 hover:border-primary/30 hover:shadow-md transition-all duration-300 flex flex-col">
       {article.coverImage ? (
-        <div className="aspect-video w-full overflow-hidden bg-muted">
+        <div className="aspect-[3/2] w-full overflow-hidden bg-muted">
           <img src={article.coverImage} alt={article.title} className="w-full h-full object-cover" loading="lazy" />
         </div>
       ) : (
-        <div className="aspect-video w-full bg-muted/60 flex items-center justify-center text-muted-foreground text-sm">
+        <div className="aspect-[3/2] w-full bg-muted/60 flex items-center justify-center text-muted-foreground text-sm">
           Sem imagem de capa
         </div>
       )}

@@ -5,12 +5,6 @@ import { Badge } from '@/shared/ui/badge';
 import { cn } from '@/shared/lib/utils';
 import type { EventSummary } from '../api/eventsApi';
 
-const TYPE_LABEL = {
-  CACO: 'Evento do CACo',
-  IC: 'IC',
-  FERIADO: 'Feriado',
-};
-
 const STATUS_LABEL = {
   SCHEDULED: 'Programado',
   HAPPENING: 'Acontecendo',
@@ -74,18 +68,10 @@ export function EventSummaryCard({ event }: { event: EventSummary }) {
               <img
                 src={event.coverImage}
                 alt={`Capa do evento ${event.title}`}
-                className={cn(
-                  'w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]',
-                  isMajor ? 'h-44 sm:h-48' : 'h-36 sm:h-40',
-                )}
+                className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
               />
             ) : (
-              <div
-                className={cn(
-                  'w-full bg-gradient-to-br from-primary/20 via-primary/5 to-transparent',
-                  isMajor ? 'h-44 sm:h-48' : 'h-36 sm:h-40',
-                )}
-              />
+              <div className="aspect-[4/3] w-full bg-gradient-to-br from-primary/20 via-primary/5 to-transparent" />
             )}
 
             <div className="absolute left-3 top-3 flex flex-wrap gap-2">
@@ -103,16 +89,11 @@ export function EventSummaryCard({ event }: { event: EventSummary }) {
           </div>
 
           <div className="space-y-3 p-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="secondary" className="font-medium">
-                {TYPE_LABEL[event.type] || 'Evento'}
-              </Badge>
-              {!isMajor && (
-                <span className="text-xs text-muted-foreground">
-                  {IMPORTANCE_LABEL[event.importance] || 'Ordinário'}
-                </span>
-              )}
-            </div>
+            {!isMajor && (
+              <span className="block text-xs text-muted-foreground">
+                {IMPORTANCE_LABEL[event.importance] || 'Ordinário'}
+              </span>
+            )}
 
             <h3 className={cn('line-clamp-2 leading-tight', isMajor ? 'text-lg font-bold' : 'text-base font-semibold')}>
               {event.title}

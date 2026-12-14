@@ -15,7 +15,7 @@ import type { EventDetail } from '../api/eventsApi';
 import { EventGallery } from '../components/EventGallery';
 import { ParticipationMenu } from '../components/ParticipationMenu';
 import { useEvent } from '../hooks/useEvents';
-import { EVENT_STATUS, EVENT_TYPES } from '../labels';
+import { EVENT_STATUS } from '../labels';
 import { formatDay, formatTime, isSameDay } from '../utils/dates';
 
 const STATUS_CLASS = {
@@ -138,7 +138,6 @@ export function EventPage() {
 
   const multipleDays = !isSameDay(event.startDate, event.endDate);
   const hasGallery = event.gallery.length > 0;
-  const { label: typeLabel, icon: TypeIcon } = EVENT_TYPES[event.type];
 
   const share = () => {
     if (navigator.share) {
@@ -153,7 +152,7 @@ export function EventPage() {
     <div className="container mx-auto px-4 py-8 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-8">
       <div className="lg:col-span-8 space-y-8">
         {event.coverImage && (
-          <div className="w-full aspect-video rounded-xl overflow-hidden bg-muted border">
+          <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-muted border">
             <img src={event.coverImage} alt={`Capa do evento ${event.title}`} className="w-full h-full object-cover" />
           </div>
         )}
@@ -162,10 +161,6 @@ export function EventPage() {
           <div className="flex flex-wrap gap-2 mb-3">
             <Badge variant="outline" className={STATUS_CLASS[event.status]}>
               {EVENT_STATUS[event.status]}
-            </Badge>
-            <Badge variant="outline">
-              <TypeIcon className="w-4 h-4 mr-1" />
-              {typeLabel}
             </Badge>
           </div>
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4 leading-tight">

@@ -2,7 +2,6 @@ import { Gift, Pencil, Zap } from 'lucide-react';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';
-import { EVENT_TYPES } from '@/features/events';
 
 import type { Sticker } from '../../api/stickersApi';
 const DAY = 24 * 60 * 60 * 1000;
@@ -43,9 +42,6 @@ export function AdminStickerCard({ sticker, now, onEdit, onCodes }: AdminSticker
           <div className="space-y-1 p-2 rounded-md bg-muted/50 border text-xs">
             <p className="font-medium line-clamp-1">{originEvent.title}</p>
             <p className="text-muted-foreground">{new Date(originEvent.startDate).toLocaleDateString('pt-BR')}</p>
-            <Badge variant="outline" className="text-xs px-1.5 py-0">
-              {EVENT_TYPES[originEvent.type].label}
-            </Badge>
           </div>
         ) : (
           <p className="text-xs text-muted-foreground italic p-2 rounded-md bg-muted/30">Sem evento associado</p>

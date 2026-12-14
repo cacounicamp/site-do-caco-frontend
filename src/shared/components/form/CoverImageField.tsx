@@ -39,7 +39,7 @@ export function CoverImageField({
           </FileDropzone>
         ) : (
           <div className="relative w-64 group rounded-lg overflow-hidden bg-muted border">
-            <div className="aspect-video w-64">
+            <div className="w-64" style={{ aspectRatio: aspect }}>
               <img src={cropper.previewUrl} alt="Preview da capa" className="w-full h-full object-cover" />
             </div>
             <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity flex items-center justify-center gap-3">

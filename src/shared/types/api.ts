@@ -932,6 +932,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/public/exams/subjects/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["examSearchSubjects"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/public/exams/types": {
         parameters: {
             query?: never;
@@ -1117,6 +1133,22 @@ export interface paths {
         };
         get?: never;
         put: operations["superAdminUnsuspendUser"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/super-admin/users/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["superAdminSearchUsers"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -1341,8 +1373,6 @@ export interface components {
             /** Format: date-time */
             startDate: string;
             title: string;
-            /** @enum {string} */
-            type: "CACO" | "IC" | "FERIADO";
         };
         CreateExamDTO: {
             fileUrl: string;
@@ -1466,8 +1496,6 @@ export interface components {
             /** @enum {string} */
             status: "SCHEDULED" | "HAPPENING" | "ENDED";
             title: string;
-            /** @enum {string} */
-            type: "CACO" | "IC" | "FERIADO";
         };
         EventGalleryItem: {
             caption: string | null;
@@ -1503,8 +1531,6 @@ export interface components {
             /** @enum {string} */
             status: "SCHEDULED" | "HAPPENING" | "ENDED";
             title: string;
-            /** @enum {string} */
-            type: "CACO" | "IC" | "FERIADO";
             userParticipationStatus: ("INTERESTED" | "GOING" | "NOT_GOING") | null;
         };
         EventSummaryDTO: {
@@ -1522,8 +1548,6 @@ export interface components {
             /** @enum {string} */
             status: "SCHEDULED" | "HAPPENING" | "ENDED";
             title: string;
-            /** @enum {string} */
-            type: "CACO" | "IC" | "FERIADO";
         };
         Exam: {
             fileUrl: string;
@@ -2031,11 +2055,7 @@ export interface components {
             slug?: string;
             /** Format: date-time */
             startDate?: string;
-            /** @enum {string} */
-            status?: "SCHEDULED" | "HAPPENING" | "ENDED";
             title?: string;
-            /** @enum {string} */
-            type?: "CACO" | "IC" | "FERIADO";
         };
         UpdateExamDTO: {
             fileUrl?: string;
@@ -4949,6 +4969,7 @@ export interface operations {
                 /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
                 sort?: string[];
                 subjectCode?: string;
+                typeId?: string;
                 year?: number;
             };
             header?: never;
@@ -5091,6 +5112,37 @@ export interface operations {
     examGetAllSubjectsWithoutPagination: {
         parameters: {
             query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Subject"][];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    examSearchSubjects: {
+        parameters: {
+            query: {
+                q: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -5479,6 +5531,39 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["UserResponseDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    superAdminSearchUsers: {
+        parameters: {
+            query: {
+                page?: number;
+                q: string;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageUserResponseDTO"];
                 };
             };
             /** @description Erro */

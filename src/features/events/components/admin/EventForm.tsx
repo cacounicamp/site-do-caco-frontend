@@ -7,7 +7,6 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from '@/shared/ui/input';
 import { ChoiceChips } from '@/shared/ui/choice-chips';
 import { Label } from '@/shared/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import { Separator } from '@/shared/ui/separator';
 import { Switch } from '@/shared/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
@@ -24,7 +23,7 @@ import { useConfirmLeave, useUnsavedChanges } from '@/shared/hooks/useUnsavedCha
 import { slugify } from '@/shared/utils/slugify';
 import type { EventDetail } from '../../api/eventsApi';
 import { useSaveEvent } from '../../hooks/useEvents';
-import { EVENT_IMPORTANCE, EVENT_STATUS, EVENT_TYPES } from '../../labels';
+import { EVENT_IMPORTANCE } from '../../labels';
 import {
   emptyEventForm,
   eventDraftKey,
@@ -40,7 +39,7 @@ import { FieldError } from '@/shared/components/form/FieldError';
 
 interface ChoiceFieldProps {
   control: Control<EventFormValues>;
-  name: 'type' | 'importance';
+  name: 'importance';
   label: string;
   options: [value: string, text: string][];
 }
@@ -241,9 +240,9 @@ export function EventForm({ event, onClose, onDelete }: EventFormProps) {
         <CoverImageField
           cropper={cropper}
           disabled={saving}
-          aspect={16 / 9}
+          aspect={4 / 3}
           title="Imagem de Capa"
-          description="Opcional, no formato 16:9"
+          description="Opcional, no formato 4:3"
         />
 
         <Card>
@@ -263,41 +262,10 @@ export function EventForm({ event, onClose, onDelete }: EventFormProps) {
 
             <ChoiceField
               control={control}
-              name="type"
-              label="Tipo"
-              options={Object.entries(EVENT_TYPES).map(([value, type]): [string, string] => [value, type.label])}
-            />
-            <ChoiceField
-              control={control}
               name="importance"
               label="Importância"
               options={Object.entries(EVENT_IMPORTANCE)}
             />
-
-            {isUpdate && (
-              <div className="space-y-2 pt-2">
-                <Label htmlFor="status">Status</Label>
-                <Controller
-                  name="status"
-                  control={control}
-                  render={({ field }) => (
-                    // O Radix emite '' quando o formulário é recarregado: não é uma escolha
-                    <Select value={field.value} onValueChange={(status) => status && field.onChange(status)}>
-                      <SelectTrigger id="status">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {Object.entries(EVENT_STATUS).map(([value, label]) => (
-                          <SelectItem key={value} value={value}>
-                            {label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  )}
-                />
-              </div>
-            )}
           </CardContent>
           <CardFooter className="bg-muted/20 border-t p-4 flex justify-end gap-3">
             <Button type="button" variant="outline" onClick={close} disabled={saving}>

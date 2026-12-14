@@ -3,7 +3,7 @@ import { Dialog, DialogContent, DialogTitle, DialogFooter } from '@/shared/ui/di
 import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
 import { MapPin, Calendar, Clock, ExternalLink } from 'lucide-react';
-import { EVENT_STATUS, EVENT_TYPES, formatDay, formatTime, isSameDay, type EventSummary } from '@/features/events';
+import { EVENT_STATUS, formatDay, formatTime, isSameDay, type EventSummary } from '@/features/events';
 import { cn } from '@/shared/lib/utils';
 
 interface EventPreviewModalProps {
@@ -22,12 +22,6 @@ export function EventPreviewModal({ event, open, onClose }: EventPreviewModalPro
     onClose();
   };
 
-  const { label: typeLabel, icon: TypeIcon } = EVENT_TYPES[event.type];
-  const typeTag = (
-    <span className="flex items-center gap-1">
-      <TypeIcon className="w-3 h-3" /> {typeLabel}
-    </span>
-  );
   const statusBadge = event.status !== 'SCHEDULED' && (
     <Badge
       variant={event.status === 'ENDED' ? 'secondary' : 'default'}
@@ -40,38 +34,21 @@ export function EventPreviewModal({ event, open, onClose }: EventPreviewModalPro
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-lg p-0 overflow-hidden gap-0" aria-describedby={undefined}>
+      <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto p-0 gap-0" aria-describedby={undefined}>
         {/* Imagem de capa */}
         {event.coverImage && (
-          <div className="relative w-full h-56 overflow-hidden bg-muted">
+          <div className="relative w-full aspect-[4/3] overflow-hidden bg-muted">
             <img src={event.coverImage} alt={event.title} className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
             <div className="absolute top-4 right-4 flex gap-2">{statusBadge}</div>
             <div className="absolute bottom-4 left-4 right-4 text-white">
-              <div className="flex gap-2 mb-2">
-                <Badge
-                  variant="secondary"
-                  className="bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm border-0"
-                >
-                  {typeTag}
-                </Badge>
-              </div>
               <DialogTitle className="text-2xl font-bold leading-tight shadow-sm">{event.title}</DialogTitle>
             </div>
           </div>
         )}
 
         <div className="p-6 space-y-6">
-          {!event.coverImage && (
-            <div className="space-y-4">
-              <div className="flex gap-2 items-center">
-                <Badge variant="outline" className="gap-1">
-                  {typeTag}
-                </Badge>
-                {statusBadge}
-              </div>
-            </div>
-          )}
+          {!event.coverImage && statusBadge && <div className="flex">{statusBadge}</div>}
 
           {!event.coverImage && <DialogTitle className="text-2xl font-bold">{event.title}</DialogTitle>}
 

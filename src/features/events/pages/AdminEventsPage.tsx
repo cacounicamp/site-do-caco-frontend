@@ -15,13 +15,12 @@ import type { EventSummary } from '../api/eventsApi';
 import { AdminEventCard } from '../components/admin/AdminEventCard';
 import { EventForm } from '../components/admin/EventForm';
 import { useDeleteEvent, useEventToEdit, useManagedEvents } from '../hooks/useEvents';
-import { EVENT_IMPORTANCE, EVENT_TYPES } from '../labels';
+import { EVENT_IMPORTANCE } from '../labels';
 import { eventDraftKey } from '../schemas/eventSchema';
 import { LoadError } from '@/shared/components/LoadError';
 
 interface Filters {
   period: string;
-  type: string;
   importance: string;
 }
 
@@ -35,14 +34,6 @@ const FILTERS: { key: keyof Filters; label: string; options: [value: string, tex
       ['PAST', 'Passados'],
     ],
   },
-  {
-    key: 'type',
-    label: 'Tipo',
-    options: [
-      ['ALL', 'Todos'],
-      ...Object.entries(EVENT_TYPES).map(([value, type]): [string, string] => [value, type.label]),
-    ],
-  },
   { key: 'importance', label: 'Destaque', options: [['ALL', 'Todos'], ...Object.entries(EVENT_IMPORTANCE)] },
 ];
 
@@ -53,7 +44,6 @@ function matches(event: EventSummary, search: string, filters: Filters) {
   );
   return (
     found &&
-    (filters.type === 'ALL' || event.type === filters.type) &&
     (filters.importance === 'ALL' || event.importance === filters.importance) &&
     (filters.period === 'ALL' || (filters.period === 'PAST') === (event.status === 'ENDED'))
   );
@@ -83,7 +73,7 @@ export function AdminEventsPage() {
   const discard = useDiscardChanges();
   const [deleting, setDeleting] = useState<EventSummary | null>(null);
   const [search, setSearch] = useState('');
-  const [filters, setFilters] = useState({ period: 'UPCOMING', type: 'ALL', importance: 'ALL' });
+  const [filters, setFilters] = useState({ period: 'UPCOMING', importance: 'ALL' });
 
   const deleteAndClose = (id: string) =>
     deleteEvent.mutate(id, {
