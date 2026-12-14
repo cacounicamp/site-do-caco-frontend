@@ -1,6 +1,7 @@
-import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { homeDashboardKey } from '@/shared/lib/queryKeys';
 import { bulletinsApi, type BulletinScope } from '../api/bulletinsApi';
+import { usePagedList } from '@/shared/hooks/usePagedList';
 import { useToastMutation } from '@/shared/hooks/useToastMutation';
 
 const PAGE_SIZE = 10;
@@ -9,7 +10,7 @@ export const bulletinKeys = {
   all: ['bulletins'] as const,
   feed: ['bulletins', 'feed'] as const,
   article: (slug: string) => ['bulletins', 'article', slug] as const,
-  managed: (scope: BulletinScope, page: number) => ['bulletins', scope, 'list', page] as const,
+  managed: (scope: BulletinScope) => ['bulletins', scope, 'list'] as const,
   editing: (scope: BulletinScope, slug: string) => ['bulletins', scope, 'edit', slug] as const,
 };
 
@@ -34,11 +35,7 @@ export function useBulletinArticle(slug: string) {
 // ---------- Gerenciamento ----------
 
 export function useManagedBulletins(scope: BulletinScope, page: number) {
-  return useQuery({
-    queryKey: bulletinKeys.managed(scope, page),
-    queryFn: () => bulletinsApi.list(scope, page, PAGE_SIZE),
-    placeholderData: keepPreviousData,
-  });
+  return usePagedList(bulletinKeys.managed(scope), (next) => bulletinsApi.list(scope, next, PAGE_SIZE), page);
 }
 
 /** Informe completo para o formulário: sempre buscado de novo ao abrir. */

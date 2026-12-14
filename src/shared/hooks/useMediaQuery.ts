@@ -12,3 +12,6 @@ export function useMediaQuery(query: string) {
   );
   return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches);
 }
+
+/** Telas de celular: onde as listas paginadas carregam ao rolar. */
+export const useIsMobile = () => useMediaQuery('(max-width: 767px)');

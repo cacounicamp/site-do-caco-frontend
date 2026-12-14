@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BannerCarousel } from '@/features/banners';
 import { BulletinCard } from '@/features/bulletins';
+import { PastEvents } from '@/features/events';
 import { WarningAlert } from '@/features/warnings';
 import { ArtPlaceholder } from '@/shared/components/ArtPlaceholder';
 import { LoadError } from '@/shared/components/LoadError';
@@ -40,15 +41,17 @@ export function HomePage() {
         </div>
       )}
 
-      {/* No celular a agenda vem antes do banner */}
-      <div className="grid items-start gap-4 lg:grid-cols-3">
-        <UpcomingEvents className="lg:order-2" />
-        <div className="lg:order-1 lg:col-span-2">
+      {/* No celular: banner, seções e agenda. No computador, a agenda fica ao lado do banner */}
+      <div className="grid items-start gap-6 lg:grid-cols-3 lg:gap-x-4 lg:gap-y-8">
+        {/* No celular o banner vai de borda a borda */}
+        <div className="-mx-4 max-md:[&>div]:rounded-none md:mx-0 lg:col-span-2">
           <BannerCarousel banners={data.banners} />
         </div>
+        <div className="lg:col-span-3 lg:row-start-2">
+          <NavButtons />
+        </div>
+        <UpcomingEvents className="lg:col-start-3 lg:row-start-1" />
       </div>
-
-      <NavButtons />
 
       {data.latestBulletins.length > 0 && (
         <section aria-labelledby="informes" className="mx-auto w-full max-w-3xl space-y-3">
@@ -68,7 +71,9 @@ export function HomePage() {
         </section>
       )}
 
-      <ArtPlaceholder className="mx-auto my-6 aspect-[16/6] w-full max-w-3xl" />
+      <PastEvents className="mx-auto w-full min-w-0 max-w-3xl" />
+
+      <ArtPlaceholder className="mx-auto my-6 aspect-[16/6] w-[calc(100%-3rem)] max-w-2xl" />
     </div>
   );
 }

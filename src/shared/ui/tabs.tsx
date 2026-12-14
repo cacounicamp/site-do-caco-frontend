@@ -50,4 +50,26 @@ const TabsContent = React.forwardRef<
 ));
 TabsContent.displayName = TabsPrimitive.Content.displayName;
 
-export { Tabs, TabsList, TabsTrigger, TabsContent };
+/** Abas com um sublinhado, direto na página. */
+function LineTabsList({ className, ...props }: React.ComponentPropsWithoutRef<typeof TabsList>) {
+  return (
+    <TabsList
+      className={cn('h-auto w-full justify-start gap-6 rounded-none border-b bg-transparent p-0', className)}
+      {...props}
+    />
+  );
+}
+
+function LineTabsTrigger({ className, ...props }: React.ComponentPropsWithoutRef<typeof TabsTrigger>) {
+  return (
+    <TabsTrigger
+      className={cn(
+        'rounded-none border-b-2 border-transparent px-0 py-2 font-semibold data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none',
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export { Tabs, TabsList, TabsTrigger, TabsContent, LineTabsList, LineTabsTrigger };

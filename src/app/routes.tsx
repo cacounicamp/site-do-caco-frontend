@@ -20,6 +20,7 @@ const BulletinDetailPage = lazyNamed(
 );
 const CalendarPage = lazyNamed(() => import('@/features/calendar/pages/CalendarPage'), 'CalendarPage');
 const EventPage = lazyNamed(() => import('@/features/events/pages/EventPage'), 'EventPage');
+const EventsPage = lazyNamed(() => import('@/features/events/pages/EventsPage'), 'EventsPage');
 const ExamBankPage = lazyNamed(() => import('@/features/exams/pages/ExamBankPage'), 'ExamBankPage');
 const StickerAlbumPage = lazyNamed(() => import('@/features/stickers/pages/StickerAlbumPage'), 'StickerAlbumPage');
 const StickerClaimPage = lazyNamed(() => import('@/features/stickers/pages/StickerClaimPage'), 'StickerClaimPage');
@@ -61,6 +62,7 @@ export function AppRoutes() {
           {/* Endereços antigos, de quando a página se chamava Notícias */}
           <Route path="/noticias/*" element={<RenamedRoute from="/noticias" to="/informes" />} />
           <Route path="/calendario" element={<CalendarPage />} />
+          <Route path="/eventos" element={<EventsPage />} />
           <Route path="/eventos/:slug" element={<EventPage />} />
           <Route path="/provas" element={<ExamBankPage />} />
           <Route path="/loja" element={<UnderConstructionPage />} />

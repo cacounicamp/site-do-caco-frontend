@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { EmptyState } from '@/shared/components/EmptyState';
+import { InfiniteSentinel } from '@/shared/components/InfiniteSentinel';
 import { Button } from '@/shared/ui/button';
 import { Spinner } from '@/shared/components/Spinner';
 import type { ExamFilterValues } from '../api/examsApi';
@@ -70,20 +70,10 @@ export function PagedResults({ filters, filtered, page, onPageChange }: PagedRes
   );
 }
 
-/** Celular: com filtro, carrega ao rolar; sem filtro, por botão (para o rodapé ser alcançável). */
+/** Celular: carrega ao rolar. */
 export function ScrollResults({ filters, filtered }: ResultsProps) {
-  const { data, error, hasNextPage, isFetchingNextPage, fetchNextPage, refetch } = useExamScroll(filters);
-  const sentinelRef = useRef<HTMLDivElement>(null);
-  const automatic = filtered && hasNextPage && !isFetchingNextPage;
-
-  useEffect(() => {
-    if (!automatic || !sentinelRef.current) return undefined;
-    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && fetchNextPage(), {
-      rootMargin: '200px 0px',
-    });
-    observer.observe(sentinelRef.current);
-    return () => observer.disconnect();
-  }, [automatic, fetchNextPage]);
+  const { data, error, hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage, refetch } =
+    useExamScroll(filters);
 
   if (error && !data) return <LoadError message={error.message} onRetry={refetch} />;
   if (!data) return <Spinner className="py-12" />;
@@ -92,15 +82,12 @@ export function ScrollResults({ filters, filtered }: ResultsProps) {
   return (
     <>
       <ExamRows exams={data} headings={!filters.subjectCode} />
-      <div ref={sentinelRef} className="h-8" aria-hidden />
-      {isFetchingNextPage && <p className="text-center text-sm text-muted-foreground">Carregando mais provas...</p>}
-      {!filtered && hasNextPage && (
-        <div className="flex justify-center">
-          <Button onClick={() => fetchNextPage()} disabled={isFetchingNextPage}>
-            Carregar mais
-          </Button>
-        </div>
-      )}
+      <InfiniteSentinel
+        hasMore={hasNextPage}
+        loading={isFetchingNextPage}
+        failed={isFetchNextPageError}
+        onLoadMore={fetchNextPage}
+      />
       {!hasNextPage && <p className="text-center text-xs text-muted-foreground">Você chegou ao fim da lista.</p>}
     </>
   );

@@ -1,33 +1,24 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
+import { usePagedList } from '@/shared/hooks/usePagedList';
 import { usersApi, type Role, type User } from '../api/usersApi';
 import { useToastMutation } from '@/shared/hooks/useToastMutation';
 
 export const userKeys = {
   all: ['users'] as const,
-  list: (term: string, page: number) => ['users', 'list', term, page] as const,
+  list: (term: string) => ['users', 'list', term] as const,
 };
 
 const PAGE_SIZE = 12;
 
 export function useUsers({ search, page }: { search: string; page: number }) {
   const term = useDebouncedValue(search.trim());
-  const query = useQuery({
-    queryKey: userKeys.list(term, page),
-    queryFn: () => (term ? usersApi.search(term, page, PAGE_SIZE) : usersApi.list(page, PAGE_SIZE)),
-    placeholderData: keepPreviousData,
-  });
+  const { items, ...list } = usePagedList(
+    userKeys.list(term),
+    (next) => (term ? usersApi.search(term, next, PAGE_SIZE) : usersApi.list(next, PAGE_SIZE)),
+    page,
+  );
 
-  return {
-    searching: term !== '',
-    users: query.data?.content ?? [],
-    total: query.data?.totalElements ?? 0,
-    totalPages: query.data?.totalPages ?? 0,
-    isPending: query.isPending,
-    isFetching: query.isFetching,
-    error: query.data ? null : query.error,
-    refetch: query.refetch,
-  };
+  return { ...list, searching: term !== '', users: items };
 }
 
 function useUserMutation<T>(

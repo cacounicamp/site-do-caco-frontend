@@ -25,7 +25,7 @@ export function WarningAlert({ warning, onDismiss }: WarningAlertProps) {
         <button
           type="button"
           onClick={() => onDismiss(id)}
-          className="flex h-9 w-9 shrink-0 items-center justify-center self-start rounded-md hover:ring-1 hover:ring-inset hover:ring-current"
+          className="flex h-9 w-9 shrink-0 items-center justify-center self-start rounded-md hover:bg-black/10"
           aria-label="Fechar aviso"
         >
           <X className="h-4 w-4" />

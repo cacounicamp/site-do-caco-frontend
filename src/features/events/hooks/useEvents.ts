@@ -14,6 +14,7 @@ import { useToastMutation } from '@/shared/hooks/useToastMutation';
 export const eventKeys = {
   all: ['events'] as const,
   timeline: (period: EventPeriod, size: number) => ['events', 'timeline', period, size] as const,
+  list: (period: EventPeriod) => ['events', 'list', period] as const,
   month: (year: number, month: number) => ['events', 'month', year, month] as const,
   detail: (slug: string) => ['events', 'detail', slug] as const,
   managed: ['events', 'managed'] as const,

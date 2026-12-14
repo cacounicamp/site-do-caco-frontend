@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useMonthEvents, type EventSummary } from '@/features/events';
 import { Spinner } from '@/shared/components/Spinner';
 import { LoadError } from '@/shared/components/LoadError';
@@ -43,7 +43,12 @@ export function CalendarPage() {
 
   return (
     <div className="container py-8">
-      <h1 className="mb-4 text-3xl font-bold">Calendário</h1>
+      <div className="mb-4 flex items-baseline justify-between gap-3">
+        <h1 className="text-3xl font-bold">Calendário</h1>
+        <Link to="/eventos" className="text-sm text-primary hover:underline">
+          Todos os eventos
+        </Link>
+      </div>
 
       <CalendarHeader currentDate={currentDate} onChangeMonth={changeMonth} />
 

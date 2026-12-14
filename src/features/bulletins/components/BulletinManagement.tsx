@@ -6,6 +6,7 @@ import { Button } from '@/shared/ui/button';
 import { IconButton } from '@/shared/ui/icon-button';
 import { SearchInput } from '@/shared/ui/search-input';
 import { AdminList, AdminRow } from '@/shared/components/AdminList';
+import { InfiniteSentinel } from '@/shared/components/InfiniteSentinel';
 import { formatDate } from '@/shared/utils/dates';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
@@ -45,13 +46,11 @@ export function BulletinManagement({ scope, title, emptyMessage }: BulletinManag
   const { editing, create, edit, close } = useEditRoute(`/${scope === 'admin' ? 'admin/informes' : 'editor'}`);
   const [toDelete, setToDelete] = useState<BulletinSummary | null>(null);
 
-  const { data, isPending, isPlaceholderData, error } = useManagedBulletins(scope, page);
+  const list = useManagedBulletins(scope, page);
   const save = useSaveBulletin(scope);
   const remove = useDeleteBulletin(scope);
 
-  const bulletins = data?.content ?? [];
-  const totalPages = data?.totalPages ?? 0;
-  const totalElements = data?.totalElements ?? 0;
+  const { items: bulletins, totalPages, total: totalElements, isPlaceholderData, error } = list;
   const term = search.toLowerCase();
   const filtered = bulletins.filter(
     (article) => article.title?.toLowerCase().includes(term) || article.slug?.toLowerCase().includes(term),
@@ -59,7 +58,7 @@ export function BulletinManagement({ scope, title, emptyMessage }: BulletinManag
 
   const confirmDelete = () => {
     if (!toDelete) return;
-    const wasLastOfPage = bulletins.length === 1 && page > 0;
+    const wasLastOfPage = !list.scrolling && bulletins.length === 1 && page > 0;
     remove.mutate(toDelete.id, { onSuccess: () => wasLastOfPage && setPage(page - 1) });
     setToDelete(null);
   };
@@ -87,7 +86,7 @@ export function BulletinManagement({ scope, title, emptyMessage }: BulletinManag
     );
   }
 
-  if (isPending) return <Spinner />;
+  if (list.isPending) return <Spinner />;
 
   return (
     <div className="space-y-4">
@@ -149,7 +148,10 @@ export function BulletinManagement({ scope, title, emptyMessage }: BulletinManag
         </AdminList>
       )}
 
-      {totalPages > 1 && (
+      {/* A busca só olha o que já veio: rolando atrás dela, baixaríamos a lista inteira */}
+      {list.scrolling && !search && <InfiniteSentinel {...list.more} />}
+
+      {!list.scrolling && totalPages > 1 && (
         <div className="flex items-center justify-between">
           <span className="text-sm text-muted-foreground">
             Página {page + 1} de {totalPages}

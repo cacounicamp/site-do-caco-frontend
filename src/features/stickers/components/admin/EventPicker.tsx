@@ -1,8 +1,10 @@
-import { useState, type ReactNode } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import { Calendar, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { cn } from '@/shared/lib/utils';
+import { InfiniteSentinel } from '@/shared/components/InfiniteSentinel';
 import { Spinner } from '@/shared/components/Spinner';
+import { useIsMobile } from '@/shared/hooks/useMediaQuery';
 import { useManagedEvents } from '@/features/events';
 
 import type { Schema } from '@/shared/types/schemas';
@@ -40,6 +42,8 @@ interface EventPickerProps {
 export function EventPicker({ value, onChange, current }: EventPickerProps) {
   const { data, error } = useManagedEvents();
   const [page, setPage] = useState(0);
+  const isMobile = useIsMobile();
+  const showMore = useCallback(() => setPage((current) => current + 1), []);
 
   if (error && !data)
     return (
@@ -62,7 +66,7 @@ export function EventPicker({ value, onChange, current }: EventPickerProps) {
             <span className="text-xs font-medium">Sem evento</span>
           </span>
         </Option>
-        {events.slice(page * PER_PAGE, (page + 1) * PER_PAGE).map((event) => (
+        {events.slice(isMobile ? 0 : page * PER_PAGE, (page + 1) * PER_PAGE).map((event) => (
           <Option key={event.id} selected={value === event.id} onClick={() => onChange(event.id)}>
             <span className="flex aspect-[4/3] w-full items-center justify-center bg-muted">
               {event.coverImage ? (
@@ -81,7 +85,10 @@ export function EventPicker({ value, onChange, current }: EventPickerProps) {
         ))}
       </div>
 
-      {pages > 1 && (
+      {/* A `key` faz o observador olhar de novo depois de cada trecho */}
+      {isMobile && <InfiniteSentinel key={page} hasMore={page < pages - 1} loading={false} onLoadMore={showMore} />}
+
+      {!isMobile && pages > 1 && (
         <div className="flex items-center justify-center gap-2">
           <Button
             type="button"

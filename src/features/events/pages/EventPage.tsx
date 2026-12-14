@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, CalendarPlus, MapPin, Share2 } from 'lucide-react';
 import { MarkdownContent } from '@/shared/components/editor/MarkdownContent';
 import { EmptyState } from '@/shared/components/EmptyState';
@@ -10,7 +10,7 @@ import { track } from '@/shared/lib/analytics';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
 import { IconButton } from '@/shared/ui/icon-button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
+import { LineTabsList, LineTabsTrigger, Tabs, TabsContent } from '@/shared/ui/tabs';
 import type { EventDetail } from '../api/eventsApi';
 import { DateBlock } from '../components/DateBlock';
 import { EventGallery } from '../components/EventGallery';
@@ -19,9 +19,6 @@ import { ParticipationMenu } from '../components/ParticipationMenu';
 import { useEvent } from '../hooks/useEvents';
 import { downloadCalendarFile } from '../utils/calendarFile';
 import { formatSchedule } from '../utils/dates';
-
-const TAB_CLASS =
-  'rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-0 py-2 font-semibold text-muted-foreground data-[state=active]:text-foreground';
 
 // O Google só permite abrir num iframe o link de "Incorporar um mapa"
 const canEmbed = (url: string) => url.includes('/maps/embed');
@@ -55,6 +52,8 @@ function LocationDetails({ location }: { location: NonNullable<EventDetail['loca
 export function EventPage() {
   // A rota só existe com slug
   const { slug = '' } = useParams();
+  // Quem vem dos eventos passados chega com a galeria já escolhida
+  const [params] = useSearchParams();
   const share = useShare();
   const { data: event, error, isPending } = useEvent(slug);
   usePageTitle(event?.title ?? 'Evento');
@@ -164,15 +163,11 @@ export function EventPage() {
       </header>
 
       {event.gallery.length > 0 ? (
-        <Tabs defaultValue="about">
-          <TabsList className="h-auto w-full justify-start gap-6 rounded-none border-b bg-transparent p-0">
-            <TabsTrigger value="about" className={TAB_CLASS}>
-              Sobre
-            </TabsTrigger>
-            <TabsTrigger value="gallery" className={TAB_CLASS}>
-              Galeria
-            </TabsTrigger>
-          </TabsList>
+        <Tabs defaultValue={params.get('aba') === 'galeria' ? 'gallery' : 'about'}>
+          <LineTabsList>
+            <LineTabsTrigger value="about">Sobre</LineTabsTrigger>
+            <LineTabsTrigger value="gallery">Galeria</LineTabsTrigger>
+          </LineTabsList>
           <TabsContent value="about" className="pt-4">
             {about}
           </TabsContent>

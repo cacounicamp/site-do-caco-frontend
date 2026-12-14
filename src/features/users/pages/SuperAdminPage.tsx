@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, RefreshCw, Users } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { SearchInput } from '@/shared/ui/search-input';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
+import { InfiniteSentinel } from '@/shared/components/InfiniteSentinel';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { cn } from '@/shared/lib/utils';
@@ -88,7 +89,9 @@ export function SuperAdminPage() {
         </AdminList>
       )}
 
-      {list.totalPages > 1 && (
+      {list.scrolling && <InfiniteSentinel {...list.more} />}
+
+      {!list.scrolling && list.totalPages > 1 && (
         <div className="flex items-center justify-center gap-3 pt-2">
           <Button
             variant="outline"

@@ -117,6 +117,8 @@ aproveita a largura que sobra.
 - Nada **muda de tamanho nem de posição** no hover. Sem `scale`, sem subir o card, sem zoom.
 - Hover muda só cor de fundo, cor de borda ou sublinhado.
 - Menus e diálogos abrem na hora.
+- O cabeçalho é meio transparente, com o fundo desfocado, e desliza para sair e voltar conforme a
+  rolagem.
 - Só se move sozinho: o banner, o indicador de envio e o ponto de "Acontecendo agora"
   (`LiveDot`). Todos ficam parados para quem pede menos movimento, menos o indicador de envio.
 

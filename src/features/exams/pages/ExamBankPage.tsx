@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft, Upload } from 'lucide-react';
 import { site } from '@/config/site';
-import { useMediaQuery } from '@/shared/hooks/useMediaQuery';
+import { useIsMobile } from '@/shared/hooks/useMediaQuery';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { Button } from '@/shared/ui/button';
 import { SearchInput } from '@/shared/ui/search-input';
@@ -15,7 +15,7 @@ import { useExamSubjects } from '../hooks/useExams';
 const NO_FILTERS: ExamFilterValues = { subjectCode: null, year: null, typeId: null, professor: null };
 
 export function ExamBankPage() {
-  const isMobile = useMediaQuery('(max-width: 767px)');
+  const isMobile = useIsMobile();
   const { filters, page, setFilters, setPage } = useExamFilterParams();
   const [search, setSearch] = useState('');
   const subjects = useExamSubjects();

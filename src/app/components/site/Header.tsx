@@ -13,7 +13,9 @@ export function Header() {
   const isVisible = useScrollDirection();
 
   return (
-    <header className={`fixed left-0 right-0 top-0 z-50 border-b bg-card ${isVisible ? '' : '-translate-y-full'}`}>
+    <header
+      className={`fixed left-0 right-0 top-0 z-50 border-b bg-card/80 backdrop-blur transition-transform duration-300 motion-reduce:transition-none ${isVisible ? '' : '-translate-y-full'}`}
+    >
       <RainbowStrip />
       <div className="container">
         <div className="flex h-14 items-center gap-2 sm:gap-3">

@@ -16,7 +16,7 @@ export function NavigationMenu() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   // Página de dentro (um informe, um evento) marca a seção dela
-  const path = pathname.startsWith('/eventos/') ? '/calendario' : pathname;
+  const path = pathname === '/eventos' || pathname.startsWith('/eventos/') ? '/calendario' : pathname;
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
