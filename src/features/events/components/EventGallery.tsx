@@ -75,7 +75,7 @@ export function EventGallery({ items }: { items: GalleryItem[] }) {
                 </Button>
               </div>
               {item.caption && (
-                <div className="text-sm [&_.prose]:max-w-none [&_p:last-child]:mb-0">
+                <div className="[&_.prose]:text-sm [&_p:last-child]:mb-0">
                   <MarkdownContent content={item.caption} />
                 </div>
               )}

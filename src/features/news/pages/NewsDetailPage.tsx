@@ -47,9 +47,7 @@ export function NewsDetailPage() {
         </div>
       )}
 
-      <div className="prose prose-sm dark:prose-invert max-w-none">
-        <MarkdownContent content={article.content ?? ''} />
-      </div>
+      <MarkdownContent content={article.content ?? ''} />
     </article>
   );
 }
