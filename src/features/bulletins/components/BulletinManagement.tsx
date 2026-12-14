@@ -9,68 +9,74 @@ import { AdminList, AdminRow } from '@/shared/components/AdminList';
 import { formatDate } from '@/shared/utils/dates';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
-import type { NewsScope, NewsSummary } from '../api/newsApi';
-import { useDeleteNews, useManagedNews, useNewsToEdit, useSaveNews } from '../hooks/useNews';
-import { NewsForm } from './NewsForm';
+import type { BulletinScope, BulletinSummary } from '../api/bulletinsApi';
+import { useDeleteBulletin, useManagedBulletins, useBulletinToEdit, useSaveBulletin } from '../hooks/useBulletins';
+import { BulletinForm } from './BulletinForm';
 
-interface EditNewsProps extends Omit<ComponentProps<typeof NewsForm>, 'news' | 'onSave'> {
-  scope: NewsScope;
+interface EditBulletinProps extends Omit<ComponentProps<typeof BulletinForm>, 'bulletin' | 'onSave'> {
+  scope: BulletinScope;
   slug: string;
   onSave: (id: string, data: FormData) => Promise<unknown>;
 }
 
-function EditNews({ scope, slug, onSave, onClose, saving }: EditNewsProps) {
-  const { data, isPending, error } = useNewsToEdit(scope, slug);
+function EditBulletin({ scope, slug, onSave, onClose, saving }: EditBulletinProps) {
+  const { data, isPending, error } = useBulletinToEdit(scope, slug);
 
   if (isPending) return <Spinner />;
   if (error && !data)
-    return <MissingRecord message="Não foi possível carregar a notícia para edição." onBack={onClose} />;
+    return <MissingRecord message="Não foi possível carregar o informe para edição." onBack={onClose} />;
 
-  return <NewsForm news={data} onSave={(formData) => onSave(data.id, formData)} onClose={onClose} saving={saving} />;
+  return (
+    <BulletinForm bulletin={data} onSave={(formData) => onSave(data.id, formData)} onClose={onClose} saving={saving} />
+  );
 }
 
-interface NewsManagementProps {
-  scope: NewsScope;
+interface BulletinManagementProps {
+  scope: BulletinScope;
   title: string;
   emptyMessage: string;
 }
 
-/** Listagem, criação, edição e exclusão de notícias (admin e editor). */
-export function NewsManagement({ scope, title, emptyMessage }: NewsManagementProps) {
+/** Listagem, criação, edição e exclusão de informes (admin e editor). */
+export function BulletinManagement({ scope, title, emptyMessage }: BulletinManagementProps) {
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState('');
-  // Na notícia, o que vai no endereço é o slug
-  const { editing, create, edit, close } = useEditRoute(`/${scope === 'admin' ? 'admin/noticias' : 'editor'}`);
-  const [toDelete, setToDelete] = useState<NewsSummary | null>(null);
+  // No informe, o que vai no endereço é o slug
+  const { editing, create, edit, close } = useEditRoute(`/${scope === 'admin' ? 'admin/informes' : 'editor'}`);
+  const [toDelete, setToDelete] = useState<BulletinSummary | null>(null);
 
-  const { data, isPending, isPlaceholderData, error } = useManagedNews(scope, page);
-  const save = useSaveNews(scope);
-  const remove = useDeleteNews(scope);
+  const { data, isPending, isPlaceholderData, error } = useManagedBulletins(scope, page);
+  const save = useSaveBulletin(scope);
+  const remove = useDeleteBulletin(scope);
 
-  const news = data?.content ?? [];
+  const bulletins = data?.content ?? [];
   const totalPages = data?.totalPages ?? 0;
   const totalElements = data?.totalElements ?? 0;
   const term = search.toLowerCase();
-  const filtered = news.filter(
+  const filtered = bulletins.filter(
     (article) => article.title?.toLowerCase().includes(term) || article.slug?.toLowerCase().includes(term),
   );
 
   const confirmDelete = () => {
     if (!toDelete) return;
-    const wasLastOfPage = news.length === 1 && page > 0;
+    const wasLastOfPage = bulletins.length === 1 && page > 0;
     remove.mutate(toDelete.id, { onSuccess: () => wasLastOfPage && setPage(page - 1) });
     setToDelete(null);
   };
 
   if (editing === null) {
     return (
-      <NewsForm onSave={(formData) => save.mutateAsync({ data: formData })} onClose={close} saving={save.isPending} />
+      <BulletinForm
+        onSave={(formData) => save.mutateAsync({ data: formData })}
+        onClose={close}
+        saving={save.isPending}
+      />
     );
   }
 
   if (editing) {
     return (
-      <EditNews
+      <EditBulletin
         key={editing}
         scope={scope}
         slug={editing}
@@ -89,7 +95,7 @@ export function NewsManagement({ scope, title, emptyMessage }: NewsManagementPro
         <h1 className="text-3xl font-bold">{title}</h1>
         <Button onClick={() => create()}>
           <Plus />
-          Nova notícia
+          Novo informe
         </Button>
       </div>
 
@@ -102,13 +108,13 @@ export function NewsManagement({ scope, title, emptyMessage }: NewsManagementPro
           className="w-full max-w-md"
         />
         <p className="text-sm text-muted-foreground">
-          {totalElements} notícia{totalElements !== 1 ? 's' : ''}
+          {totalElements} informe{totalElements !== 1 ? 's' : ''}
         </p>
       </div>
 
       {filtered.length === 0 ? (
         <p className="rounded-xl border border-dashed p-8 text-center text-muted-foreground">
-          {error ? error.message : search ? 'Nenhuma notícia encontrada' : emptyMessage}
+          {error ? error.message : search ? 'Nenhum informe encontrado' : emptyMessage}
         </p>
       ) : (
         <AdminList>
@@ -121,7 +127,7 @@ export function NewsManagement({ scope, title, emptyMessage }: NewsManagementPro
               actions={
                 <>
                   <IconButton label="Ver no site" asChild>
-                    <a href={`/noticias/${article.slug}`} target="_blank" rel="noreferrer">
+                    <a href={`/informes/${article.slug}`} target="_blank" rel="noreferrer">
                       <ExternalLink />
                     </a>
                   </IconButton>
@@ -173,9 +179,9 @@ export function NewsManagement({ scope, title, emptyMessage }: NewsManagementPro
         open={Boolean(toDelete)}
         onOpenChange={(open) => !open && setToDelete(null)}
         onConfirm={confirmDelete}
-        title="Excluir notícia?"
+        title="Excluir informe?"
         description={`Excluir "${toDelete?.title}"? Essa ação não pode ser desfeita.`}
-        confirmText="Excluir notícia"
+        confirmText="Excluir informe"
       />
     </div>
   );

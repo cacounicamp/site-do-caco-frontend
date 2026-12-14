@@ -38,7 +38,7 @@ cinzas neutros, sem puxar para o azul.
 
 | Cor      | Seção                |
 | -------- | -------------------- |
-| `rose`   | Notícias             |
+| `rose`   | Informes             |
 | `orange` | Gaveta do CACo       |
 | `yellow` | Álbum de figurinhas  |
 | `green`  | Calendário e eventos |
@@ -79,17 +79,23 @@ As três são servidas pelo próprio site.
 O banner aparece **inteiro**, nunca cortado. Passa sozinho, com esmaecimento, e para com o mouse ou
 o foco em cima. Também troca pelas setas, pelos pontos ou arrastando.
 
-**Notícia não tem imagem de capa:** é título, subtítulo e texto, uma por linha, com destaque.
+**Informe não tem imagem de capa:** é título, subtítulo e texto.
 
 ## Telas
 
+O site é usado mais no celular: cada tela é desenhada primeiro para ele, e o computador só
+aproveita a largura que sobra.
+
 - **Provas:** a entrada é a grade de disciplinas, separadas pelas letras do código. Clicar em uma
   filtra as provas dela.
-- **Notícias:** cada uma é uma manchete, com a data numa coluna da cor da seção.
+- **Informes:** (`bulletins` no código e na API) na lista, cada um é a folha de cima de uma pilha, com "Campinas,
+  data" no fim, sem logo nem faixa. São separados por mês, e o mais recente é maior, com um traço
+  entre o título e o texto. Aberto, o texto fica solto na página. Nada de cara de jornal, e bloco de
+  data é só de evento.
 - **Evento:** no computador, a arte ocupa a coluna maior, com as informações ao lado; embaixo, o
   texto e o mapa seguem as mesmas colunas. O mapa só aparece em "Sobre".
-- **Galeria:** mosaico com cada foto na sua proporção; o item abre em tela cheia, sobre preto, com
-  setas, teclado, arrasto e miniaturas.
+- **Galeria:** mosaico com cada foto na sua proporção; o item abre numa janela sobre a página, com o
+  nome do evento, setas, teclado, arrasto e miniaturas. Nunca em tela cheia.
 - **Menus e diálogos:** ao abrir, nenhum botão aparece contornado. O contorno de foco é de quem usa
   o teclado.
 
@@ -141,7 +147,7 @@ o foco em cima. Também troca pelas setas, pelos pontos ou arrastando.
 
 - O endereço (slug) fica recolhido em "Endereço da página", já preenchido.
 - O campo é "Descrição" ou "Conteúdo", sem citar Markdown, e o editor é em português.
-- Evento e notícia têm pré-visualização como o público vê.
+- Evento e informe têm pré-visualização como o público vê.
 
 ## Voz e linguagem
 

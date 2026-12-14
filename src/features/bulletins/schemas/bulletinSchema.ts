@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 const required = (message: string) => z.string().trim().min(1, message);
 
-export const newsSchema = z.object({
+export const bulletinSchema = z.object({
   title: required('Título é obrigatório'),
   // Hífens nas pontas são permitidos enquanto se digita e removidos ao salvar
   slug: z
@@ -18,19 +18,19 @@ export const newsSchema = z.object({
   content: required('Conteúdo é obrigatório'),
 });
 
-export type NewsFormValues = z.infer<typeof newsSchema>;
+export type BulletinFormValues = z.infer<typeof bulletinSchema>;
 
-export const emptyNewsForm: NewsFormValues = { title: '', slug: '', summary: '', content: '' };
+export const emptyBulletinForm: BulletinFormValues = { title: '', slug: '', summary: '', content: '' };
 
 /** Valida um rascunho salvo, que pode estar incompleto. */
-export const newsDraftSchema = z.object({
+export const bulletinDraftSchema = z.object({
   title: z.string(),
   slug: z.string(),
   summary: z.string(),
   content: z.string(),
 });
 
-export function toNewsFormData(values: NewsFormValues): FormData {
+export function toBulletinFormData(values: BulletinFormValues): FormData {
   const data = new FormData();
   Object.entries(values).forEach(([field, value]) => data.append(field, value));
 

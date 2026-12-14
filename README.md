@@ -42,11 +42,11 @@ O CI roda lint, formatação, tipos, testes e build em todo pull request.
 
 ## O que o site tem
 
-- **Público:** home (banners, avisos, eventos e notícias), notícias, calendário, páginas de evento
+- **Público:** home (banners, avisos, eventos e informes), informes, calendário, páginas de evento
   com galeria, banco de provas.
 - **Com login (Google):** perfil, álbum e resgate de figurinhas, participação em eventos.
-- **Editor** (`/editor`): as próprias notícias.
-- **Admin** (`/admin`): notícias, eventos, locais, provas, grupos de WhatsApp e figurinhas.
+- **Editor** (`/editor`): os próprios informes.
+- **Admin** (`/admin`): informes, eventos, locais, provas, grupos de WhatsApp e figurinhas.
 - **Super admin:** níveis de acesso e suspensão de contas.
 
 Loja, gaveta, espaço de fala e carrinho ainda mostram "em construção".

@@ -5,7 +5,7 @@ import { isSuperAdmin } from '@/shared/lib/roles';
 
 const baseNavItems: PanelNavItem[] = [
   { to: '/admin', label: 'Início', icon: House },
-  { to: '/admin/noticias', label: 'Notícias', icon: FileText },
+  { to: '/admin/informes', label: 'Informes', icon: FileText },
   { to: '/admin/eventos', label: 'Eventos', icon: Calendar },
   { to: '/admin/locais', label: 'Locais', icon: MapPin },
   { to: '/admin/provas', label: 'Banco de Provas', icon: GraduationCap },

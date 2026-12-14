@@ -25,13 +25,13 @@ markdown e a exibição do texto. Cabeçalho, rodapé e menus ficam em `app/comp
 
 ## Estrutura de uma feature
 
-Use `src/features/news` como modelo.
+Use `src/features/bulletins` como modelo.
 
 ```
-features/news/
-├── api/newsApi.ts        # chamadas HTTP, sem React
-├── hooks/useNews.ts      # TanStack Query: chaves, consultas e mutações
-├── schemas/newsSchema.ts # validação (zod) e conversão para o formato do backend
+features/bulletins/
+├── api/bulletinsApi.ts        # chamadas HTTP, sem React
+├── hooks/useBulletins.ts      # TanStack Query: chaves, consultas e mutações
+├── schemas/bulletinSchema.ts # validação (zod) e conversão para o formato do backend
 ├── utils/                # funções puras
 ├── components/           # componentes da feature
 ├── pages/                # uma por rota

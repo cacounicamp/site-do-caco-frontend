@@ -100,6 +100,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/bulletins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["bulletinAdminGetAllBulletins"];
+        put?: never;
+        post: operations["bulletinAdminCreateBulletin"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/bulletins/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["bulletinAdminUpdateBulletin"];
+        post?: never;
+        delete: operations["bulletinAdminDeleteBulletin"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/bulletins/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["bulletinAdminGetBulletinBySlug"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/events": {
         parameters: {
             query?: never;
@@ -436,54 +484,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/news": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["newsAdminGetAllNews"];
-        put?: never;
-        post: operations["newsAdminCreateNews"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/admin/news/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["newsAdminUpdateNews"];
-        post?: never;
-        delete: operations["newsAdminDeleteNews"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/admin/news/{slug}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["newsAdminGetNewsBySlug"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/admin/professors": {
         parameters: {
             query?: never;
@@ -660,23 +660,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/editor/news": {
+    "/editor/bulletins": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["newsEditorGetMyNews"];
+        get: operations["bulletinEditorGetMyBulletins"];
         put?: never;
-        post: operations["newsEditorCreateNews"];
+        post: operations["bulletinEditorCreateBulletin"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/editor/news/{id}": {
+    "/editor/bulletins/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -684,22 +684,22 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["newsEditorUpdateNews"];
+        put: operations["bulletinEditorUpdateBulletin"];
         post?: never;
-        delete: operations["newsEditorDeleteNews"];
+        delete: operations["bulletinEditorDeleteBulletin"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/editor/news/{slug}": {
+    "/editor/bulletins/{slug}": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["newsEditorGetMyNewsBySlug"];
+        get: operations["bulletinEditorGetMyBulletinBySlug"];
         put?: never;
         post?: never;
         delete?: never;
@@ -764,6 +764,38 @@ export interface paths {
             cookie?: never;
         };
         get: operations["userEventGetSavedEvents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/bulletins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["bulletinGetAllBulletins"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/bulletins/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["bulletinGetBulletinBySlug"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1004,38 +1036,6 @@ export interface paths {
             cookie?: never;
         };
         get: operations["homeGetHomeDashboard"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/public/news": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["newsGetAllNews"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/public/news/{slug}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["newsGetNewsBySlug"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1332,6 +1332,25 @@ export interface components {
             targetLink: string;
             title: string;
         };
+        BulletinDetailDTO: {
+            content: string;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            publishDate: string;
+            slug: string;
+            summary: string;
+            title: string;
+        };
+        BulletinSummaryDTO: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            publishDate: string;
+            slug: string;
+            summary: string;
+            title: string;
+        };
         ChangeUserRoleDTO: {
             /** @enum {string} */
             role: "STUDENT" | "EDITOR" | "ADMIN" | "SUPER_ADMIN";
@@ -1357,6 +1376,12 @@ export interface components {
             /** Format: binary */
             imageFile?: string;
             targetLink: string;
+            title: string;
+        };
+        CreateBulletinDTO: {
+            content: string;
+            slug: string;
+            summary: string;
             title: string;
         };
         CreateEventDTO: {
@@ -1427,12 +1452,6 @@ export interface components {
             /** @enum {string} */
             type: "IMAGE" | "VIDEO";
         };
-        CreateNewsDTO: {
-            content: string;
-            slug: string;
-            summary: string;
-            title: string;
-        };
         CreateOptionSetDTO: {
             name: string;
             options: components["schemas"]["OptionInputDTO"][];
@@ -1464,7 +1483,7 @@ export interface components {
         };
         DashboardDTO: {
             banners: components["schemas"]["BannerDTO"][];
-            latestNews: components["schemas"]["NewsSummaryDTO"][];
+            latestBulletins: components["schemas"]["BulletinSummaryDTO"][];
             warnings: components["schemas"]["WarningDTO"][];
         };
         ErrorResponseDTO: {
@@ -1681,25 +1700,6 @@ export interface components {
             /** Format: date-time */
             submittedAt: string | null;
         };
-        NewsDetailDTO: {
-            content: string;
-            /** Format: uuid */
-            id: string;
-            /** Format: date-time */
-            publishDate: string;
-            slug: string;
-            summary: string;
-            title: string;
-        };
-        NewsSummaryDTO: {
-            /** Format: uuid */
-            id: string;
-            /** Format: date-time */
-            publishDate: string;
-            slug: string;
-            summary: string;
-            title: string;
-        };
         OptionAdminDTO: {
             active: boolean;
             allowsFreeText: boolean;
@@ -1738,6 +1738,24 @@ export interface components {
             pageSize: number;
             sort: components["schemas"]["SortObject"];
             unpaged: boolean;
+        };
+        PageBulletinSummaryDTO: {
+            content: components["schemas"]["BulletinSummaryDTO"][];
+            empty: boolean;
+            first: boolean;
+            last: boolean;
+            /** Format: int32 */
+            number: number;
+            /** Format: int32 */
+            numberOfElements: number;
+            pageable: components["schemas"]["PageableObject"];
+            /** Format: int32 */
+            size: number;
+            sort: components["schemas"]["SortObject"];
+            /** Format: int64 */
+            totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
         };
         PageEventSummaryDTO: {
             content: components["schemas"]["EventSummaryDTO"][];
@@ -1795,24 +1813,6 @@ export interface components {
         };
         PageMyStickerDTO: {
             content: components["schemas"]["MyStickerDTO"][];
-            empty: boolean;
-            first: boolean;
-            last: boolean;
-            /** Format: int32 */
-            number: number;
-            /** Format: int32 */
-            numberOfElements: number;
-            pageable: components["schemas"]["PageableObject"];
-            /** Format: int32 */
-            size: number;
-            sort: components["schemas"]["SortObject"];
-            /** Format: int64 */
-            totalElements: number;
-            /** Format: int32 */
-            totalPages: number;
-        };
-        PageNewsSummaryDTO: {
-            content: components["schemas"]["NewsSummaryDTO"][];
             empty: boolean;
             first: boolean;
             last: boolean;
@@ -2032,6 +2032,12 @@ export interface components {
             targetLink?: string;
             title?: string;
         };
+        UpdateBulletinDTO: {
+            content?: string;
+            slug?: string;
+            summary?: string;
+            title?: string;
+        };
         UpdateEventDTO: {
             /** Format: binary */
             coverImage?: string;
@@ -2098,12 +2104,6 @@ export interface components {
         };
         UpdateGalleryItemDTO: {
             caption?: string;
-        };
-        UpdateNewsDTO: {
-            content?: string;
-            slug?: string;
-            summary?: string;
-            title?: string;
         };
         UpdateOptionSetDTO: {
             name: string;
@@ -2437,6 +2437,166 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    bulletinAdminGetAllBulletins: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageBulletinSummaryDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    bulletinAdminCreateBulletin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": components["schemas"]["CreateBulletinDTO"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BulletinDetailDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    bulletinAdminUpdateBulletin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": components["schemas"]["UpdateBulletinDTO"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BulletinDetailDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    bulletinAdminDeleteBulletin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    bulletinAdminGetBulletinBySlug: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BulletinDetailDTO"];
+                };
             };
             /** @description Erro */
             default: {
@@ -3695,166 +3855,6 @@ export interface operations {
             };
         };
     };
-    newsAdminGetAllNews: {
-        parameters: {
-            query?: {
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PageNewsSummaryDTO"];
-                };
-            };
-            /** @description Erro */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDTO"];
-                };
-            };
-        };
-    };
-    newsAdminCreateNews: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "multipart/form-data": components["schemas"]["CreateNewsDTO"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["NewsDetailDTO"];
-                };
-            };
-            /** @description Erro */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDTO"];
-                };
-            };
-        };
-    };
-    newsAdminUpdateNews: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "multipart/form-data": components["schemas"]["UpdateNewsDTO"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["NewsDetailDTO"];
-                };
-            };
-            /** @description Erro */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDTO"];
-                };
-            };
-        };
-    };
-    newsAdminDeleteNews: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Erro */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDTO"];
-                };
-            };
-        };
-    };
-    newsAdminGetNewsBySlug: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                slug: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["NewsDetailDTO"];
-                };
-            };
-            /** @description Erro */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDTO"];
-                };
-            };
-        };
-    };
     professorAdminGetAllProfessors: {
         parameters: {
             query?: never;
@@ -4458,7 +4458,7 @@ export interface operations {
             };
         };
     };
-    newsEditorGetMyNews: {
+    bulletinEditorGetMyBulletins: {
         parameters: {
             query?: {
                 page?: number;
@@ -4476,7 +4476,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["PageNewsSummaryDTO"];
+                    "*/*": components["schemas"]["PageBulletinSummaryDTO"];
                 };
             };
             /** @description Erro */
@@ -4490,7 +4490,7 @@ export interface operations {
             };
         };
     };
-    newsEditorCreateNews: {
+    bulletinEditorCreateBulletin: {
         parameters: {
             query?: never;
             header?: never;
@@ -4499,7 +4499,7 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "multipart/form-data": components["schemas"]["CreateNewsDTO"];
+                "multipart/form-data": components["schemas"]["CreateBulletinDTO"];
             };
         };
         responses: {
@@ -4509,7 +4509,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["NewsDetailDTO"];
+                    "*/*": components["schemas"]["BulletinDetailDTO"];
                 };
             };
             /** @description Erro */
@@ -4523,7 +4523,7 @@ export interface operations {
             };
         };
     };
-    newsEditorUpdateNews: {
+    bulletinEditorUpdateBulletin: {
         parameters: {
             query?: never;
             header?: never;
@@ -4534,7 +4534,7 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "multipart/form-data": components["schemas"]["UpdateNewsDTO"];
+                "multipart/form-data": components["schemas"]["UpdateBulletinDTO"];
             };
         };
         responses: {
@@ -4544,7 +4544,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["NewsDetailDTO"];
+                    "*/*": components["schemas"]["BulletinDetailDTO"];
                 };
             };
             /** @description Erro */
@@ -4558,7 +4558,7 @@ export interface operations {
             };
         };
     };
-    newsEditorDeleteNews: {
+    bulletinEditorDeleteBulletin: {
         parameters: {
             query?: never;
             header?: never;
@@ -4587,7 +4587,7 @@ export interface operations {
             };
         };
     };
-    newsEditorGetMyNewsBySlug: {
+    bulletinEditorGetMyBulletinBySlug: {
         parameters: {
             query?: never;
             header?: never;
@@ -4604,7 +4604,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["NewsDetailDTO"];
+                    "*/*": components["schemas"]["BulletinDetailDTO"];
                 };
             };
             /** @description Erro */
@@ -4765,6 +4765,69 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PageEventSummaryDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    bulletinGetAllBulletins: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageBulletinSummaryDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    bulletinGetBulletinBySlug: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BulletinDetailDTO"];
                 };
             };
             /** @description Erro */
@@ -5267,69 +5330,6 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["DashboardDTO"];
-                };
-            };
-            /** @description Erro */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDTO"];
-                };
-            };
-        };
-    };
-    newsGetAllNews: {
-        parameters: {
-            query?: {
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PageNewsSummaryDTO"];
-                };
-            };
-            /** @description Erro */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDTO"];
-                };
-            };
-        };
-    };
-    newsGetNewsBySlug: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                slug: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["NewsDetailDTO"];
                 };
             };
             /** @description Erro */

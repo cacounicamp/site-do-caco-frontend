@@ -9,17 +9,19 @@ import { GalleryMedia } from './GalleryMedia';
 
 // Distância mínima (em px) para o arrasto do dedo trocar de item
 const MIN_SWIPE = 50;
-const CONTROL = 'bg-white/10 text-white hover:bg-white/25 hover:text-white';
+const ARROW = 'absolute top-1/2 -translate-y-1/2 bg-black/50 text-white hover:bg-black/75 hover:text-white';
 
 interface GalleryViewerProps {
+  /** Nome do evento, para a pessoa saber de onde é a galeria. */
+  title: string;
   items: GalleryItem[];
   /** Item aberto, ou `null` com o visor fechado. */
   index: number | null;
   onChange: (index: number | null) => void;
 }
 
-/** A foto ou o vídeo em tela cheia, sobre fundo preto, com as miniaturas embaixo. */
-export function GalleryViewer({ items, index, onChange }: GalleryViewerProps) {
+/** A foto ou o vídeo em uma janela sobre a página do evento, com as miniaturas embaixo. */
+export function GalleryViewer({ title, items, index, onChange }: GalleryViewerProps) {
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const item = index === null ? undefined : items[index];
   const several = items.length > 1;
@@ -47,26 +49,29 @@ export function GalleryViewer({ items, index, onChange }: GalleryViewerProps) {
       <DialogContent
         hideClose
         onKeyDown={onKeyDown}
-        className="dark left-0 top-0 flex h-[100dvh] max-w-none translate-x-0 translate-y-0 flex-col gap-3 rounded-none border-0 bg-black p-3 text-white"
+        className="flex max-h-[90dvh] w-[calc(100%-2rem)] max-w-4xl flex-col gap-3 overflow-y-auto bg-card p-3 sm:p-4"
       >
-        <DialogTitle className="sr-only">Galeria</DialogTitle>
         <DialogDescription className="sr-only">Item ampliado da galeria do evento</DialogDescription>
 
         {item && index !== null && (
           <>
             <div className="flex items-center justify-between gap-3">
-              <span className="px-2 font-mono text-sm">
-                {index + 1} / {items.length}
-              </span>
+              <div className="min-w-0">
+                <DialogTitle className="truncate font-display leading-tight">{title}</DialogTitle>
+                <p className="text-sm text-muted-foreground">
+                  Galeria · <span data-position>{`${index + 1} de ${items.length}`}</span>
+                </p>
+              </div>
               <DialogClose asChild>
-                <IconButton label="Fechar" className={CONTROL}>
+                <IconButton label="Fechar">
                   <X />
                 </IconButton>
               </DialogClose>
             </div>
 
             <div
-              className="relative flex min-h-0 flex-1 items-center justify-center"
+              // Altura fixa, para a janela não pular de um item para outro
+              className="relative flex h-[45dvh] shrink-0 items-center justify-center overflow-hidden rounded-lg bg-muted sm:h-[58dvh]"
               onTouchStart={(event) => setTouchStart(event.touches[0].clientX)}
               onTouchEnd={onTouchEnd}
             >
@@ -75,16 +80,14 @@ export function GalleryViewer({ items, index, onChange }: GalleryViewerProps) {
                 type={item.type}
                 url={item.mediaUrl}
                 alt={`Galeria ${index + 1}`}
-                className={
-                  item.type === 'IMAGE' ? 'h-full !object-contain !bg-transparent' : 'aspect-video max-h-full max-w-5xl'
-                }
+                className={item.type === 'IMAGE' ? 'h-full !object-contain !bg-transparent' : 'aspect-video max-h-full'}
               />
               {several && (
                 <>
-                  <IconButton label="Anterior" className={cn(CONTROL, 'absolute left-0')} onClick={() => step(-1)}>
+                  <IconButton label="Anterior" className={cn(ARROW, 'left-2')} onClick={() => step(-1)}>
                     <ChevronLeft />
                   </IconButton>
-                  <IconButton label="Próximo" className={cn(CONTROL, 'absolute right-0')} onClick={() => step(1)}>
+                  <IconButton label="Próximo" className={cn(ARROW, 'right-2')} onClick={() => step(1)}>
                     <ChevronRight />
                   </IconButton>
                 </>
@@ -92,7 +95,7 @@ export function GalleryViewer({ items, index, onChange }: GalleryViewerProps) {
             </div>
 
             {item.caption && (
-              <div className="mx-auto max-h-24 max-w-2xl overflow-y-auto text-center [&_p:last-child]:mb-0">
+              <div className="mx-auto max-h-24 max-w-2xl shrink-0 overflow-y-auto text-center [&_p:last-child]:mb-0">
                 <MarkdownContent content={item.caption} />
               </div>
             )}
@@ -107,8 +110,8 @@ export function GalleryViewer({ items, index, onChange }: GalleryViewerProps) {
                     aria-label={`Ver o item ${position + 1}`}
                     aria-current={position === index}
                     className={cn(
-                      'flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white/10',
-                      position !== index && 'opacity-40 hover:opacity-100',
+                      'flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-md border-2 border-transparent bg-muted',
+                      position === index ? 'border-primary' : 'opacity-50 hover:opacity-100',
                     )}
                   >
                     {media.type === 'IMAGE' ? (

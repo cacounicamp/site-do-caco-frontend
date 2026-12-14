@@ -3,8 +3,8 @@ import { Play } from 'lucide-react';
 import type { GalleryItem } from '../api/eventsApi';
 import { GalleryViewer } from './GalleryViewer';
 
-/** Mosaico de fotos e vídeos, cada foto na sua proporção. Clicar abre em tela cheia. */
-export function EventGallery({ items }: { items: GalleryItem[] }) {
+/** Mosaico de fotos e vídeos, cada foto na sua proporção. Clicar abre numa janela. */
+export function EventGallery({ title, items }: { title: string; items: GalleryItem[] }) {
   const [selected, setSelected] = useState<number | null>(null);
 
   return (
@@ -32,7 +32,7 @@ export function EventGallery({ items }: { items: GalleryItem[] }) {
         ))}
       </ul>
 
-      <GalleryViewer items={items} index={selected} onChange={setSelected} />
+      <GalleryViewer title={title} items={items} index={selected} onChange={setSelected} />
     </>
   );
 }

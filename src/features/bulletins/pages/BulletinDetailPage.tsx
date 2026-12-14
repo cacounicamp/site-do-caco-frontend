@@ -8,7 +8,7 @@ import { useShare } from '@/shared/hooks/useShare';
 import { Button } from '@/shared/ui/button';
 import { IconButton } from '@/shared/ui/icon-button';
 import { formatDate } from '@/shared/utils/dates';
-import { useNewsArticle } from '../hooks/useNews';
+import { useBulletinArticle } from '../hooks/useBulletins';
 
 /** Sem o título repetido no começo do texto. */
 const withoutTitle = (content: string, title: string) => {
@@ -17,12 +17,12 @@ const withoutTitle = (content: string, title: string) => {
   return heading?.toLowerCase() === title.trim().toLowerCase() ? rest.join('\n').trimStart() : content;
 };
 
-export function NewsDetailPage() {
+export function BulletinDetailPage() {
   // A rota só existe com slug
   const { slug = '' } = useParams();
-  const { data: article, isPending, error } = useNewsArticle(slug);
+  const { data: article, isPending, error } = useBulletinArticle(slug);
   const share = useShare();
-  usePageTitle(article?.title ?? 'Notícia');
+  usePageTitle(article?.title ?? 'Informe');
 
   if (isPending) return <Spinner className="min-h-[60vh]" />;
 
@@ -30,11 +30,11 @@ export function NewsDetailPage() {
     return (
       <EmptyState
         as="h1"
-        title="Notícia não encontrada"
+        title="Informe não encontrado"
         className="min-h-[60vh] justify-center"
         action={
           <Button asChild>
-            <Link to="/noticias">Ver as notícias</Link>
+            <Link to="/informes">Ver os informes</Link>
           </Button>
         }
       >
@@ -45,8 +45,8 @@ export function NewsDetailPage() {
 
   return (
     <article className="container max-w-3xl py-6">
-      <Link to="/noticias" className="mb-4 inline-flex items-center gap-1 text-sm text-primary hover:underline">
-        <ArrowLeft className="h-4 w-4" /> Notícias
+      <Link to="/informes" className="mb-4 inline-flex items-center gap-1 text-sm text-primary hover:underline">
+        <ArrowLeft className="h-4 w-4" /> Informes
       </Link>
 
       <header className="mb-6 border-b pb-4">

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BannerCarousel } from '@/features/banners';
-import { NewsCard } from '@/features/news';
+import { BulletinCard } from '@/features/bulletins';
 import { WarningAlert } from '@/features/warnings';
 import { ArtPlaceholder } from '@/shared/components/ArtPlaceholder';
 import { LoadError } from '@/shared/components/LoadError';
@@ -50,25 +50,25 @@ export function HomePage() {
 
       <NavButtons />
 
-      {data.latestNews.length > 0 && (
-        <section aria-labelledby="noticias" className="mx-auto w-full max-w-3xl space-y-3">
+      {data.latestBulletins.length > 0 && (
+        <section aria-labelledby="informes" className="mx-auto w-full max-w-3xl space-y-3">
           <div className="flex items-baseline justify-between gap-3">
-            <h2 id="noticias" className="text-2xl font-bold">
-              Notícias
+            <h2 id="informes" className="text-2xl font-bold">
+              Informes
             </h2>
-            <Link to="/noticias" className="text-sm text-primary hover:underline">
-              Todas as notícias
+            <Link to="/informes" className="text-sm text-primary hover:underline">
+              Todos os informes
             </Link>
           </div>
-          <div className="space-y-3">
-            {data.latestNews.slice(0, 4).map((article) => (
-              <NewsCard key={article.id} article={article} />
+          <div className="space-y-6">
+            {data.latestBulletins.slice(0, 4).map((article, index) => (
+              <BulletinCard key={article.id} article={article} lead={index === 0} />
             ))}
           </div>
         </section>
       )}
 
-      <ArtPlaceholder className="mx-auto aspect-[16/6] w-full max-w-3xl" />
+      <ArtPlaceholder className="mx-auto my-6 aspect-[16/6] w-full max-w-3xl" />
     </div>
   );
 }

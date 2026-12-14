@@ -5,6 +5,9 @@ import { Tooltip } from '@/shared/ui/tooltip';
 import { site } from '@/config/site';
 import { ArtPlaceholder } from '@/shared/components/ArtPlaceholder';
 import { RainbowStrip } from '@/shared/components/RainbowStrip';
+import { SITE_SECTIONS } from '@/shared/lib/sections';
+
+const quickLinks = [...SITE_SECTIONS, { to: '/album', label: 'Álbum de figurinhas' }];
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -24,17 +27,15 @@ export function Footer() {
 
           <div>
             <h3 className="font-bold mb-3">Links Rápidos</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link to="/noticias" className="text-muted-foreground hover:text-primary">
-                  Notícias
-                </Link>
-              </li>
-              <li>
-                <Link to="/calendario" className="text-muted-foreground hover:text-primary">
-                  Calendário
-                </Link>
-              </li>
+            {/* No celular a coluna ocupa a largura toda: duas colunas deixam a lista curta */}
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:grid-cols-1">
+              {quickLinks.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} className="text-muted-foreground hover:text-primary">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

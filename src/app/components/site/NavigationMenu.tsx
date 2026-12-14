@@ -15,7 +15,7 @@ const navigationItems = [
 export function NavigationMenu() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  // Página de dentro (uma notícia, um evento) marca a seção dela
+  // Página de dentro (um informe, um evento) marca a seção dela
   const path = pathname.startsWith('/eventos/') ? '/calendario' : pathname;
 
   return (

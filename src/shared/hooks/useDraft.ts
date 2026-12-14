@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createStorageItem, type StorageItemOptions } from '@/shared/lib/storage';
 
 export interface UseDraftOptions<T> extends Pick<StorageItemOptions<T>, 'version' | 'parse'> {
-  /** Identifica o formulário, ex.: `news:create`. */
+  /** Identifica o formulário, ex.: `bulletin:create`. */
   key: string;
   /** Valores atuais do formulário (`form.watch()` ou o estado local). */
   values: T;

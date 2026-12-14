@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { slugify } from '@/shared/utils/slugify';
-import { newsSchema, toNewsFormData } from './newsSchema';
+import { bulletinSchema, toBulletinFormData } from './bulletinSchema';
 
 const valid = { title: 'Título', slug: 'titulo', summary: 'Resumo', content: 'Texto' };
 
@@ -10,19 +10,19 @@ describe('slugify', () => {
   });
 });
 
-describe('newsSchema', () => {
+describe('bulletinSchema', () => {
   it('apara hífens nas pontas do slug', () => {
-    expect(newsSchema.parse({ ...valid, slug: '-titulo-' }).slug).toBe('titulo');
+    expect(bulletinSchema.parse({ ...valid, slug: '-titulo-' }).slug).toBe('titulo');
   });
 
   it('rejeita campos só com espaços e slug inválido', () => {
-    const result = newsSchema.safeParse({ ...valid, title: '  ', slug: 'a--b' });
+    const result = bulletinSchema.safeParse({ ...valid, title: '  ', slug: 'a--b' });
     expect(result.error?.issues.map((issue) => issue.path[0])).toEqual(['title', 'slug']);
   });
 });
 
-describe('toNewsFormData', () => {
+describe('toBulletinFormData', () => {
   it('envia só os campos de texto', () => {
-    expect([...toNewsFormData(valid).keys()]).toEqual(['title', 'slug', 'summary', 'content']);
+    expect([...toBulletinFormData(valid).keys()]).toEqual(['title', 'slug', 'summary', 'content']);
   });
 });

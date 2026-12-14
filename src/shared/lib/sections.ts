@@ -1,8 +1,8 @@
 /** As seções do site, na ordem em que os menus as mostram. Cada menu escolhe as suas cores. */
-import { Archive, Calendar, GraduationCap, MessageSquare, Newspaper, ShoppingBag } from 'lucide-react';
+import { Archive, Calendar, FileText, GraduationCap, MessageSquare, ShoppingBag } from 'lucide-react';
 
 export const SITE_SECTIONS = [
-  { to: '/noticias', label: 'Notícias', icon: Newspaper, underConstruction: false },
+  { to: '/informes', label: 'Informes', icon: FileText, underConstruction: false },
   { to: '/calendario', label: 'Calendário', icon: Calendar, underConstruction: false },
   { to: '/provas', label: 'Banco de Provas', icon: GraduationCap, underConstruction: false },
   { to: '/loja', label: 'Loja', icon: ShoppingBag, underConstruction: true },
@@ -14,7 +14,7 @@ export type SectionPath = (typeof SITE_SECTIONS)[number]['to'];
 
 /** A cor de cada seção, do arco-íris. `active` marca a seção atual nos menus. */
 export const SECTION_STYLES: Record<SectionPath | '/album', { fill: string; hover: string }> = {
-  '/noticias': {
+  '/informes': {
     fill: 'bg-rainbow-rose-fill text-rainbow-rose-ink',
     hover: 'hover:bg-rainbow-rose-fill hover:text-rainbow-rose-ink',
   },

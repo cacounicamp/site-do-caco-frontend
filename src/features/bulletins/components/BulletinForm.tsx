@@ -13,56 +13,57 @@ import { MDXEditor } from '@/shared/components/editor/MDXEditor';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
-import { emptyNewsForm, newsDraftSchema, newsSchema, toNewsFormData } from '../schemas/newsSchema';
+import { emptyBulletinForm, bulletinDraftSchema, bulletinSchema, toBulletinFormData } from '../schemas/bulletinSchema';
 import { slugify } from '@/shared/utils/slugify';
-import type { NewsDetail } from '../api/newsApi';
+import type { BulletinDetail } from '../api/bulletinsApi';
 import { FieldError } from '@/shared/components/form/FieldError';
 import { AddressSection } from '@/shared/components/form/AddressSection';
 import { PreviewDialog } from '@/shared/components/PreviewDialog';
 
-interface NewsFormProps {
-  news?: NewsDetail;
+interface BulletinFormProps {
+  bulletin?: BulletinDetail;
   onSave: (data: FormData) => Promise<unknown>;
   onClose: () => void;
   saving: boolean;
 }
 
 /**
- * Formulário de criação (sem `news`) e edição. `onSave` recebe o FormData e deve
+ * Formulário de criação (sem `bulletin`) e edição. `onSave` recebe o FormData e deve
  * rejeitar em caso de erro; `onClose` volta para a lista.
  */
-export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
-  const isUpdate = Boolean(news);
+export function BulletinForm({ bulletin, onSave, onClose, saving }: BulletinFormProps) {
+  const isUpdate = Boolean(bulletin);
   const { user } = useAuth();
 
-  const initialValues = news
+  const initialValues = bulletin
     ? {
-        title: news.title ?? '',
-        slug: news.slug ?? '',
-        summary: news.summary ?? '',
-        content: news.content ?? '',
+        title: bulletin.title ?? '',
+        slug: bulletin.slug ?? '',
+        summary: bulletin.summary ?? '',
+        content: bulletin.content ?? '',
       }
-    : emptyNewsForm;
+    : emptyBulletinForm;
 
   const { control, handleSubmit, reset, setValue, formState } = useForm({
-    resolver: zodResolver(newsSchema),
+    resolver: zodResolver(bulletinSchema),
     defaultValues: initialValues,
   });
   const { errors } = formState;
   const values = useWatch({ control });
 
   const { draft, hasDraft, clear } = useDraft({
+    // Chave antiga, para não perder um rascunho em andamento
     key: `news:create:${user?.id}`,
     values,
-    emptyValues: emptyNewsForm,
+    emptyValues: emptyBulletinForm,
     enabled: !isUpdate,
-    parse: newsDraftSchema.parse,
+    parse: bulletinDraftSchema.parse,
     onRestore: (saved) => reset(saved, { keepDefaultValues: true }),
   });
 
   // O slug acompanha o título até a pessoa editá-lo
   const [slugEdited, setSlugEdited] = useState(() =>
-    news ? Boolean(news.slug) : Boolean(draft && draft.slug !== slugify(draft.title ?? '')),
+    bulletin ? Boolean(bulletin.slug) : Boolean(draft && draft.slug !== slugify(draft.title ?? '')),
   );
   // O editor de markdown só lê o valor ao montar; trocar a key o recria
   const [editorKey, setEditorKey] = useState(0);
@@ -74,14 +75,14 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
 
   const discardDraft = () => {
     clear();
-    reset(emptyNewsForm);
+    reset(emptyBulletinForm);
     setSlugEdited(false);
     setEditorKey((key) => key + 1);
   };
 
   const submit = handleSubmit(async (data) => {
     try {
-      await onSave(toNewsFormData(data));
+      await onSave(toBulletinFormData(data));
     } catch {
       return; // o erro já foi mostrado; mantém o formulário e o rascunho
     }
@@ -97,7 +98,7 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
           <ArrowLeft className="mr-2 h-4 w-4" />
           Voltar
         </Button>
-        <h2 className="text-2xl font-bold">{isUpdate ? 'Editar Notícia' : 'Criar Nova Notícia'}</h2>
+        <h2 className="text-2xl font-bold">{isUpdate ? 'Editar informe' : 'Novo informe'}</h2>
       </div>
 
       <Separator />
@@ -120,7 +121,7 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
                   <Input
                     {...field}
                     id="title"
-                    placeholder="Digite o título da notícia"
+                    placeholder="Digite o título do informe"
                     disabled={saving}
                     onChange={(e) => {
                       field.onChange(e.target.value);
@@ -144,7 +145,7 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
                     <Input
                       {...field}
                       id="slug"
-                      placeholder="Ex: minha-noticia-importante"
+                      placeholder="Ex: meu-informe-importante"
                       disabled={saving}
                       className="font-mono text-sm"
                       onChange={(e) => {
@@ -181,7 +182,7 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
 
         <Card>
           <CardHeader>
-            <CardTitle>Conteúdo da Notícia *</CardTitle>
+            <CardTitle>Conteúdo do informe *</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="border rounded-lg overflow-hidden">
@@ -193,7 +194,7 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
                     editorKey={String(editorKey)}
                     value={field.value}
                     onChange={field.onChange}
-                    placeholder="Escreva o conteúdo da notícia..."
+                    placeholder="Escreva o conteúdo do informe..."
                     readOnly={saving}
                   />
                 )}
@@ -213,7 +214,7 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
             <PreviewDialog title={values.title ?? ''} subtitle={values.summary} content={values.content ?? ''} />
             <Button type="submit" disabled={saving}>
               {saving && <Loader2 className="animate-spin" />}
-              {saving ? 'Salvando...' : 'Salvar notícia'}
+              {saving ? 'Salvando...' : 'Salvar informe'}
             </Button>
           </div>
         </div>

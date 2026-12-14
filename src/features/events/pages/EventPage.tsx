@@ -177,7 +177,7 @@ export function EventPage() {
             {about}
           </TabsContent>
           <TabsContent value="gallery" className="pt-4">
-            <EventGallery items={event.gallery} />
+            <EventGallery title={event.title} items={event.gallery} />
           </TabsContent>
         </Tabs>
       ) : (
