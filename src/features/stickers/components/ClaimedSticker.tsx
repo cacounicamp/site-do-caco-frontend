@@ -36,7 +36,7 @@ export function ClaimedSticker({ result, onClaimAnother }: ClaimedStickerProps) 
         <OriginEventInfo event={sticker.originEvent} />
         <div className="space-y-2">
           <Button asChild className="w-full">
-            <Link to="/perfil">
+            <Link to="/album">
               Ver Minha Coleção <ArrowRight className="w-4 h-4 ml-2" />
             </Link>
           </Button>

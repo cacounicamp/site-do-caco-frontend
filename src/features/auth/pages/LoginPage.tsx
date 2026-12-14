@@ -4,7 +4,7 @@ import loginImage from '@/assets/loginImage.webp';
 import { site } from '@/config/site';
 import { Alert, AlertDescription, AlertTitle } from '@/shared/ui/alert';
 import { Button } from '@/shared/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
+import { Card, CardContent, CardHeader } from '@/shared/ui/card';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { goToGoogleLogin } from '../api/authApi';
 
@@ -60,22 +60,26 @@ export function LoginPage() {
       <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-center max-w-6xl mx-auto">
         {/* Área de Arte */}
         <div className="flex items-center justify-center order-2 md:order-1">
-          <img src={loginImage} alt="Ilustração de login" className="w-full h-auto rounded-2xl object-contain" />
+          <img
+            src={loginImage}
+            alt="Sapos de capa: junte-se a nós, espalhe a palavra CACal"
+            className="w-full h-auto rounded-2xl object-contain"
+          />
         </div>
 
         {/* Card de Login */}
         <div className="flex items-center justify-center order-1 md:order-2">
           <Card className="w-full max-w-md">
             <CardHeader>
-              <CardTitle className="text-2xl text-center">Login</CardTitle>
-              <p className="text-center text-muted-foreground text-sm mt-2">Entre com sua conta Google</p>
+              <h1 className="text-center text-2xl font-bold">Entrar</h1>
+              <p className="text-center text-sm text-muted-foreground">Com a sua conta Google da Unicamp</p>
             </CardHeader>
             <CardContent className="space-y-4">
               {/* Aviso sobre conta DAC */}
-              <div className="bg-warning/10 border border-warning/30 rounded-lg p-3">
-                <p className="text-sm text-foreground font-medium">⚠️ Atenção: Use sua conta institucional</p>
-                <p className="text-xs text-muted-foreground mt-1">
-                  A conta Google deve terminar com <span className="font-mono font-bold">@dac.unicamp.br</span>
+              <div className="flex gap-3 rounded-lg bg-rainbow-yellow-fill p-3 text-sm text-rainbow-yellow-ink">
+                <AlertCircle className="h-5 w-5 shrink-0" />
+                <p>
+                  Use a conta que termina em <span className="font-mono font-semibold">@dac.unicamp.br</span>
                 </p>
               </div>
 

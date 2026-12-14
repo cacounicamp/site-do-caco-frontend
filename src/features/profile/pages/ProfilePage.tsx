@@ -60,7 +60,11 @@ export function ProfilePage() {
       <Card>
         <CardHeader className="pb-4">
           <div className="flex flex-col gap-3 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
-            <CardTitle className="text-xl sm:text-2xl">Meu Álbum de Figurinhas</CardTitle>
+            <CardTitle className="text-xl sm:text-2xl">
+              <Link to="/album" className="hover:underline">
+                Meu álbum de figurinhas
+              </Link>
+            </CardTitle>
             <Button asChild className="w-full sm:w-auto">
               <Link to="/figurinhas/resgatar">Adicionar figurinha</Link>
             </Button>
