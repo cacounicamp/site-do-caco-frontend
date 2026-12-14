@@ -6,6 +6,18 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Site do CACo</title>
+    <meta name="description" content="Site do CACo, o Centro Acadêmico da Computação da Unicamp: notícias, eventos, provas anteriores e figurinhas." />
+    <meta property="og:site_name" content="Site do CACo" />
+    <meta property="og:title" content="Site do CACo" />
+    <meta property="og:description" content="Centro Acadêmico da Computação da Unicamp." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <script>
+      // Aplica o tema antes da primeira pintura, para a página não piscar no escuro
+      var theme = localStorage.getItem('caco_theme_preference');
+      var dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.add(dark ? 'dark' : 'light');
+    </script>
   </head>
   <body>
     <div id="root"></div>

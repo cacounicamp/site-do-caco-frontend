@@ -6,7 +6,7 @@ const THEME_KEY = 'caco_theme_preference';
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
     const saved = localStorage.getItem(THEME_KEY);
-    return saved === 'dark' || saved === 'system' ? saved : 'light';
+    return saved === 'dark' || saved === 'light' ? saved : 'system';
   });
 
   useEffect(() => {

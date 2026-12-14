@@ -1,11 +1,22 @@
 import type { Config } from 'tailwindcss';
-import animate from 'tailwindcss-animate';
+import typography from '@tailwindcss/typography';
 
 export default {
   darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
+    // Conteúdo com no máximo 1120px
+    container: {
+      center: true,
+      padding: '1rem',
+      screens: { sm: '640px', md: '768px', lg: '1024px', xl: '1152px' },
+    },
     extend: {
+      fontFamily: {
+        display: ['"Bricolage Grotesque Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Atkinson Hyperlegible Next Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+      },
       colors: {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
@@ -52,13 +63,17 @@ export default {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
-        chart: {
-          1: 'hsl(var(--chart-1))',
-          2: 'hsl(var(--chart-2))',
-          3: 'hsl(var(--chart-3))',
-          4: 'hsl(var(--chart-4))',
-          5: 'hsl(var(--chart-5))',
-        },
+        // Uma cor por seção: `pastel` na faixa, `fill` de fundo e `ink` no texto sobre ele
+        rainbow: Object.fromEntries(
+          ['rose', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink'].map((color) => [
+            color,
+            {
+              pastel: `hsl(var(--${color}-pastel))`,
+              fill: `hsl(var(--${color}-fill))`,
+              ink: `hsl(var(--${color}-ink))`,
+            },
+          ]),
+        ),
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -67,5 +82,5 @@ export default {
       },
     },
   },
-  plugins: [animate],
+  plugins: [typography],
 } satisfies Config;
