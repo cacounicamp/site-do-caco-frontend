@@ -1,23 +1,18 @@
 import { useState } from 'react';
-import { Newspaper } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { BannerCarousel } from '@/features/banners';
-import { useEventTimeline } from '@/features/events';
 import { NewsCard } from '@/features/news';
 import { WarningAlert } from '@/features/warnings';
-import { Button } from '@/shared/ui/button';
+import { ArtPlaceholder } from '@/shared/components/ArtPlaceholder';
+import { LoadError } from '@/shared/components/LoadError';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
-import { HomeCarousel } from '../components/HomeCarousel';
-import { HomeEventsSection } from '../components/HomeEventsSection';
+import { UpcomingEvents } from '../components/UpcomingEvents';
 import { NavButtons } from '../components/NavButtons';
 import { useDashboard } from '../hooks/useHome';
 
-const EVENTS_PAGE_SIZE = 6;
-
 export function HomePage() {
   const { data, error, isPending, refetch } = useDashboard();
-  const upcoming = useEventTimeline('upcoming', EVENTS_PAGE_SIZE);
-  const past = useEventTimeline('past', EVENTS_PAGE_SIZE);
   // Fechar um aviso vale só até a página ser recarregada
   const [dismissed, setDismissed] = useState<string[]>([]);
   usePageTitle('Início');
@@ -27,60 +22,52 @@ export function HomePage() {
   }
 
   if (!data) {
-    return (
-      <div className="flex flex-col items-center justify-center gap-3 min-h-[60vh] text-center px-4">
-        <h2 className="text-2xl font-bold text-destructive">Erro</h2>
-        <p className="text-muted-foreground">{error.message}</p>
-        <Button variant="outline" onClick={() => refetch()}>
-          Tentar novamente
-        </Button>
-      </div>
-    );
+    return <LoadError className="min-h-[60vh] justify-center" message={error.message} onRetry={refetch} />;
   }
 
   const warnings = data.warnings.filter((warning) => !dismissed.includes(warning.id));
 
   return (
-    <div className="space-y-8">
-      {/* Sem margem lateral no mobile */}
-      <div className="md:container md:mx-auto md:px-4 md:pt-8">
-        <BannerCarousel banners={data.banners} />
-      </div>
+    <div className="container space-y-8 py-6">
+      <h1 className="sr-only">Site do CACo</h1>
 
-      <div className="container mx-auto px-4 pb-8 space-y-8">
-        {warnings.length > 0 && (
-          <div className="space-y-3">
-            {warnings.map((warning) => (
-              <WarningAlert
-                key={warning.id}
-                warning={warning}
-                onDismiss={(id) => setDismissed((ids) => [...ids, id])}
-              />
-            ))}
-          </div>
-        )}
+      {warnings.length > 0 && (
+        <div className="space-y-3">
+          {warnings.map((warning) => (
+            <WarningAlert key={warning.id} warning={warning} onDismiss={(id) => setDismissed((ids) => [...ids, id])} />
+          ))}
+        </div>
+      )}
 
-        <NavButtons />
-
-        <HomeCarousel
-          items={data.latestNews}
-          renderItem={(article) => <NewsCard article={article} />}
-          title="Últimas Notícias"
-          icon={<Newspaper className="h-6 w-6" />}
-        />
-
-        <HomeEventsSection upcoming={upcoming} past={past} />
-
-        {/* Arte decorativa */}
-        <div className="flex items-center justify-center py-12">
-          <div className="w-full max-w-3xl aspect-video rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center border-2 border-dashed border-primary/30">
-            <div className="text-center text-muted-foreground">
-              <p className="text-lg font-medium">Arte decorativa</p>
-              <p className="text-sm mt-2">Espaço reservado para ilustração</p>
-            </div>
-          </div>
+      {/* No celular a agenda vem antes do banner */}
+      <div className="grid items-start gap-4 lg:grid-cols-3">
+        <UpcomingEvents className="lg:order-2" />
+        <div className="lg:order-1 lg:col-span-2">
+          <BannerCarousel banners={data.banners} />
         </div>
       </div>
+
+      <NavButtons />
+
+      {data.latestNews.length > 0 && (
+        <section aria-labelledby="noticias" className="space-y-3">
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 id="noticias" className="text-2xl font-bold">
+              Notícias
+            </h2>
+            <Link to="/noticias" className="text-sm text-primary hover:underline">
+              Todas as notícias
+            </Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {data.latestNews.slice(0, 4).map((article) => (
+              <NewsCard key={article.id} article={article} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <ArtPlaceholder className="mx-auto aspect-[16/6] w-full max-w-3xl" />
     </div>
   );
 }

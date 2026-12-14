@@ -5,7 +5,7 @@ import { Card, CardContent, CardFooter, CardHeader } from '@/shared/ui/card';
 import { Tooltip } from '@/shared/ui/tooltip';
 import type { EventSummary } from '../../api/eventsApi';
 import { EVENT_STATUS } from '../../labels';
-import { formatDay, formatTime } from '../../utils/dates';
+import { formatDay, formatHour } from '../../utils/dates';
 
 const STATUS_VARIANT = { HAPPENING: 'default', SCHEDULED: 'secondary', ENDED: 'outline' } as const;
 
@@ -56,7 +56,7 @@ export function AdminEventCard({ event, onEdit, onDelete }: AdminEventCardProps)
       <CardContent className="p-4 py-2 flex-1 space-y-2 text-sm text-muted-foreground">
         <p className="flex items-center gap-2">
           <CalendarIcon className="w-4 h-4 shrink-0" />
-          {formatDay(event.startDate)} • {formatTime(event.startDate)}
+          {formatDay(event.startDate)} • {formatHour(event.startDate)}
         </p>
         {event.location && (
           <p className="flex items-center gap-2">

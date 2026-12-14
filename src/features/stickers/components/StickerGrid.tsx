@@ -25,11 +25,7 @@ export function StickerGrid({ entries }: StickerGridProps) {
                 onClick={() => setSelected(owned)}
                 className="group w-full h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <img
-                  src={sticker.imageUrl}
-                  alt={sticker.name}
-                  className="w-full h-full object-cover"
-                />
+                <img src={sticker.imageUrl} alt={sticker.name} className="w-full h-full object-cover" />
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-2 text-left text-white text-sm font-medium opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">
                   {sticker.name}
                 </span>

@@ -1,4 +1,4 @@
-import { isSameDay, type EventSummary } from '@/features/events';
+import { isSameDay, lastDay, type EventSummary } from '@/features/events';
 import { CalendarDay } from './CalendarDay';
 import { useMemo } from 'react';
 import { cn } from '@/shared/lib/utils';
@@ -68,7 +68,8 @@ export function MonthGrid({ currentDate, events, onEventClick }: MonthGridProps)
 
     return events.filter((e) => {
       const start = normalizeDate(e.startDate);
-      const end = normalizeDate(e.endDate);
+      // Um evento que só atravessa a meia-noite não ocupa o dia seguinte
+      const end = normalizeDate(lastDay(e.startDate, e.endDate));
 
       // Se é evento de um dia: start == target
       // Se é multi-day: target >= start AND target <= end
@@ -101,7 +102,7 @@ export function MonthGrid({ currentDate, events, onEventClick }: MonthGridProps)
               const daysEvents = getEventsForDay(date);
 
               return (
-                <div key={dIndex} className={cn(!isCurrentMonth && 'bg-muted/10 opacity-60')}>
+                <div key={dIndex} className={cn(!isCurrentMonth && 'bg-muted opacity-60')}>
                   <CalendarDay
                     date={date.getDate()}
                     events={daysEvents}

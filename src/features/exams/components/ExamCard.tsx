@@ -38,10 +38,7 @@ export function ExamCard({ exam }: { exam: Exam }) {
 
         <div className="flex items-center justify-end gap-2 pt-3 border-t text-sm text-info font-semibold">
           Abrir
-          <ExternalLink
-            size={16}
-            className=""
-          />
+          <ExternalLink size={16} className="" />
         </div>
       </div>
 

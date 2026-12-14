@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
-import { formatTime, type EventSummary } from '@/features/events';
+import { formatHours, type EventSummary } from '@/features/events';
 import { cn } from '@/shared/lib/utils';
 import { Clock, ChevronDown } from 'lucide-react';
 import { Tooltip } from '@/shared/ui/tooltip';
@@ -38,26 +38,16 @@ export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDay
   });
 
   const getEventStyle = (event: EventSummary) => {
-    if (event.status === 'HAPPENING') {
-      return 'bg-success hover:bg-success/90 text-success-foreground shadow-md border-success';
-    }
-    if (event.status === 'ENDED') {
-      return 'bg-muted text-muted-foreground hover:bg-muted/80 line-through opacity-70';
-    }
-    if (event.coverImage) {
-      return 'bg-primary text-primary-foreground hover:bg-primary/90 font-semibold shadow-sm border-primary/20';
-    }
-
-    return 'bg-primary/10 text-primary hover:bg-primary/20 border-primary/20';
+    if (event.status === 'HAPPENING') return 'border-primary bg-primary text-primary-foreground hover:bg-primary/90';
+    if (event.status === 'ENDED') return 'border-border bg-muted text-muted-foreground hover:border-input';
+    return 'border-transparent bg-rainbow-green-fill text-rainbow-green-ink hover:border-rainbow-green-ink';
   };
-
-  const formatTimeRange = (startDate: string, endDate: string) => `${formatTime(startDate)} - ${formatTime(endDate)}`;
 
   return (
     <div
       className={cn(
-        'h-[180px] border-r border-b last:border-r-0 p-1.5 hover:bg-muted/5 relative group flex flex-col gap-1',
-        isToday && 'bg-accent/5 ring-2 ring-primary ring-inset z-10',
+        'h-[180px] border-r border-b last:border-r-0 p-1.5 relative flex flex-col gap-1',
+        isToday && 'ring-2 ring-primary ring-inset z-10',
       )}
     >
       {/* Header do Dia */}
@@ -92,43 +82,38 @@ export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDay
                   onEventClick(event);
                 }}
                 className={cn(
-                  'w-full text-left rounded-md group/event relative overflow-hidden shrink-0',
-                  hasImage ? 'h-[72px] p-0 border-0' : 'px-2.5 py-2 text-xs border border-transparent',
+                  'w-full text-left rounded-md relative overflow-hidden shrink-0 border',
+                  hasImage ? 'h-[72px] p-0' : 'px-2.5 py-2 text-xs',
                   getEventStyle(event),
                 )}
               >
                 {hasImage ? (
                   <>
                     <div className="absolute inset-0">
-                      <img
-                        src={event.coverImage ?? undefined}
-                        alt=""
-                        className="w-full h-full object-cover opacity-90 group-hover/event:opacity-100"
-                      />
+                      <img src={event.coverImage ?? undefined} alt="" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
                     </div>
                     <div className="absolute bottom-0 left-0 right-0 p-2 text-white flex flex-col justify-end h-full">
                       <div className="text-sm font-bold leading-tight line-clamp-2 shadow-sm mb-0.5">{event.title}</div>
                       <div className="text-xs opacity-90 font-medium flex items-center gap-1">
                         <Clock className="w-3 h-3" />
-                        {formatTimeRange(event.startDate, event.endDate)}
+                        {formatHours(event.startDate, event.endDate)}
                       </div>
                     </div>
 
                     {event.status === 'HAPPENING' && (
-                      <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-success rounded-full border border-white" />
+                      <span className="absolute right-1 top-1 rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground">
+                        Agora
+                      </span>
                     )}
                   </>
                 ) : (
                   <div className="flex flex-col gap-0.5">
                     <div className="flex items-center gap-1.5">
-                      {event.status === 'HAPPENING' && (
-                        <span className="w-2 h-2 rounded-full bg-success flex-shrink-0" />
-                      )}
                       <span className="truncate font-medium leading-tight text-[13px]">{event.title}</span>
                     </div>
                     <div className="text-[11px] opacity-80 flex items-center gap-1">
-                      {formatTimeRange(event.startDate, event.endDate)}
+                      {formatHours(event.startDate, event.endDate)}
                     </div>
                   </div>
                 )}
@@ -140,7 +125,7 @@ export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDay
 
       {showIndicator && (
         <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-card via-card/95 to-transparent pointer-events-none flex items-end justify-center rounded-b-sm z-20 pb-1">
-          <ChevronDown className="w-5 h-5 text-primary drop-shadow-sm" />
+          <ChevronDown className="h-5 w-5 text-primary" />
         </div>
       )}
     </div>

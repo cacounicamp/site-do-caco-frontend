@@ -26,11 +26,7 @@ export function EventGallery({ items }: { items: GalleryItem[] }) {
             className="relative aspect-square overflow-hidden rounded-lg bg-muted hover:opacity-90 group"
           >
             {media.type === 'IMAGE' ? (
-              <img
-                src={media.mediaUrl}
-                alt=""
-                className="w-full h-full object-cover"
-              />
+              <img src={media.mediaUrl} alt="" className="w-full h-full object-cover" />
             ) : (
               <Play className="mx-auto h-10 w-10 text-muted-foreground" />
             )}

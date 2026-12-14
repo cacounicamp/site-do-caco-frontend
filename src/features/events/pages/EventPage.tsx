@@ -16,7 +16,7 @@ import { EventGallery } from '../components/EventGallery';
 import { ParticipationMenu } from '../components/ParticipationMenu';
 import { useEvent } from '../hooks/useEvents';
 import { EVENT_STATUS } from '../labels';
-import { formatDay, formatTime, isSameDay } from '../utils/dates';
+import { formatDay, formatHour, isSameDay } from '../utils/dates';
 
 const STATUS_CLASS = {
   SCHEDULED: 'border-info text-info',
@@ -96,10 +96,10 @@ function Details({ event, multipleDays }: { event: EventDetail; multipleDays: bo
         {multipleDays && (
           <InfoRow icon={Clock} title="Duração">
             <p>
-              Início: {formatDay(event.startDate, 'long')} às {formatTime(event.startDate)}
+              Início: {formatDay(event.startDate, 'long')} às {formatHour(event.startDate)}
             </p>
             <p>
-              Fim: {formatDay(event.endDate, 'long')} às {formatTime(event.endDate)}
+              Fim: {formatDay(event.endDate, 'long')} às {formatHour(event.endDate)}
             </p>
           </InfoRow>
         )}
@@ -173,8 +173,8 @@ export function EventPage() {
             </span>
             <span className="flex items-center gap-2">
               <Clock className="w-5 h-5 text-primary" />
-              {formatTime(event.startDate)}
-              {!multipleDays && ` - ${formatTime(event.endDate)}`}
+              {formatHour(event.startDate)}
+              {!multipleDays && ` - ${formatHour(event.endDate)}`}
             </span>
           </div>
         </div>
