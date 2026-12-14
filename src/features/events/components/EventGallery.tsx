@@ -23,10 +23,10 @@ export function EventGallery({ items }: { items: GalleryItem[] }) {
             type="button"
             onClick={() => setSelected(index)}
             aria-label={`Abrir item ${index + 1} da galeria`}
-            className="relative aspect-square overflow-hidden rounded-lg bg-muted hover:opacity-90 group"
+            className="relative aspect-square overflow-hidden rounded-lg border bg-muted hover:border-primary"
           >
             {media.type === 'IMAGE' ? (
-              <img src={media.mediaUrl} alt="" className="w-full h-full object-cover" />
+              <img src={media.mediaUrl} alt="" loading="lazy" className="h-full w-full object-cover" />
             ) : (
               <Play className="mx-auto h-10 w-10 text-muted-foreground" />
             )}

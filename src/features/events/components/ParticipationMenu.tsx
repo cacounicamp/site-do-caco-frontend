@@ -32,7 +32,7 @@ export function ParticipationMenu({ event }: { event: EventDetail }) {
       <DropdownMenuTrigger asChild>
         <Button size="lg" className="flex-1 gap-2 font-semibold" disabled={participation.isPending}>
           <Bookmark className={cn('w-5 h-5', current && 'fill-current')} />
-          {current?.label ?? 'Quer participar?'}
+          {current?.label ?? 'Quero participar'}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">

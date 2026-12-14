@@ -1,117 +1,60 @@
-import { useEffect, type ReactNode } from 'react';
-import { useParams } from 'react-router-dom';
-import { Calendar, Clock, MapPin, Share2, type LucideIcon } from 'lucide-react';
-import { Badge } from '@/shared/ui/badge';
-import { Tooltip } from '@/shared/ui/tooltip';
-import { Button } from '@/shared/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
-import { useToast } from '@/shared/ui/use-toast';
+import { useEffect } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, CalendarPlus, MapPin, Share2 } from 'lucide-react';
 import { MarkdownContent } from '@/shared/components/editor/MarkdownContent';
+import { EmptyState } from '@/shared/components/EmptyState';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
+import { useShare } from '@/shared/hooks/useShare';
 import { track } from '@/shared/lib/analytics';
+import { Button } from '@/shared/ui/button';
+import { IconButton } from '@/shared/ui/icon-button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 import type { EventDetail } from '../api/eventsApi';
+import { DateBlock } from '../components/DateBlock';
 import { EventGallery } from '../components/EventGallery';
+import { EventTags } from '../components/EventTags';
 import { ParticipationMenu } from '../components/ParticipationMenu';
 import { useEvent } from '../hooks/useEvents';
-import { EVENT_STATUS } from '../labels';
-import { formatDay, formatHour, isSameDay } from '../utils/dates';
-
-const STATUS_CLASS = {
-  SCHEDULED: 'border-info text-info',
-  HAPPENING: 'border-transparent bg-success text-success-foreground',
-  ENDED: 'border-transparent bg-secondary text-secondary-foreground',
-};
+import { downloadCalendarFile } from '../utils/calendarFile';
+import { formatSchedule } from '../utils/dates';
 
 const TAB_CLASS =
   'rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-0 py-2 font-semibold text-muted-foreground data-[state=active]:text-foreground';
 
-interface InfoRowProps {
-  icon: LucideIcon;
-  title: string;
-  children: ReactNode;
-}
-
-function InfoRow({ icon, title, children }: InfoRowProps) {
-  const Icon = icon;
-
-  return (
-    <div className="flex items-start gap-3">
-      <div className="p-2 bg-primary/10 rounded-lg shrink-0">
-        <Icon className="w-5 h-5 text-primary" />
-      </div>
-      <div>
-        <h4 className="font-semibold text-sm mb-1">{title}</h4>
-        <div className="text-sm text-muted-foreground leading-relaxed">{children}</div>
-      </div>
-    </div>
-  );
-}
-
 // O Google só permite abrir num iframe o link de "Incorporar um mapa"
 const canEmbed = (url: string) => url.includes('/maps/embed');
 
-function Details({ event, multipleDays }: { event: EventDetail; multipleDays: boolean }) {
-  const { location } = event;
+function LocationDetails({ location }: { location: NonNullable<EventDetail['location']> }) {
+  const url = location.locationUrl;
 
   return (
-    <Card className="overflow-hidden">
-      <CardHeader className="bg-muted/30 pb-4">
-        <CardTitle className="text-lg">Detalhes</CardTitle>
-      </CardHeader>
-      <CardContent className="pt-6 space-y-6">
-        <InfoRow icon={MapPin} title="Local">
-          {location ? (
-            <>
-              <p>{location.name}</p>
-              {location.address && <p className="text-xs mt-1">{location.address}</p>}
-              {location.locationUrl && !canEmbed(location.locationUrl) && (
-                <a
-                  href={location.locationUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-xs text-primary hover:underline"
-                >
-                  Ver no mapa
-                </a>
-              )}
-            </>
-          ) : (
-            'Informação de local indisponível'
-          )}
-        </InfoRow>
-
-        {location?.locationUrl && canEmbed(location.locationUrl) && (
+    <section className="space-y-2 rounded-xl border bg-card p-4">
+      <h2 className="font-bold">{location.name}</h2>
+      {location.address && <p className="text-sm text-muted-foreground">{location.address}</p>}
+      {url &&
+        (canEmbed(url) ? (
           <iframe
             title="Mapa do evento"
-            src={location.locationUrl}
+            src={url}
             loading="lazy"
             allowFullScreen
             referrerPolicy="no-referrer-when-downgrade"
-            className="w-full h-[200px] rounded-lg border bg-muted"
+            className="h-[200px] w-full rounded-lg border bg-muted"
           />
-        )}
-
-        {multipleDays && (
-          <InfoRow icon={Clock} title="Duração">
-            <p>
-              Início: {formatDay(event.startDate, 'long')} às {formatHour(event.startDate)}
-            </p>
-            <p>
-              Fim: {formatDay(event.endDate, 'long')} às {formatHour(event.endDate)}
-            </p>
-          </InfoRow>
-        )}
-      </CardContent>
-    </Card>
+        ) : (
+          <a href={url} target="_blank" rel="noreferrer" className="text-sm text-primary hover:underline">
+            Ver no mapa
+          </a>
+        ))}
+    </section>
   );
 }
 
 export function EventPage() {
   // A rota só existe com slug
   const { slug = '' } = useParams();
-  const { toast } = useToast();
+  const share = useShare();
   const { data: event, error, isPending } = useEvent(slug);
   usePageTitle(event?.title ?? 'Evento');
 
@@ -127,106 +70,116 @@ export function EventPage() {
 
   if (!event) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="text-center max-w-md mx-auto px-4">
-          <h2 className="text-2xl font-bold text-destructive mb-2">Evento não encontrado</h2>
-          <p className="text-muted-foreground">{error.message}</p>
-        </div>
-      </div>
+      <EmptyState
+        as="h1"
+        title="Evento não encontrado"
+        className="min-h-[60vh] justify-center"
+        action={
+          <Button asChild>
+            <Link to="/calendario">Ver o calendário</Link>
+          </Button>
+        }
+      >
+        {error.message}
+      </EmptyState>
     );
   }
 
-  const multipleDays = !isSameDay(event.startDate, event.endDate);
-  const hasGallery = event.gallery.length > 0;
+  const { location } = event;
+  const addToCalendar = () =>
+    downloadCalendarFile(
+      {
+        title: event.title,
+        startDate: event.startDate,
+        endDate: event.endDate,
+        location: location?.name,
+        url: window.location.href,
+      },
+      slug,
+    );
 
-  const share = () => {
-    if (navigator.share) {
-      navigator.share({ title: event.title, url: window.location.href }).catch(() => {});
-      return;
-    }
-    navigator.clipboard.writeText(window.location.href);
-    toast({ title: 'Link copiado', description: 'O link do evento foi copiado para a área de transferência.' });
-  };
+  const description = <MarkdownContent content={event.description} />;
 
   return (
-    <div className="container mx-auto px-4 py-8 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-8">
-      <div className="lg:col-span-8 space-y-8">
-        {event.coverImage && (
-          <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-muted border">
-            <img src={event.coverImage} alt={`Capa do evento ${event.title}`} className="w-full h-full object-cover" />
-          </div>
-        )}
+    <div className="container py-6">
+      <Link
+        to={`/calendario?mes=${event.startDate.slice(0, 7)}`}
+        className="mb-4 inline-flex items-center gap-1 text-sm text-primary hover:underline"
+      >
+        <ArrowLeft className="h-4 w-4" /> Calendário
+      </Link>
 
-        <div className="bg-card rounded-xl p-6 shadow-sm border">
-          <div className="flex flex-wrap gap-2 mb-3">
-            <Badge variant="outline" className={STATUS_CLASS[event.status]}>
-              {EVENT_STATUS[event.status]}
-            </Badge>
+      <header className="mb-6 space-y-3">
+        <EventTags status={event.status} importance={event.importance} />
+        <h1 className="text-3xl font-bold leading-tight md:text-4xl">{event.title}</h1>
+        <div className="flex flex-wrap items-center gap-3">
+          <DateBlock date={event.startDate} />
+          <div className="min-w-0 flex-1">
+            <p className="font-bold">{formatSchedule(event.startDate, event.endDate)}</p>
+            {location && (
+              <p className="flex items-center gap-1 text-sm text-muted-foreground">
+                <MapPin className="h-4 w-4 shrink-0" />
+                {location.name}
+              </p>
+            )}
           </div>
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4 leading-tight">
-            {event.title}
-          </h1>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-muted-foreground text-sm md:text-base">
-            <span className="flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-primary" />
-              {formatDay(event.startDate, 'long')}
-            </span>
-            <span className="flex items-center gap-2">
-              <Clock className="w-5 h-5 text-primary" />
-              {formatHour(event.startDate)}
-              {!multipleDays && ` - ${formatHour(event.endDate)}`}
-            </span>
+          <div className="flex items-center gap-2">
+            <IconButton label="Adicionar à agenda" variant="outline" onClick={addToCalendar}>
+              <CalendarPlus />
+            </IconButton>
+            <IconButton label="Compartilhar" variant="outline" onClick={() => share(event.title)}>
+              <Share2 />
+            </IconButton>
+            <div className="hidden w-60 lg:flex">
+              <ParticipationMenu event={event} />
+            </div>
           </div>
         </div>
+      </header>
 
-        <Tabs defaultValue="about" className="w-full">
-          <TabsList className="w-full justify-start border-b rounded-none h-auto p-0 bg-transparent gap-6">
-            <TabsTrigger value="about" className={TAB_CLASS}>
-              Sobre o Evento
-            </TabsTrigger>
-            {hasGallery && (
-              <TabsTrigger value="gallery" className={TAB_CLASS}>
-                Galeria de Fotos e Vídeos
-              </TabsTrigger>
-            )}
-          </TabsList>
-          <TabsContent value="about" className="pt-6">
-            <MarkdownContent content={event.description} />
-          </TabsContent>
-          {hasGallery && (
-            <TabsContent value="gallery" className="pt-6">
-              <EventGallery items={event.gallery} />
-            </TabsContent>
+      {/* No celular: capa, texto e só então o mapa */}
+      <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:items-start">
+        <div className="order-2 min-w-0 lg:order-1 lg:col-span-7">
+          {event.gallery.length > 0 ? (
+            <Tabs defaultValue="about">
+              <TabsList className="h-auto w-full justify-start gap-6 rounded-none border-b bg-transparent p-0">
+                <TabsTrigger value="about" className={TAB_CLASS}>
+                  Sobre
+                </TabsTrigger>
+                <TabsTrigger value="gallery" className={TAB_CLASS}>
+                  Galeria
+                </TabsTrigger>
+              </TabsList>
+              <TabsContent value="about" className="pt-4">
+                {description}
+              </TabsContent>
+              <TabsContent value="gallery" className="pt-4">
+                <EventGallery items={event.gallery} />
+              </TabsContent>
+            </Tabs>
+          ) : (
+            description
           )}
-        </Tabs>
+        </div>
+
+        <div className="contents lg:order-2 lg:col-span-5 lg:block lg:space-y-4">
+          {event.coverImage && (
+            <img
+              src={event.coverImage}
+              alt={`Capa do evento ${event.title}`}
+              className="order-1 aspect-[4/3] w-full rounded-xl border bg-muted object-cover"
+            />
+          )}
+          <div className="order-3 space-y-2">
+            {location && <LocationDetails location={location} />}
+            <p className="text-sm text-muted-foreground">Quem marca “Vou participar” recebe lembretes por e-mail.</p>
+          </div>
+        </div>
       </div>
 
-      <div className="lg:col-span-4">
-        <div className="sticky top-24 space-y-6">
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-3">
-              <ParticipationMenu event={event} />
-              <Tooltip content="Compartilhar">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="h-10 w-10 shrink-0"
-                  onClick={share}
-                  aria-label="Compartilhar"
-                >
-                  <Share2 className="w-5 h-5" />
-                </Button>
-              </Tooltip>
-            </div>
-            <p className="px-1 text-xs text-muted-foreground leading-relaxed">
-              Sua confirmação nos ajuda a estimar o público e preparar melhor o evento. 😁 <br />
-              Ao selecionar <strong>"Vou participar"</strong>, enviaremos lembretes por e-mail para você não perder
-              nada!
-            </p>
-          </div>
-
-          <Details event={event} multipleDays={multipleDays} />
-        </div>
+      {/* No celular o botão acompanha a rolagem */}
+      <div className="sticky bottom-0 -mx-4 mt-6 flex border-t bg-card px-4 py-3 lg:hidden">
+        <ParticipationMenu event={event} />
       </div>
     </div>
   );
