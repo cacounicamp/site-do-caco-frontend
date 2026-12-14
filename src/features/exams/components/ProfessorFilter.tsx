@@ -34,7 +34,7 @@ export function ProfessorFilter({ value, onChange }: ProfessorFilterProps) {
     <Combobox
       selected={value}
       options={professors.data ?? []}
-      placeholder="Todos os professores"
+      placeholder="Qualquer professorie"
       search={search}
       onSearchChange={setSearch}
       searchLabel="Buscar professorie"

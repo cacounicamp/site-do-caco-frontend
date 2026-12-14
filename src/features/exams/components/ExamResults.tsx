@@ -1,31 +1,18 @@
 import { useEffect, useRef } from 'react';
-import { ChevronLeft, ChevronRight, FileQuestion } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { EmptyState } from '@/shared/components/EmptyState';
 import { Button } from '@/shared/ui/button';
 import { Spinner } from '@/shared/components/Spinner';
-import type { Exam, ExamFilterValues } from '../api/examsApi';
+import type { ExamFilterValues } from '../api/examsApi';
 import { useExamPage, useExamScroll } from '../hooks/useExams';
-import { ExamCard } from './ExamCard';
+import { ExamRows } from './ExamRows';
 import { LoadError } from '@/shared/components/LoadError';
-
-function Grid({ exams }: { exams: Exam[] }) {
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-      {exams.map((exam) => (
-        <ExamCard key={exam.id} exam={exam} />
-      ))}
-    </div>
-  );
-}
 
 function Empty({ filtered }: { filtered: boolean }) {
   return (
-    <div className="flex flex-col items-center py-16 text-center">
-      <FileQuestion size={64} className="text-muted-foreground/30 mb-4" />
-      <h3 className="text-xl font-semibold text-muted-foreground mb-2">Nenhuma prova encontrada</h3>
-      <p className="text-muted-foreground">
-        {filtered ? 'Tente ajustar os filtros para ver mais resultados' : 'Ainda não há provas cadastradas'}
-      </p>
-    </div>
+    <EmptyState title="Nenhuma prova encontrada">
+      {filtered ? 'Tente tirar algum filtro.' : 'Ainda não há provas cadastradas.'}
+    </EmptyState>
   );
 }
 
@@ -44,12 +31,12 @@ interface PagedResultsProps extends ResultsProps {
 export function PagedResults({ filters, filtered, page, onPageChange }: PagedResultsProps) {
   const { data, error, isPlaceholderData, refetch } = useExamPage(filters, page);
 
-  if (error && !data) return <LoadError message={`Erro ao carregar provas: ${error.message}`} onRetry={refetch} />;
+  if (error && !data) return <LoadError message={error.message} onRetry={refetch} />;
   if (!data) return <Spinner className="py-12" />;
   if (data.content.length === 0) return <Empty filtered={filtered} />;
 
   const goTo = (next: number) => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0 });
     onPageChange(next);
   };
 
@@ -77,7 +64,7 @@ export function PagedResults({ filters, filtered, page, onPageChange }: PagedRes
   return (
     <div className="space-y-6">
       {pagination}
-      <Grid exams={data.content} />
+      <ExamRows exams={data.content} />
       {pagination}
     </div>
   );
@@ -98,13 +85,13 @@ export function ScrollResults({ filters, filtered }: ResultsProps) {
     return () => observer.disconnect();
   }, [automatic, fetchNextPage]);
 
-  if (error && !data) return <LoadError message={`Erro ao carregar provas: ${error.message}`} onRetry={refetch} />;
+  if (error && !data) return <LoadError message={error.message} onRetry={refetch} />;
   if (!data) return <Spinner className="py-12" />;
   if (data.length === 0) return <Empty filtered={filtered} />;
 
   return (
     <>
-      <Grid exams={data} />
+      <ExamRows exams={data} />
       <div ref={sentinelRef} className="h-8" aria-hidden />
       {isFetchingNextPage && <p className="text-center text-sm text-muted-foreground">Carregando mais provas...</p>}
       {!filtered && hasNextPage && (

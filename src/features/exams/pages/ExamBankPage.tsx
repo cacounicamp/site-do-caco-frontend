@@ -1,34 +1,25 @@
-import { useState } from 'react';
 import { site } from '@/config/site';
 import { useMediaQuery } from '@/shared/hooks/useMediaQuery';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import type { ExamFilterValues } from '../api/examsApi';
 import { ExamFilters } from '../components/ExamFilters';
 import { PagedResults, ScrollResults } from '../components/ExamResults';
+import { useExamFilterParams } from '../hooks/useExamFilterParams';
 
 const NO_FILTERS: ExamFilterValues = { subjectCode: null, year: null, typeId: null, professor: null };
 
 export function ExamBankPage() {
   usePageTitle('Banco de Provas');
   const isMobile = useMediaQuery('(max-width: 767px)');
-  const [filters, setFilters] = useState(NO_FILTERS);
-  const [page, setPage] = useState(0);
+  const { filters, page, setFilters, setPage } = useExamFilterParams();
   const filtered = Object.values(filters).some(Boolean);
 
-  const changeFilters = (next: ExamFilterValues) => {
-    setFilters(next);
-    setPage(0);
-  };
-
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="max-w-5xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-2">Banco de Provas</h1>
-          <p className="text-muted-foreground">Acesse provas anteriores organizadas por disciplina, ano e tipo</p>
-        </div>
+    <div className="container py-8">
+      <div className="mx-auto max-w-3xl">
+        <h1 className="mb-4 text-3xl font-bold">Banco de Provas</h1>
 
-        <ExamFilters filters={filters} onChange={changeFilters} onClear={() => changeFilters(NO_FILTERS)} />
+        <ExamFilters filters={filters} onChange={setFilters} onClear={() => setFilters(NO_FILTERS)} />
 
         {isMobile ? (
           <ScrollResults filters={filters} filtered={filtered} />
@@ -41,9 +32,9 @@ export function ExamBankPage() {
             href={site.adicionarProvaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-info hover:underline"
+            className="text-sm text-primary hover:underline"
           >
-            Quer adicionar uma prova? Clique aqui
+            Enviar uma prova
           </a>
         </div>
       </div>
