@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Cores, fontes e uso estão descritos em docs/DESIGN.md */
+/* Cores, fontes e uso estão descritos em DESIGN.md */
 @layer base {
   :root {
     /* Controles que o navegador desenha (rolagem, vídeo, autopreenchimento) seguem o tema */

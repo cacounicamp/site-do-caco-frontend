@@ -88,6 +88,17 @@ Para o resto (botões, campos, diálogos, abas, cartões, menus...) também há 
 ali. Se faltar um componente, crie-o em `shared/ui`, de preferência sobre um primitivo do
 [Radix](https://www.radix-ui.com/primitives).
 
+Para padrões que se repetem entre telas:
+
+| Para                                   | Use                                   | De                  |
+| -------------------------------------- | ------------------------------------- | ------------------- |
+| ação conhecida, só com ícone           | `IconButton`                          | `shared/ui`         |
+| lista do painel                        | `AdminList`, `AdminRow`, `AdminThumb` | `shared/components` |
+| lista vazia, erro, não encontrado      | `EmptyState`, `LoadError`             | `shared/components` |
+| lugar de uma arte que ainda vai chegar | `ArtPlaceholder`                      | `shared/components` |
+
+Cores, fontes, comportamento e linguagem estão em [DESIGN.md](DESIGN.md).
+
 Ficam com a aparência do navegador só o que não dá para trocar: a janela de escolher arquivos, o
 aviso de saída ao fechar a aba, os controles de `<video>` e o conteúdo de `iframe` (mapas, YouTube).
 
