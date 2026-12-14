@@ -51,6 +51,7 @@ export function NewsDetailPage() {
 
       <header className="mb-6 border-b pb-4">
         <h1 className="mb-3 text-3xl font-bold md:text-4xl">{article.title}</h1>
+        {article.summary && <p className="mb-4 text-xl text-muted-foreground">{article.summary}</p>}
         <div className="flex items-center justify-between gap-3">
           <p className="text-sm text-muted-foreground">{formatDate(article.publishDate)}</p>
           <IconButton label="Compartilhar" variant="outline" onClick={() => share(article.title)}>
@@ -58,10 +59,6 @@ export function NewsDetailPage() {
           </IconButton>
         </div>
       </header>
-
-      {article.summary && <p className="mb-6 text-lg text-muted-foreground">{article.summary}</p>}
-
-      {article.coverImage && <img src={article.coverImage} alt="" className="mb-6 w-full rounded-xl" />}
 
       <MarkdownContent content={withoutTitle(article.content ?? '', article.title)} />
     </article>

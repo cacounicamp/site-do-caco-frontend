@@ -1,6 +1,7 @@
 import { cn } from '@/shared/lib/utils';
 import type { EventSummary } from '../api/eventsApi';
 import { EVENT_IMPORTANCE, EVENT_STATUS } from '../labels';
+import { LiveDot } from './LiveDot';
 
 const TAG = 'inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold';
 
@@ -15,9 +16,12 @@ export function EventTags({ status, importance }: { status: EventSummary['status
         <span
           className={cn(
             TAG,
-            status === 'HAPPENING' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground',
+            status === 'HAPPENING'
+              ? 'inline-flex items-center gap-1.5 bg-primary text-primary-foreground'
+              : 'bg-muted text-muted-foreground',
           )}
         >
+          {status === 'HAPPENING' && <LiveDot />}
           {EVENT_STATUS[status]}
         </span>
       )}

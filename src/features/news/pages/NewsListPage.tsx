@@ -19,14 +19,14 @@ export function NewsListPage() {
   }
 
   return (
-    <div className="container py-8">
+    <div className="container max-w-3xl py-8">
       <h1 className="mb-6 text-3xl font-bold">Notícias</h1>
 
       {news.length === 0 ? (
         <EmptyState title="Nenhuma notícia por enquanto">Em breve tem novidade.</EmptyState>
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="space-y-4">
             {news.map((article) => (
               <NewsCard key={article.id} article={article} />
             ))}

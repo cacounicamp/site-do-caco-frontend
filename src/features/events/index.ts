@@ -5,3 +5,4 @@ export type { EventSummary } from './api/eventsApi';
 export { useEventTimeline, useManagedEvents, useMonthEvents } from './hooks/useEvents';
 export { EVENT_STATUS } from './labels';
 export { formatDay, formatHour, formatHours, formatSchedule, isSameDay, lastDay } from './utils/dates';
+export { LiveDot } from './components/LiveDot';

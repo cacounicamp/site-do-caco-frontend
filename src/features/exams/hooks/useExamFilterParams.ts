@@ -1,7 +1,10 @@
 import { useSearchParams } from 'react-router-dom';
 import type { ExamFilterValues } from '../api/examsApi';
 
-/** Filtros e página ficam no endereço: voltar, recarregar e mandar o link funcionam. */
+/**
+ * Filtros e página ficam no endereço: voltar, recarregar e mandar o link funcionam. Trocar de
+ * disciplina entra no histórico, para o "voltar" do navegador retornar à grade.
+ */
 export function useExamFilterParams() {
   const [params, setParams] = useSearchParams();
   const professorId = params.get('professor');
@@ -24,7 +27,7 @@ export function useExamFilterParams() {
       pagina: nextPage > 0 ? String(nextPage + 1) : null,
     };
     setParams(Object.fromEntries(Object.entries(entries).filter((entry): entry is [string, string] => !!entry[1])), {
-      replace: true,
+      replace: subjectCode === filters.subjectCode,
     });
   };
 

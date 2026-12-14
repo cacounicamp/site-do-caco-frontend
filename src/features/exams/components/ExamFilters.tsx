@@ -1,54 +1,12 @@
 import { useState, type ReactNode } from 'react';
 import { SlidersHorizontal, X } from 'lucide-react';
 import { IconButton } from '@/shared/ui/icon-button';
-import { SearchInput } from '@/shared/ui/search-input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import { cn } from '@/shared/lib/utils';
 import type { ExamFilterValues } from '../api/examsApi';
-import { useExamSubjects, useExamTypes, useExamYears, useSubjectSearch } from '../hooks/useExams';
+import { useExamTypes, useExamYears } from '../hooks/useExams';
 import { examTypeStyle } from '../labels';
 import { ProfessorFilter } from './ProfessorFilter';
-import { SubjectFilter } from './SubjectFilter';
-
-interface SearchResultsProps {
-  found: ReturnType<typeof useSubjectSearch>;
-  value: string | null;
-  onSelect: (subjectCode: string) => void;
-}
-
-function SearchResults({ found, value, onSelect }: SearchResultsProps) {
-  if (found.loading || found.error || found.results.length === 0) {
-    return (
-      <p role="status" className="mb-3 text-sm text-muted-foreground">
-        {found.loading ? 'Buscando...' : found.error ? 'Erro ao buscar disciplinas' : 'Nenhuma disciplina encontrada'}
-      </p>
-    );
-  }
-
-  return (
-    <ul className="mb-3 max-h-56 divide-y overflow-y-auto rounded-lg border bg-card">
-      {found.results.map((subject) => {
-        const selected = value === subject.subjectCode;
-        return (
-          <li key={subject.subjectCode}>
-            <button
-              type="button"
-              aria-pressed={selected}
-              onClick={() => onSelect(subject.subjectCode)}
-              className={cn(
-                'flex w-full items-baseline gap-3 px-3 py-2 text-left text-sm hover:bg-muted',
-                selected && 'bg-muted',
-              )}
-            >
-              <span className="shrink-0 font-mono font-semibold">{subject.subjectCode}</span>
-              <span className="text-muted-foreground">{subject.name}</span>
-            </button>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -62,38 +20,25 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 interface ExamFiltersProps {
   filters: ExamFilterValues;
   onChange: (filters: ExamFilterValues) => void;
-  onClear: () => void;
+  /** O que fica à esquerda do botão de filtros. */
+  children?: ReactNode;
 }
 
-/** `filters`: `{ subjectCode, year, typeId, professor }`, com `null` onde não há filtro. */
-export function ExamFilters({ filters, onChange, onClear }: ExamFiltersProps) {
+/** Tipo de prova, ano e professorie. A disciplina é escolhida na grade. */
+export function ExamFilters({ filters, onChange, children }: ExamFiltersProps) {
   const [open, setOpen] = useState(false);
-  const [search, setSearch] = useState('');
-  const found = useSubjectSearch(search);
-  const subjects = useExamSubjects();
   const years = useExamYears();
   const types = useExamTypes();
-  const count = Object.values(filters).filter(Boolean).length;
+  const count = [filters.typeId, filters.year, filters.professor].filter(Boolean).length;
   const set =
     <Key extends keyof ExamFilterValues>(key: Key) =>
     (value: ExamFilterValues[Key]) =>
       onChange({ ...filters, [key]: value });
 
-  const pickSubject = (code: string) => {
-    set('subjectCode')(code);
-    setSearch('');
-  };
-
   return (
     <div className="mb-6">
-      <div className="mb-3 flex items-center gap-2">
-        <SearchInput
-          aria-label="Buscar disciplina"
-          placeholder="Buscar disciplina por código ou nome..."
-          value={search}
-          onChange={setSearch}
-          className="flex-1"
-        />
+      <div className="mb-3 flex items-center justify-end gap-2">
+        {children}
         <IconButton
           label={count > 0 ? `Filtros (${count} em uso)` : 'Filtros'}
           variant={open || count > 0 ? 'default' : 'outline'}
@@ -103,31 +48,17 @@ export function ExamFilters({ filters, onChange, onClear }: ExamFiltersProps) {
           <SlidersHorizontal />
         </IconButton>
         {count > 0 && (
-          <IconButton label="Limpar filtros" onClick={onClear}>
+          <IconButton
+            label="Limpar filtros"
+            onClick={() => onChange({ ...filters, typeId: null, year: null, professor: null })}
+          >
             <X />
           </IconButton>
         )}
       </div>
 
-      {found.active && <SearchResults found={found} value={filters.subjectCode} onSelect={pickSubject} />}
-
       {open && (
         <div className="space-y-6 divide-y rounded-xl border bg-card p-4 [&>*+*]:pt-6">
-          <Section title="Disciplina">
-            {subjects.error && !subjects.data ? (
-              <p role="alert" className="text-sm text-destructive">
-                Erro ao carregar disciplinas
-              </p>
-            ) : (
-              <SubjectFilter
-                key={filters.subjectCode ?? ''}
-                subjects={subjects.data ?? []}
-                value={filters.subjectCode}
-                onChange={set('subjectCode')}
-              />
-            )}
-          </Section>
-
           <Section title="Tipo de prova">
             {types.error && !types.data ? (
               <p role="alert" className="text-sm text-destructive">

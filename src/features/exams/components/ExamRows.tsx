@@ -23,8 +23,11 @@ function ExamRow({ exam }: { exam: Exam }) {
   );
 }
 
-/** Provas em linhas, agrupadas por disciplina na ordem em que chegam. */
-export function ExamRows({ exams }: { exams: Exam[] }) {
+/**
+ * Provas em linhas, agrupadas por disciplina na ordem em que chegam. Sem `headings` quando a tela
+ * já diz de qual disciplina são.
+ */
+export function ExamRows({ exams, headings = true }: { exams: Exam[]; headings?: boolean }) {
   const groups = new Map<string, Exam[]>();
   for (const exam of exams) {
     const code = exam.subject.subjectCode;
@@ -35,10 +38,12 @@ export function ExamRows({ exams }: { exams: Exam[] }) {
     <div className="space-y-4">
       {[...groups].map(([code, items]) => (
         <section key={code} className="overflow-hidden rounded-xl border bg-card">
-          <h2 className="flex items-baseline gap-3 bg-rainbow-blue-fill px-3 py-2 font-bold text-rainbow-blue-ink">
-            <span className="font-mono text-sm">{code}</span>
-            {items[0].subject.name}
-          </h2>
+          {headings && (
+            <h2 className="flex items-baseline gap-3 bg-rainbow-blue-fill px-3 py-2 font-bold text-rainbow-blue-ink">
+              <span className="font-mono text-sm">{code}</span>
+              {items[0].subject.name}
+            </h2>
+          )}
           <ul className="divide-y">
             {items.map((exam) => (
               <li key={exam.id}>

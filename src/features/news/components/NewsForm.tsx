@@ -12,9 +12,7 @@ import { DraftBanner } from '@/shared/components/form/DraftBanner';
 import { MDXEditor } from '@/shared/components/editor/MDXEditor';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { useDraft } from '@/shared/hooks/useDraft';
-import { useImageCropper } from '@/shared/hooks/useImageCropper';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
-import { CoverImageField } from '@/shared/components/form/CoverImageField';
 import { emptyNewsForm, newsDraftSchema, newsSchema, toNewsFormData } from '../schemas/newsSchema';
 import { slugify } from '@/shared/utils/slugify';
 import type { NewsDetail } from '../api/newsApi';
@@ -36,7 +34,6 @@ interface NewsFormProps {
 export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
   const isUpdate = Boolean(news);
   const { user } = useAuth();
-  const cropper = useImageCropper(news?.coverImage ?? null);
 
   const initialValues = news
     ? {
@@ -70,7 +67,7 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
   // O editor de markdown só lê o valor ao montar; trocar a key o recria
   const [editorKey, setEditorKey] = useState(0);
 
-  const { confirmClose, release } = useUnsavedChanges(formState.isDirty || Boolean(cropper.file) || cropper.isRemoved, {
+  const { confirmClose, release } = useUnsavedChanges(formState.isDirty, {
     draft: !isUpdate,
   });
   const close = () => confirmClose(onClose);
@@ -84,7 +81,7 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
 
   const submit = handleSubmit(async (data) => {
     try {
-      await onSave(toNewsFormData(data, { file: cropper.file, removed: cropper.isRemoved }, isUpdate));
+      await onSave(toNewsFormData(data));
     } catch {
       return; // o erro já foi mostrado; mantém o formulário e o rascunho
     }
@@ -162,7 +159,7 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
             </AddressSection>
 
             <div className="space-y-2">
-              <Label htmlFor="summary">Resumo *</Label>
+              <Label htmlFor="summary">Subtítulo *</Label>
               <Controller
                 name="summary"
                 control={control}
@@ -171,7 +168,7 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
                     {...field}
                     id="summary"
                     rows={3}
-                    placeholder="Resumo breve da notícia (aparece na lista)"
+                    placeholder="Aparece abaixo do título e na lista"
                     disabled={saving}
                   />
                 )}
@@ -181,13 +178,6 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
             </div>
           </CardContent>
         </Card>
-
-        <CoverImageField
-          cropper={cropper}
-          disabled={saving}
-          aspect={3 / 2}
-          description="Upload de imagem em destaque (3:2, máx 5MB)"
-        />
 
         <Card>
           <CardHeader>
@@ -220,7 +210,7 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
             Cancelar
           </Button>
           <div className="flex gap-2">
-            <PreviewDialog title={values.title ?? ''} image={cropper.previewUrl} content={values.content ?? ''} />
+            <PreviewDialog title={values.title ?? ''} subtitle={values.summary} content={values.content ?? ''} />
             <Button type="submit" disabled={saving}>
               {saving && <Loader2 className="animate-spin" />}
               {saving ? 'Salvando...' : 'Salvar notícia'}

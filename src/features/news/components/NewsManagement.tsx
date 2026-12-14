@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, ExternalLink, Pencil, Plus, Trash2 } from 'l
 import { Button } from '@/shared/ui/button';
 import { IconButton } from '@/shared/ui/icon-button';
 import { SearchInput } from '@/shared/ui/search-input';
-import { AdminList, AdminRow, AdminThumb } from '@/shared/components/AdminList';
+import { AdminList, AdminRow } from '@/shared/components/AdminList';
 import { formatDate } from '@/shared/utils/dates';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
@@ -115,7 +115,6 @@ export function NewsManagement({ scope, title, emptyMessage }: NewsManagementPro
           {filtered.map((article) => (
             <AdminRow
               key={article.id}
-              image={<AdminThumb src={article.coverImage} />}
               title={article.title}
               onEdit={() => edit(article.slug)}
               meta={formatDate(article.publishDate)}

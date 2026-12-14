@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
-import { formatHour, formatHours, type EventSummary } from '@/features/events';
+import { formatHour, formatHours, LiveDot, type EventSummary } from '@/features/events';
 import { cn } from '@/shared/lib/utils';
 import { Clock, ChevronDown } from 'lucide-react';
 import { Tooltip } from '@/shared/ui/tooltip';
@@ -44,12 +44,7 @@ export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDay
   };
 
   return (
-    <div
-      className={cn(
-        'h-[180px] border-r border-b last:border-r-0 p-1.5 relative flex flex-col gap-1',
-        isToday && 'ring-2 ring-primary ring-inset z-10',
-      )}
-    >
+    <div className="h-[180px] border-r border-b last:border-r-0 p-1.5 relative flex flex-col gap-1">
       {/* Header do Dia */}
       <div className="flex justify-between items-start mb-1 h-8 shrink-0">
         <span
@@ -96,7 +91,11 @@ export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDay
                       <div className="text-xs opacity-90 font-medium flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         {/* Só o começo: o período inteiro não cabe na célula */}
-                        {event.status === 'HAPPENING' && 'Agora · '}
+                        {event.status === 'HAPPENING' && (
+                          <>
+                            <LiveDot /> Agora ·
+                          </>
+                        )}
                         {formatHour(event.startDate)}
                       </div>
                     </div>

@@ -22,9 +22,7 @@ describe('newsSchema', () => {
 });
 
 describe('toNewsFormData', () => {
-  it('só envia removeCoverImage na edição', () => {
-    const cover = { file: null, removed: true };
-    expect(toNewsFormData(valid, cover, false).has('removeCoverImage')).toBe(false);
-    expect(toNewsFormData(valid, cover, true).get('removeCoverImage')).toBe('true');
+  it('envia só os campos de texto', () => {
+    expect([...toNewsFormData(valid).keys()]).toEqual(['title', 'slug', 'summary', 'content']);
   });
 });

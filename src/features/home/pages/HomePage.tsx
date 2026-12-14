@@ -51,7 +51,7 @@ export function HomePage() {
       <NavButtons />
 
       {data.latestNews.length > 0 && (
-        <section aria-labelledby="noticias" className="space-y-3">
+        <section aria-labelledby="noticias" className="mx-auto w-full max-w-3xl space-y-3">
           <div className="flex items-baseline justify-between gap-3">
             <h2 id="noticias" className="text-2xl font-bold">
               Notícias
@@ -60,7 +60,7 @@ export function HomePage() {
               Todas as notícias
             </Link>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="space-y-3">
             {data.latestNews.slice(0, 4).map((article) => (
               <NewsCard key={article.id} article={article} />
             ))}

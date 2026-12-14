@@ -7,6 +7,7 @@ import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { useShare } from '@/shared/hooks/useShare';
 import { track } from '@/shared/lib/analytics';
+import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
 import { IconButton } from '@/shared/ui/icon-button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
@@ -40,7 +41,7 @@ function LocationDetails({ location }: { location: NonNullable<EventDetail['loca
             loading="lazy"
             allowFullScreen
             referrerPolicy="no-referrer-when-downgrade"
-            className="h-[200px] w-full rounded-lg border bg-muted"
+            className="h-[240px] w-full rounded-lg border bg-muted"
           />
         ) : (
           <a href={url} target="_blank" rel="noreferrer" className="text-sm text-primary hover:underline">
@@ -98,7 +99,15 @@ export function EventPage() {
       slug,
     );
 
-  const description = <MarkdownContent content={event.description} />;
+  const reminder = 'Quem marca “Vou participar” recebe lembretes por e-mail.';
+  // O texto embaixo da arte e o mapa embaixo das informações
+  const about = (
+    <div className="space-y-8 lg:grid lg:grid-cols-[3fr_2fr] lg:items-start lg:gap-8 lg:space-y-0">
+      <MarkdownContent content={event.description} />
+      {location && <LocationDetails location={location} />}
+      <p className="text-sm text-muted-foreground lg:hidden">{reminder}</p>
+    </div>
+  );
 
   return (
     <div className="container py-6">
@@ -109,73 +118,71 @@ export function EventPage() {
         <ArrowLeft className="h-4 w-4" /> Calendário
       </Link>
 
-      <header className="mb-6 space-y-3">
-        <EventTags status={event.status} importance={event.importance} />
-        <h1 className="text-3xl font-bold leading-tight md:text-4xl">{event.title}</h1>
-        <div className="flex flex-wrap items-center gap-3">
-          <DateBlock date={event.startDate} />
-          <div className="min-w-0 flex-1">
-            <p className="font-bold">{formatSchedule(event.startDate, event.endDate)}</p>
-            {location && (
-              <p className="flex items-center gap-1 text-sm text-muted-foreground">
-                <MapPin className="h-4 w-4 shrink-0" />
-                {location.name}
-              </p>
-            )}
+      {/* No computador, a arte à esquerda; no celular, ela vem depois das informações */}
+      <header
+        className={cn(
+          'mb-8 flex flex-col gap-6',
+          event.coverImage && 'lg:grid lg:grid-cols-[3fr_2fr] lg:items-center lg:gap-8',
+        )}
+      >
+        <div className="space-y-4">
+          <EventTags status={event.status} importance={event.importance} />
+          <h1 className="text-3xl font-bold leading-tight md:text-4xl">{event.title}</h1>
+          <div className="flex items-center gap-3">
+            <DateBlock date={event.startDate} />
+            <div className="min-w-0">
+              <p className="font-bold">{formatSchedule(event.startDate, event.endDate)}</p>
+              {location && (
+                <p className="flex items-center gap-1 text-sm text-muted-foreground">
+                  <MapPin className="h-4 w-4 shrink-0" />
+                  {location.name}
+                </p>
+              )}
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            <IconButton label="Adicionar à agenda" variant="outline" onClick={addToCalendar}>
-              <CalendarPlus />
-            </IconButton>
+          <div className="hidden lg:flex">
+            <ParticipationMenu event={event} />
+          </div>
+          <div className="flex gap-2">
+            <Button type="button" variant="outline" className="flex-1 max-md:h-11" onClick={addToCalendar}>
+              <CalendarPlus /> Adicionar à agenda
+            </Button>
             <IconButton label="Compartilhar" variant="outline" onClick={() => share(event.title)}>
               <Share2 />
             </IconButton>
-            <div className="hidden w-60 lg:flex">
-              <ParticipationMenu event={event} />
-            </div>
           </div>
+          <p className="hidden text-sm text-muted-foreground lg:block">{reminder}</p>
         </div>
+
+        {event.coverImage && (
+          <img
+            src={event.coverImage}
+            alt={`Capa do evento ${event.title}`}
+            className="aspect-[4/3] w-full rounded-xl border bg-muted object-cover lg:order-first"
+          />
+        )}
       </header>
 
-      {/* No celular: capa, texto e só então o mapa */}
-      <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:items-start">
-        <div className="order-2 min-w-0 lg:order-1 lg:col-span-7">
-          {event.gallery.length > 0 ? (
-            <Tabs defaultValue="about">
-              <TabsList className="h-auto w-full justify-start gap-6 rounded-none border-b bg-transparent p-0">
-                <TabsTrigger value="about" className={TAB_CLASS}>
-                  Sobre
-                </TabsTrigger>
-                <TabsTrigger value="gallery" className={TAB_CLASS}>
-                  Galeria
-                </TabsTrigger>
-              </TabsList>
-              <TabsContent value="about" className="pt-4">
-                {description}
-              </TabsContent>
-              <TabsContent value="gallery" className="pt-4">
-                <EventGallery items={event.gallery} />
-              </TabsContent>
-            </Tabs>
-          ) : (
-            description
-          )}
-        </div>
-
-        <div className="contents lg:order-2 lg:col-span-5 lg:block lg:space-y-4">
-          {event.coverImage && (
-            <img
-              src={event.coverImage}
-              alt={`Capa do evento ${event.title}`}
-              className="order-1 aspect-[4/3] w-full rounded-xl border bg-muted object-cover"
-            />
-          )}
-          <div className="order-3 space-y-2">
-            {location && <LocationDetails location={location} />}
-            <p className="text-sm text-muted-foreground">Quem marca “Vou participar” recebe lembretes por e-mail.</p>
-          </div>
-        </div>
-      </div>
+      {event.gallery.length > 0 ? (
+        <Tabs defaultValue="about">
+          <TabsList className="h-auto w-full justify-start gap-6 rounded-none border-b bg-transparent p-0">
+            <TabsTrigger value="about" className={TAB_CLASS}>
+              Sobre
+            </TabsTrigger>
+            <TabsTrigger value="gallery" className={TAB_CLASS}>
+              Galeria
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="about" className="pt-4">
+            {about}
+          </TabsContent>
+          <TabsContent value="gallery" className="pt-4">
+            <EventGallery items={event.gallery} />
+          </TabsContent>
+        </Tabs>
+      ) : (
+        about
+      )}
 
       {/* No celular o botão acompanha a rolagem */}
       <div className="sticky bottom-0 -mx-4 mt-6 flex border-t bg-card px-4 py-3 lg:hidden">

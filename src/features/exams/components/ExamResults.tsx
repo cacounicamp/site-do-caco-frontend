@@ -64,7 +64,7 @@ export function PagedResults({ filters, filtered, page, onPageChange }: PagedRes
   return (
     <div className="space-y-6">
       {pagination}
-      <ExamRows exams={data.content} />
+      <ExamRows exams={data.content} headings={!filters.subjectCode} />
       {pagination}
     </div>
   );
@@ -91,7 +91,7 @@ export function ScrollResults({ filters, filtered }: ResultsProps) {
 
   return (
     <>
-      <ExamRows exams={data} />
+      <ExamRows exams={data} headings={!filters.subjectCode} />
       <div ref={sentinelRef} className="h-8" aria-hidden />
       {isFetchingNextPage && <p className="text-center text-sm text-muted-foreground">Carregando mais provas...</p>}
       {!filtered && hasNextPage && (

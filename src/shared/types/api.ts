@@ -1429,8 +1429,6 @@ export interface components {
         };
         CreateNewsDTO: {
             content: string;
-            /** Format: binary */
-            coverImage?: string;
             slug: string;
             summary: string;
             title: string;
@@ -1685,7 +1683,6 @@ export interface components {
         };
         NewsDetailDTO: {
             content: string;
-            coverImage: string | null;
             /** Format: uuid */
             id: string;
             /** Format: date-time */
@@ -1695,7 +1692,6 @@ export interface components {
             title: string;
         };
         NewsSummaryDTO: {
-            coverImage: string | null;
             /** Format: uuid */
             id: string;
             /** Format: date-time */
@@ -2105,9 +2101,6 @@ export interface components {
         };
         UpdateNewsDTO: {
             content?: string;
-            /** Format: binary */
-            coverImage?: string;
-            removeCoverImage?: boolean;
             slug?: string;
             summary?: string;
             title?: string;

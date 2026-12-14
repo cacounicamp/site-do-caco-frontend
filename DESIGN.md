@@ -24,11 +24,12 @@ Quatro princípios, nesta ordem:
 
 ## Cores
 
-Os valores estão nas variáveis do começo de [`src/index.css`](src/index.css).
+Os valores estão nas variáveis do começo de [`src/index.css`](src/index.css). O tema escuro usa
+cinzas neutros, sem puxar para o azul.
 
 | Papel  | Nomes                                            | Uso                                    |
 | ------ | ------------------------------------------------ | -------------------------------------- |
-| Base   | `background`, `card`, `muted`, `border`, `input` | Quase tudo. No escuro, o azul do logo. |
+| Base   | `background`, `card`, `muted`, `border`, `input` | Quase tudo. No escuro, só cinzas.      |
 | Marca  | `primary`, `ring`                                | Ação principal, links, foco.           |
 | Seções | `rainbow-{cor}-pastel`, `-fill`, `-ink`          | Faixa, etiquetas, seção atual do menu. |
 | Erro   | `destructive`                                    | Erro, exclusão e aviso crítico.        |
@@ -75,8 +76,22 @@ As três são servidas pelo próprio site.
 | Banner         | 16:9      |
 | Capa de evento | 4:3       |
 
-O banner aparece **inteiro**, nunca cortado. Ele não passa sozinho: troca pelas setas, pelos pontos
-ou arrastando.
+O banner aparece **inteiro**, nunca cortado. Passa sozinho, com esmaecimento, e para com o mouse ou
+o foco em cima. Também troca pelas setas, pelos pontos ou arrastando.
+
+**Notícia não tem imagem de capa:** é título, subtítulo e texto, uma por linha, com destaque.
+
+## Telas
+
+- **Provas:** a entrada é a grade de disciplinas, separadas pelas letras do código. Clicar em uma
+  filtra as provas dela.
+- **Notícias:** cada uma é uma manchete, com a data numa coluna da cor da seção.
+- **Evento:** no computador, a arte ocupa a coluna maior, com as informações ao lado; embaixo, o
+  texto e o mapa seguem as mesmas colunas. O mapa só aparece em "Sobre".
+- **Galeria:** mosaico com cada foto na sua proporção; o item abre em tela cheia, sobre preto, com
+  setas, teclado, arrasto e miniaturas.
+- **Menus e diálogos:** ao abrir, nenhum botão aparece contornado. O contorno de foco é de quem usa
+  o teclado.
 
 ## Ilustração, logo e ícones
 
@@ -95,8 +110,9 @@ ou arrastando.
 - Toda mudança no hover é **instantânea**: nada de `transition`.
 - Nada **muda de tamanho nem de posição** no hover. Sem `scale`, sem subir o card, sem zoom.
 - Hover muda só cor de fundo, cor de borda ou sublinhado.
-- Nada pisca, pula ou pulsa. Menus e diálogos abrem na hora.
-- Só se move o que indica trabalho em andamento.
+- Menus e diálogos abrem na hora.
+- Só se move sozinho: o banner, o indicador de envio e o ponto de "Acontecendo agora"
+  (`LiveDot`). Todos ficam parados para quem pede menos movimento, menos o indicador de envio.
 
 ### Clique
 

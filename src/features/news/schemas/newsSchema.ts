@@ -14,7 +14,7 @@ export const newsSchema = z.object({
         .min(1, 'Slug é obrigatório')
         .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use apenas letras minúsculas, números e hífens'),
     ),
-  summary: required('Resumo é obrigatório'),
+  summary: required('Subtítulo é obrigatório'),
   content: required('Conteúdo é obrigatório'),
 });
 
@@ -30,17 +30,9 @@ export const newsDraftSchema = z.object({
   content: z.string(),
 });
 
-export interface CoverImageChange {
-  file: File | null;
-  removed: boolean;
-}
-
-export function toNewsFormData(values: NewsFormValues, cover: CoverImageChange, isUpdate: boolean): FormData {
+export function toNewsFormData(values: NewsFormValues): FormData {
   const data = new FormData();
   Object.entries(values).forEach(([field, value]) => data.append(field, value));
-
-  if (isUpdate) data.append('removeCoverImage', String(cover.removed));
-  if (cover.file) data.append('coverImage', cover.file);
 
   return data;
 }
