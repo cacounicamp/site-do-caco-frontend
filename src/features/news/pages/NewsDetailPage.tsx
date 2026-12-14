@@ -13,7 +13,8 @@ import { useNewsArticle } from '../hooks/useNews';
 /** Sem o título repetido no começo do texto. */
 const withoutTitle = (content: string, title: string) => {
   const [first = '', ...rest] = content.trimStart().split('\n');
-  return first.trim().toLowerCase() === `# ${title.trim().toLowerCase()}` ? rest.join('\n').trimStart() : content;
+  const heading = /^#{1,2}\s+(.+)$/.exec(first.trim())?.[1];
+  return heading?.toLowerCase() === title.trim().toLowerCase() ? rest.join('\n').trimStart() : content;
 };
 
 export function NewsDetailPage() {

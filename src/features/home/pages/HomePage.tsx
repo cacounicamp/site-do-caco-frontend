@@ -28,7 +28,8 @@ export function HomePage() {
   const warnings = data.warnings.filter((warning) => !dismissed.includes(warning.id));
 
   return (
-    <div className="container space-y-8 py-6">
+    <div className="container flex flex-col gap-8 py-6">
+      {/* Com `gap`, e não `space-y`, o título invisível não abre um vão no topo */}
       <h1 className="sr-only">Site do CACo</h1>
 
       {warnings.length > 0 && (

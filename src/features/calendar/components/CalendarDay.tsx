@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
-import { formatHours, type EventSummary } from '@/features/events';
+import { formatHour, formatHours, type EventSummary } from '@/features/events';
 import { cn } from '@/shared/lib/utils';
 import { Clock, ChevronDown } from 'lucide-react';
 import { Tooltip } from '@/shared/ui/tooltip';
@@ -55,9 +55,7 @@ export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDay
         <span
           className={cn(
             'text-[15px] font-medium w-8 h-8 flex items-center justify-center rounded-full',
-            isToday
-              ? 'bg-primary text-primary-foreground font-bold shadow-sm scale-110'
-              : 'text-muted-foreground group-hover:bg-muted group-hover:text-foreground',
+            isToday ? 'bg-primary text-primary-foreground font-bold' : 'text-muted-foreground',
           )}
         >
           {date}
@@ -74,7 +72,7 @@ export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDay
           const hasImage = !!event.coverImage;
 
           return (
-            <Tooltip key={event.id} content={event.title}>
+            <Tooltip key={event.id} content={`${event.title} · ${formatHours(event.startDate, event.endDate)}`}>
               <button
                 type="button"
                 onClick={(e) => {
@@ -97,24 +95,18 @@ export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDay
                       <div className="text-sm font-bold leading-tight line-clamp-2 shadow-sm mb-0.5">{event.title}</div>
                       <div className="text-xs opacity-90 font-medium flex items-center gap-1">
                         <Clock className="w-3 h-3" />
-                        {formatHours(event.startDate, event.endDate)}
+                        {/* Só o começo: o período inteiro não cabe na célula */}
+                        {event.status === 'HAPPENING' && 'Agora · '}
+                        {formatHour(event.startDate)}
                       </div>
                     </div>
-
-                    {event.status === 'HAPPENING' && (
-                      <span className="absolute right-1 top-1 rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground">
-                        Agora
-                      </span>
-                    )}
                   </>
                 ) : (
                   <div className="flex flex-col gap-0.5">
                     <div className="flex items-center gap-1.5">
                       <span className="truncate font-medium leading-tight text-[13px]">{event.title}</span>
                     </div>
-                    <div className="text-[11px] opacity-80 flex items-center gap-1">
-                      {formatHours(event.startDate, event.endDate)}
-                    </div>
+                    <div className="text-[11px] opacity-80 flex items-center gap-1">{formatHour(event.startDate)}</div>
                   </div>
                 )}
               </button>
