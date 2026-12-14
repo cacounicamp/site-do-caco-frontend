@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Image as ImageIcon, Loader2, Pencil, Trash2, Video } from 'lucide-react';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
+import { IconButton } from '@/shared/ui/icon-button';
 import { Card, CardContent } from '@/shared/ui/card';
 import { Separator } from '@/shared/ui/separator';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
@@ -66,19 +67,17 @@ function PublishedItem({ eventId, item, onDelete }: PublishedItemProps) {
             ) : (
               <p className="text-xs text-muted-foreground italic">Sem legenda.</p>
             )}
-            <div className="flex justify-end gap-2">
-              <Button type="button" variant="secondary" size="sm" onClick={() => setCaption(item.caption ?? '')}>
-                <Pencil className="w-4 h-4" /> Legenda
-              </Button>
-              <Button
-                type="button"
-                variant="destructive"
-                size="sm"
+            <div className="flex justify-end gap-1">
+              <IconButton label="Editar legenda" onClick={() => setCaption(item.caption ?? '')}>
+                <Pencil />
+              </IconButton>
+              <IconButton
+                label="Excluir item"
+                className="text-destructive hover:text-destructive"
                 onClick={() => onDelete(item.id)}
-                aria-label="Excluir item"
               >
-                <Trash2 className="w-4 h-4" />
-              </Button>
+                <Trash2 />
+              </IconButton>
             </div>
           </>
         )}

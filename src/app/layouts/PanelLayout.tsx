@@ -41,7 +41,7 @@ function PanelNav({ items, onNavigate }: { items: PanelNavItem[]; onNavigate?: (
         className={cn(
           'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium',
           to === current?.to
-            ? 'bg-primary text-primary-foreground'
+            ? 'bg-rainbow-green-fill text-rainbow-green-ink'
             : restricted
               ? 'text-destructive hover:bg-destructive/10'
               : 'hover:bg-muted',
@@ -95,7 +95,7 @@ export function PanelLayout({ title, items, showLogo = false }: PanelLayoutProps
       >
         <div className="flex items-center justify-between p-6 border-b">
           <div className="flex items-center gap-3">{heading}</div>
-          <button onClick={closeMenu} className="p-1 hover:bg-muted rounded-lg">
+          <button type="button" onClick={closeMenu} aria-label="Fechar menu" className="rounded-lg p-2 hover:bg-muted">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -108,7 +108,12 @@ export function PanelLayout({ title, items, showLogo = false }: PanelLayoutProps
       <main className="flex-1 w-full">
         {/* Mobile Header */}
         <div className="md:hidden sticky top-0 z-30 bg-background border-b px-4 py-3 flex items-center gap-3">
-          <button onClick={() => setMobileMenuOpen(true)} className="p-2 hover:bg-muted rounded-lg">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Abrir menu"
+            className="rounded-lg p-2 hover:bg-muted"
+          >
             <Menu className="h-5 w-5" />
           </button>
           {heading}
