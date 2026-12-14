@@ -28,7 +28,7 @@ export function WarningAlert({ warning, onDismiss }: WarningAlertProps) {
           <button
             type="button"
             onClick={() => onDismiss(id)}
-            className="p-0.5 hover:bg-black/10 rounded transition-colors flex-shrink-0"
+            className="p-0.5 hover:bg-black/10 rounded flex-shrink-0"
             aria-label="Fechar aviso"
           >
             <X className="h-4 w-4" />

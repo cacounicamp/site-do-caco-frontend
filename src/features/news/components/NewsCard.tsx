@@ -9,7 +9,7 @@ import type { NewsSummary } from '../api/newsApi';
 /** Card de notícia. Com `actions` (gerenciamento) não vira link; sem, leva à notícia. */
 export function NewsCard({ article, actions }: { article: NewsSummary; actions?: ReactNode }) {
   const card = (
-    <Card className="overflow-hidden h-full border-border/60 hover:border-primary/30 hover:shadow-md transition-all duration-300 flex flex-col">
+    <Card className="overflow-hidden h-full border-border/60 hover:border-primary/30 hover:shadow-md flex flex-col">
       {article.coverImage ? (
         <div className="aspect-[3/2] w-full overflow-hidden bg-muted">
           <img src={article.coverImage} alt={article.title} className="w-full h-full object-cover" loading="lazy" />
@@ -24,7 +24,7 @@ export function NewsCard({ article, actions }: { article: NewsSummary; actions?:
         <h3
           className={cn(
             'text-lg font-semibold line-clamp-2 leading-tight h-14 mb-2',
-            !actions && 'group-hover:text-primary transition-colors',
+            !actions && 'group-hover:text-primary',
           )}
         >
           {article.title}

@@ -121,7 +121,7 @@ export function BannerCarousel({ banners = [] }: { banners?: BannerSummary[] }) 
       {banners.map((banner, index) => (
         <div
           key={banner.id}
-          className={`absolute inset-0 transition-opacity duration-500 ${
+          className={`absolute inset-0 ${
             index === current ? 'opacity-100' : 'opacity-0 pointer-events-none'
           } ${banner.targetLink ? 'cursor-pointer' : ''}`}
           onClick={() => banner.targetLink && handleBannerClick(banner.targetLink)}
@@ -131,12 +131,12 @@ export function BannerCarousel({ banners = [] }: { banners?: BannerSummary[] }) 
           <img src={banner.imageUrl ?? undefined} alt={banner.title} className="w-full h-full object-cover" />
           {/* Gradiente e título aparecem apenas com hover prolongado */}
           <div
-            className={`absolute inset-0 bg-gradient-to-t from-black/60 to-transparent transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-gradient-to-t from-black/60 to-transparent ${
               showTitle ? 'opacity-100' : 'opacity-0'
             }`}
           />
           <div
-            className={`absolute bottom-0 left-0 right-0 p-4 sm:p-8 text-white transition-opacity duration-300 ${
+            className={`absolute bottom-0 left-0 right-0 p-4 sm:p-8 text-white ${
               showTitle ? 'opacity-100' : 'opacity-0'
             }`}
           >
@@ -170,7 +170,7 @@ export function BannerCarousel({ banners = [] }: { banners?: BannerSummary[] }) 
             {banners.map((_, index) => (
               <button
                 key={index}
-                className={`h-1.5 rounded-full transition-all ${
+                className={`h-1.5 rounded-full ${
                   index === current ? 'bg-white w-6' : 'bg-white/50 w-1.5'
                 }`}
                 onClick={() => goToIndex(index)}

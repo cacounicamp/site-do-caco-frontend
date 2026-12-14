@@ -49,7 +49,7 @@ export function PagedResults({ filters, filtered, page, onPageChange }: PagedRes
   if (data.content.length === 0) return <Empty filtered={filtered} />;
 
   const goTo = (next: number) => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
     onPageChange(next);
   };
 

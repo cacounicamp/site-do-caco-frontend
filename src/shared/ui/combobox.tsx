@@ -90,7 +90,7 @@ export function Combobox<T extends ComboboxOption>({
           className="flex h-10 min-w-0 flex-1 items-center justify-between gap-2 rounded-md border border-input bg-background px-3 text-sm hover:bg-accent focus-visible:border-ring/50 focus-visible:outline-none"
         >
           <span className={cn('truncate', !selected && 'text-muted-foreground')}>{selected?.name ?? placeholder}</span>
-          <ChevronDown className={cn('h-4 w-4 shrink-0 opacity-50 transition-transform', open && 'rotate-180')} />
+          <ChevronDown className={cn('h-4 w-4 shrink-0 opacity-50', open && 'rotate-180')} />
         </PopoverTrigger>
         <PopoverContent align="start" className="w-[var(--radix-popover-trigger-width)] p-0" onKeyDown={moveFocus}>
           <div className="space-y-2 border-b p-2">

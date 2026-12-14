@@ -42,7 +42,7 @@ export function CoverImageField({
             <div className="w-64" style={{ aspectRatio: aspect }}>
               <img src={cropper.previewUrl} alt="Preview da capa" className="w-full h-full object-cover" />
             </div>
-            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity flex items-center justify-center gap-3">
+            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 focus-within:opacity-100 flex items-center justify-center gap-3">
               {cropper.imageSrc && (
                 <Button type="button" size="sm" variant="secondary" onClick={() => cropper.setIsModalOpen(true)}>
                   <Crop className="h-4 w-4 mr-2" />

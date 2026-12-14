@@ -43,7 +43,7 @@ export function ExamFilters({ filters, onChange, onClear }: ExamFiltersProps) {
           aria-expanded={open}
           onClick={() => setOpen(!open)}
           className={cn(
-            'flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-all',
+            'flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border-2',
             open ? 'bg-info text-info-foreground border-info shadow-md' : 'bg-background hover:border-info',
           )}
         >
@@ -59,7 +59,7 @@ export function ExamFilters({ filters, onChange, onClear }: ExamFiltersProps) {
               {count}
             </span>
           )}
-          <ChevronDown size={14} className={cn('transition-transform', open && 'rotate-180')} />
+          <ChevronDown size={14} className={cn('', open && 'rotate-180')} />
         </button>
 
         {count > 0 && (
@@ -113,7 +113,7 @@ export function ExamFilters({ filters, onChange, onClear }: ExamFiltersProps) {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => set('typeId')(type.id)}
-                      className="px-3 py-1 rounded-full text-xs font-semibold transition-all hover:scale-105"
+                      className="px-3 py-1 rounded-full text-xs font-semibold"
                       style={
                         selected
                           ? { backgroundColor: `rgb(${rgb})`, color: 'white' }

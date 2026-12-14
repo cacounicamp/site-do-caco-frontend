@@ -130,7 +130,7 @@ export function SubjectFilter({ subjects, value, onChange }: SubjectFilterProps)
                 setExpanded(null);
               }}
               className={cn(
-                'px-3 py-1 rounded-full text-xs font-semibold transition-all hover:scale-105',
+                'px-3 py-1 rounded-full text-xs font-semibold',
                 value ? 'bg-muted text-muted-foreground' : 'bg-foreground text-background shadow-sm',
               )}
             >
@@ -143,7 +143,7 @@ export function SubjectFilter({ subjects, value, onChange }: SubjectFilterProps)
                 type="button"
                 aria-expanded={expanded === prefix}
                 onClick={() => setExpanded(expanded === prefix ? null : prefix)}
-                className="px-3 py-1 rounded-full text-xs font-mono font-bold flex items-center gap-1 transition-all hover:scale-105"
+                className="px-3 py-1 rounded-full text-xs font-mono font-bold flex items-center gap-1"
                 style={pillStyle(
                   GROUP_COLORS[i % GROUP_COLORS.length],
                   expanded === prefix || items.some((s) => s.subjectCode === value),
@@ -152,7 +152,7 @@ export function SubjectFilter({ subjects, value, onChange }: SubjectFilterProps)
               >
                 {prefix}
                 <span className="text-[10px] opacity-70">{items.length}</span>
-                <ChevronDown size={9} className={cn('transition-transform', expanded === prefix && 'rotate-180')} />
+                <ChevronDown size={9} className={cn('', expanded === prefix && 'rotate-180')} />
               </button>
             ))}
           </div>
@@ -170,7 +170,7 @@ export function SubjectFilter({ subjects, value, onChange }: SubjectFilterProps)
                       type="button"
                       aria-pressed={selected}
                       onClick={() => onChange(selected ? null : subject.subjectCode)}
-                      className="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold transition-all hover:scale-[1.07] hover:shadow-md"
+                      className="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold hover:shadow-md"
                       style={pillStyle(SUBJECT_COLORS[(index * 4 + i) % SUBJECT_COLORS.length], selected)}
                     >
                       {subject.subjectCode}

@@ -76,7 +76,7 @@ export function FileDropzone({ accept, multiple, onFiles, disabled, invalid, cla
       onDragOver={(e) => e.preventDefault()}
       onDrop={drop}
       className={cn(
-        'flex cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-lg border-2 border-dashed text-center transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring',
+        'flex cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-lg border-2 border-dashed text-center has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring',
         invalid
           ? 'border-destructive bg-destructive/5'
           : 'border-primary/30 hover:border-primary/60 hover:bg-primary/5',

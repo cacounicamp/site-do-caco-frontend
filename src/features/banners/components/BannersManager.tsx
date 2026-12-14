@@ -105,9 +105,9 @@ export function BannersManager() {
                   type="button"
                   onClick={() => create()}
                   aria-label="Criar banner"
-                  className="w-full aspect-[21/9] rounded-lg border-2 border-dashed border-primary/30 hover:border-primary hover:bg-primary/5 transition-colors flex items-center justify-center group"
+                  className="w-full aspect-[21/9] rounded-lg border-2 border-dashed border-primary/30 hover:border-primary hover:bg-primary/5 flex items-center justify-center group"
                 >
-                  <Plus className="h-8 w-8 md:h-12 md:w-12 text-primary/50 group-hover:text-primary transition-colors" />
+                  <Plus className="h-8 w-8 md:h-12 md:w-12 text-primary/50 group-hover:text-primary" />
                 </button>
               </div>
             </SortableContext>

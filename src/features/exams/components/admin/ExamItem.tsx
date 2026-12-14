@@ -13,7 +13,7 @@ export function ExamItem({ exam, onEdit, onDelete }: ExamItemProps) {
   const title = `${exam.type.name} - ${exam.year}`;
 
   return (
-    <li className="border rounded-lg p-4 hover:shadow-md transition-shadow">
+    <li className="border rounded-lg p-4 hover:shadow-md">
       <div className="flex items-start gap-3 mb-3">
         <div className="shrink-0 p-2 bg-info/10 rounded-lg">
           <FileText className="h-6 w-6 text-info" />

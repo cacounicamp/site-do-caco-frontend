@@ -48,7 +48,7 @@ export function LoginPage() {
             <button
               type="button"
               onClick={closeError}
-              className="absolute right-3 top-3 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none disabled:pointer-events-none"
+              className="absolute right-3 top-3 rounded-sm opacity-70 hover:opacity-100 focus:outline-none disabled:pointer-events-none"
               aria-label="Fechar alerta"
             >
               <X className="h-4 w-4" />

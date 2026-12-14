@@ -28,7 +28,7 @@ export function AdminWhatsAppGroupsPage() {
 
   // Trocar o grupo em edição descarta o que está no formulário
   const edit = (group: WhatsAppGroup) => {
-    if (group.id === editing) return window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (group.id === editing) return window.scrollTo({ top: 0, behavior: 'auto' });
     confirmLeave(() => openEdit(group.id));
   };
 

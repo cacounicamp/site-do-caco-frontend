@@ -18,7 +18,7 @@ export interface PanelNavItem {
 function LogoLink() {
   return (
     <Tooltip content="Voltar ao site">
-      <Link to="/" aria-label="Voltar ao site" className="shrink-0 hover:opacity-80 transition-opacity">
+      <Link to="/" aria-label="Voltar ao site" className="shrink-0 hover:opacity-80">
         <img src={logo} alt="" className="h-8 w-auto" />
       </Link>
     </Tooltip>
@@ -39,7 +39,7 @@ function PanelNav({ items, onNavigate }: { items: PanelNavItem[]; onNavigate?: (
         to={to}
         onClick={onNavigate}
         className={cn(
-          'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+          'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium',
           to === current?.to
             ? 'bg-primary text-primary-foreground'
             : restricted
@@ -89,7 +89,7 @@ export function PanelLayout({ title, items, showLogo = false }: PanelLayoutProps
       {/* Sidebar Mobile */}
       <aside
         className={cn(
-          'fixed top-0 left-0 h-full w-64 bg-background z-50 transform transition-transform duration-300 md:hidden',
+          'fixed top-0 left-0 h-full w-64 bg-background z-50 transform md:hidden',
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >

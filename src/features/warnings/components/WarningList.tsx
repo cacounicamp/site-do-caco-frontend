@@ -41,7 +41,7 @@ export function WarningList({ warnings, emptyMessage, onEdit, onDelete, onExpire
             aria-pressed={filter === option.value}
             onClick={() => setFilter(option.value)}
             className={cn(
-              'px-3 py-1.5 rounded-full text-sm font-medium transition-colors',
+              'px-3 py-1.5 rounded-full text-sm font-medium',
               filter === option.value ? option.active : option.inactive,
             )}
           >

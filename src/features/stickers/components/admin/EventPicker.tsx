@@ -21,7 +21,7 @@ function Option({ selected, onClick, children }: OptionProps) {
       aria-pressed={selected}
       onClick={onClick}
       className={cn(
-        'flex flex-col overflow-hidden rounded-lg border-2 transition-colors',
+        'flex flex-col overflow-hidden rounded-lg border-2',
         selected ? 'border-primary bg-primary/10 ring-2 ring-primary/50' : 'border-border hover:border-primary/50',
       )}
     >

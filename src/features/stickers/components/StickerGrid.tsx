@@ -17,7 +17,7 @@ export function StickerGrid({ entries }: StickerGridProps) {
         {entries.map(({ sticker, owned }) => (
           <li
             key={sticker.id}
-            className="relative aspect-square rounded-lg border-2 border-primary/30 overflow-hidden transition-shadow hover:shadow-lg"
+            className="relative aspect-square rounded-lg border-2 border-primary/30 overflow-hidden hover:shadow-lg"
           >
             {owned ? (
               <button
@@ -28,9 +28,9 @@ export function StickerGrid({ entries }: StickerGridProps) {
                 <img
                   src={sticker.imageUrl}
                   alt={sticker.name}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                  className="w-full h-full object-cover"
                 />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-2 text-left text-white text-sm font-medium opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-2 text-left text-white text-sm font-medium opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">
                   {sticker.name}
                 </span>
               </button>

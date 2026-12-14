@@ -61,14 +61,14 @@ export function BannerItem({ banner, isActive, onEdit, onToggle, onDelete }: Ban
     <div {...dragProps} className={cn('relative', isActive && 'cursor-grab active:cursor-grabbing')}>
       <div
         className={cn(
-          'w-full aspect-[21/9] rounded-lg overflow-hidden border-2 bg-muted hover:border-primary transition-colors',
+          'w-full aspect-[21/9] rounded-lg overflow-hidden border-2 bg-muted hover:border-primary',
           isActive ? 'border-success' : 'border-border',
           isDragging && 'opacity-50',
         )}
       >
         {banner.imageUrl && <img src={banner.imageUrl} alt={banner.title} className="w-full h-full object-cover" />}
 
-        <div className="absolute inset-0 bg-black/30 opacity-0 hover:opacity-100 focus-within:opacity-100 transition-opacity flex items-center justify-center gap-1 rounded-lg">
+        <div className="absolute inset-0 bg-black/30 opacity-0 hover:opacity-100 focus-within:opacity-100 flex items-center justify-center gap-1 rounded-lg">
           <ItemAction label="Editar" className="bg-info/90 hover:bg-info" onClick={() => onEdit(banner)}>
             <Edit />
           </ItemAction>

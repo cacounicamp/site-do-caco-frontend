@@ -20,7 +20,7 @@ export function NavButtons() {
           <Link
             key={item.to}
             to={item.to}
-            className={`${SECTION_COLORS[item.to]} rounded-full px-4 py-2 flex items-center gap-2 transition-all duration-200 hover:scale-105 hover:shadow-lg relative`}
+            className={`${SECTION_COLORS[item.to]} rounded-full px-4 py-2 flex items-center gap-2 hover:shadow-lg relative`}
           >
             <Icon className="h-4 w-4" />
             <span className="font-semibold text-sm">{item.to === '/provas' ? 'Provas' : item.label}</span>

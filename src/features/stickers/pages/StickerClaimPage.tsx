@@ -109,7 +109,7 @@ export function StickerClaimPage() {
           <div className="text-center">
             <Link
               to="/perfil"
-              className="text-sm text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1"
+              className="text-sm text-muted-foreground hover:text-primary inline-flex items-center gap-1"
             >
               Ver minha coleção <ArrowRight className="w-3 h-3" />
             </Link>

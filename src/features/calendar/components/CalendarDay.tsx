@@ -39,7 +39,7 @@ export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDay
 
   const getEventStyle = (event: EventSummary) => {
     if (event.status === 'HAPPENING') {
-      return 'bg-success hover:bg-success/90 text-success-foreground shadow-md animate-pulse border-success';
+      return 'bg-success hover:bg-success/90 text-success-foreground shadow-md border-success';
     }
     if (event.status === 'ENDED') {
       return 'bg-muted text-muted-foreground hover:bg-muted/80 line-through opacity-70';
@@ -56,7 +56,7 @@ export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDay
   return (
     <div
       className={cn(
-        'h-[180px] border-r border-b last:border-r-0 p-1.5 hover:bg-muted/5 transition-colors relative group flex flex-col gap-1',
+        'h-[180px] border-r border-b last:border-r-0 p-1.5 hover:bg-muted/5 relative group flex flex-col gap-1',
         isToday && 'bg-accent/5 ring-2 ring-primary ring-inset z-10',
       )}
     >
@@ -64,7 +64,7 @@ export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDay
       <div className="flex justify-between items-start mb-1 h-8 shrink-0">
         <span
           className={cn(
-            'text-[15px] font-medium w-8 h-8 flex items-center justify-center rounded-full transition-all',
+            'text-[15px] font-medium w-8 h-8 flex items-center justify-center rounded-full',
             isToday
               ? 'bg-primary text-primary-foreground font-bold shadow-sm scale-110'
               : 'text-muted-foreground group-hover:bg-muted group-hover:text-foreground',
@@ -92,7 +92,7 @@ export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDay
                   onEventClick(event);
                 }}
                 className={cn(
-                  'w-full text-left rounded-md transition-all group/event relative overflow-hidden shrink-0',
+                  'w-full text-left rounded-md group/event relative overflow-hidden shrink-0',
                   hasImage ? 'h-[72px] p-0 border-0' : 'px-2.5 py-2 text-xs border border-transparent',
                   getEventStyle(event),
                 )}
@@ -103,7 +103,7 @@ export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDay
                       <img
                         src={event.coverImage ?? undefined}
                         alt=""
-                        className="w-full h-full object-cover opacity-90 group-hover/event:opacity-100 group-hover/event:scale-105 transition-all duration-500"
+                        className="w-full h-full object-cover opacity-90 group-hover/event:opacity-100"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
                     </div>
@@ -116,14 +116,14 @@ export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDay
                     </div>
 
                     {event.status === 'HAPPENING' && (
-                      <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-success rounded-full border border-white animate-pulse" />
+                      <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-success rounded-full border border-white" />
                     )}
                   </>
                 ) : (
                   <div className="flex flex-col gap-0.5">
                     <div className="flex items-center gap-1.5">
                       {event.status === 'HAPPENING' && (
-                        <span className="w-2 h-2 rounded-full bg-success flex-shrink-0 animate-ping" />
+                        <span className="w-2 h-2 rounded-full bg-success flex-shrink-0" />
                       )}
                       <span className="truncate font-medium leading-tight text-[13px]">{event.title}</span>
                     </div>
@@ -139,8 +139,8 @@ export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDay
       </div>
 
       {showIndicator && (
-        <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-card via-card/95 to-transparent pointer-events-none flex items-end justify-center rounded-b-sm z-20 pb-1 duration-300 animate-in fade-in">
-          <ChevronDown className="w-5 h-5 text-primary drop-shadow-sm animate-bounce" />
+        <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-card via-card/95 to-transparent pointer-events-none flex items-end justify-center rounded-b-sm z-20 pb-1">
+          <ChevronDown className="w-5 h-5 text-primary drop-shadow-sm" />
         </div>
       )}
     </div>

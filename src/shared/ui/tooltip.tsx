@@ -11,7 +11,7 @@ interface TooltipProps {
 /** Dica ao passar o mouse ou focar. No lugar do atributo `title`. Não substitui o `aria-label`. */
 export function Tooltip({ content, children, side = 'top' }: TooltipProps) {
   return (
-    <TooltipPrimitive.Provider delayDuration={300}>
+    <TooltipPrimitive.Provider delayDuration={0}>
       <TooltipPrimitive.Root>
         <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
         <TooltipPrimitive.Portal>
@@ -19,7 +19,7 @@ export function Tooltip({ content, children, side = 'top' }: TooltipProps) {
             side={side}
             sideOffset={6}
             collisionPadding={8}
-            className="z-50 max-w-xs break-words rounded-md border bg-popover px-3 py-1.5 text-xs text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
+            className="z-50 max-w-xs break-words rounded-md border bg-popover px-3 py-1.5 text-xs text-popover-foreground shadow-md"
           >
             {content}
           </TooltipPrimitive.Content>

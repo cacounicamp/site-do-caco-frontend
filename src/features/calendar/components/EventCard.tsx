@@ -7,7 +7,7 @@ import { cn } from '@/shared/lib/utils';
 
 // Agendado é o caso comum e não ganha selo
 const STATUS_BADGE: Partial<Record<EventSummary['status'], { label: string; color: string }>> = {
-  HAPPENING: { label: EVENT_STATUS.HAPPENING, color: 'bg-success animate-pulse text-success-foreground' },
+  HAPPENING: { label: EVENT_STATUS.HAPPENING, color: 'bg-success text-success-foreground' },
   ENDED: { label: EVENT_STATUS.ENDED, color: 'bg-muted text-muted-foreground' },
 };
 
@@ -16,13 +16,13 @@ export function EventCard({ event, className }: { event: EventSummary; className
 
   return (
     <Link to={`/eventos/${event.slug}`}>
-      <Card className={cn('overflow-hidden hover:shadow-lg transition-all duration-300 h-full group', className)}>
+      <Card className={cn('overflow-hidden hover:shadow-lg h-full group', className)}>
         {event.coverImage && (
           <div className="relative aspect-[4/3] overflow-hidden">
             <img
               src={event.coverImage}
               alt={event.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover"
             />
             <div className="absolute top-2 right-2 flex gap-2">
               {statusConfig && (
@@ -39,7 +39,7 @@ export function EventCard({ event, className }: { event: EventSummary; className
             {!event.coverImage && statusConfig && (
               <Badge className={cn('text-[10px] h-5 border-0 mb-2', statusConfig.color)}>{statusConfig.label}</Badge>
             )}
-            <h3 className="font-bold text-lg leading-tight line-clamp-2 text-foreground group-hover:text-primary transition-colors">
+            <h3 className="font-bold text-lg leading-tight line-clamp-2 text-foreground group-hover:text-primary">
               {event.title}
             </h3>
           </div>

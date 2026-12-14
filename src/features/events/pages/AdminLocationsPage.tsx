@@ -28,7 +28,7 @@ export function AdminLocationsPage() {
 
   // Trocar o local em edição descarta o que está no formulário
   const edit = (location: Location) => {
-    if (location.id === editing) return window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (location.id === editing) return window.scrollTo({ top: 0, behavior: 'auto' });
     confirmLeave(() => openEdit(location.id));
   };
 

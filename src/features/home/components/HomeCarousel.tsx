@@ -60,7 +60,7 @@ export function HomeCarousel<T extends { id: string }>({
     const amount = Math.max(220, Math.round(node.clientWidth * 0.9));
     node.scrollBy({
       left: direction === 'next' ? amount : -amount,
-      behavior: 'smooth',
+      behavior: 'auto',
     });
   };
 
@@ -120,11 +120,11 @@ export function HomeCarousel<T extends { id: string }>({
               key={`${title}-skeleton-${index}`}
               className="min-w-[85%] overflow-hidden sm:min-w-[48%] lg:min-w-[32%]"
             >
-              <div className="h-40 animate-pulse bg-muted" />
+              <div className="h-40 bg-muted" />
               <CardContent className="space-y-3 p-4">
-                <div className="h-4 w-24 animate-pulse rounded bg-muted" />
-                <div className="h-5 w-full animate-pulse rounded bg-muted" />
-                <div className="h-4 w-4/5 animate-pulse rounded bg-muted" />
+                <div className="h-4 w-24 rounded bg-muted" />
+                <div className="h-5 w-full rounded bg-muted" />
+                <div className="h-4 w-4/5 rounded bg-muted" />
               </CardContent>
             </Card>
           ))}
@@ -156,7 +156,7 @@ export function HomeCarousel<T extends { id: string }>({
           <div
             ref={carouselRef}
             onScroll={handleScroll}
-            className="flex snap-x gap-4 overflow-x-auto pb-2 scroll-smooth [scrollbar-width:thin] px-6 sm:px-0 scroll-pl-6 sm:scroll-pl-0"
+            className="flex snap-x gap-4 overflow-x-auto pb-2 [scrollbar-width:thin] px-6 sm:px-0 scroll-pl-6 sm:scroll-pl-0"
           >
             {items.map((item) => (
               <div key={item.id} className="w-[85%] shrink-0 snap-start sm:w-[48%] lg:w-[32%]">

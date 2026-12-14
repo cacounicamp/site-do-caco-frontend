@@ -47,7 +47,7 @@ export function Footer() {
                 </Button>
                 <a
                   href={`mailto:${email}`}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                  className="text-sm text-muted-foreground hover:text-primary"
                 >
                   {email}
                 </a>

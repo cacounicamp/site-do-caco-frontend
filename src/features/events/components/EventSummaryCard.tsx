@@ -56,7 +56,7 @@ export function EventSummaryCard({ event }: { event: EventSummary }) {
     <Link to={`/eventos/${event.slug}`} className="group block h-full">
       <Card
         className={cn(
-          'h-full overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg',
+          'h-full overflow-hidden hover:shadow-lg',
           isMajor
             ? 'border-primary/35 bg-gradient-to-br from-primary/10 to-card shadow-md hover:shadow-primary/20'
             : 'border-border/80 bg-card/90 hover:border-primary/30 hover:shadow-md',
@@ -68,7 +68,7 @@ export function EventSummaryCard({ event }: { event: EventSummary }) {
               <img
                 src={event.coverImage}
                 alt={`Capa do evento ${event.title}`}
-                className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                className="aspect-[4/3] w-full object-cover"
               />
             ) : (
               <div className="aspect-[4/3] w-full bg-gradient-to-br from-primary/20 via-primary/5 to-transparent" />

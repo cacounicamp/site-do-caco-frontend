@@ -17,7 +17,7 @@ interface AdminEventCardProps {
 
 export function AdminEventCard({ event, onEdit, onDelete }: AdminEventCardProps) {
   return (
-    <Card className="flex flex-col overflow-hidden hover:shadow-lg transition-shadow">
+    <Card className="flex flex-col overflow-hidden hover:shadow-lg">
       <a
         href={`/eventos/${event.slug}`}
         target="_blank"
@@ -35,7 +35,7 @@ export function AdminEventCard({ event, onEdit, onDelete }: AdminEventCardProps)
         <Badge variant={STATUS_VARIANT[event.status]} className="absolute top-2 right-2 uppercase text-[10px]">
           {EVENT_STATUS[event.status]}
         </Badge>
-        <span className="absolute bottom-2 right-2 bg-background/80 text-xs px-2 py-1 rounded-full flex items-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+        <span className="absolute bottom-2 right-2 bg-background/80 text-xs px-2 py-1 rounded-full flex items-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">
           <ExternalLink className="w-3 h-3 mr-1" /> Ver no site
         </span>
       </a>

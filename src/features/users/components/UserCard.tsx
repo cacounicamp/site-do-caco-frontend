@@ -38,8 +38,8 @@ export function UserCard({ user, isPending, onChangeRole, onToggleSuspend }: Use
 
   return (
     <Card
-      className={`group relative flex flex-col overflow-hidden rounded-2xl border transition-all duration-200
-        hover:shadow-lg hover:-translate-y-0.5
+      className={`group relative flex flex-col overflow-hidden rounded-2xl border
+        hover:shadow-lg
         ${user.suspended ? 'border-destructive/30 bg-destructive/[0.03]' : 'bg-card'}`}
     >
       {/* Colored top accent bar */}

@@ -17,7 +17,7 @@ export function AdminStickerCard({ sticker, now, onEdit, onCodes }: AdminSticker
   const { originEvent } = sticker;
 
   return (
-    <Card className="overflow-hidden hover:shadow-lg transition-shadow">
+    <Card className="overflow-hidden hover:shadow-lg">
       <div className="relative aspect-square bg-muted">
         <img src={sticker.imageUrl} alt={sticker.name} className="w-full h-full object-cover" />
         {now - Date.parse(sticker.createdAt) < DAY && (

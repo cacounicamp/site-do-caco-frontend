@@ -20,7 +20,7 @@ import { formatDay, formatTime, isSameDay } from '../utils/dates';
 
 const STATUS_CLASS = {
   SCHEDULED: 'border-info text-info',
-  HAPPENING: 'border-transparent bg-success text-success-foreground animate-pulse',
+  HAPPENING: 'border-transparent bg-success text-success-foreground',
   ENDED: 'border-transparent bg-secondary text-secondary-foreground',
 };
 
