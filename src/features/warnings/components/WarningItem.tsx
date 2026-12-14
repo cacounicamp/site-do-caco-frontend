@@ -1,9 +1,8 @@
 import ReactMarkdown from 'react-markdown';
 import { format } from 'date-fns';
-import { AlertTriangle, Clock, Edit2, Trash2, XCircle } from 'lucide-react';
-import { Button } from '@/shared/ui/button';
+import { AlertTriangle, Clock, Pencil, Trash2, XCircle } from 'lucide-react';
+import { IconButton } from '@/shared/ui/icon-button';
 import { Card, CardContent } from '@/shared/ui/card';
-import { Tooltip } from '@/shared/ui/tooltip';
 import { cn } from '@/shared/lib/utils';
 import type { Warning } from '../api/warningsApi';
 import { severityOf } from '../severity';
@@ -28,9 +27,11 @@ export function WarningItem({ warning, onEdit, onDelete, onExpire }: WarningItem
         <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4">
           <div className="flex-1 space-y-3">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className={cn('px-3 py-1 rounded-full text-xs font-semibold', severity.solid)}>
-                {severity.label}
-              </span>
+              <severity.icon
+                className={cn('h-8 w-8 rounded-full p-1.5', severity.alert)}
+                role="img"
+                aria-label={`Nível ${severity.label.toLowerCase()}`}
+              />
               {!isActive && (
                 <span className="px-2 sm:px-3 py-1 rounded-full text-xs font-semibold bg-muted text-muted-foreground border">
                   Inativo
@@ -38,7 +39,7 @@ export function WarningItem({ warning, onEdit, onDelete, onExpire }: WarningItem
               )}
             </div>
 
-            <div className="prose prose-sm max-w-none [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 text-sm sm:text-base">
+            <div className="text-sm [&_a]:underline [&_p+p]:mt-2">
               <ReactMarkdown>{warning.markdownText}</ReactMarkdown>
             </div>
 
@@ -54,38 +55,22 @@ export function WarningItem({ warning, onEdit, onDelete, onExpire }: WarningItem
             </div>
           </div>
 
-          <div className="flex gap-2 justify-end sm:flex-shrink-0">
+          <div className="flex justify-end gap-1 sm:flex-shrink-0">
             {isActive && onExpire && (
-              <Tooltip content="Forçar expiração">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => onExpire(warning.id)}
-                  className="h-8 w-8 p-0 text-warning hover:text-warning hover:bg-warning/10"
-                  aria-label="Forçar expiração"
-                >
-                  <XCircle className="h-4 w-4" />
-                </Button>
-              </Tooltip>
+              <IconButton label="Encerrar agora" onClick={() => onExpire(warning.id)}>
+                <XCircle />
+              </IconButton>
             )}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => onEdit(warning)}
-              className="h-8 w-8 p-0"
-              aria-label="Editar aviso"
-            >
-              <Edit2 className="h-4 w-4" />
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
+            <IconButton label="Editar aviso" onClick={() => onEdit(warning)}>
+              <Pencil />
+            </IconButton>
+            <IconButton
+              label="Excluir aviso"
+              className="text-destructive hover:text-destructive"
               onClick={() => onDelete(warning.id)}
-              className="h-8 w-8 p-0 text-destructive hover:text-destructive hover:bg-destructive/10"
-              aria-label="Excluir aviso"
             >
-              <Trash2 className="h-4 w-4" />
-            </Button>
+              <Trash2 />
+            </IconButton>
           </div>
         </div>
       </CardContent>
