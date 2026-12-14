@@ -4,6 +4,7 @@ import { Menu, X, type LucideIcon } from 'lucide-react';
 import { PageSuspense } from '@/app/components/PageSuspense';
 import { cn } from '@/shared/lib/utils';
 import logo from '@/assets/logo.svg';
+import { Tooltip } from '@/shared/ui/tooltip';
 
 export interface PanelNavItem {
   to: string;
@@ -16,19 +17,20 @@ export interface PanelNavItem {
 /** Logo do site: leva de volta para fora do painel. */
 function LogoLink() {
   return (
-    <Link
-      to="/"
-      aria-label="Voltar ao site"
-      title="Voltar ao site"
-      className="shrink-0 hover:opacity-80 transition-opacity"
-    >
-      <img src={logo} alt="" className="h-8 w-auto" />
-    </Link>
+    <Tooltip content="Voltar ao site">
+      <Link to="/" aria-label="Voltar ao site" className="shrink-0 hover:opacity-80 transition-opacity">
+        <img src={logo} alt="" className="h-8 w-auto" />
+      </Link>
+    </Tooltip>
   );
 }
 
 function PanelNav({ items, onNavigate }: { items: PanelNavItem[]; onNavigate?: () => void }) {
   const { pathname } = useLocation();
+  // Os formulários têm endereço abaixo do item: vale o item de caminho mais longo que combina
+  const [current] = items
+    .filter(({ to }) => pathname === to || pathname.startsWith(`${to}/`))
+    .sort((a, b) => b.to.length - a.to.length);
 
   return items.map(({ to, label, icon: Icon, restricted }) => (
     <div key={to}>
@@ -38,7 +40,7 @@ function PanelNav({ items, onNavigate }: { items: PanelNavItem[]; onNavigate?: (
         onClick={onNavigate}
         className={cn(
           'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
-          pathname === to
+          to === current?.to
             ? 'bg-primary text-primary-foreground'
             : restricted
               ? 'text-destructive hover:bg-destructive/10'

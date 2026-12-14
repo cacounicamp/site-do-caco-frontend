@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useMatch } from 'react-router-dom';
 import { User } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Spinner } from '@/shared/components/Spinner';
+import { useFormNavigation } from '@/shared/hooks/useEditRoute';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { MyStickers } from '@/features/stickers';
 import type { User as SessionUser } from '@/shared/lib/auth';
@@ -18,7 +18,8 @@ const ROLE_LABELS: Partial<Record<SessionUser['role'], string>> = { ADMIN: 'Admi
 export function ProfilePage() {
   usePageTitle('Meu Perfil');
   const { data: user, error, refetch } = useMe();
-  const [editing, setEditing] = useState(false);
+  const editing = useMatch('/perfil/editar') !== null;
+  const { open, close } = useFormNavigation('/perfil');
 
   if (!user) {
     if (!error) return <Spinner className="min-h-[60vh]" />;
@@ -35,7 +36,7 @@ export function ProfilePage() {
         </CardHeader>
         <CardContent>
           {editing ? (
-            <ProfileEditForm user={user} onClose={() => setEditing(false)} />
+            <ProfileEditForm user={user} onClose={close} />
           ) : (
             <div className="flex flex-col items-center gap-4">
               <Avatar url={user.avatarUrl} name={user.name} />
@@ -48,7 +49,7 @@ export function ProfilePage() {
                   </span>
                 )}
               </div>
-              <Button onClick={() => setEditing(true)}>Editar Perfil</Button>
+              <Button onClick={() => open('/perfil/editar')}>Editar Perfil</Button>
             </div>
           )}
         </CardContent>

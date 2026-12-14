@@ -4,6 +4,9 @@
 
 @layer base {
   :root {
+    /* Controles que o navegador desenha (rolagem, vídeo, autopreenchimento) seguem o tema */
+    color-scheme: light;
+
     --background: 0 0% 100%;
     --foreground: 0 0% 3.9%;
 
@@ -28,6 +31,16 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
+    /* Significados: deu certo/acontecendo, atenção e informação */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 21 90% 48%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 221 83% 53%;
+    --info-foreground: 0 0% 100%;
+
     --border: 0 0% 89.8%;
     --input: 0 0% 89.8%;
     --ring: 0 0% 3.9%;
@@ -46,6 +59,8 @@
   }
 
   .dark {
+    color-scheme: dark;
+
     --background: 0 0% 3.9%;
     --foreground: 0 0% 98%;
 
@@ -67,8 +82,17 @@
     --accent: 0 0% 14.9%;
     --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 25 95% 53%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 217 91% 60%;
+    --info-foreground: 0 0% 100%;
 
     --border: 0 0% 14.9%;
     --input: 0 0% 14.9%;
@@ -91,5 +115,48 @@
       system-ui,
       -apple-system,
       sans-serif;
+  }
+}
+
+/*
+ * Aparência do que o navegador desenharia sozinho. Fica na camada base para que as classes
+ * utilitárias de um componente possam sobrescrever.
+ */
+@layer base {
+  :root {
+    accent-color: hsl(var(--primary));
+    scrollbar-color: hsl(var(--muted-foreground) / 0.4) transparent;
+  }
+
+  /* Barras de rolagem dentro da página ficam finas; a da página mantém a largura normal */
+  :not(html) {
+    scrollbar-width: thin;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.25);
+  }
+
+  /* Foco por teclado. Campos de texto usam a borda (veja ui/input) */
+  :where(a, button, summary, video, [role='button'], [tabindex]:not([tabindex='-1'])):focus-visible {
+    outline: 2px solid hsl(var(--ring) / 0.5);
+    outline-offset: 2px;
+  }
+
+  /* Campos numéricos sem as setinhas; as setas do teclado continuam funcionando */
+  input[type='number'] {
+    appearance: textfield;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
+  /* Sem o fundo azul ou amarelo do autopreenchimento */
+  input:-webkit-autofill {
+    box-shadow: 0 0 0 1000px hsl(var(--background)) inset;
+    -webkit-text-fill-color: hsl(var(--foreground));
   }
 }

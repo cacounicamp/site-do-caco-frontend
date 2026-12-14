@@ -1,5 +1,6 @@
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
+import { Tooltip } from '@/shared/ui/tooltip';
 import type { User } from '../api/usersApi';
 import { ROLES } from '../labels';
 import { ShieldCheck, ShieldOff, UserCheck, UserX, Loader2, CalendarDays, Mail } from 'lucide-react';
@@ -77,9 +78,11 @@ export function UserCard({ user, isPending, onChangeRole, onToggleSuspend }: Use
 
         {/* Name + role badge */}
         <div className="flex flex-col items-center gap-1.5 w-full min-w-0">
-          <p className="font-semibold text-base leading-tight text-center truncate w-full" title={user.name}>
-            {user.name || 'Sem nome'}
-          </p>
+          <Tooltip content={user.name}>
+            <p className="font-semibold text-base leading-tight text-center truncate w-full">
+              {user.name || 'Sem nome'}
+            </p>
+          </Tooltip>
 
           <span
             className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
@@ -93,9 +96,9 @@ export function UserCard({ user, isPending, onChangeRole, onToggleSuspend }: Use
         <div className="w-full space-y-1.5 text-xs text-muted-foreground">
           <div className="flex items-center gap-2 min-w-0">
             <Mail className="w-3.5 h-3.5 shrink-0 opacity-60" />
-            <span className="truncate" title={user.email}>
-              {user.email}
-            </span>
+            <Tooltip content={user.email}>
+              <span className="truncate">{user.email}</span>
+            </Tooltip>
           </div>
           <div className="flex items-center gap-2">
             <CalendarDays className="w-3.5 h-3.5 shrink-0 opacity-60" />

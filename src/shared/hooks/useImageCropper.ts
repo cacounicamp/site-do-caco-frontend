@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, type ChangeEvent } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import type { Area, Point } from 'react-easy-crop';
 import { getCroppedImg } from '@/shared/utils/imageCrop';
 
@@ -68,17 +68,6 @@ export function useImageCropper(
     reader.readAsDataURL(blob);
   }, []);
 
-  const handleFileSelect = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) => {
-      const selectedFile = e.target.files?.[0];
-      if (!selectedFile) return;
-      loadImage(selectedFile);
-      // Permite escolher o mesmo arquivo de novo
-      e.target.value = '';
-    },
-    [loadImage],
-  );
-
   const handleCropConfirm = useCallback(async () => {
     try {
       setLoading(true);
@@ -146,7 +135,6 @@ export function useImageCropper(
     // Actions
     onCropComplete,
     loadImage,
-    handleFileSelect,
     handleCropConfirm,
     handleRemove,
     handleCancelCrop,

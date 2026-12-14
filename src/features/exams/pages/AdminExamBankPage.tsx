@@ -1,3 +1,7 @@
+import { useSearchParams } from 'react-router-dom';
+import { useCloseIfMissing } from '@/shared/hooks/useCloseIfMissing';
+import { useRecord } from '@/shared/hooks/useRecord';
+import { useEditRoute } from '@/shared/hooks/useEditRoute';
 import { useState } from 'react';
 import { FileQuestion, Plus } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
@@ -65,11 +69,17 @@ export function AdminExamBankPage() {
   const deleteSubject = useDeleteSubject();
 
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
-  const [creatingSubject, setCreatingSubject] = useState(false);
-  // undefined: fechado; null: criando; prova: editando
-  const [editingExam, setEditingExam] = useState<Exam | null | undefined>(undefined);
+  const [params] = useSearchParams();
+  const exam = useEditRoute('/admin/provas', { overlay: true });
+  const newSubject = useEditRoute('/admin/provas/materias', { list: '/admin/provas', overlay: true });
+  const exams = useManagedExams();
+  const edited = useRecord(exam.editing, exams.data, (item) => item.id);
+  useCloseIfMissing(edited.missing, exam.close, 'Prova não encontrada');
   const [deletingExam, setDeletingExam] = useState<Exam | null>(null);
   const [deletingSubject, setDeletingSubject] = useState<Subject | null>(null);
+
+  // Quem chega pelo link de uma prova vê a disciplina dela
+  if (edited.record && selectedCode === null) setSelectedCode(edited.record.subject.subjectCode);
 
   if (subjects.error && !subjects.data)
     return (
@@ -78,7 +88,10 @@ export function AdminExamBankPage() {
   if (!subjects.data) return <Spinner className="py-20" />;
 
   // Sem escolha (ou com a escolhida já excluída), vale a primeira
-  const selected = subjects.data.find((s) => s.subjectCode === selectedCode) ?? subjects.data[0];
+  const subjectOf = (code: string | null) => subjects.data.find((s) => s.subjectCode === code);
+  const selected = subjectOf(selectedCode) ?? subjectOf(params.get('materia')) ?? subjects.data[0];
+  // O diálogo vale para a disciplina da prova ou, numa nova, para a que está no endereço
+  const dialogSubject = edited.record?.subject ?? subjectOf(params.get('materia')) ?? selected;
 
   return (
     <div className="space-y-6">
@@ -91,25 +104,25 @@ export function AdminExamBankPage() {
         subjects={subjects.data}
         selected={selected}
         onSelect={setSelectedCode}
-        onAdd={() => setCreatingSubject(true)}
+        onAdd={() => newSubject.create()}
         onDelete={setDeletingSubject}
       />
 
       {selected ? (
         <ExamList
           subject={selected}
-          onCreate={() => setEditingExam(null)}
-          onEdit={setEditingExam}
+          onCreate={() => exam.create(`?materia=${encodeURIComponent(selected.subjectCode)}`)}
+          onEdit={(item) => exam.edit(item.id)}
           onDelete={setDeletingExam}
         />
       ) : (
         <p className="text-center py-12 text-muted-foreground">Cadastre uma disciplina para começar.</p>
       )}
 
-      {creatingSubject && <SubjectFormDialog onClose={() => setCreatingSubject(false)} onCreated={setSelectedCode} />}
+      {newSubject.editing === null && <SubjectFormDialog onClose={newSubject.close} onCreated={setSelectedCode} />}
 
-      {editingExam !== undefined && selected && (
-        <ExamFormDialog exam={editingExam ?? undefined} subject={selected} onClose={() => setEditingExam(undefined)} />
+      {(exam.editing === null || edited.record) && dialogSubject && (
+        <ExamFormDialog key={exam.editing ?? 'new'} exam={edited.record} subject={dialogSubject} onClose={exam.close} />
       )}
 
       <ConfirmDeleteDialog

@@ -1,6 +1,7 @@
 import { Sun, Moon, Monitor } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { useTheme } from '@/shared/hooks/useTheme';
+import { Tooltip } from '@/shared/ui/tooltip';
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
@@ -24,14 +25,13 @@ export function ThemeToggle() {
     else setTheme('light');
   };
 
+  const label = `Tema: ${theme === 'light' ? 'Claro' : theme === 'dark' ? 'Escuro' : 'Sistema'}`;
+
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      onClick={cycleTheme}
-      title={`Tema: ${theme === 'light' ? 'Claro' : theme === 'dark' ? 'Escuro' : 'Sistema'}`}
-    >
-      {getThemeIcon()}
-    </Button>
+    <Tooltip content={label}>
+      <Button variant="ghost" size="icon" onClick={cycleTheme} aria-label={label}>
+        {getThemeIcon()}
+      </Button>
+    </Tooltip>
   );
 }

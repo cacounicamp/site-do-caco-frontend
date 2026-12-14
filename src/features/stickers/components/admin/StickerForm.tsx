@@ -53,7 +53,7 @@ export function StickerForm({ sticker, onClose }: StickerFormProps) {
     onRestore: (saved) => reset({ ...saved, image: null }, { keepDefaultValues: true }),
   });
 
-  const { confirmClose } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
+  const { confirmClose, release } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
   const close = () => confirmClose(onClose);
 
   const discardDraft = () => {
@@ -68,6 +68,7 @@ export function StickerForm({ sticker, onClose }: StickerFormProps) {
       return; // o erro já foi mostrado; mantém o formulário e o rascunho
     }
     clear();
+    release();
     onClose();
   });
 

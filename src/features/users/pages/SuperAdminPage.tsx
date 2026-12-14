@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, RefreshCw, Search, Users, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, RefreshCw, Users } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
-import { Input } from '@/shared/ui/input';
+import { SearchInput } from '@/shared/ui/search-input';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
@@ -53,26 +53,12 @@ export function SuperAdminPage() {
         </Button>
       </div>
 
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-        <Input
-          aria-label="Buscar usuários"
-          placeholder="Buscar por nome ou e-mail..."
-          value={search}
-          onChange={(e) => changeSearch(e.target.value)}
-          className="pl-9 pr-9"
-        />
-        {search && (
-          <button
-            type="button"
-            aria-label="Limpar busca"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-            onClick={() => changeSearch('')}
-          >
-            <X className="w-4 h-4" />
-          </button>
-        )}
-      </div>
+      <SearchInput
+        aria-label="Buscar usuários"
+        placeholder="Buscar por nome ou e-mail..."
+        value={search}
+        onChange={changeSearch}
+      />
 
       {list.isPending ? (
         <Spinner className="py-20" />

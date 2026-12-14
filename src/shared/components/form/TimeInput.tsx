@@ -1,5 +1,6 @@
-import type { ChangeEvent, FocusEvent, KeyboardEvent } from 'react';
+import { useId, type ChangeEvent, FocusEvent, KeyboardEvent } from 'react';
 import { Input } from '@/shared/ui/input';
+import { Label } from '@/shared/ui/label';
 
 interface TimeInputProps {
   value: string;
@@ -11,6 +12,8 @@ interface TimeInputProps {
 }
 
 export function TimeInput({ value, onChange, onError, error, placeholder = '00:00', label }: TimeInputProps) {
+  const inputId = useId();
+
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Backspace' && e.currentTarget.selectionStart === 3 && value.length === 3) {
       e.preventDefault();
@@ -46,19 +49,25 @@ export function TimeInput({ value, onChange, onError, error, placeholder = '00:0
 
   return (
     <div>
-      {label && <label className="block text-sm font-medium mb-2">{label}</label>}
+      {label && (
+        <Label htmlFor={inputId} className="mb-2 block">
+          {label}
+        </Label>
+      )}
       <Input
+        id={inputId}
         type="text"
+        inputMode="numeric"
         value={value}
         onKeyDown={handleKeyDown}
         onChange={handleChange}
         onBlur={handleBlur}
         placeholder={placeholder}
         maxLength={5}
-        className={error ? 'border-red-500' : ''}
+        className={error ? 'border-destructive' : ''}
       />
-      {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
-      <p className="text-xs text-gray-500 mt-1">Deixe vazio para {placeholder}. Formato: HH:MM</p>
+      {error && <p className="mt-1 text-sm text-destructive">{error}</p>}
+      <p className="mt-1 text-xs text-muted-foreground">Deixe vazio para {placeholder}. Formato: HH:MM</p>
     </div>
   );
 }

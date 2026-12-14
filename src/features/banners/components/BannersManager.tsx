@@ -1,3 +1,6 @@
+import { useCloseIfMissing } from '@/shared/hooks/useCloseIfMissing';
+import { useRecord } from '@/shared/hooks/useRecord';
+import { useEditRoute } from '@/shared/hooks/useEditRoute';
 import { useState } from 'react';
 import {
   closestCenter,
@@ -36,8 +39,10 @@ export function BannersManager() {
   const toggle = useToggleBanner();
   const remove = useDeleteBanner();
 
-  // undefined: formulário fechado; null: criando; objeto: editando
-  const [editing, setEditing] = useState<BannerSummary | null | undefined>(undefined);
+  const { editing, create, edit, close } = useEditRoute('/admin/banners', { list: '/admin', overlay: true });
+  const loaded = active.data && inactive.data ? [...active.data, ...inactive.data] : undefined;
+  const edited = useRecord(editing, loaded, (banner) => banner.id);
+  useCloseIfMissing(edited.missing, close, 'Banner não encontrado');
   const [deleting, setDeleting] = useState<string | null>(null);
 
   const sensors = useSensors(
@@ -73,7 +78,11 @@ export function BannersManager() {
     );
   }
 
-  const itemProps = { onEdit: setEditing, onToggle: toggle.mutate, onDelete: setDeleting };
+  const itemProps = {
+    onEdit: (banner: BannerSummary) => edit(banner.id),
+    onToggle: toggle.mutate,
+    onDelete: setDeleting,
+  };
 
   return (
     <>
@@ -94,7 +103,7 @@ export function BannersManager() {
 
                 <button
                   type="button"
-                  onClick={() => setEditing(null)}
+                  onClick={() => create()}
                   aria-label="Criar banner"
                   className="w-full aspect-[21/9] rounded-lg border-2 border-dashed border-primary/30 hover:border-primary hover:bg-primary/5 transition-colors flex items-center justify-center group"
                 >
@@ -150,7 +159,9 @@ export function BannersManager() {
         description="Tem certeza que deseja excluir este banner? Esta ação não pode ser desfeita."
       />
 
-      {editing !== undefined && <BannerFormDialog banner={editing} onClose={() => setEditing(undefined)} />}
+      {(editing === null || edited.record) && (
+        <BannerFormDialog key={editing ?? 'new'} banner={edited.record ?? null} onClose={close} />
+      )}
     </>
   );
 }

@@ -42,7 +42,7 @@ export function SubjectFormDialog({ onClose, onCreated }: SubjectFormDialogProps
     onRestore: (saved) => reset(saved, { keepDefaultValues: true }),
   });
 
-  const { confirmClose } = useUnsavedChanges(formState.isDirty, { draft: true });
+  const { confirmClose, release } = useUnsavedChanges(formState.isDirty, { draft: true });
   const close = () => confirmClose(onClose);
 
   const submit = handleSubmit(async (data) => {
@@ -53,6 +53,7 @@ export function SubjectFormDialog({ onClose, onCreated }: SubjectFormDialogProps
       return; // o erro já foi mostrado; mantém o formulário e o rascunho
     }
     clear();
+    release();
     onClose();
   });
 

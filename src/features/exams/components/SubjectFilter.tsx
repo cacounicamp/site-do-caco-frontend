@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
+import { Tooltip } from '@/shared/ui/tooltip';
 import type { Subject } from '../api/examsApi';
 import { useSubjectSearch } from '../hooks/useExams';
 import { groupSubjects, subjectPrefix } from '../utils/exams';
@@ -130,9 +131,7 @@ export function SubjectFilter({ subjects, value, onChange }: SubjectFilterProps)
               }}
               className={cn(
                 'px-3 py-1 rounded-full text-xs font-semibold transition-all hover:scale-105',
-                value
-                  ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
-                  : 'bg-gray-700 dark:bg-gray-200 text-white dark:text-gray-800 shadow-sm',
+                value ? 'bg-muted text-muted-foreground' : 'bg-foreground text-background shadow-sm',
               )}
             >
               Todas
@@ -166,17 +165,17 @@ export function SubjectFilter({ subjects, value, onChange }: SubjectFilterProps)
               {groups[index][1].map((subject, i) => {
                 const selected = value === subject.subjectCode;
                 return (
-                  <button
-                    key={subject.subjectCode}
-                    type="button"
-                    aria-pressed={selected}
-                    title={subject.name}
-                    onClick={() => onChange(selected ? null : subject.subjectCode)}
-                    className="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold transition-all hover:scale-[1.07] hover:shadow-md"
-                    style={pillStyle(SUBJECT_COLORS[(index * 4 + i) % SUBJECT_COLORS.length], selected)}
-                  >
-                    {subject.subjectCode}
-                  </button>
+                  <Tooltip key={subject.subjectCode} content={subject.name}>
+                    <button
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => onChange(selected ? null : subject.subjectCode)}
+                      className="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold transition-all hover:scale-[1.07] hover:shadow-md"
+                      style={pillStyle(SUBJECT_COLORS[(index * 4 + i) % SUBJECT_COLORS.length], selected)}
+                    >
+                      {subject.subjectCode}
+                    </button>
+                  </Tooltip>
                 );
               })}
             </div>

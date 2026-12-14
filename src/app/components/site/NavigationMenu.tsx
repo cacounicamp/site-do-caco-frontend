@@ -16,7 +16,7 @@ const SECTION_COLORS: Record<SectionPath, string> = {
 };
 
 const navigationItems = [
-  { to: '/', label: 'Início', icon: Home, color: 'hover:bg-gray-100 dark:hover:bg-gray-800', underConstruction: false },
+  { to: '/', label: 'Início', icon: Home, color: 'hover:bg-accent', underConstruction: false },
   ...SITE_SECTIONS.map((section) => ({ ...section, color: SECTION_COLORS[section.to] })),
 ];
 
@@ -49,10 +49,7 @@ export function NavigationMenu() {
                   <Icon className="h-5 w-5 shrink-0" />
                   <span className="text-base flex-1">{item.label}</span>
                   {item.underConstruction && (
-                    <Badge
-                      variant="outline"
-                      className="text-xs shrink-0 border-orange-500 text-orange-500 dark:border-orange-400 dark:text-orange-400"
-                    >
+                    <Badge variant="outline" className="text-xs shrink-0 border-warning text-warning">
                       🚧
                     </Badge>
                   )}

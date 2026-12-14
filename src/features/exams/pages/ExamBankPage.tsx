@@ -41,7 +41,7 @@ export function ExamBankPage() {
             href={site.adicionarProvaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
+            className="text-sm text-info hover:underline"
           >
             Quer adicionar uma prova? Clique aqui
           </a>

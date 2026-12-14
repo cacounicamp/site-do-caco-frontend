@@ -48,7 +48,7 @@ export function WarningFormDialog({ warning, onClose }: WarningFormDialogProps) 
     onRestore: (saved) => reset(saved, { keepDefaultValues: true }),
   });
 
-  const { confirmClose } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
+  const { confirmClose, release } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
   const close = () => confirmClose(onClose);
 
   const discardDraft = () => {
@@ -63,6 +63,7 @@ export function WarningFormDialog({ warning, onClose }: WarningFormDialogProps) 
       return; // o erro já foi mostrado; mantém o formulário preenchido
     }
     clear();
+    release();
     onClose();
   });
 

@@ -15,6 +15,29 @@ const restrictImports = (files, regex, message) => ({
   },
 });
 
+// Controles com a aparência do navegador: existe um componente do kit para cada um
+const nativeUi = (selector, message) => ({ selector, message: `${message} Veja "Kit de interface" no README.` });
+const NATIVE_UI = [
+  nativeUi('JSXOpeningElement[name.name=/^(select|datalist)$/]', 'Use Select ou Combobox de shared/ui.'),
+  nativeUi(
+    "JSXOpeningElement[name.name=/^(input|Input)$/] > JSXAttribute[name.name='type'][value.value=/^(checkbox|radio|range|color|date|time|datetime-local|month|week|file|search)$/]",
+    'Use o componente de shared/ui (Switch, ChoiceChips, Slider, DatePicker, FileButton, SearchInput...).',
+  ),
+  nativeUi(
+    "JSXOpeningElement[name.name=/^[a-z]/][name.name!='iframe'] > JSXAttribute[name.name='title']",
+    'Use Tooltip de shared/ui no lugar do atributo title.',
+  ),
+  // Estes repassam o title para o elemento HTML
+  nativeUi(
+    'JSXOpeningElement[name.name=/^(Button|Link|NavLink|Badge|Input|Label)$/] > JSXAttribute[name.name="title"]',
+    'Use Tooltip de shared/ui no lugar do atributo title.',
+  ),
+  nativeUi(
+    "JSXOpeningElement[name.name='form']:not(:has(JSXAttribute[name.name='noValidate']))",
+    'Todo form leva noValidate: os erros são mostrados com FieldError.',
+  ),
+];
+
 // Fronteiras entre pastas: app -> features -> shared/config
 const boundaries = [
   // Uma feature só importa outra pelo index dela (@/features/nome)
@@ -49,5 +72,11 @@ export default defineConfig([
   },
   // Arquivo de componente só exporta componente, senão a recarga rápida do Vite não funciona
   { files: ['**/*.tsx'], extends: [reactRefresh.configs.vite] },
+  // O kit (shared/ui) é o único lugar que desenha controles nativos
+  {
+    files: ['src/**/*.tsx'],
+    ignores: ['src/shared/ui/**', 'src/**/*.test.tsx'],
+    rules: { 'no-restricted-syntax': ['error', ...NATIVE_UI], 'no-alert': 'error' },
+  },
   ...boundaries,
 ]);

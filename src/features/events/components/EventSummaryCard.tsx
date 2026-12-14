@@ -18,8 +18,8 @@ const STATUS_LABEL = {
 };
 
 const STATUS_STYLE = {
-  SCHEDULED: 'bg-blue-600 text-white border-blue-600',
-  HAPPENING: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20',
+  SCHEDULED: 'bg-info text-info-foreground border-info',
+  HAPPENING: 'bg-success/10 text-success border-success/20',
   ENDED: 'bg-muted text-muted-foreground border-border',
 };
 

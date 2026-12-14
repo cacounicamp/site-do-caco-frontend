@@ -68,7 +68,7 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
   // O editor de markdown só lê o valor ao montar; trocar a key o recria
   const [editorKey, setEditorKey] = useState(0);
 
-  const { confirmClose } = useUnsavedChanges(formState.isDirty || Boolean(cropper.file) || cropper.isRemoved, {
+  const { confirmClose, release } = useUnsavedChanges(formState.isDirty || Boolean(cropper.file) || cropper.isRemoved, {
     draft: !isUpdate,
   });
   const close = () => confirmClose(onClose);
@@ -87,6 +87,7 @@ export function NewsForm({ news, onSave, onClose, saving }: NewsFormProps) {
       return; // o erro já foi mostrado; mantém o formulário e o rascunho
     }
     clear();
+    release();
     onClose();
   });
 

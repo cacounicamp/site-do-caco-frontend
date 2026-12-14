@@ -1,3 +1,6 @@
+import { MissingRecord } from '@/shared/components/MissingRecord';
+import { useRecord } from '@/shared/hooks/useRecord';
+import { useEditRoute } from '@/shared/hooks/useEditRoute';
 import { useState } from 'react';
 import { ExternalLink, MapPin, Pencil, RefreshCw, Trash2 } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
@@ -5,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/sha
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
-import { useConfirmLeave } from '@/shared/hooks/useUnsavedChanges';
+import { useConfirmLeave, useDiscardChanges } from '@/shared/hooks/useUnsavedChanges';
 import { cn } from '@/shared/lib/utils';
 import type { Location } from '../api/locationsApi';
 import { LocationForm } from '../components/admin/LocationForm';
@@ -13,26 +16,30 @@ import { useDeleteLocation, useLocations } from '../hooks/useLocations';
 
 export function AdminLocationsPage() {
   usePageTitle('Locais');
-  const { data: locations = [], error, isPending, isFetching, refetch } = useLocations();
+  const { data, error, isPending, isFetching, refetch } = useLocations();
   const deleteLocation = useDeleteLocation();
-  const [editing, setEditing] = useState<Location | null>(null);
+  const locations = data ?? [];
+  const { editing, edit: openEdit, close } = useEditRoute('/admin/locais');
+  const edited = useRecord(editing, data, (item) => item.id);
+  const discard = useDiscardChanges();
   const [deleting, setDeleting] = useState<Location | null>(null);
 
   const confirmLeave = useConfirmLeave();
 
   // Trocar o local em edição descarta o que está no formulário
   const edit = (location: Location) => {
-    if (location.id === editing?.id) return window.scrollTo({ top: 0, behavior: 'smooth' });
-    confirmLeave(() => {
-      setEditing(location);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    if (location.id === editing) return window.scrollTo({ top: 0, behavior: 'smooth' });
+    confirmLeave(() => openEdit(location.id));
   };
 
   const remove = () =>
     deleting &&
     deleteLocation.mutate(deleting.id, {
-      onSuccess: () => setEditing((current) => (current?.id === deleting.id ? null : current)),
+      onSuccess: () => {
+        if (deleting.id !== editing) return;
+        discard();
+        close();
+      },
     });
 
   return (
@@ -51,7 +58,13 @@ export function AdminLocationsPage() {
         </Button>
       </div>
 
-      <LocationForm key={editing?.id ?? 'new'} location={editing} onClose={() => setEditing(null)} />
+      {edited.missing ? (
+        <MissingRecord message="Local não encontrado" onBack={close} />
+      ) : edited.loading ? (
+        <Spinner />
+      ) : (
+        <LocationForm key={editing ?? 'new'} location={edited.record ?? null} onClose={close} />
+      )}
 
       <Card>
         <CardHeader>

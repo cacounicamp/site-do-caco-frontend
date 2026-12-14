@@ -47,7 +47,7 @@ export function LocationForm({ location, onClose }: LocationFormProps) {
     onRestore: (saved) => reset(saved, { keepDefaultValues: true }),
   });
 
-  const { confirmClose } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
+  const { confirmClose, release } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
 
   const discardDraft = () => {
     clear();
@@ -60,8 +60,9 @@ export function LocationForm({ location, onClose }: LocationFormProps) {
     } catch {
       return; // o erro já foi mostrado; mantém o formulário preenchido
     }
-    if (isUpdate) onClose();
-    else discardDraft();
+    if (!isUpdate) return discardDraft();
+    release();
+    onClose();
   });
 
   // Quem cola o código do Google Maps quer só o link que está dentro dele

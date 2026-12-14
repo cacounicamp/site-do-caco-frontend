@@ -31,7 +31,7 @@ Sem o `/api` no final.
 | `npm run dev`          | Servidor de desenvolvimento                        |
 | `npm run build`        | Build de produção em `dist/`                       |
 | `npm run preview`      | Serve o build localmente                           |
-| `npm run lint`         | ESLint, incluindo as fronteiras entre pastas       |
+| `npm run lint`         | ESLint: fronteiras entre pastas e uso do kit       |
 | `npm run format`       | Formata o código com Prettier                      |
 | `npm run format:check` | Só confere a formatação                            |
 | `npm run typecheck`    | Checagem de tipos                                  |
@@ -58,10 +58,59 @@ src/
 ├── app/        # Montagem: providers, rotas, layouts, guardas, cabeçalho e rodapé
 ├── config/     # env.ts (ambiente) e site.ts (links e contatos públicos)
 ├── features/   # Um diretório por assunto, com suas telas de admin
-└── shared/     # O que mais de uma feature usa
+└── shared/     # O que mais de uma feature usa; shared/ui é o kit de interface
 ```
 
 As regras e o padrão de uma feature estão em [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Kit de interface
+
+**Não use controles com a aparência do navegador.** Para cada um existe um componente do site, que já
+segue o tema claro e escuro e funciona no teclado. O lint falha quando um deles aparece fora de
+`src/shared/ui`.
+
+| Em vez de                        | Use                                  | De                                         |
+| -------------------------------- | ------------------------------------ | ------------------------------------------ |
+| `<select>`                       | `Select`                             | `shared/ui/select`                         |
+| `<select>` com busca, `datalist` | `Combobox`                           | `shared/ui/combobox`                       |
+| `<input type="radio">`           | `ChoiceChips`                        | `shared/ui/choice-chips`                   |
+| `<input type="checkbox">`        | `Switch`                             | `shared/ui/switch`                         |
+| `<input type="range">`           | `Slider` (zoom: `ZoomSlider`)        | `shared/ui/slider`                         |
+| `<input type="date">` e `time`   | `DatePicker`, `TimeInput`            | `shared/components/form`                   |
+| `<input type="file">`            | `FileDropzone`, `FileButton`         | `shared/ui/file-picker`                    |
+| `<input type="search">`          | `SearchInput`                        | `shared/ui/search-input`                   |
+| atributo `title`                 | `Tooltip`                            | `shared/ui/tooltip`                        |
+| `alert`, `confirm`               | `useToast`, `ConfirmDeleteDialog`    | `shared/ui/use-toast`, `shared/components` |
+| mensagens de validação nativas   | `<form noValidate>` com `FieldError` | `shared/components/form/FieldError`        |
+
+Para o resto (botões, campos, diálogos, abas, cartões, menus...) também há componentes em
+`src/shared/ui`. Antes de escrever um `<button>` estilizado ou uma lista suspensa, veja o que já existe
+ali. Se faltar um componente, crie-o em `shared/ui`, de preferência sobre um primitivo do
+[Radix](https://www.radix-ui.com/primitives).
+
+Ficam com a aparência do navegador só o que não dá para trocar: a janela de escolher arquivos, o
+aviso de saída ao fechar a aba, os controles de `<video>` e o conteúdo de `iframe` (mapas, YouTube).
+
+`Tooltip` só aparece com mouse ou teclado, não no toque: não coloque nele informação indispensável, e
+em botão só com ícone mantenha o `aria-label`.
+
+### Mudando o tema
+
+| O que mudar                                        | Onde                                         |
+| -------------------------------------------------- | -------------------------------------------- |
+| Cores e arredondamento, claro e escuro             | variáveis no começo de `src/index.css`       |
+| Rolagem, foco, seleção, autopreenchimento, números | fim de `src/index.css`                       |
+| Cor nova com classe do Tailwind                    | `src/index.css` e `tailwind.config.ts`       |
+| Aparência de um componente em todo o site          | o arquivo dele em `src/shared/ui`            |
+| Cores do editor de texto                           | `src/shared/components/editor/MDXEditor.css` |
+
+Use os nomes com significado, não a cor: `primary` (marca e ação principal), `success` (deu certo,
+acontecendo agora), `warning` (atenção), `info` (informação e links do banco de provas),
+`destructive` (erro e exclusão), `muted` (secundário). Exemplo: `bg-success text-success-foreground`,
+e não `bg-green-600 text-white`.
+
+Cores que distinguem categorias (seções do site, tipos de prova, níveis de acesso e de aviso) ficam
+juntas no arquivo que define a categoria, como `features/exams/labels.ts`.
 
 ## Antes de publicar
 

@@ -3,30 +3,40 @@
 /* =========================================
    1. Variáveis e Escopo Principal
    ========================================= */
-.mdx-editor-wrapper {
-  /* Mapeamento de Cores */
+/*
+ * A biblioteca declara as próprias cores na raiz do editor e das janelas dele. A classe repetida
+ * ganha dessas regras, e o editor passa a seguir o tema do site, claro ou escuro.
+ */
+.caco-editor.caco-editor {
+  --basePageBg: hsl(var(--background));
   --baseBase: hsl(var(--background));
   --baseBg: hsl(var(--background));
   --baseBgSubtle: hsl(var(--muted));
-
   --baseBgHover: hsl(var(--accent));
   --baseBgActive: hsl(var(--accent));
-
   --baseLine: hsl(var(--border));
   --baseBorder: hsl(var(--border));
   --baseBorderHover: hsl(var(--ring));
-
+  --baseSolid: hsl(var(--muted-foreground));
+  --baseSolidHover: hsl(var(--foreground));
   --baseText: hsl(var(--foreground));
-  --baseTextContrast: hsl(var(--background));
+  --baseTextContrast: hsl(var(--foreground));
 
   --accentBase: hsl(var(--primary));
   --accentBg: hsl(var(--primary) / 0.1);
+  --accentBgSubtle: hsl(var(--primary) / 0.05);
   --accentBgHover: hsl(var(--primary) / 0.2);
   --accentBgActive: hsl(var(--primary) / 0.3);
-
-  --accentText: hsl(var(--primary));
+  --accentLine: hsl(var(--primary) / 0.4);
   --accentBorder: hsl(var(--primary));
+  --accentBorderHover: hsl(var(--primary));
+  --accentSolid: hsl(var(--primary));
+  --accentSolidHover: hsl(var(--primary) / 0.9);
+  --accentText: hsl(var(--primary));
+  --accentTextContrast: hsl(var(--primary-foreground));
+}
 
+.mdx-editor-wrapper {
   font-family: inherit;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
@@ -40,6 +50,8 @@
    2. Toolbar e Botões
    ========================================= */
 .mdx-editor-wrapper .mdxeditor-toolbar {
+  /* Em telas estreitas os botões descem de linha em vez de rolar para o lado */
+  flex-wrap: wrap;
   background-color: hsl(var(--muted)) !important;
   border-bottom: 1px solid hsl(var(--border));
   padding: 0.5rem;
@@ -123,7 +135,7 @@
 
 /* Inputs dentro dos popups */
 .mdxeditor-popup-container input[type='text'] {
-  background-color: hsl(var(--input)) !important;
+  background-color: hsl(var(--background)) !important;
   color: hsl(var(--foreground)) !important;
   border: 1px solid hsl(var(--border)) !important;
 }
@@ -140,6 +152,11 @@
   background-color: hsl(var(--background));
   border-bottom-left-radius: var(--radius);
   border-bottom-right-radius: var(--radius);
+}
+
+/* O texto de exemplo da biblioteca passava da caixa e criava rolagem lateral */
+.mdx-editor-wrapper .mdxeditor-root-contenteditable > [class*='_placeholder_'] {
+  max-width: calc(100% - 2rem);
 }
 
 .mdx-editor-wrapper .mdxeditor-root-contenteditable:focus {

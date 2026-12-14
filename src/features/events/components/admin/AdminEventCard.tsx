@@ -2,6 +2,7 @@ import { CalendarIcon, Edit2, ExternalLink, Image as ImageIcon, MapPin, Trash2 }
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardFooter, CardHeader } from '@/shared/ui/card';
+import { Tooltip } from '@/shared/ui/tooltip';
 import type { EventSummary } from '../../api/eventsApi';
 import { EVENT_STATUS, EVENT_TYPES } from '../../labels';
 import { formatDay, formatTime } from '../../utils/dates';
@@ -40,9 +41,9 @@ export function AdminEventCard({ event, onEdit, onDelete }: AdminEventCardProps)
       </a>
 
       <CardHeader className="p-4 pb-2">
-        <h3 className="font-bold text-lg leading-tight line-clamp-2 mb-2" title={event.title}>
-          {event.title}
-        </h3>
+        <Tooltip content={event.title}>
+          <h3 className="font-bold text-lg leading-tight line-clamp-2 mb-2">{event.title}</h3>
+        </Tooltip>
         <div className="flex flex-wrap gap-2">
           <Badge variant="outline" className="text-[10px] px-1.5 h-5">
             {EVENT_TYPES[event.type].label}

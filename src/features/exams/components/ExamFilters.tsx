@@ -44,7 +44,7 @@ export function ExamFilters({ filters, onChange, onClear }: ExamFiltersProps) {
           onClick={() => setOpen(!open)}
           className={cn(
             'flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-all',
-            open ? 'bg-blue-600 text-white border-blue-600 shadow-md' : 'bg-background hover:border-blue-500',
+            open ? 'bg-info text-info-foreground border-info shadow-md' : 'bg-background hover:border-info',
           )}
         >
           <SlidersHorizontal size={15} />
@@ -53,7 +53,7 @@ export function ExamFilters({ filters, onChange, onClear }: ExamFiltersProps) {
             <span
               className={cn(
                 'min-w-[18px] h-[18px] text-[11px] font-bold rounded-full flex items-center justify-center px-1',
-                open ? 'bg-white text-blue-600' : 'bg-blue-600 text-white',
+                open ? 'bg-white text-info' : 'bg-info text-info-foreground',
               )}
             >
               {count}
@@ -99,9 +99,7 @@ export function ExamFilters({ filters, onChange, onClear }: ExamFiltersProps) {
                   onClick={() => set('typeId')(null)}
                   className={cn(
                     'px-3 py-1 rounded-full text-xs font-semibold',
-                    filters.typeId
-                      ? 'bg-muted text-muted-foreground'
-                      : 'bg-gray-700 dark:bg-gray-200 text-white dark:text-gray-800',
+                    filters.typeId ? 'bg-muted text-muted-foreground' : 'bg-foreground text-background',
                   )}
                 >
                   Todos

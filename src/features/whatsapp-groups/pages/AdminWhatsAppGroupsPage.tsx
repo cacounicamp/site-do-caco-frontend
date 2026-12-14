@@ -1,3 +1,6 @@
+import { MissingRecord } from '@/shared/components/MissingRecord';
+import { useRecord } from '@/shared/hooks/useRecord';
+import { useEditRoute } from '@/shared/hooks/useEditRoute';
 import { useState } from 'react';
 import { MessageCircle, Pencil, RefreshCw, Trash2 } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
@@ -5,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/sha
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
-import { useConfirmLeave } from '@/shared/hooks/useUnsavedChanges';
+import { useConfirmLeave, useDiscardChanges } from '@/shared/hooks/useUnsavedChanges';
 import { cn } from '@/shared/lib/utils';
 import { COURSES } from '@/shared/utils/courses';
 import type { WhatsAppGroup } from '../api/whatsappGroupsApi';
@@ -14,26 +17,29 @@ import { useDeleteWhatsAppGroup, useWhatsAppGroups } from '../hooks/useWhatsAppG
 
 export function AdminWhatsAppGroupsPage() {
   usePageTitle('Grupos de WhatsApp');
-  const { data: groups = [], error, isPending, isFetching, refetch } = useWhatsAppGroups();
+  const { data, error, isPending, isFetching, refetch } = useWhatsAppGroups();
   const deleteGroup = useDeleteWhatsAppGroup();
   const confirmLeave = useConfirmLeave();
-  const [editing, setEditing] = useState<WhatsAppGroup | null>(null);
+  const groups = data ?? [];
+  const { editing, edit: openEdit, close } = useEditRoute('/admin/grupos-whatsapp');
+  const edited = useRecord(editing, data, (item) => item.id);
+  const discard = useDiscardChanges();
   const [deleting, setDeleting] = useState<WhatsAppGroup | null>(null);
 
   // Trocar o grupo em edição descarta o que está no formulário
   const edit = (group: WhatsAppGroup) => {
-    const open = () => {
-      setEditing(group);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-    if (group.id === editing?.id) open();
-    else confirmLeave(open);
+    if (group.id === editing) return window.scrollTo({ top: 0, behavior: 'smooth' });
+    confirmLeave(() => openEdit(group.id));
   };
 
   const remove = () =>
     deleting &&
     deleteGroup.mutate(deleting.id, {
-      onSuccess: () => setEditing((current) => (current?.id === deleting.id ? null : current)),
+      onSuccess: () => {
+        if (deleting.id !== editing) return;
+        discard();
+        close();
+      },
     });
 
   return (
@@ -41,7 +47,7 @@ export function AdminWhatsAppGroupsPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
-            <MessageCircle className="h-7 w-7 text-green-600" />
+            <MessageCircle className="h-7 w-7 text-success" />
             Grupos de WhatsApp
           </h1>
           <p className="text-sm text-muted-foreground mt-1">Gerencie links por curso e ano de ingresso.</p>
@@ -52,7 +58,13 @@ export function AdminWhatsAppGroupsPage() {
         </Button>
       </div>
 
-      <WhatsAppGroupForm key={editing?.id ?? 'new'} group={editing} onClose={() => setEditing(null)} />
+      {edited.missing ? (
+        <MissingRecord message="Grupo não encontrado" onBack={close} />
+      ) : edited.loading ? (
+        <Spinner />
+      ) : (
+        <WhatsAppGroupForm key={editing ?? 'new'} group={edited.record ?? null} onClose={close} />
+      )}
 
       <Card>
         <CardHeader>

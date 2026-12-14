@@ -1,3 +1,5 @@
+import { MissingRecord } from '@/shared/components/MissingRecord';
+import { useEditRoute } from '@/shared/hooks/useEditRoute';
 import { useState, type ComponentProps } from 'react';
 import { ChevronLeft, ChevronRight, Edit, FileText, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
@@ -10,28 +12,20 @@ import { useDeleteNews, useManagedNews, useNewsToEdit, useSaveNews } from '../ho
 import { NewsCard } from './NewsCard';
 import { NewsForm } from './NewsForm';
 
-interface EditNewsProps extends Omit<ComponentProps<typeof NewsForm>, 'news'> {
+interface EditNewsProps extends Omit<ComponentProps<typeof NewsForm>, 'news' | 'onSave'> {
   scope: NewsScope;
-  article: NewsSummary;
+  slug: string;
+  onSave: (id: string, data: FormData) => Promise<unknown>;
 }
 
-function EditNews({ scope, article, onSave, onClose, saving }: EditNewsProps) {
-  const { data, isPending, error } = useNewsToEdit(scope, article.slug);
+function EditNews({ scope, slug, onSave, onClose, saving }: EditNewsProps) {
+  const { data, isPending, error } = useNewsToEdit(scope, slug);
 
   if (isPending) return <Spinner />;
+  if (error && !data)
+    return <MissingRecord message="Não foi possível carregar a notícia para edição." onBack={onClose} />;
 
-  if (error && !data) {
-    return (
-      <div className="p-8 text-center space-y-4">
-        <p className="text-muted-foreground">Não foi possível carregar a notícia para edição.</p>
-        <Button variant="outline" onClick={onClose}>
-          Voltar
-        </Button>
-      </div>
-    );
-  }
-
-  return <NewsForm news={data} onSave={onSave} onClose={onClose} saving={saving} />;
+  return <NewsForm news={data} onSave={(formData) => onSave(data.id, formData)} onClose={onClose} saving={saving} />;
 }
 
 interface NewsManagementProps {
@@ -44,7 +38,8 @@ interface NewsManagementProps {
 export function NewsManagement({ scope, title, emptyMessage }: NewsManagementProps) {
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState('');
-  const [editing, setEditing] = useState<NewsSummary | 'new' | null>(null);
+  // Na notícia, o que vai no endereço é o slug
+  const { editing, create, edit, close } = useEditRoute(`/${scope === 'admin' ? 'admin/noticias' : 'editor'}`);
   const [toDelete, setToDelete] = useState<NewsSummary | null>(null);
 
   const { data, isPending, isPlaceholderData, error } = useManagedNews(scope, page);
@@ -59,12 +54,6 @@ export function NewsManagement({ scope, title, emptyMessage }: NewsManagementPro
     (article) => article.title?.toLowerCase().includes(term) || article.slug?.toLowerCase().includes(term),
   );
 
-  const openForm = (target: NewsSummary | 'new') => {
-    setEditing(target);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-  const closeForm = () => setEditing(null);
-
   const confirmDelete = () => {
     if (!toDelete) return;
     const wasLastOfPage = news.length === 1 && page > 0;
@@ -72,23 +61,20 @@ export function NewsManagement({ scope, title, emptyMessage }: NewsManagementPro
     setToDelete(null);
   };
 
-  if (editing === 'new') {
+  if (editing === null) {
     return (
-      <NewsForm
-        onSave={(formData) => save.mutateAsync({ data: formData })}
-        onClose={closeForm}
-        saving={save.isPending}
-      />
+      <NewsForm onSave={(formData) => save.mutateAsync({ data: formData })} onClose={close} saving={save.isPending} />
     );
   }
 
   if (editing) {
     return (
       <EditNews
+        key={editing}
         scope={scope}
-        article={editing}
-        onSave={(formData) => save.mutateAsync({ id: editing.id, data: formData })}
-        onClose={closeForm}
+        slug={editing}
+        onSave={(id, formData) => save.mutateAsync({ id, data: formData })}
+        onClose={close}
         saving={save.isPending}
       />
     );
@@ -108,7 +94,7 @@ export function NewsManagement({ scope, title, emptyMessage }: NewsManagementPro
             </p>
           </div>
         </div>
-        <Button onClick={() => openForm('new')} size="lg">
+        <Button onClick={() => create()} size="lg">
           <Plus className="mr-2 h-4 w-4" />
           Nova Notícia
         </Button>
@@ -147,7 +133,7 @@ export function NewsManagement({ scope, title, emptyMessage }: NewsManagementPro
                         variant="outline"
                         size="sm"
                         className="flex-1"
-                        onClick={() => openForm(article)}
+                        onClick={() => edit(article.slug)}
                         disabled={remove.isPending}
                       >
                         <Edit className="h-4 w-4 mr-2" />

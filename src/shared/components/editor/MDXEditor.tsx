@@ -27,7 +27,6 @@ import {
 import '@mdxeditor/editor/style.css';
 import './MDXEditor.css';
 import { ImageUploadDialog } from './ImageUploadDialog';
-import { useTheme } from '@/shared/hooks/useTheme';
 
 interface MDXEditorProps {
   value?: string;
@@ -54,7 +53,6 @@ export const MDXEditor = ({
   readOnly = false,
   editorKey,
 }: MDXEditorProps) => {
-  const { theme } = useTheme();
   const [upload, setUpload] = useState<PendingUpload | null>(null);
 
   const handleImageUpload = (image: File) =>
@@ -87,9 +85,8 @@ export const MDXEditor = ({
         }}
         placeholder={placeholder}
         readOnly={readOnly}
-        // Aplica a classe 'dark-theme' se o tema for escuro.
-        // Isso ativa as variáveis internas de cor do MDXEditor.
-        className={theme === 'dark' ? 'dark-theme' : ''}
+        // Liga o editor e as janelas dele às cores do tema (MDXEditor.css)
+        className="caco-editor"
         plugins={[
           headingsPlugin(),
           listsPlugin(),

@@ -53,7 +53,7 @@ export function WhatsAppGroupForm({ group, onClose }: WhatsAppGroupFormProps) {
     onRestore: (saved) => reset(saved, { keepDefaultValues: true }),
   });
 
-  const { confirmClose } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
+  const { confirmClose, release } = useUnsavedChanges(formState.isDirty, { draft: !isUpdate });
 
   const discardDraft = () => {
     clear();
@@ -66,8 +66,9 @@ export function WhatsAppGroupForm({ group, onClose }: WhatsAppGroupFormProps) {
     } catch {
       return; // o erro já foi mostrado; mantém o formulário preenchido
     }
-    if (isUpdate) onClose();
-    else discardDraft();
+    if (!isUpdate) return discardDraft();
+    release();
+    onClose();
   });
 
   return (

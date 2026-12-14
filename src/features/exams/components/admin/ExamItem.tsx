@@ -15,8 +15,8 @@ export function ExamItem({ exam, onEdit, onDelete }: ExamItemProps) {
   return (
     <li className="border rounded-lg p-4 hover:shadow-md transition-shadow">
       <div className="flex items-start gap-3 mb-3">
-        <div className="shrink-0 p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
-          <FileText className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+        <div className="shrink-0 p-2 bg-info/10 rounded-lg">
+          <FileText className="h-6 w-6 text-info" />
         </div>
         <div className="min-w-0">
           <h3 className="font-semibold text-sm">{title}</h3>

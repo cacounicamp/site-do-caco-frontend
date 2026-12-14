@@ -3,6 +3,7 @@ import { format } from 'date-fns';
 import { AlertTriangle, Clock, Edit2, Trash2, XCircle } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';
+import { Tooltip } from '@/shared/ui/tooltip';
 import { cn } from '@/shared/lib/utils';
 import type { Warning } from '../api/warningsApi';
 import { severityOf } from '../severity';
@@ -31,7 +32,7 @@ export function WarningItem({ warning, onEdit, onDelete, onExpire }: WarningItem
                 {severity.label}
               </span>
               {!isActive && (
-                <span className="px-2 sm:px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 border border-gray-300">
+                <span className="px-2 sm:px-3 py-1 rounded-full text-xs font-semibold bg-muted text-muted-foreground border">
                   Inativo
                 </span>
               )}
@@ -55,16 +56,17 @@ export function WarningItem({ warning, onEdit, onDelete, onExpire }: WarningItem
 
           <div className="flex gap-2 justify-end sm:flex-shrink-0">
             {isActive && onExpire && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => onExpire(warning.id)}
-                className="h-8 w-8 p-0 text-orange-600 hover:text-orange-700 hover:bg-orange-50"
-                title="Forçar expiração"
-                aria-label="Forçar expiração"
-              >
-                <XCircle className="h-4 w-4" />
-              </Button>
+              <Tooltip content="Forçar expiração">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => onExpire(warning.id)}
+                  className="h-8 w-8 p-0 text-warning hover:text-warning hover:bg-warning/10"
+                  aria-label="Forçar expiração"
+                >
+                  <XCircle className="h-4 w-4" />
+                </Button>
+              </Tooltip>
             )}
             <Button
               variant="outline"
@@ -79,7 +81,7 @@ export function WarningItem({ warning, onEdit, onDelete, onExpire }: WarningItem
               variant="outline"
               size="sm"
               onClick={() => onDelete(warning.id)}
-              className="h-8 w-8 p-0 text-red-600 hover:text-red-700 hover:bg-red-50"
+              className="h-8 w-8 p-0 text-destructive hover:text-destructive hover:bg-destructive/10"
               aria-label="Excluir aviso"
             >
               <Trash2 className="h-4 w-4" />

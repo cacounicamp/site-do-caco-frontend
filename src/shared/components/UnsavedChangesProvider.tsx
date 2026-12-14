@@ -16,6 +16,13 @@ import {
   type UnsavedEntry,
 } from '../contexts/UnsavedChangesContext';
 
+const release = (entries: Iterable<UnsavedEntry>) => {
+  for (const entry of entries) {
+    entry.released = entry.released || entry.dirty;
+    entry.dirty = false;
+  }
+};
+
 // Redirecionamentos obrigatórios (sessão expirada, perfil incompleto) não podem ficar presos
 const FORCED_PATHS = ['/login', '/formulario-perfil'];
 
@@ -33,9 +40,15 @@ export function UnsavedChangesProvider({ children }: { children: ReactNode }) {
       },
       confirm(action, scope = [...entries]) {
         const dirty = scope.filter((entry) => entry.dirty);
-        if (dirty.length === 0) action();
-        else setPending({ action, draftOnly: dirty.every((entry) => entry.draft) });
+        if (dirty.length === 0) return action();
+        // Quem confirma a saída já desistiu das mudanças: a navegação não pergunta de novo
+        const discardAndRun = () => {
+          release(dirty);
+          action();
+        };
+        setPending({ action: discardAndRun, draftOnly: dirty.every((entry) => entry.draft) });
       },
+      discard: () => release(entries),
     }),
     [entries],
   );

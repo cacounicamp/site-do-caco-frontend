@@ -72,11 +72,9 @@ export function LoginPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               {/* Aviso sobre conta DAC */}
-              <div className="bg-yellow-50 dark:bg-yellow-950/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-3">
-                <p className="text-sm text-yellow-800 dark:text-yellow-200 font-medium">
-                  ⚠️ Atenção: Use sua conta institucional
-                </p>
-                <p className="text-xs text-yellow-700 dark:text-yellow-300 mt-1">
+              <div className="bg-warning/10 border border-warning/30 rounded-lg p-3">
+                <p className="text-sm text-foreground font-medium">⚠️ Atenção: Use sua conta institucional</p>
+                <p className="text-xs text-muted-foreground mt-1">
                   A conta Google deve terminar com <span className="font-mono font-bold">@dac.unicamp.br</span>
                 </p>
               </div>

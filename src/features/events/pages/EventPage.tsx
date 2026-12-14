@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
 import { Calendar, Clock, MapPin, Share2, type LucideIcon } from 'lucide-react';
 import { Badge } from '@/shared/ui/badge';
+import { Tooltip } from '@/shared/ui/tooltip';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
@@ -18,8 +19,8 @@ import { EVENT_STATUS, EVENT_TYPES } from '../labels';
 import { formatDay, formatTime, isSameDay } from '../utils/dates';
 
 const STATUS_CLASS = {
-  SCHEDULED: 'border-blue-500 text-blue-500',
-  HAPPENING: 'border-transparent bg-green-600 text-white animate-pulse',
+  SCHEDULED: 'border-info text-info',
+  HAPPENING: 'border-transparent bg-success text-success-foreground animate-pulse',
   ENDED: 'border-transparent bg-secondary text-secondary-foreground',
 };
 
@@ -210,16 +211,17 @@ export function EventPage() {
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-3">
               <ParticipationMenu event={event} />
-              <Button
-                variant="outline"
-                size="icon"
-                className="h-10 w-10 shrink-0"
-                onClick={share}
-                title="Compartilhar"
-                aria-label="Compartilhar"
-              >
-                <Share2 className="w-5 h-5" />
-              </Button>
+              <Tooltip content="Compartilhar">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="h-10 w-10 shrink-0"
+                  onClick={share}
+                  aria-label="Compartilhar"
+                >
+                  <Share2 className="w-5 h-5" />
+                </Button>
+              </Tooltip>
             </div>
             <p className="px-1 text-xs text-muted-foreground leading-relaxed">
               Sua confirmação nos ajuda a estimar o público e preparar melhor o evento. 😁 <br />

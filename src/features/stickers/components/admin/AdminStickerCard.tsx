@@ -22,7 +22,7 @@ export function AdminStickerCard({ sticker, now, onEdit, onCodes }: AdminSticker
       <div className="relative aspect-square bg-muted">
         <img src={sticker.imageUrl} alt={sticker.name} className="w-full h-full object-cover" />
         {now - Date.parse(sticker.createdAt) < DAY && (
-          <Badge className="absolute top-2 right-2 gap-1 bg-green-600 hover:bg-green-700">
+          <Badge className="absolute top-2 right-2 gap-1 bg-success hover:bg-success/90">
             <Zap className="h-3 w-3" /> Novo
           </Badge>
         )}

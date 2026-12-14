@@ -63,7 +63,7 @@ export function AppRoutes() {
 
           {/* Protected Routes */}
           <Route
-            path="/perfil"
+            path="/perfil/*"
             element={
               <ProtectedRoute>
                 <ProfilePage />
@@ -94,13 +94,16 @@ export function AppRoutes() {
             </ProtectedRoute>
           }
         >
+          {/* Os endereços terminados em /* têm formulários próprios (veja useEditRoute) */}
           <Route index element={<AdminDashboardPage />} />
-          <Route path="noticias" element={<AdminNewsPage />} />
-          <Route path="eventos" element={<AdminEventsPage />} />
-          <Route path="locais" element={<AdminLocationsPage />} />
-          <Route path="provas" element={<AdminExamBankPage />} />
-          <Route path="grupos-whatsapp" element={<AdminWhatsAppGroupsPage />} />
-          <Route path="figurinhas" element={<AdminStickersPage />} />
+          <Route path="banners/*" element={<AdminDashboardPage />} />
+          <Route path="avisos/*" element={<AdminDashboardPage />} />
+          <Route path="noticias/*" element={<AdminNewsPage />} />
+          <Route path="eventos/*" element={<AdminEventsPage />} />
+          <Route path="locais/*" element={<AdminLocationsPage />} />
+          <Route path="provas/*" element={<AdminExamBankPage />} />
+          <Route path="grupos-whatsapp/*" element={<AdminWhatsAppGroupsPage />} />
+          <Route path="figurinhas/*" element={<AdminStickersPage />} />
           <Route
             path="super-admin"
             element={
@@ -120,7 +123,9 @@ export function AppRoutes() {
             </ProtectedRoute>
           }
         >
+          {/* As duas: a segunda sozinha não vale para o endereço exato /editor */}
           <Route index element={<EditorNewsPage />} />
+          <Route path="*" element={<EditorNewsPage />} />
         </Route>
       </Routes>
     </PageSuspense>

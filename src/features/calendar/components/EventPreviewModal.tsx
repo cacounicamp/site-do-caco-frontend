@@ -31,7 +31,7 @@ export function EventPreviewModal({ event, open, onClose }: EventPreviewModalPro
   const statusBadge = event.status !== 'SCHEDULED' && (
     <Badge
       variant={event.status === 'ENDED' ? 'secondary' : 'default'}
-      className={cn(event.status === 'HAPPENING' && 'bg-green-600 animate-pulse border-0')}
+      className={cn(event.status === 'HAPPENING' && 'bg-success animate-pulse border-0')}
     >
       {EVENT_STATUS[event.status]}
     </Badge>

@@ -1,9 +1,9 @@
-import { useId, useRef, type AnimationEvent } from 'react';
+import { useRef, type AnimationEvent } from 'react';
 import Cropper from 'react-easy-crop';
 import { Crop } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
-import { Label } from '@/shared/ui/label';
+import { ZoomSlider } from '@/shared/components/form/ZoomSlider';
 import { cn } from '@/shared/lib/utils';
 import type { ImageCropper } from '@/shared/hooks/useImageCropper';
 
@@ -16,7 +16,6 @@ interface CropDialogProps {
 
 /** Janela de recorte. `cropper` vem de `useImageCropper`; `areaClassName` é o fundo atrás da imagem. */
 export function CropDialog({ cropper, aspect, areaClassName = 'bg-black', cropShape = 'rect' }: CropDialogProps) {
-  const zoomId = useId();
   const cropperRef = useRef<Cropper>(null);
 
   // O recortador mede a área já com o zoom da animação de abertura (95%), e o quadro fica
@@ -52,24 +51,7 @@ export function CropDialog({ cropper, aspect, areaClassName = 'bg-black', cropSh
             </div>
           </div>
 
-          <div className="space-y-2">
-            <div className="flex justify-between">
-              <Label htmlFor={zoomId} className="text-sm font-medium">
-                Zoom
-              </Label>
-              <span className="text-xs text-muted-foreground">{cropper.zoom.toFixed(1)}x</span>
-            </div>
-            <input
-              id={zoomId}
-              type="range"
-              min={1}
-              max={3}
-              step="any"
-              value={cropper.zoom}
-              onChange={(e) => cropper.setZoom(Number(e.target.value))}
-              className="w-full h-2 bg-secondary rounded-lg appearance-none cursor-pointer accent-primary"
-            />
-          </div>
+          <ZoomSlider value={cropper.zoom} onChange={cropper.setZoom} />
         </div>
 
         <DialogFooter className="gap-2 sm:gap-0">

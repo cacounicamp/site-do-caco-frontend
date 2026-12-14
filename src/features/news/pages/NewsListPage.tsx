@@ -14,7 +14,7 @@ export function NewsListPage() {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-red-600 mb-2">Erro ao carregar notícias</h2>
+          <h2 className="text-2xl font-bold text-destructive mb-2">Erro ao carregar notícias</h2>
           <p className="text-muted-foreground">{error.message}</p>
         </div>
       </div>

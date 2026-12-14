@@ -2,6 +2,7 @@ import { useRef, useState, useEffect } from 'react';
 import { formatTime, type EventSummary } from '@/features/events';
 import { cn } from '@/shared/lib/utils';
 import { Clock, ChevronDown } from 'lucide-react';
+import { Tooltip } from '@/shared/ui/tooltip';
 
 interface CalendarDayProps {
   /** Dia do mês. */
@@ -38,7 +39,7 @@ export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDay
 
   const getEventStyle = (event: EventSummary) => {
     if (event.status === 'HAPPENING') {
-      return 'bg-green-600 hover:bg-green-700 text-white shadow-md animate-pulse border-green-700';
+      return 'bg-success hover:bg-success/90 text-success-foreground shadow-md animate-pulse border-success';
     }
     if (event.status === 'ENDED') {
       return 'bg-muted text-muted-foreground hover:bg-muted/80 line-through opacity-70';
@@ -83,56 +84,56 @@ export function CalendarDay({ date, events, isToday, onEventClick }: CalendarDay
           const hasImage = !!event.coverImage;
 
           return (
-            <button
-              type="button"
-              key={event.id}
-              onClick={(e) => {
-                e.stopPropagation();
-                onEventClick(event);
-              }}
-              className={cn(
-                'w-full text-left rounded-md transition-all group/event relative overflow-hidden shrink-0',
-                hasImage ? 'h-[72px] p-0 border-0' : 'px-2.5 py-2 text-xs border border-transparent',
-                getEventStyle(event),
-              )}
-              title={event.title}
-            >
-              {hasImage ? (
-                <>
-                  <div className="absolute inset-0">
-                    <img
-                      src={event.coverImage ?? undefined}
-                      alt=""
-                      className="w-full h-full object-cover opacity-90 group-hover/event:opacity-100 group-hover/event:scale-105 transition-all duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
-                  </div>
-                  <div className="absolute bottom-0 left-0 right-0 p-2 text-white flex flex-col justify-end h-full">
-                    <div className="text-sm font-bold leading-tight line-clamp-2 shadow-sm mb-0.5">{event.title}</div>
-                    <div className="text-xs opacity-90 font-medium flex items-center gap-1">
-                      <Clock className="w-3 h-3" />
+            <Tooltip key={event.id} content={event.title}>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onEventClick(event);
+                }}
+                className={cn(
+                  'w-full text-left rounded-md transition-all group/event relative overflow-hidden shrink-0',
+                  hasImage ? 'h-[72px] p-0 border-0' : 'px-2.5 py-2 text-xs border border-transparent',
+                  getEventStyle(event),
+                )}
+              >
+                {hasImage ? (
+                  <>
+                    <div className="absolute inset-0">
+                      <img
+                        src={event.coverImage ?? undefined}
+                        alt=""
+                        className="w-full h-full object-cover opacity-90 group-hover/event:opacity-100 group-hover/event:scale-105 transition-all duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+                    </div>
+                    <div className="absolute bottom-0 left-0 right-0 p-2 text-white flex flex-col justify-end h-full">
+                      <div className="text-sm font-bold leading-tight line-clamp-2 shadow-sm mb-0.5">{event.title}</div>
+                      <div className="text-xs opacity-90 font-medium flex items-center gap-1">
+                        <Clock className="w-3 h-3" />
+                        {formatTimeRange(event.startDate, event.endDate)}
+                      </div>
+                    </div>
+
+                    {event.status === 'HAPPENING' && (
+                      <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-success rounded-full border border-white animate-pulse" />
+                    )}
+                  </>
+                ) : (
+                  <div className="flex flex-col gap-0.5">
+                    <div className="flex items-center gap-1.5">
+                      {event.status === 'HAPPENING' && (
+                        <span className="w-2 h-2 rounded-full bg-success flex-shrink-0 animate-ping" />
+                      )}
+                      <span className="truncate font-medium leading-tight text-[13px]">{event.title}</span>
+                    </div>
+                    <div className="text-[11px] opacity-80 flex items-center gap-1">
                       {formatTimeRange(event.startDate, event.endDate)}
                     </div>
                   </div>
-
-                  {event.status === 'HAPPENING' && (
-                    <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-green-500 rounded-full border border-white animate-pulse" />
-                  )}
-                </>
-              ) : (
-                <div className="flex flex-col gap-0.5">
-                  <div className="flex items-center gap-1.5">
-                    {event.status === 'HAPPENING' && (
-                      <span className="w-2 h-2 rounded-full bg-green-500 flex-shrink-0 animate-ping" />
-                    )}
-                    <span className="truncate font-medium leading-tight text-[13px]">{event.title}</span>
-                  </div>
-                  <div className="text-[11px] opacity-80 flex items-center gap-1">
-                    {formatTimeRange(event.startDate, event.endDate)}
-                  </div>
-                </div>
-              )}
-            </button>
+                )}
+              </button>
+            </Tooltip>
           );
         })}
       </div>

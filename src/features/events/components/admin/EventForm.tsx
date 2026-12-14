@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { Controller, useForm, useWatch, type Control } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowLeft, Images, Loader2, Save, Trash2 } from 'lucide-react';
-import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Input } from '@/shared/ui/input';
+import { ChoiceChips } from '@/shared/ui/choice-chips';
 import { Label } from '@/shared/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import { Separator } from '@/shared/ui/separator';
 import { Switch } from '@/shared/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
@@ -53,20 +54,7 @@ function ChoiceField({ control, name, label, options }: ChoiceFieldProps) {
       render={({ field }) => (
         <fieldset className="space-y-2">
           <legend className="text-sm font-medium">{label}</legend>
-          <div className="flex flex-wrap gap-2">
-            {options.map(([value, text]) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={field.value === value}
-                onClick={() => field.onChange(value)}
-              >
-                <Badge variant={field.value === value ? 'default' : 'outline'} className="cursor-pointer">
-                  {text}
-                </Badge>
-              </button>
-            ))}
-          </div>
+          <ChoiceChips options={options} value={field.value} onChange={field.onChange} size="sm" />
         </fieldset>
       )}
     />
@@ -289,17 +277,25 @@ export function EventForm({ event, onClose, onDelete }: EventFormProps) {
             {isUpdate && (
               <div className="space-y-2 pt-2">
                 <Label htmlFor="status">Status</Label>
-                <select
-                  id="status"
-                  className="w-full border rounded-md p-2 text-sm bg-background focus-visible:outline-none focus-visible:border-ring/50"
-                  {...register('status')}
-                >
-                  {Object.entries(EVENT_STATUS).map(([value, label]) => (
-                    <option key={value} value={value}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
+                <Controller
+                  name="status"
+                  control={control}
+                  render={({ field }) => (
+                    // O Radix emite '' quando o formulário é recarregado: não é uma escolha
+                    <Select value={field.value} onValueChange={(status) => status && field.onChange(status)}>
+                      <SelectTrigger id="status">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {Object.entries(EVENT_STATUS).map(([value, label]) => (
+                          <SelectItem key={value} value={value}>
+                            {label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
+                />
               </div>
             )}
           </CardContent>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
+import { FileButton } from '@/shared/ui/file-picker';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
 import { Label } from '@/shared/ui/label';
@@ -100,7 +101,6 @@ export function GalleryQueue({ eventId }: { eventId: string }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [urlDialogOpen, setUrlDialogOpen] = useState(false);
   const [done, setDone] = useState(0);
-  const fileInput = useRef<HTMLInputElement>(null);
   useUnsavedChanges(queue.length > 0);
 
   // Libera as prévias de arquivos que ainda estiverem na fila ao sair da tela
@@ -131,8 +131,7 @@ export function GalleryQueue({ eventId }: { eventId: string }) {
     setQueue([]);
   };
 
-  const selectFiles = (e: ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files ?? []);
+  const selectFiles = (files: File[]) => {
     const images = files.filter((file) => file.type.startsWith('image/'));
     if (images.length < files.length) {
       toast({
@@ -142,7 +141,6 @@ export function GalleryQueue({ eventId }: { eventId: string }) {
       });
     }
     add(images.map((file) => newEntry({ file, url: URL.createObjectURL(file), type: 'IMAGE' })));
-    e.target.value = '';
   };
 
   const addUrls = (urls: string[]) => {
@@ -183,16 +181,16 @@ export function GalleryQueue({ eventId }: { eventId: string }) {
             <Button type="button" variant="outline" size="sm" onClick={() => setUrlDialogOpen(true)} disabled={sending}>
               <LinkIcon className="w-4 h-4" /> Adicionar URLs
             </Button>
-            <Button
-              type="button"
+            <FileButton
+              accept="image/*"
+              multiple
+              onFiles={selectFiles}
               variant="secondary"
               size="sm"
-              onClick={() => fileInput.current?.click()}
               disabled={sending}
             >
               <Upload className="w-4 h-4" /> Upload de imagens
-            </Button>
-            <input ref={fileInput} type="file" accept="image/*" multiple className="hidden" onChange={selectFiles} />
+            </FileButton>
           </div>
         </div>
         <CardDescription>

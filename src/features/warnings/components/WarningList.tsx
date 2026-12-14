@@ -20,7 +20,7 @@ export function WarningList({ warnings, emptyMessage, onEdit, onDelete, onExpire
       label: 'Todos',
       count: warnings.length,
       active: 'bg-primary text-primary-foreground',
-      inactive: 'bg-gray-100 text-gray-700 hover:bg-gray-200',
+      inactive: 'bg-muted text-muted-foreground hover:bg-muted/70',
     },
     ...SEVERITY_LEVELS.map((level) => ({
       value: level,

@@ -1,13 +1,12 @@
 import { useState } from 'react';
-import { ChevronDown, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
-import { Input } from '@/shared/ui/input';
-import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/popover';
+import { Combobox } from '@/shared/ui/combobox';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
-import { cn } from '@/shared/lib/utils';
 import type { ExamType } from '../../api/examsApi';
 import { useDeleteExamType, useExamTypes } from '../../hooks/useExams';
 import { ExamTypeFormDialog } from './ExamTypeFormDialog';
+import { OptionActions } from './OptionActions';
 
 interface ExamTypeComboboxProps {
   id?: string;
@@ -21,7 +20,6 @@ interface ExamTypeComboboxProps {
 export function ExamTypeCombobox({ id, value, onChange, current }: ExamTypeComboboxProps) {
   const types = useExamTypes();
   const remove = useDeleteExamType();
-  const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
   // undefined: fechado; null: criando; tipo: editando
   const [editing, setEditing] = useState<ExamType | null | undefined>(undefined);
@@ -31,11 +29,6 @@ export function ExamTypeCombobox({ id, value, onChange, current }: ExamTypeCombo
   const selected = all.find((t) => t.id === value) ?? (current?.id === value ? current : null);
   const filtered = all.filter((t) => t.name.toLowerCase().includes(search.toLowerCase()));
 
-  const openDialog = (setter: (type: ExamType | null) => void, type: ExamType | null) => {
-    setOpen(false);
-    setter(type);
-  };
-
   const confirmDelete = () => {
     if (!deleting) return;
     const { id: deletedId } = deleting;
@@ -44,84 +37,53 @@ export function ExamTypeCombobox({ id, value, onChange, current }: ExamTypeCombo
 
   return (
     <>
-      {/* modal: sem isso a lista não rola dentro do diálogo */}
-      <Popover modal open={open} onOpenChange={setOpen}>
-        <PopoverTrigger
-          id={id}
-          className="w-full flex items-center justify-between px-3 py-2 border border-input rounded-md text-sm bg-background hover:bg-accent"
-        >
-          <span className={selected ? '' : 'text-muted-foreground'}>{selected?.name ?? 'Selecione o tipo'}</span>
-          <ChevronDown size={14} className="text-muted-foreground" />
-        </PopoverTrigger>
-        <PopoverContent align="start" className="w-[var(--radix-popover-trigger-width)] p-0">
-          <div className="p-2 border-b space-y-2">
-            <Input
-              aria-label="Buscar tipo"
-              placeholder="Buscar tipo..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="h-8"
-            />
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="w-full"
-              onClick={() => openDialog(setEditing, null)}
-            >
-              <Plus size={15} /> Adicionar tipo
-            </Button>
-          </div>
-          <ul className="max-h-40 overflow-y-auto py-1">
-            {filtered.length === 0 && (
-              <li className="px-3 py-2 text-sm text-muted-foreground text-center">
-                {types.isPending ? 'Carregando...' : types.error ? 'Erro ao carregar' : 'Nenhum tipo encontrado'}
-              </li>
-            )}
-            {filtered.map((type) => (
-              <li
-                key={type.id}
-                className={cn(
-                  'flex items-center gap-1 px-2 hover:bg-accent',
-                  value === type.id && 'bg-accent font-medium',
-                )}
-              >
-                <button
-                  type="button"
-                  aria-pressed={value === type.id}
-                  className="flex-1 truncate py-1.5 px-1 text-left text-sm"
-                  onClick={() => {
-                    onChange(type.id);
-                    setOpen(false);
-                  }}
-                >
-                  {type.name}
-                </button>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="h-7 w-7"
-                  aria-label={`Editar ${type.name}`}
-                  onClick={() => openDialog(setEditing, type)}
-                >
-                  <Pencil size={15} />
-                </Button>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="h-7 w-7 hover:text-destructive"
-                  aria-label={`Excluir ${type.name}`}
-                  onClick={() => openDialog(setDeleting, type)}
-                >
-                  <Trash2 size={15} />
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </PopoverContent>
-      </Popover>
+      <Combobox
+        modal
+        id={id}
+        selected={selected}
+        options={filtered}
+        placeholder="Selecione o tipo"
+        search={search}
+        onSearchChange={setSearch}
+        searchLabel="Buscar tipo"
+        onSelect={(type) => onChange(type.id)}
+        status={
+          filtered.length > 0
+            ? null
+            : types.isPending
+              ? 'Carregando...'
+              : types.error
+                ? 'Erro ao carregar'
+                : 'Nenhum tipo encontrado'
+        }
+        action={(close) => (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="w-full"
+            onClick={() => {
+              close();
+              setEditing(null);
+            }}
+          >
+            <Plus size={15} /> Adicionar tipo
+          </Button>
+        )}
+        optionActions={(type, close) => (
+          <OptionActions
+            name={type.name}
+            onEdit={() => {
+              close();
+              setEditing(type);
+            }}
+            onDelete={() => {
+              close();
+              setDeleting(type);
+            }}
+          />
+        )}
+      />
 
       {editing !== undefined && (
         <ExamTypeFormDialog

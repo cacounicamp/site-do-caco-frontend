@@ -7,7 +7,7 @@ import { cn } from '@/shared/lib/utils';
 
 // Agendado é o caso comum e não ganha selo
 const STATUS_BADGE: Partial<Record<EventSummary['status'], { label: string; color: string }>> = {
-  HAPPENING: { label: EVENT_STATUS.HAPPENING, color: 'bg-green-500 animate-pulse text-white' },
+  HAPPENING: { label: EVENT_STATUS.HAPPENING, color: 'bg-success animate-pulse text-success-foreground' },
   ENDED: { label: EVENT_STATUS.ENDED, color: 'bg-muted text-muted-foreground' },
 };
 

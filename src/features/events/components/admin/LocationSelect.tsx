@@ -2,8 +2,12 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, MapPin } from 'lucide-react';
 import { Label } from '@/shared/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import type { Location } from '../../api/locationsApi';
 import { useLocations } from '../../hooks/useLocations';
+
+// O Radix não aceita item com valor vazio
+const NONE = 'none';
 
 interface LocationSelectProps {
   value: string;
@@ -32,19 +36,23 @@ export function LocationSelect({ value, onChange, currentLocation }: LocationSel
       <Label htmlFor="event-location">
         <MapPin className="w-4 h-4 inline mr-1" /> Local
       </Label>
-      <select
-        id="event-location"
-        className="w-full border rounded-md p-2 text-sm bg-background focus-visible:outline-none focus-visible:border-ring/50"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
+      <Select
+        value={value || NONE}
+        // O Radix emite '' quando a lista muda dentro de um formulário: não é uma escolha
+        onValueChange={(id) => id && onChange(id === NONE ? '' : id)}
       >
-        <option value="">Sem local</option>
-        {options.map((location) => (
-          <option key={location.id} value={location.id}>
-            {location.name}
-          </option>
-        ))}
-      </select>
+        <SelectTrigger id="event-location">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={NONE}>Sem local</SelectItem>
+          {options.map((location) => (
+            <SelectItem key={location.id} value={location.id}>
+              {location.name}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
 
       {selected?.address && <p className="text-xs text-muted-foreground">{selected.address}</p>}
       {selected?.locationUrl && (
