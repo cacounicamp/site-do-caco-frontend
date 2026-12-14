@@ -189,7 +189,7 @@ export function ExamFilters({ filters, onChange, onClear }: ExamFiltersProps) {
                 </SelectContent>
               </Select>
             </Section>
-            <Section title="Professor">
+            <Section title="Professorie">
               <ProfessorFilter value={filters.professor} onChange={set('professor')} />
             </Section>
           </div>
