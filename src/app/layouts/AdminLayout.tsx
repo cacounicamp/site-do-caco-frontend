@@ -15,7 +15,7 @@ const baseNavItems: PanelNavItem[] = [
 
 const superAdminNavItem: PanelNavItem = {
   to: '/admin/super-admin',
-  label: 'Gerenciar Usuários',
+  label: 'Gerenciar usuáries',
   icon: ShieldAlert,
   restricted: true,
 };

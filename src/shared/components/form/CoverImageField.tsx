@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Crop, Trash2, Upload } from 'lucide-react';
-import { Button } from '@/shared/ui/button';
+import { IconButton } from '@/shared/ui/icon-button';
 import { FileButton, FileDropzone } from '@/shared/ui/file-picker';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
 import { CropDialog } from '@/shared/components/form/CropDialog';
@@ -38,29 +38,34 @@ export function CoverImageField({
             <span className="text-xs text-muted-foreground">PNG, JPG, WebP</span>
           </FileDropzone>
         ) : (
-          <div className="relative w-64 group rounded-lg overflow-hidden bg-muted border">
-            <div className="w-64" style={{ aspectRatio: aspect }}>
-              <img src={cropper.previewUrl} alt="Preview da capa" className="w-full h-full object-cover" />
+          <div className="w-64 space-y-2">
+            <div className="overflow-hidden rounded-lg border bg-muted" style={{ aspectRatio: aspect }}>
+              <img src={cropper.previewUrl} alt="Prévia da capa" className="h-full w-full object-cover" />
             </div>
-            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 focus-within:opacity-100 flex items-center justify-center gap-3">
+            <div className="flex justify-end gap-1">
               {cropper.imageSrc && (
-                <Button type="button" size="sm" variant="secondary" onClick={() => cropper.setIsModalOpen(true)}>
-                  <Crop className="h-4 w-4 mr-2" />
-                  Recortar
-                </Button>
+                <IconButton label="Recortar" variant="outline" onClick={() => cropper.setIsModalOpen(true)}>
+                  <Crop />
+                </IconButton>
               )}
-              <FileButton accept="image/*" onFiles={selectFile} disabled={disabled} size="sm" variant="secondary">
-                Trocar
-              </FileButton>
-              <Button
-                type="button"
-                size="sm"
-                variant="destructive"
-                onClick={cropper.handleRemove}
-                aria-label="Remover capa"
+              <FileButton
+                accept="image/*"
+                onFiles={selectFile}
+                disabled={disabled}
+                size="icon"
+                variant="outline"
+                aria-label="Trocar imagem"
               >
-                <Trash2 className="h-4 w-4" />
-              </Button>
+                <Upload />
+              </FileButton>
+              <IconButton
+                label="Remover capa"
+                variant="outline"
+                className="text-destructive hover:text-destructive"
+                onClick={cropper.handleRemove}
+              >
+                <Trash2 />
+              </IconButton>
             </div>
           </div>
         )}

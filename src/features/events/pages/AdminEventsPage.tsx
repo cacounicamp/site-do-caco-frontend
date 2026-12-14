@@ -12,7 +12,8 @@ import { StoredDraftAlert } from '@/shared/components/form/StoredDraftAlert';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import type { EventSummary } from '../api/eventsApi';
-import { AdminEventCard } from '../components/admin/AdminEventCard';
+import { AdminList } from '@/shared/components/AdminList';
+import { AdminEventRow } from '../components/admin/AdminEventRow';
 import { EventForm } from '../components/admin/EventForm';
 import { useDeleteEvent, useEventToEdit, useManagedEvents } from '../hooks/useEvents';
 import { EVENT_IMPORTANCE } from '../labels';
@@ -91,9 +92,9 @@ export function AdminEventsPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <h1 className="text-3xl font-bold tracking-tight">Gerenciar Eventos</h1>
+        <h1 className="text-3xl font-bold">Eventos</h1>
         <Button onClick={() => create()}>
-          <Plus className="w-4 h-4" /> Novo Evento
+          <Plus className="w-4 h-4" /> Novo evento
         </Button>
       </div>
 
@@ -135,11 +136,11 @@ export function AdminEventsPage() {
           Nenhum evento encontrado com os filtros selecionados.
         </p>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <AdminList>
           {visible.map((event) => (
-            <AdminEventCard key={event.id} event={event} onEdit={edit} onDelete={setDeleting} />
+            <AdminEventRow key={event.id} event={event} onEdit={edit} onDelete={setDeleting} />
           ))}
-        </div>
+        </AdminList>
       )}
 
       <ConfirmDeleteDialog

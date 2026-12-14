@@ -86,7 +86,7 @@ export function ProfilePopover() {
               <Button variant="ghost" className="w-full justify-start" size="sm" asChild>
                 <Link to="/editor" onClick={handleNavigate}>
                   <FileText className="h-4 w-4 mr-2" />
-                  Painel de Editor
+                  Painel de edição
                 </Link>
               </Button>
             )}

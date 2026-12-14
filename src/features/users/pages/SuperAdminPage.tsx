@@ -8,11 +8,12 @@ import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { cn } from '@/shared/lib/utils';
 import type { User } from '../api/usersApi';
 import { ChangeRoleDialog } from '../components/ChangeRoleDialog';
-import { UserCard } from '../components/UserCard';
+import { AdminList } from '@/shared/components/AdminList';
+import { UserRow } from '../components/UserRow';
 import { useSetSuspended, useUsers } from '../hooks/useUsers';
 
 export function SuperAdminPage() {
-  usePageTitle('Gerenciar Usuários');
+  usePageTitle('Gerenciar usuáries');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
   const [changingRole, setChangingRole] = useState<User | null>(null);
@@ -33,7 +34,7 @@ export function SuperAdminPage() {
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
             <Users className="w-7 h-7 text-primary" />
-            Gerenciar Usuários
+            Gerenciar usuáries
           </h1>
           {!list.isPending && (
             <p className="text-sm text-muted-foreground mt-1">
@@ -54,7 +55,7 @@ export function SuperAdminPage() {
       </div>
 
       <SearchInput
-        aria-label="Buscar usuários"
+        aria-label="Buscar usuáries"
         placeholder="Buscar por nome ou e-mail..."
         value={search}
         onChange={changeSearch}
@@ -74,9 +75,9 @@ export function SuperAdminPage() {
       ) : list.users.length === 0 ? (
         <p className="py-20 text-center text-muted-foreground">Nenhume usuárie encontrade</p>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <AdminList>
           {list.users.map((user) => (
-            <UserCard
+            <UserRow
               key={user.id}
               user={user}
               isPending={setSuspended.isPending && setSuspended.variables.id === user.id}
@@ -84,7 +85,7 @@ export function SuperAdminPage() {
               onToggleSuspend={setSuspending}
             />
           ))}
-        </div>
+        </AdminList>
       )}
 
       {list.totalPages > 1 && (

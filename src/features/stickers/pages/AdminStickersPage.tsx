@@ -11,7 +11,8 @@ import { Spinner } from '@/shared/components/Spinner';
 import { StoredDraftAlert } from '@/shared/components/form/StoredDraftAlert';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
-import { AdminStickerCard } from '../components/admin/AdminStickerCard';
+import { AdminList } from '@/shared/components/AdminList';
+import { AdminStickerRow } from '../components/admin/AdminStickerRow';
 import { CodesDialog } from '../components/admin/CodesDialog';
 import { StickerForm } from '../components/admin/StickerForm';
 import { useStickerCatalog } from '../hooks/useStickers';
@@ -45,11 +46,11 @@ export function AdminStickersPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Gerenciar Figurinhas</h1>
+          <h1 className="text-3xl font-bold">Figurinhas</h1>
           {stickers.data && <p className="text-muted-foreground mt-1">{all.length} figurinha(s) cadastrada(s)</p>}
         </div>
         <Button onClick={() => create()}>
-          <Plus className="w-4 h-4" /> Nova Figurinha
+          <Plus className="w-4 h-4" /> Nova figurinha
         </Button>
       </div>
 
@@ -70,9 +71,9 @@ export function AdminStickersPage() {
           {all.length === 0 ? 'Nenhuma figurinha cadastrada ainda' : 'Nenhuma figurinha encontrada'}
         </p>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <AdminList>
           {visible.map((sticker) => (
-            <AdminStickerCard
+            <AdminStickerRow
               key={sticker.id}
               sticker={sticker}
               now={now}
@@ -80,7 +81,7 @@ export function AdminStickersPage() {
               onCodes={(item) => codesNavigation.open(`/admin/figurinhas/${item.id}/codigos`)}
             />
           ))}
-        </div>
+        </AdminList>
       )}
 
       {codes.record && <CodesDialog key={codes.record.id} sticker={codes.record} onClose={codesNavigation.close} />}

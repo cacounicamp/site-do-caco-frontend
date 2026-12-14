@@ -3,7 +3,7 @@ import { useRecord } from '@/shared/hooks/useRecord';
 import { useEditRoute } from '@/shared/hooks/useEditRoute';
 import { useState } from 'react';
 import { MessageCircle, Pencil, RefreshCw, Trash2 } from 'lucide-react';
-import { Button } from '@/shared/ui/button';
+import { IconButton } from '@/shared/ui/icon-button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
@@ -44,7 +44,7 @@ export function AdminWhatsAppGroupsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
             <MessageCircle className="h-7 w-7 text-success" />
@@ -52,10 +52,9 @@ export function AdminWhatsAppGroupsPage() {
           </h1>
           <p className="text-sm text-muted-foreground mt-1">Gerencie links por curso e ano de ingresso.</p>
         </div>
-        <Button variant="outline" onClick={() => refetch()} disabled={isFetching} className="w-full sm:w-auto">
-          <RefreshCw className={cn('h-4 w-4', isFetching && 'animate-spin')} />
-          Atualizar
-        </Button>
+        <IconButton label="Atualizar" variant="outline" onClick={() => refetch()} disabled={isFetching}>
+          <RefreshCw className={cn(isFetching && 'animate-spin')} />
+        </IconButton>
       </div>
 
       {edited.missing ? (
@@ -104,13 +103,17 @@ export function AdminWhatsAppGroupsPage() {
                       {group.whatsappLink}
                     </a>
                   </div>
-                  <div className="flex items-center gap-2 self-end sm:self-auto">
-                    <Button variant="outline" size="sm" onClick={() => edit(group)}>
-                      <Pencil className="h-4 w-4" /> Editar
-                    </Button>
-                    <Button variant="destructive" size="sm" onClick={() => setDeleting(group)}>
-                      <Trash2 className="h-4 w-4" /> Remover
-                    </Button>
+                  <div className="flex items-center gap-1 self-end sm:self-auto">
+                    <IconButton label="Editar" onClick={() => edit(group)}>
+                      <Pencil />
+                    </IconButton>
+                    <IconButton
+                      label="Remover"
+                      className="text-destructive hover:text-destructive"
+                      onClick={() => setDeleting(group)}
+                    >
+                      <Trash2 />
+                    </IconButton>
                   </div>
                 </li>
               ))}

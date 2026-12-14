@@ -1,5 +1,5 @@
-import { Edit, ExternalLink, FileText, Trash2 } from 'lucide-react';
-import { Button } from '@/shared/ui/button';
+import { ExternalLink, Pencil, Trash2 } from 'lucide-react';
+import { IconButton } from '@/shared/ui/icon-button';
 import type { Exam } from '../../api/examsApi';
 import { toExternalUrl } from '../../utils/exams';
 
@@ -13,37 +13,26 @@ export function ExamItem({ exam, onEdit, onDelete }: ExamItemProps) {
   const title = `${exam.type.name} - ${exam.year}`;
 
   return (
-    <li className="border rounded-lg p-4 hover:shadow-md">
-      <div className="flex items-start gap-3 mb-3">
-        <div className="shrink-0 p-2 bg-info/10 rounded-lg">
-          <FileText className="h-6 w-6 text-info" />
-        </div>
-        <div className="min-w-0">
-          <h3 className="font-semibold text-sm">{title}</h3>
-          <p className="text-xs text-muted-foreground truncate">{exam.professor?.name ?? 'Sem professorie'}</p>
-        </div>
+    <li className="flex items-center gap-2 rounded-lg border bg-card p-2 pl-3">
+      <div className="min-w-0 flex-1">
+        <h3 className="text-sm font-semibold">{title}</h3>
+        <p className="truncate text-xs text-muted-foreground">{exam.professor?.name ?? 'Sem professorie'}</p>
       </div>
-
-      <div className="flex gap-1 justify-between items-center border-t pt-2">
-        <div className="flex gap-1">
-          <Button type="button" variant="ghost" size="sm" onClick={() => onEdit(exam)}>
-            <Edit size={14} /> Editar
-          </Button>
-          <Button type="button" variant="ghost" size="sm" className="text-destructive" onClick={() => onDelete(exam)}>
-            <Trash2 size={14} /> Excluir
-          </Button>
-        </div>
-        <Button asChild variant="ghost" size="sm">
-          <a
-            href={toExternalUrl(exam.fileUrl)}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Abrir PDF de ${title}`}
-          >
-            <ExternalLink size={16} />
-          </a>
-        </Button>
-      </div>
+      <IconButton label={`Abrir PDF de ${title}`} asChild>
+        <a href={toExternalUrl(exam.fileUrl)} target="_blank" rel="noopener noreferrer">
+          <ExternalLink />
+        </a>
+      </IconButton>
+      <IconButton label={`Editar ${title}`} onClick={() => onEdit(exam)}>
+        <Pencil />
+      </IconButton>
+      <IconButton
+        label={`Excluir ${title}`}
+        className="text-destructive hover:text-destructive"
+        onClick={() => onDelete(exam)}
+      >
+        <Trash2 />
+      </IconButton>
     </li>
   );
 }

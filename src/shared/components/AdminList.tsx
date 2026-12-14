@@ -9,7 +9,8 @@ interface AdminRowProps {
   /** Só identifica o item: não é clicável. */
   image?: ReactNode;
   title: string;
-  onEdit: () => void;
+  /** Sem ele, o título é só texto. */
+  onEdit?: () => void;
   meta?: ReactNode;
   tags?: ReactNode;
   actions: ReactNode;
@@ -20,9 +21,13 @@ export function AdminRow({ image, title, onEdit, meta, tags, actions }: AdminRow
     <li className="flex flex-wrap items-center gap-x-3 gap-y-2 p-3">
       {image}
       <div className="min-w-[12rem] flex-1">
-        <button type="button" onClick={onEdit} className="text-left font-display font-semibold hover:underline">
-          {title}
-        </button>
+        {onEdit ? (
+          <button type="button" onClick={onEdit} className="text-left font-display font-semibold hover:underline">
+            {title}
+          </button>
+        ) : (
+          <p className="font-display font-semibold">{title}</p>
+        )}
         {meta && <p className="text-sm text-muted-foreground">{meta}</p>}
       </div>
       {tags}
