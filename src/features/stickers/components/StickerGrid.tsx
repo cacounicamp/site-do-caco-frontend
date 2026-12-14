@@ -15,7 +15,7 @@ export function StickerGrid({ entries }: StickerGridProps) {
 
   return (
     <>
-      <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 md:grid-cols-6">
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-4">
         {entries.map(({ sticker, owned }) => (
           <li key={sticker.id}>
             {owned ? (
@@ -26,14 +26,14 @@ export function StickerGrid({ entries }: StickerGridProps) {
                   loading="lazy"
                   className="aspect-square w-full rounded-lg object-cover"
                 />
-                <span className="line-clamp-2 text-xs font-semibold">{sticker.name}</span>
+                <span className="line-clamp-2 text-sm font-semibold">{sticker.name}</span>
               </button>
             ) : (
               <div className={`${TILE} border-dashed border-input text-muted-foreground`}>
                 <span className="flex aspect-square w-full items-center justify-center">
-                  <Lock className="h-6 w-6" aria-label="Bloqueada" />
+                  <Lock className="h-10 w-10" aria-label="Bloqueada" />
                 </span>
-                <span className="line-clamp-2 text-xs">
+                <span className="line-clamp-2 text-sm">
                   {sticker.originEvent ? `Vá a: ${sticker.originEvent.title}` : 'Bloqueada'}
                 </span>
               </div>

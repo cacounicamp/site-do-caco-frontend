@@ -11,8 +11,7 @@ import { Spinner } from '@/shared/components/Spinner';
 import { StoredDraftAlert } from '@/shared/components/form/StoredDraftAlert';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
-import { AdminList } from '@/shared/components/AdminList';
-import { AdminStickerRow } from '../components/admin/AdminStickerRow';
+import { AdminStickerCard } from '../components/admin/AdminStickerCard';
 import { CodesDialog } from '../components/admin/CodesDialog';
 import { StickerForm } from '../components/admin/StickerForm';
 import { useStickerCatalog } from '../hooks/useStickers';
@@ -71,9 +70,9 @@ export function AdminStickersPage() {
           {all.length === 0 ? 'Nenhuma figurinha cadastrada ainda' : 'Nenhuma figurinha encontrada'}
         </p>
       ) : (
-        <AdminList>
+        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
           {visible.map((sticker) => (
-            <AdminStickerRow
+            <AdminStickerCard
               key={sticker.id}
               sticker={sticker}
               now={now}
@@ -81,7 +80,7 @@ export function AdminStickersPage() {
               onCodes={(item) => codesNavigation.open(`/admin/figurinhas/${item.id}/codigos`)}
             />
           ))}
-        </AdminList>
+        </ul>
       )}
 
       {codes.record && <CodesDialog key={codes.record.id} sticker={codes.record} onClose={codesNavigation.close} />}
