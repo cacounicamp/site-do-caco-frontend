@@ -1,37 +1,9 @@
-import type { ReactNode } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Edit, Power, PowerOff, Trash2 } from 'lucide-react';
-import { Tooltip } from '@/shared/ui/tooltip';
+import { Pencil, Power, PowerOff, Trash2 } from 'lucide-react';
+import { IconButton } from '@/shared/ui/icon-button';
 import { cn } from '@/shared/lib/utils';
 import type { BannerSummary } from '../api/bannersApi';
-
-interface ItemActionProps {
-  label: string;
-  className: string;
-  onClick: () => void;
-  children: ReactNode;
-}
-
-function ItemAction({ label, className, onClick, children }: ItemActionProps) {
-  return (
-    <Tooltip content={label}>
-      <button
-        type="button"
-        onClick={onClick}
-        // Sem isso, Enter/Espaço no botão iniciaria o arraste
-        onKeyDown={(e) => e.stopPropagation()}
-        className={cn(
-          'p-1.5 md:p-2 text-white rounded-md cursor-pointer [&_svg]:h-3 [&_svg]:w-3 md:[&_svg]:h-4 md:[&_svg]:w-4',
-          className,
-        )}
-        aria-label={`${label} banner`}
-      >
-        {children}
-      </button>
-    </Tooltip>
-  );
-}
 
 interface BannerItemProps {
   banner: BannerSummary;
@@ -41,54 +13,45 @@ interface BannerItemProps {
   onDelete: (id: string) => void;
 }
 
-/** Miniatura com ações. Só banners ativos podem ser arrastados. */
+/** Miniatura com as ações sempre à vista. Só banners ativos podem ser arrastados. */
 export function BannerItem({ banner, isActive, onEdit, onToggle, onDelete }: BannerItemProps) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: banner.id,
     disabled: !isActive,
   });
 
-  const dragProps = isActive
-    ? {
-        ref: setNodeRef,
-        style: { transform: CSS.Transform.toString(transform), transition },
-        ...attributes,
-        ...listeners,
-      }
-    : {};
-
   return (
-    <div {...dragProps} className={cn('relative', isActive && 'cursor-grab active:cursor-grabbing')}>
+    <div
+      ref={setNodeRef}
+      style={{ transform: CSS.Transform.toString(transform), transition }}
+      className={cn('overflow-hidden rounded-lg border bg-card', isDragging && 'opacity-50')}
+    >
       <div
-        className={cn(
-          'w-full aspect-[21/9] rounded-lg overflow-hidden border-2 bg-muted hover:border-primary',
-          isActive ? 'border-success' : 'border-border',
-          isDragging && 'opacity-50',
-        )}
+        {...(isActive ? { ...attributes, ...listeners } : {})}
+        className={cn('aspect-video bg-muted', isActive && 'cursor-grab active:cursor-grabbing')}
       >
-        {banner.imageUrl && <img src={banner.imageUrl} alt={banner.title} className="w-full h-full object-cover" />}
-
-        <div className="absolute inset-0 bg-black/30 opacity-0 hover:opacity-100 focus-within:opacity-100 flex items-center justify-center gap-1 rounded-lg">
-          <ItemAction label="Editar" className="bg-info/90 hover:bg-info" onClick={() => onEdit(banner)}>
-            <Edit />
-          </ItemAction>
-          <ItemAction
-            label={isActive ? 'Desativar' : 'Ativar'}
-            className={isActive ? 'bg-warning/90 hover:bg-warning' : 'bg-success/90 hover:bg-success'}
-            onClick={() => onToggle(banner.id)}
-          >
-            {isActive ? <PowerOff /> : <Power />}
-          </ItemAction>
-          <ItemAction
-            label="Excluir"
-            className="bg-destructive/90 hover:bg-destructive"
-            onClick={() => onDelete(banner.id)}
-          >
-            <Trash2 />
-          </ItemAction>
-        </div>
+        {banner.imageUrl && <img src={banner.imageUrl} alt={banner.title} className="h-full w-full object-contain" />}
       </div>
-      <p className="text-xs text-center mt-1 truncate px-1">{banner.title}</p>
+
+      <div className="flex items-center gap-1 px-2 py-1">
+        <p className="min-w-0 flex-1 truncate text-sm font-semibold">{banner.title}</p>
+        <IconButton label={`Editar banner ${banner.title}`} onClick={() => onEdit(banner)}>
+          <Pencil />
+        </IconButton>
+        <IconButton
+          label={`${isActive ? 'Desativar' : 'Ativar'} banner ${banner.title}`}
+          onClick={() => onToggle(banner.id)}
+        >
+          {isActive ? <PowerOff /> : <Power />}
+        </IconButton>
+        <IconButton
+          label={`Excluir banner ${banner.title}`}
+          className="text-destructive hover:text-destructive"
+          onClick={() => onDelete(banner.id)}
+        >
+          <Trash2 />
+        </IconButton>
+      </div>
     </div>
   );
 }

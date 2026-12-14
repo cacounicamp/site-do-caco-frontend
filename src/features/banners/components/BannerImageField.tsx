@@ -7,7 +7,7 @@ import { useToast } from '@/shared/ui/use-toast';
 import type { ImageCropper } from '@/shared/hooks/useImageCropper';
 import { MAX_BANNER_IMAGE_BYTES } from '../schemas/bannerSchema';
 
-/** Recorte 21:9 mostrado no lugar do formulário, sem abrir um segundo diálogo. */
+/** Recorte 16:9 mostrado no lugar do formulário, sem abrir um segundo diálogo. */
 export function BannerCropStep({ cropper }: { cropper: ImageCropper }) {
   return (
     <div className="space-y-4">
@@ -16,7 +16,7 @@ export function BannerCropStep({ cropper }: { cropper: ImageCropper }) {
           image={cropper.imageSrc ?? undefined}
           crop={cropper.crop}
           zoom={cropper.zoom}
-          aspect={21 / 9}
+          aspect={16 / 9}
           onCropChange={cropper.setCrop}
           onZoomChange={cropper.setZoom}
           onCropComplete={cropper.onCropComplete}
@@ -81,8 +81,8 @@ export function BannerImageField({ cropper, disabled }: { cropper: ImageCropper;
 
   return (
     <div className="space-y-2">
-      <div className="w-full aspect-[21/9] rounded-lg overflow-hidden bg-muted">
-        <img src={cropper.previewUrl} alt="Prévia do banner" className="w-full h-full object-cover" />
+      <div className="w-full aspect-video rounded-lg overflow-hidden bg-muted">
+        <img src={cropper.previewUrl} alt="Prévia do banner" className="w-full h-full object-contain" />
       </div>
       <div className="flex gap-2">
         <Button type="button" variant="ghost" size="sm" onClick={recrop} disabled={disabled}>

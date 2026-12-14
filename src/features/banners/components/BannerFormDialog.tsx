@@ -82,7 +82,7 @@ export function BannerFormDialog({ banner, onClose }: BannerFormDialogProps) {
       <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{isUpdate ? 'Editar Banner' : 'Criar Novo Banner'}</DialogTitle>
-          <DialogDescription>Imagem 21:9 e o endereço para onde o clique leva.</DialogDescription>
+          <DialogDescription>Imagem 16:9 e o endereço para onde o clique leva.</DialogDescription>
         </DialogHeader>
 
         {cropper.isModalOpen ? (

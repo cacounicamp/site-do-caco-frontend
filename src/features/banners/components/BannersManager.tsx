@@ -29,7 +29,7 @@ import { BannerFormDialog } from './BannerFormDialog';
 import { BannerItem } from './BannerItem';
 import { LoadErrorCard } from '@/shared/components/LoadError';
 
-const GRID = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 md:gap-4 pb-4';
+const GRID = 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 pb-4';
 
 /** Seção de banners do painel: criar, editar, ativar, reordenar e excluir. */
 export function BannersManager() {
@@ -90,9 +90,7 @@ export function BannersManager() {
         <Card>
           <CardHeader>
             <CardTitle className="text-lg md:text-xl">Banners Ativos</CardTitle>
-            <p className="text-xs md:text-sm text-muted-foreground">
-              Arraste para reordenar. Use o botão para desativar.
-            </p>
+            <p className="text-xs md:text-sm text-muted-foreground">Arraste a imagem para reordenar.</p>
           </CardHeader>
           <CardContent>
             <SortableContext items={activeBanners.map((banner) => banner.id)} strategy={rectSortingStrategy}>
@@ -105,9 +103,9 @@ export function BannersManager() {
                   type="button"
                   onClick={() => create()}
                   aria-label="Criar banner"
-                  className="w-full aspect-[21/9] rounded-lg border-2 border-dashed border-primary/30 hover:border-primary hover:bg-primary/5 flex items-center justify-center group"
+                  className="flex min-h-32 w-full items-center justify-center rounded-lg border-2 border-dashed border-input hover:border-primary hover:bg-muted"
                 >
-                  <Plus className="h-8 w-8 md:h-12 md:w-12 text-primary/50 group-hover:text-primary" />
+                  <Plus className="h-8 w-8 text-muted-foreground" />
                 </button>
               </div>
             </SortableContext>
@@ -128,7 +126,7 @@ export function BannersManager() {
                       Banners Inativos ({inactiveBanners.length})
                     </CardTitle>
                     <p className="text-xs md:text-sm text-muted-foreground text-left">
-                      Use o botão para ativar. Banners ativados vão para o final da lista ativa.
+                      Banners ativados vão para o final da lista ativa.
                     </p>
                   </div>
                 </AccordionTrigger>
@@ -156,7 +154,7 @@ export function BannersManager() {
         open={deleting !== null}
         onOpenChange={(open) => !open && setDeleting(null)}
         onConfirm={() => deleting && remove.mutate(deleting)}
-        description="Tem certeza que deseja excluir este banner? Esta ação não pode ser desfeita."
+        description={`Excluir o banner "${loaded?.find((banner) => banner.id === deleting)?.title ?? ''}"? Essa ação não pode ser desfeita.`}
       />
 
       {(editing === null || edited.record) && (
