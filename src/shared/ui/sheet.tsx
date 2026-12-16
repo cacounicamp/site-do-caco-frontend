@@ -18,7 +18,14 @@ const SheetOverlay = React.forwardRef<
   React.ComponentRef<typeof SheetPrimitive.Overlay>,
   React.ComponentPropsWithoutRef<typeof SheetPrimitive.Overlay>
 >(({ className, ...props }, ref) => (
-  <SheetPrimitive.Overlay className={cn('fixed inset-0 z-50 bg-black/80', className)} {...props} ref={ref} />
+  <SheetPrimitive.Overlay
+    className={cn(
+      'fixed inset-0 z-50 bg-black/80 motion-safe:data-[state=closed]:animate-fade-out motion-safe:data-[state=open]:animate-fade-in',
+      className,
+    )}
+    {...props}
+    ref={ref}
+  />
 ));
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName;
 
@@ -26,8 +33,9 @@ const sheetVariants = cva('fixed z-50 gap-4 bg-background p-6 shadow-lg', {
   variants: {
     side: {
       top: 'inset-x-0 top-0 border-b',
-      bottom: 'inset-x-0 bottom-0 border-t',
-      left: 'inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm',
+      bottom:
+        'inset-x-0 bottom-0 border-t motion-safe:data-[state=closed]:animate-sheet-out-bottom motion-safe:data-[state=open]:animate-sheet-in-bottom',
+      left: 'inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm motion-safe:data-[state=closed]:animate-sheet-out-left motion-safe:data-[state=open]:animate-sheet-in-left',
       right: 'inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm',
     },
   },

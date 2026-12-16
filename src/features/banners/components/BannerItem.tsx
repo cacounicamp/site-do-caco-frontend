@@ -28,9 +28,15 @@ export function BannerItem({ banner, isActive, onEdit, onToggle, onDelete }: Ban
     >
       <div
         {...(isActive ? { ...attributes, ...listeners } : {})}
-        className={cn('aspect-video bg-muted', isActive && 'cursor-grab active:cursor-grabbing')}
+        className={cn(
+          'aspect-video bg-muted',
+          isActive && 'cursor-grab select-none active:cursor-grabbing [-webkit-touch-callout:none]',
+        )}
+        onContextMenu={isActive ? (event) => event.preventDefault() : undefined}
       >
-        {banner.imageUrl && <img src={banner.imageUrl} alt={banner.title} className="h-full w-full object-contain" />}
+        {banner.imageUrl && (
+          <img src={banner.imageUrl} alt={banner.title} draggable={false} className="h-full w-full object-contain" />
+        )}
       </div>
 
       <div className="flex items-center gap-1 px-2 py-1">

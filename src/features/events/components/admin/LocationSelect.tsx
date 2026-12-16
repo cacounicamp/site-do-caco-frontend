@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
+import { LocationMap } from '../LocationMap';
 import { Label } from '@/shared/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import type { Location } from '../../api/locationsApi';
@@ -55,16 +56,7 @@ export function LocationSelect({ value, onChange, currentLocation }: LocationSel
       </Select>
 
       {selected?.address && <p className="text-xs text-muted-foreground">{selected.address}</p>}
-      {selected?.locationUrl && (
-        <a
-          href={selected.locationUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="text-xs text-primary hover:underline inline-flex items-center gap-1"
-        >
-          Ver mapa <ExternalLink className="w-3 h-3" />
-        </a>
-      )}
+      {selected?.locationUrl && <LocationMap key={selected.id} url={selected.locationUrl} name={selected.name} />}
       {error && <p className="text-xs text-destructive">{error.message}</p>}
 
       <p className="text-xs text-muted-foreground">

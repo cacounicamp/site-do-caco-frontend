@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createStorageItem, type StorageItemOptions } from '@/shared/lib/storage';
+import { useToast } from '@/shared/ui/use-toast';
 
 export interface UseDraftOptions<T> extends Pick<StorageItemOptions<T>, 'version' | 'parse'> {
   /** Identifica o formulário, ex.: `bulletin:create`. */
@@ -45,6 +46,9 @@ export function useDraft<T>({
   const [item] = useState(() => createStorageItem<T>(storageKey(key), { version, parse, replacer: skipFiles }));
   const [draft] = useState(() => (enabled ? item.get() : null));
   const [hasDraft, setHasDraft] = useState(draft !== null);
+  // Para avisar só quando o rascunho nasce, e não a cada gravação
+  const exists = useRef(draft !== null);
+  const { toast } = useToast();
 
   // Restaura já na primeira renderização, e não em um efeito: quem só lê o valor inicial,
   // como o editor de markdown, precisa nascer com o rascunho
@@ -69,15 +73,20 @@ export function useDraft<T>({
       pendingSave.current = null;
       if (serialized === emptySerialized) {
         item.remove();
+        exists.current = false;
         setHasDraft(false);
       } else {
         item.set(JSON.parse(serialized));
+        if (!exists.current) {
+          toast({ title: 'Rascunho salvo', description: 'Você pode sair e continuar depois.' });
+        }
+        exists.current = true;
         setHasDraft(true);
       }
     };
     timer.current = setTimeout(() => pendingSave.current?.(), delay);
     return () => clearTimeout(timer.current);
-  }, [serialized, emptySerialized, enabled, delay, item]);
+  }, [serialized, emptySerialized, enabled, delay, item, toast]);
 
   // Fechar o formulário antes do prazo não pode perder o que foi digitado
   useEffect(() => () => pendingSave.current?.(), []);
@@ -86,6 +95,7 @@ export function useDraft<T>({
     clearTimeout(timer.current);
     pendingSave.current = null;
     item.remove();
+    exists.current = false;
     setHasDraft(false);
   }, [item]);
 

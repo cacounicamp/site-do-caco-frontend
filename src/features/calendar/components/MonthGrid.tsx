@@ -99,7 +99,8 @@ export function MonthGrid({ currentDate, events, onEventClick }: MonthGridProps)
             {week.days.map((date, dIndex) => {
               const isCurrentMonth = date.getMonth() === month && date.getFullYear() === year;
               const isTodayDate = isSameDay(date, today);
-              const daysEvents = getEventsForDay(date);
+              // Os dias do mês vizinho só completam a semana: os eventos deles são do outro mês
+              const daysEvents = isCurrentMonth ? getEventsForDay(date) : [];
 
               return (
                 <div key={dIndex} className={cn(!isCurrentMonth && 'bg-muted opacity-60')}>

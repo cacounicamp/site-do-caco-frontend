@@ -26,7 +26,7 @@ interface UserRowProps {
 }
 
 export function UserRow({ user, isPending, onChangeRole, onToggleSuspend }: UserRowProps) {
-  const since = user.createdAt ? ` · desde ${new Date(user.createdAt).toLocaleDateString('pt-BR')}` : '';
+  const since = user.createdAt ? `desde ${new Date(user.createdAt).toLocaleDateString('pt-BR')}` : '';
 
   return (
     <AdminRow
@@ -41,10 +41,10 @@ export function UserRow({ user, isPending, onChangeRole, onToggleSuspend }: User
       }
       title={user.name || 'Sem nome'}
       meta={
-        <span className="break-all">
-          {user.email}
-          {since}
-        </span>
+        <>
+          <span className="block break-all">{user.email}</span>
+          {since && <span className="block whitespace-nowrap">{since}</span>}
+        </>
       }
       tags={
         <span className="flex gap-1.5">

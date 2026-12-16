@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { EventRow, useEventTimeline } from '@/features/events';
+import { ArtPlaceholder } from '@/shared/components/ArtPlaceholder';
 import { Spinner } from '@/shared/components/Spinner';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
@@ -21,9 +22,9 @@ export function UpcomingEvents({ className }: { className?: string }) {
           Próximos eventos
         </h2>
         {isPending ? (
-          <Spinner />
+          <Spinner className="lg:flex-1" />
         ) : error && !data ? (
-          <div className="space-y-2 p-3 text-sm">
+          <div className="space-y-2 p-3 text-sm lg:flex-1">
             <p role="alert" className="text-destructive">
               {error.message}
             </p>
@@ -32,7 +33,12 @@ export function UpcomingEvents({ className }: { className?: string }) {
             </Button>
           </div>
         ) : events.length === 0 ? (
-          <p className="p-3 text-sm text-muted-foreground">Nada marcado por enquanto.</p>
+          <div className="flex min-h-0 flex-1 flex-col p-3">
+            <p className="text-sm text-muted-foreground">Nada marcado por enquanto.</p>
+            <div className="hidden min-h-0 flex-1 items-center justify-center py-3 lg:flex">
+              <ArtPlaceholder className="h-full max-h-48 w-full max-w-56" />
+            </div>
+          </div>
         ) : (
           <ul className="min-h-0 flex-1 divide-y lg:overflow-y-auto">
             {events.map((event, index) => (

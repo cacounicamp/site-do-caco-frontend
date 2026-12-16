@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, RefreshCw, Users } from 'lucide-react';
+import { RefreshCw, Users } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { SearchInput } from '@/shared/ui/search-input';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
+import { Pager } from '@/shared/components/Pager';
 import { InfiniteSentinel } from '@/shared/components/InfiniteSentinel';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
@@ -55,12 +56,16 @@ export function SuperAdminPage() {
         </Button>
       </div>
 
-      <SearchInput
-        aria-label="Buscar usuáries"
-        placeholder="Buscar por nome ou e-mail..."
-        value={search}
-        onChange={changeSearch}
-      />
+      <div className="flex items-center gap-3">
+        <SearchInput
+          aria-label="Buscar usuáries"
+          placeholder="Buscar por nome ou e-mail..."
+          value={search}
+          onChange={changeSearch}
+          className="flex-1"
+        />
+        {!list.scrolling && <Pager compact page={page} totalPages={list.totalPages} onChange={setPage} />}
+      </div>
 
       {list.isPending ? (
         <Spinner className="py-20" />
@@ -91,30 +96,15 @@ export function SuperAdminPage() {
 
       {list.scrolling && <InfiniteSentinel {...list.more} />}
 
-      {!list.scrolling && list.totalPages > 1 && (
-        <div className="flex items-center justify-center gap-3 pt-2">
-          <Button
-            variant="outline"
-            size="sm"
-            aria-label="Página anterior"
-            onClick={() => setPage(page - 1)}
-            disabled={page === 0}
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </Button>
-          <span className="text-sm text-muted-foreground">
-            Página {page + 1} de {list.totalPages}
-          </span>
-          <Button
-            variant="outline"
-            size="sm"
-            aria-label="Próxima página"
-            onClick={() => setPage(page + 1)}
-            disabled={page >= list.totalPages - 1}
-          >
-            <ChevronRight className="w-4 h-4" />
-          </Button>
-        </div>
+      {!list.scrolling && (
+        <Pager
+          page={page}
+          totalPages={list.totalPages}
+          onChange={(next) => {
+            window.scrollTo({ top: 0 });
+            setPage(next);
+          }}
+        />
       )}
 
       {changingRole && <ChangeRoleDialog user={changingRole} onClose={() => setChangingRole(null)} />}

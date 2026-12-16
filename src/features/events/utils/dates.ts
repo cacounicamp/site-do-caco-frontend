@@ -50,3 +50,8 @@ export function formatSchedule(start: string, end: string, now = new Date()) {
   }
   return `${formatShortDay(start, now)}, ${formatHour(start)} até ${formatShortDay(end, now)}, ${formatHour(end)}`;
 }
+
+/** O evento tem algum dia dentro do mês? `month` vai de 0 a 11, como no `Date`. */
+export function happensInMonth(start: string, end: string, year: number, month: number) {
+  return new Date(start) < new Date(year, month + 1, 1) && lastDay(start, end) >= new Date(year, month, 1);
+}

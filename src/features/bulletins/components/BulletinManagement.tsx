@@ -1,11 +1,12 @@
 import { MissingRecord } from '@/shared/components/MissingRecord';
 import { useEditRoute } from '@/shared/hooks/useEditRoute';
 import { useState, type ComponentProps } from 'react';
-import { ChevronLeft, ChevronRight, ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react';
+import { ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { IconButton } from '@/shared/ui/icon-button';
 import { SearchInput } from '@/shared/ui/search-input';
 import { AdminList, AdminRow } from '@/shared/components/AdminList';
+import { Pager } from '@/shared/components/Pager';
 import { InfiniteSentinel } from '@/shared/components/InfiniteSentinel';
 import { formatDate } from '@/shared/utils/dates';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
@@ -106,9 +107,14 @@ export function BulletinManagement({ scope, title, emptyMessage }: BulletinManag
           onChange={setSearch}
           className="w-full max-w-md"
         />
-        <p className="text-sm text-muted-foreground">
-          {totalElements} informe{totalElements !== 1 ? 's' : ''}
-        </p>
+        <div className="flex items-center gap-3">
+          <p className="text-sm text-muted-foreground">
+            {totalElements} informe{totalElements !== 1 ? 's' : ''}
+          </p>
+          {!list.scrolling && (
+            <Pager compact page={page} totalPages={totalPages} disabled={isPlaceholderData} onChange={setPage} />
+          )}
+        </div>
       </div>
 
       {filtered.length === 0 ? (
@@ -151,30 +157,16 @@ export function BulletinManagement({ scope, title, emptyMessage }: BulletinManag
       {/* A busca só olha o que já veio: rolando atrás dela, baixaríamos a lista inteira */}
       {list.scrolling && !search && <InfiniteSentinel {...list.more} />}
 
-      {!list.scrolling && totalPages > 1 && (
-        <div className="flex items-center justify-between">
-          <span className="text-sm text-muted-foreground">
-            Página {page + 1} de {totalPages}
-          </span>
-          <div className="flex gap-2">
-            <IconButton
-              label="Página anterior"
-              variant="outline"
-              onClick={() => setPage(page - 1)}
-              disabled={page === 0 || isPlaceholderData}
-            >
-              <ChevronLeft />
-            </IconButton>
-            <IconButton
-              label="Próxima página"
-              variant="outline"
-              onClick={() => setPage(page + 1)}
-              disabled={page >= totalPages - 1 || isPlaceholderData}
-            >
-              <ChevronRight />
-            </IconButton>
-          </div>
-        </div>
+      {!list.scrolling && (
+        <Pager
+          page={page}
+          totalPages={totalPages}
+          disabled={isPlaceholderData}
+          onChange={(next) => {
+            window.scrollTo({ top: 0 });
+            setPage(next);
+          }}
+        />
       )}
 
       <ConfirmDeleteDialog

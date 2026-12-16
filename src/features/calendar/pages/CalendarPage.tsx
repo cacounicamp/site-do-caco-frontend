@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { useMonthEvents, type EventSummary } from '@/features/events';
+import { happensInMonth, useMonthEvents, type EventSummary } from '@/features/events';
 import { Spinner } from '@/shared/components/Spinner';
 import { LoadError } from '@/shared/components/LoadError';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
@@ -60,7 +60,13 @@ export function CalendarPage() {
             <MonthGrid currentDate={currentDate} events={events} onEventClick={setSelectedEvent} />
           </div>
           <div className="lg:hidden">
-            <MobileCalendarView events={events} onNextMonth={() => changeMonth(1)} />
+            <MobileCalendarView
+              // O backend manda também uma semana de cada mês vizinho
+              events={events.filter((event) =>
+                happensInMonth(event.startDate, event.endDate, currentDate.getFullYear(), currentDate.getMonth()),
+              )}
+              onNextMonth={() => changeMonth(1)}
+            />
           </div>
         </>
       )}

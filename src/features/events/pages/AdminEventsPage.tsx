@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
-import { ChoiceChips } from '@/shared/ui/choice-chips';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
+import { LineTabsList, LineTabsTrigger, Tabs } from '@/shared/ui/tabs';
 import { SearchInput } from '@/shared/ui/search-input';
 import { Button } from '@/shared/ui/button';
 import { MissingRecord } from '@/shared/components/MissingRecord';
@@ -25,18 +26,13 @@ interface Filters {
   importance: string;
 }
 
-const FILTERS: { key: keyof Filters; label: string; options: [value: string, text: string][] }[] = [
-  {
-    key: 'period',
-    label: 'Período',
-    options: [
-      ['ALL', 'Todos'],
-      ['UPCOMING', 'Próximos'],
-      ['PAST', 'Passados'],
-    ],
-  },
-  { key: 'importance', label: 'Destaque', options: [['ALL', 'Todos'], ...Object.entries(EVENT_IMPORTANCE)] },
+const PERIODS = [
+  ['UPCOMING', 'Próximos'],
+  ['PAST', 'Passados'],
+  ['ALL', 'Todos'],
 ];
+
+const IMPORTANCES = [['ALL', 'Qualquer destaque'], ...Object.entries(EVENT_IMPORTANCE)];
 
 function matches(event: EventSummary, search: string, filters: Filters) {
   const text = search.toLowerCase();
@@ -104,27 +100,43 @@ export function AdminEventsPage() {
         onContinue={() => create()}
       />
 
-      <div className="space-y-4">
-        <SearchInput
-          aria-label="Buscar eventos"
-          placeholder="Buscar por título, local ou endereço..."
-          value={search}
-          onChange={setSearch}
-          className="max-w-md"
-        />
-
-        <div className="flex flex-col gap-3">
-          {FILTERS.map(({ key, label, options }) => (
-            <div key={key} className="flex flex-wrap gap-2 items-center">
-              <span className="text-xs font-semibold text-muted-foreground uppercase mr-2 w-20">{label}:</span>
-              <ChoiceChips
-                options={options}
-                value={filters[key]}
-                onChange={(value) => setFilters((current) => ({ ...current, [key]: value }))}
-              />
-            </div>
-          ))}
+      {/* Uma linha para achar, outra para escolher o período */}
+      <div className="space-y-3">
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <SearchInput
+            aria-label="Buscar eventos"
+            placeholder="Buscar por título, local ou endereço..."
+            value={search}
+            onChange={setSearch}
+            className="sm:flex-1"
+          />
+          <Select
+            value={filters.importance}
+            // O Radix emite '' quando a lista muda: não é uma escolha
+            onValueChange={(importance) => importance && setFilters({ ...filters, importance })}
+          >
+            <SelectTrigger aria-label="Filtrar por destaque" className="sm:w-52">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {IMPORTANCES.map(([value, text]) => (
+                <SelectItem key={value} value={value}>
+                  {text}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
+
+        <Tabs value={filters.period} onValueChange={(period) => setFilters({ ...filters, period })}>
+          <LineTabsList>
+            {PERIODS.map(([value, text]) => (
+              <LineTabsTrigger key={value} value={value}>
+                {text}
+              </LineTabsTrigger>
+            ))}
+          </LineTabsList>
+        </Tabs>
       </div>
 
       {events.isPending ? (

@@ -2,7 +2,7 @@ import { MissingRecord } from '@/shared/components/MissingRecord';
 import { useRecord } from '@/shared/hooks/useRecord';
 import { useEditRoute } from '@/shared/hooks/useEditRoute';
 import { useState } from 'react';
-import { ExternalLink, MapPin, Pencil, RefreshCw, Trash2 } from 'lucide-react';
+import { MapPin, Pencil, RefreshCw, Trash2 } from 'lucide-react';
 import { IconButton } from '@/shared/ui/icon-button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
@@ -11,6 +11,7 @@ import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { useConfirmLeave, useDiscardChanges } from '@/shared/hooks/useUnsavedChanges';
 import { cn } from '@/shared/lib/utils';
 import type { Location } from '../api/locationsApi';
+import { LocationMap } from '../components/LocationMap';
 import { LocationForm } from '../components/admin/LocationForm';
 import { useDeleteLocation, useLocations } from '../hooks/useLocations';
 
@@ -84,21 +85,12 @@ export function AdminLocationsPage() {
               {locations.map((location) => (
                 <li
                   key={location.id}
-                  className="rounded-lg border p-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+                  className="rounded-lg border p-3 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"
                 >
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <p className="font-medium">{location.name}</p>
                     {location.address && <p className="text-sm text-muted-foreground">{location.address}</p>}
-                    {location.locationUrl && (
-                      <a
-                        href={location.locationUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-primary hover:underline inline-flex items-center gap-1"
-                      >
-                        Ver mapa <ExternalLink className="h-3 w-3" />
-                      </a>
-                    )}
+                    {location.locationUrl && <LocationMap url={location.locationUrl} name={location.name} />}
                   </div>
                   <div className="flex items-center gap-1 self-end sm:self-auto">
                     <IconButton label="Editar" onClick={() => edit(location)}>
