@@ -13,6 +13,7 @@ export const galleryKeys = {
   pending: ['gallery', 'moderation', 'pending'] as const,
   pendingCount: ['gallery', 'moderation', 'count'] as const,
   reports: ['gallery', 'moderation', 'reports'] as const,
+  reportCount: ['gallery', 'moderation', 'reports', 'count'] as const,
 };
 
 // ---------- Estudante ----------
@@ -55,6 +56,15 @@ export function usePendingCount() {
   return useQuery({
     queryKey: galleryKeys.pendingCount,
     queryFn: () => galleryApi.listPending(0, 1),
+    select: (page) => page.totalElements ?? 0,
+    refetchInterval: 60_000,
+  });
+}
+
+export function useReportCount() {
+  return useQuery({
+    queryKey: galleryKeys.reportCount,
+    queryFn: () => galleryApi.listReports(0, 1),
     select: (page) => page.totalElements ?? 0,
     refetchInterval: 60_000,
   });

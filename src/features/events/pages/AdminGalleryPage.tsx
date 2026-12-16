@@ -10,7 +10,8 @@ import { GalleryMedia } from '../components/GalleryMedia';
 import { EventsAdminTabs } from '../components/admin/EventsAdminTabs';
 import { Paged } from '../components/admin/moderation/Paged';
 import { PendingTab } from '../components/admin/moderation/PendingTab';
-import { useDismissReport, useReports, useTakeDown } from '../hooks/useGallery';
+import { CountBadge } from '@/shared/ui/count-badge';
+import { useDismissReport, usePendingCount, useReportCount, useReports, useTakeDown } from '../hooks/useGallery';
 import { formatDay } from '../utils/dates';
 
 const GRID = 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3';
@@ -125,6 +126,8 @@ function ReportsTab() {
 
 export function AdminGalleryPage() {
   usePageTitle('Moderação da galeria');
+  const { data: pending = 0 } = usePendingCount();
+  const { data: reports = 0 } = useReportCount();
 
   return (
     <div className="space-y-6">
@@ -139,8 +142,14 @@ export function AdminGalleryPage() {
 
       <Tabs defaultValue="pending">
         <LineTabsList className="mb-6">
-          <LineTabsTrigger value="pending">Para revisar</LineTabsTrigger>
-          <LineTabsTrigger value="reports">Denúncias</LineTabsTrigger>
+          <LineTabsTrigger value="pending" className="gap-2">
+            Para revisar
+            <CountBadge count={pending} label="envios" />
+          </LineTabsTrigger>
+          <LineTabsTrigger value="reports" className="gap-2">
+            Denúncias
+            <CountBadge count={reports} label="em aberto" alert />
+          </LineTabsTrigger>
         </LineTabsList>
         <TabsContent value="pending">
           <PendingTab />

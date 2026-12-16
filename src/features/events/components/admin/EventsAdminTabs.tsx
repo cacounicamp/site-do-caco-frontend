@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/shared/lib/utils';
-import { usePendingCount } from '../../hooks/useGallery';
+import { CountBadge } from '@/shared/ui/count-badge';
+import { usePendingCount, useReportCount } from '../../hooks/useGallery';
 
 const TABS = [
   { to: '/admin/eventos', label: 'Eventos' },
@@ -11,6 +12,7 @@ const TABS = [
 export function EventsAdminTabs() {
   const { pathname } = useLocation();
   const { data: pending = 0 } = usePendingCount();
+  const { data: reports = 0 } = useReportCount();
 
   return (
     <nav aria-label="Seções de eventos" className="flex gap-1 border-b">
@@ -27,10 +29,11 @@ export function EventsAdminTabs() {
           )}
         >
           {label}
-          {to.endsWith('galeria') && pending > 0 && (
-            <span className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold leading-none text-primary-foreground">
-              {pending}
-            </span>
+          {to.endsWith('galeria') && (
+            <>
+              <CountBadge count={pending} label="para revisar" />
+              <CountBadge count={reports} label="denúncias" alert />
+            </>
           )}
         </Link>
       ))}
