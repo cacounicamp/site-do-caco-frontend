@@ -1,11 +1,13 @@
 import { useState, type KeyboardEvent, type TouchEvent } from 'react';
-import { ChevronLeft, ChevronRight, Play, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Flag, X } from 'lucide-react';
 import { MarkdownContent } from '@/shared/components/editor/MarkdownContent';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/shared/ui/dialog';
 import { IconButton } from '@/shared/ui/icon-button';
 import { cn } from '@/shared/lib/utils';
 import type { GalleryItem } from '../api/eventsApi';
 import { GalleryMedia } from './GalleryMedia';
+import { MediaThumb } from './MediaThumb';
+import { isVideoFile } from '../utils/media';
 
 // Distância mínima (em px) para o arrasto do dedo trocar de item
 const MIN_SWIPE = 50;
@@ -18,10 +20,11 @@ interface GalleryViewerProps {
   /** Item aberto, ou `null` com o visor fechado. */
   index: number | null;
   onChange: (index: number | null) => void;
+  onReport: (item: GalleryItem) => void;
 }
 
 /** A foto ou o vídeo em uma janela sobre a página do evento, com as miniaturas embaixo. */
-export function GalleryViewer({ title, items, index, onChange }: GalleryViewerProps) {
+export function GalleryViewer({ title, items, index, onChange, onReport }: GalleryViewerProps) {
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const item = index === null ? undefined : items[index];
   const several = items.length > 1;
@@ -62,11 +65,16 @@ export function GalleryViewer({ title, items, index, onChange }: GalleryViewerPr
                   Galeria · <span data-position>{`${index + 1} de ${items.length}`}</span>
                 </p>
               </div>
-              <DialogClose asChild>
-                <IconButton label="Fechar">
-                  <X />
+              <div className="flex shrink-0 items-center gap-1">
+                <IconButton label="Denunciar" onClick={() => onReport(item)}>
+                  <Flag />
                 </IconButton>
-              </DialogClose>
+                <DialogClose asChild>
+                  <IconButton label="Fechar">
+                    <X />
+                  </IconButton>
+                </DialogClose>
+              </div>
             </div>
 
             <div
@@ -80,7 +88,13 @@ export function GalleryViewer({ title, items, index, onChange }: GalleryViewerPr
                 type={item.type}
                 url={item.mediaUrl}
                 alt={`Galeria ${index + 1}`}
-                className={item.type === 'IMAGE' ? 'h-full !object-contain !bg-transparent' : 'aspect-video max-h-full'}
+                className={
+                  item.type === 'IMAGE'
+                    ? 'h-full !object-contain !bg-transparent'
+                    : isVideoFile(item.mediaUrl)
+                      ? 'h-full !bg-transparent'
+                      : 'aspect-video max-h-full'
+                }
               />
               {several && (
                 <>
@@ -95,9 +109,13 @@ export function GalleryViewer({ title, items, index, onChange }: GalleryViewerPr
             </div>
 
             {item.caption && (
-              <div className="mx-auto max-h-24 max-w-2xl shrink-0 overflow-y-auto text-center [&_p:last-child]:mb-0">
+              <div className="max-h-[28dvh] min-h-12 shrink-0 overflow-y-auto rounded-lg bg-muted px-4 py-3 text-base [&_p:last-child]:mb-0">
                 <MarkdownContent content={item.caption} />
               </div>
+            )}
+
+            {item.authorName && (
+              <p className="text-center text-xs text-muted-foreground">Enviado por {item.authorName}</p>
             )}
 
             {several && (
@@ -114,11 +132,13 @@ export function GalleryViewer({ title, items, index, onChange }: GalleryViewerPr
                       position === index ? 'border-primary' : 'opacity-50 hover:opacity-100',
                     )}
                   >
-                    {media.type === 'IMAGE' ? (
-                      <img src={media.mediaUrl} alt="" loading="lazy" className="h-full w-full object-cover" />
-                    ) : (
-                      <Play className="h-5 w-5" />
-                    )}
+                    <MediaThumb
+                      type={media.type}
+                      url={media.mediaUrl}
+                      thumbnailUrl={media.thumbnailUrl}
+                      fit="contain"
+                      className="h-full w-full"
+                    />
                   </button>
                 ))}
               </div>

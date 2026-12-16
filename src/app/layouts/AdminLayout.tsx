@@ -1,5 +1,6 @@
 import { Calendar, FileText, GraduationCap, House, Image, MapPin, MessageCircle, ShieldAlert } from 'lucide-react';
 import { PanelLayout, type PanelNavItem } from '@/app/layouts/PanelLayout';
+import { usePendingGalleryCount } from '@/features/events';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { isSuperAdmin } from '@/shared/lib/roles';
 
@@ -22,7 +23,9 @@ const superAdminNavItem: PanelNavItem = {
 
 export function AdminLayout() {
   const { user } = useAuth();
-  const items = isSuperAdmin(user?.role) ? [...baseNavItems, superAdminNavItem] : baseNavItems;
+  const { data: pending = 0 } = usePendingGalleryCount();
+  const base = baseNavItems.map((item) => (item.to === '/admin/eventos' ? { ...item, badge: pending } : item));
+  const items = isSuperAdmin(user?.role) ? [...base, superAdminNavItem] : base;
 
   return <PanelLayout title="Painel Admin" items={items} showLogo />;
 }

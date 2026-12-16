@@ -1,5 +1,13 @@
 import type { GalleryItem } from '../api/eventsApi';
 
+const YOUTUBE_ID = /(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/)([\w-]{6,})/i;
+
+/** A capa de um vídeo do YouTube. O Vimeo não tem um endereço que dê para montar. */
+export function getVideoThumbnailUrl(url: string) {
+  const id = url.match(YOUTUBE_ID)?.[1];
+  return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
+}
+
 /** Endereço para tocar um vídeo do YouTube ou Vimeo num iframe. */
 export function getEmbedUrl(url: string) {
   const youtube = url.match(/(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/)([\w-]{6,})/i);

@@ -12,6 +12,8 @@ export interface PanelNavItem {
   icon: LucideIcon;
   /** Área restrita: fica separada das demais e em destaque. */
   restricted?: boolean;
+  /** Quantas coisas esperam atenção ali. Zero não aparece. */
+  badge?: number;
 }
 
 /** Logo do site: leva de volta para fora do painel. */
@@ -32,7 +34,7 @@ function PanelNav({ items, onNavigate }: { items: PanelNavItem[]; onNavigate?: (
     .filter(({ to }) => pathname === to || pathname.startsWith(`${to}/`))
     .sort((a, b) => b.to.length - a.to.length);
 
-  return items.map(({ to, label, icon: Icon, restricted }) => (
+  return items.map(({ to, label, icon: Icon, restricted, badge }) => (
     <div key={to}>
       {restricted && <div className="my-2 border-t border-dashed border-border/60" />}
       <Link
@@ -49,6 +51,11 @@ function PanelNav({ items, onNavigate }: { items: PanelNavItem[]; onNavigate?: (
       >
         <Icon className="h-4 w-4" />
         {label}
+        {Boolean(badge) && (
+          <span className="ml-auto flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold leading-none text-primary-foreground">
+            {badge}
+          </span>
+        )}
       </Link>
     </div>
   ));

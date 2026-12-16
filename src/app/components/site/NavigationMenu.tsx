@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Construction, Home, Menu, Sticker } from 'lucide-react';
+import { Construction, Github, Home, Menu, Sticker } from 'lucide-react';
+import { site } from '@/config/site';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/shared/ui/sheet';
@@ -54,6 +55,15 @@ export function NavigationMenu() {
             );
           })}
         </nav>
+        <a
+          href={site.github.frontend}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 flex items-center gap-3 border-t px-4 pt-5 text-sm text-muted-foreground hover:text-foreground"
+        >
+          <Github className="h-4 w-4 shrink-0" />
+          Contribua no GitHub
+        </a>
       </SheetContent>
     </Sheet>
   );

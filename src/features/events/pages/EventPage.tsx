@@ -13,7 +13,7 @@ import { IconButton } from '@/shared/ui/icon-button';
 import { LineTabsList, LineTabsTrigger, Tabs, TabsContent } from '@/shared/ui/tabs';
 import type { EventDetail } from '../api/eventsApi';
 import { DateBlock } from '../components/DateBlock';
-import { EventGallery } from '../components/EventGallery';
+import { EventGallerySection } from '../components/gallery/EventGallerySection';
 import { EventTags } from '../components/EventTags';
 import { MapFrame } from '../components/LocationMap';
 import { isMapEmbedUrl } from '../utils/maps';
@@ -78,6 +78,8 @@ export function EventPage() {
   }
 
   const { location } = event;
+  // A galeria recebe envios a partir do começo do evento
+  const started = new Date(event.startDate) <= new Date();
   const addToCalendar = () =>
     downloadCalendarFile(
       {
@@ -154,7 +156,7 @@ export function EventPage() {
         )}
       </header>
 
-      {event.gallery.length > 0 ? (
+      {event.gallery.length > 0 || started ? (
         <Tabs defaultValue={params.get('aba') === 'galeria' ? 'gallery' : 'about'}>
           <LineTabsList>
             <LineTabsTrigger value="about">Sobre</LineTabsTrigger>
@@ -164,7 +166,7 @@ export function EventPage() {
             {about}
           </TabsContent>
           <TabsContent value="gallery" className="pt-4">
-            <EventGallery title={event.title} items={event.gallery} />
+            <EventGallerySection event={event} started={started} />
           </TabsContent>
         </Tabs>
       ) : (

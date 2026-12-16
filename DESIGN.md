@@ -116,6 +116,7 @@ aproveita a largura que sobra.
 - Toda mudança no hover é **instantânea**: nada de `transition`.
 - Nada **muda de tamanho nem de posição** no hover. Sem `scale`, sem subir o card, sem zoom.
 - Hover muda só cor de fundo, cor de borda ou sublinhado.
+- O switch desliza ao trocar de estado (parado para quem pede menos movimento).
 - Menus e diálogos abrem na hora. O menu lateral e as folhas que sobem de baixo (no celular) deslizam
   para entrar e sair; para quem pede menos movimento, aparecem na hora.
 - O cabeçalho é meio transparente, com o fundo desfocado, e desliza para sair e voltar conforme a

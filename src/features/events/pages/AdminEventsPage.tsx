@@ -16,6 +16,7 @@ import type { EventSummary } from '../api/eventsApi';
 import { AdminList } from '@/shared/components/AdminList';
 import { AdminEventRow } from '../components/admin/AdminEventRow';
 import { EventForm } from '../components/admin/EventForm';
+import { EventsAdminTabs } from '../components/admin/EventsAdminTabs';
 import { useDeleteEvent, useEventToEdit, useManagedEvents } from '../hooks/useEvents';
 import { EVENT_IMPORTANCE } from '../labels';
 import { eventDraftKey } from '../schemas/eventSchema';
@@ -93,6 +94,8 @@ export function AdminEventsPage() {
           <Plus className="w-4 h-4" /> Novo evento
         </Button>
       </div>
+
+      <EventsAdminTabs />
 
       <StoredDraftAlert
         draftKey={eventDraftKey(user?.id)}
