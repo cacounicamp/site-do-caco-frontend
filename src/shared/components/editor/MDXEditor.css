@@ -262,3 +262,27 @@
 .mdx-editor-wrapper ul ul ul {
   list-style: square;
 }
+
+/* No celular a largura é do texto */
+@media (max-width: 767px) {
+  .mdx-editor-wrapper .mdxeditor-root-contenteditable {
+    padding: 0.75rem;
+  }
+
+  /* Uma linha só, que rola para o lado */
+  .mdx-editor-wrapper .mdxeditor-toolbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0.375rem;
+    border-radius: 0;
+  }
+
+  .mdx-editor-wrapper .mdxeditor-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mdx-editor-wrapper .mdxeditor-toolbar > * {
+    flex-shrink: 0;
+  }
+}

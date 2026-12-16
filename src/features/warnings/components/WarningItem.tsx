@@ -24,8 +24,8 @@ export function WarningItem({ warning, onEdit, onDelete, onExpire }: WarningItem
   return (
     <Card className={cn(!isActive && 'opacity-60')}>
       <CardContent className="p-3 sm:p-4">
-        <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4">
-          <div className="flex-1 space-y-3">
+        <div>
+          <div className="space-y-3">
             <div className="flex items-center gap-2 flex-wrap">
               <severity.icon
                 className={cn('h-8 w-8 rounded-full p-1.5', severity.alert)}
@@ -37,6 +37,23 @@ export function WarningItem({ warning, onEdit, onDelete, onExpire }: WarningItem
                   Inativo
                 </span>
               )}
+              <div className="ml-auto flex gap-1">
+                {isActive && onExpire && (
+                  <IconButton label="Encerrar agora" onClick={() => onExpire(warning.id)}>
+                    <XCircle />
+                  </IconButton>
+                )}
+                <IconButton label="Editar aviso" onClick={() => onEdit(warning)}>
+                  <Pencil />
+                </IconButton>
+                <IconButton
+                  label="Excluir aviso"
+                  className="text-destructive hover:text-destructive"
+                  onClick={() => onDelete(warning.id)}
+                >
+                  <Trash2 />
+                </IconButton>
+              </div>
             </div>
 
             <div className="text-sm [&_a]:underline [&_p+p]:mt-2">
@@ -53,24 +70,6 @@ export function WarningItem({ warning, onEdit, onDelete, onExpire }: WarningItem
                 <strong className="font-medium">Término:</strong> {formatDateTime(warning.expiresAt)}
               </span>
             </div>
-          </div>
-
-          <div className="flex justify-end gap-1 sm:flex-shrink-0">
-            {isActive && onExpire && (
-              <IconButton label="Encerrar agora" onClick={() => onExpire(warning.id)}>
-                <XCircle />
-              </IconButton>
-            )}
-            <IconButton label="Editar aviso" onClick={() => onEdit(warning)}>
-              <Pencil />
-            </IconButton>
-            <IconButton
-              label="Excluir aviso"
-              className="text-destructive hover:text-destructive"
-              onClick={() => onDelete(warning.id)}
-            >
-              <Trash2 />
-            </IconButton>
           </div>
         </div>
       </CardContent>

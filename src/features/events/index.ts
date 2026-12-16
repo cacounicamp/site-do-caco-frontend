@@ -7,3 +7,5 @@ export { EVENT_STATUS } from './labels';
 export { formatDay, formatHour, formatHours, formatSchedule, isSameDay, lastDay } from './utils/dates';
 export { LiveDot } from './components/LiveDot';
 export { PastEvents } from './components/PastEvents';
+export { LocationMap } from './components/LocationMap';
+export { happensInMonth } from './utils/dates';

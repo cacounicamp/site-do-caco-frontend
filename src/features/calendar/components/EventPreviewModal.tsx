@@ -1,8 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import { Dialog, DialogContent, DialogTitle, DialogFooter } from '@/shared/ui/dialog';
 import { Button } from '@/shared/ui/button';
-import { MapPin, Calendar, ExternalLink } from 'lucide-react';
-import { EventTags, formatSchedule, type EventSummary } from '@/features/events';
+import { MapPin, Calendar } from 'lucide-react';
+import { EventTags, formatSchedule, LocationMap, type EventSummary } from '@/features/events';
 
 interface EventPreviewModalProps {
   event: EventSummary | null;
@@ -52,20 +52,13 @@ export function EventPreviewModal({ event, open, onClose }: EventPreviewModalPro
             {event.location && (
               <div className="flex items-start gap-3 text-sm">
                 <MapPin className="w-5 h-5 text-muted-foreground shrink-0 mt-0.5" />
-                <div>
+                <div className="min-w-0 flex-1">
                   <div className="font-medium">{event.location.name}</div>
                   {event.location.address && (
                     <div className="text-muted-foreground text-xs">{event.location.address}</div>
                   )}
                   {event.location.locationUrl && (
-                    <a
-                      href={event.location.locationUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-primary hover:underline text-xs inline-flex items-center gap-1 mt-1"
-                    >
-                      Ver no mapa <ExternalLink className="w-3 h-3" />
-                    </a>
+                    <LocationMap url={event.location.locationUrl} name={event.location.name} />
                   )}
                 </div>
               </div>

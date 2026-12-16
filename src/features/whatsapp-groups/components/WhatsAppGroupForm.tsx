@@ -3,7 +3,7 @@ import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2, Plus, Save } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
+import { FormCard } from '@/shared/components/form/FormCard';
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
@@ -72,78 +72,71 @@ export function WhatsAppGroupForm({ group, onClose }: WhatsAppGroupFormProps) {
   });
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{isUpdate ? 'Editar grupo' : 'Novo grupo'}</CardTitle>
-        <CardDescription>Defina o curso, o ano de ingresso e o link do grupo de WhatsApp.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={submit} noValidate className="grid grid-cols-1 md:grid-cols-4 gap-3">
-          {hasDraft && (
-            <div className="md:col-span-4">
-              <DraftBanner onDiscard={discardDraft} />
-            </div>
-          )}
-
-          <div className="space-y-2">
-            <Label htmlFor="group-course">Curso</Label>
-            <Controller
-              name="course"
-              control={control}
-              render={({ field }) => (
-                <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger id="group-course">
-                    <SelectValue placeholder="Selecione" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {Object.entries(COURSES).map(([value, label]) => (
-                      <SelectItem key={value} value={value}>
-                        {label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
-            />
-            <FieldError error={errors.course} />
+    <FormCard
+      title={isUpdate ? 'Editar grupo' : 'Novo grupo'}
+      description="Defina o curso, o ano de ingresso e o link do grupo de WhatsApp."
+      collapsible={!isUpdate}
+    >
+      <form onSubmit={submit} noValidate className="grid grid-cols-1 md:grid-cols-4 gap-3">
+        {hasDraft && (
+          <div className="md:col-span-4">
+            <DraftBanner onDiscard={discardDraft} />
           </div>
+        )}
 
-          <div className="space-y-2">
-            <Label htmlFor="group-year">Ano de ingresso</Label>
-            <Input id="group-year" type="number" min="2000" max="2100" {...register('entryYear')} />
-            <FieldError error={errors.entryYear} />
-          </div>
-
-          <div className="space-y-2 md:col-span-2">
-            <Label htmlFor="group-link">Link do grupo</Label>
-            <Input
-              id="group-link"
-              type="url"
-              placeholder="https://chat.whatsapp.com/..."
-              {...register('whatsappLink')}
-            />
-            <FieldError error={errors.whatsappLink} />
-          </div>
-
-          <div className="md:col-span-4 flex flex-col sm:flex-row gap-2 justify-end pt-2">
-            {isUpdate && (
-              <Button type="button" variant="ghost" onClick={() => confirmClose(onClose)}>
-                Cancelar edição
-              </Button>
+        <div className="space-y-2">
+          <Label htmlFor="group-course">Curso</Label>
+          <Controller
+            name="course"
+            control={control}
+            render={({ field }) => (
+              <Select value={field.value} onValueChange={field.onChange}>
+                <SelectTrigger id="group-course">
+                  <SelectValue placeholder="Selecione" />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.entries(COURSES).map(([value, label]) => (
+                    <SelectItem key={value} value={value}>
+                      {label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             )}
-            <Button type="submit" disabled={save.isPending}>
-              {save.isPending ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : isUpdate ? (
-                <Save className="h-4 w-4" />
-              ) : (
-                <Plus className="h-4 w-4" />
-              )}
-              {save.isPending ? 'Salvando...' : isUpdate ? 'Salvar alterações' : 'Criar grupo'}
+          />
+          <FieldError error={errors.course} />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="group-year">Ano de ingresso</Label>
+          <Input id="group-year" type="number" min="2000" max="2100" {...register('entryYear')} />
+          <FieldError error={errors.entryYear} />
+        </div>
+
+        <div className="space-y-2 md:col-span-2">
+          <Label htmlFor="group-link">Link do grupo</Label>
+          <Input id="group-link" type="url" placeholder="https://chat.whatsapp.com/..." {...register('whatsappLink')} />
+          <FieldError error={errors.whatsappLink} />
+        </div>
+
+        <div className="md:col-span-4 flex flex-col sm:flex-row gap-2 justify-end pt-2">
+          {isUpdate && (
+            <Button type="button" variant="ghost" onClick={() => confirmClose(onClose)}>
+              Cancelar edição
             </Button>
-          </div>
-        </form>
-      </CardContent>
-    </Card>
+          )}
+          <Button type="submit" disabled={save.isPending}>
+            {save.isPending ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : isUpdate ? (
+              <Save className="h-4 w-4" />
+            ) : (
+              <Plus className="h-4 w-4" />
+            )}
+            {save.isPending ? 'Salvando...' : isUpdate ? 'Salvar alterações' : 'Criar grupo'}
+          </Button>
+        </div>
+      </form>
+    </FormCard>
   );
 }

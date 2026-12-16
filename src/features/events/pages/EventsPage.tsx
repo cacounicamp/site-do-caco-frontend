@@ -15,13 +15,15 @@ const PAGE_SIZE = 12;
 
 interface EventListProps {
   period: EventPeriod;
+  list: ReturnType<typeof useEventList>;
   page: number;
   onPageChange: (page: number) => void;
 }
 
-function EventList({ period, page, onPageChange }: EventListProps) {
-  const list = usePagedList(eventKeys.list(period), (next) => eventsApi.list(period, next, PAGE_SIZE), page);
+const useEventList = (period: EventPeriod, page: number) =>
+  usePagedList(eventKeys.list(period), (next) => eventsApi.list(period, next, PAGE_SIZE), page);
 
+function EventList({ period, list, page, onPageChange }: EventListProps) {
   if (list.isPending) return <Spinner className="min-h-[40vh]" />;
   if (list.error) return <LoadError message={list.error.message} onRetry={list.refetch} />;
 
@@ -58,6 +60,8 @@ export function EventsPage() {
   const period: EventPeriod = params.get('ver') === 'passados' ? 'past' : 'upcoming';
   const page = Math.max(0, Math.floor(Number(params.get('pagina')) || 1) - 1);
 
+  const list = useEventList(period, page);
+
   const changePeriod = (value: string) => setParams(value === 'past' ? { ver: 'passados' } : {}, { replace: true });
 
   const changePage = (next: number) => {
@@ -73,12 +77,25 @@ export function EventsPage() {
       <h1 className="mb-4 text-3xl font-bold">Eventos</h1>
 
       <Tabs value={period} onValueChange={changePeriod}>
-        <LineTabsList className="mb-6">
-          <LineTabsTrigger value="upcoming">Próximos</LineTabsTrigger>
-          <LineTabsTrigger value="past">Já aconteceram</LineTabsTrigger>
-        </LineTabsList>
+        <div className="relative mb-6">
+          <LineTabsList>
+            <LineTabsTrigger value="upcoming">Próximos</LineTabsTrigger>
+            <LineTabsTrigger value="past">Já aconteceram</LineTabsTrigger>
+          </LineTabsList>
+          {!list.scrolling && !list.error && (
+            <div className="absolute inset-y-0 right-0 flex items-center">
+              <Pager
+                compact
+                page={page}
+                totalPages={list.totalPages}
+                disabled={list.isPlaceholderData}
+                onChange={changePage}
+              />
+            </div>
+          )}
+        </div>
         <TabsContent value={period}>
-          <EventList key={period} period={period} page={page} onPageChange={changePage} />
+          <EventList key={period} period={period} list={list} page={page} onPageChange={changePage} />
         </TabsContent>
       </Tabs>
     </div>

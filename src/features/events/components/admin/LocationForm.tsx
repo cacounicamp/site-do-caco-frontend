@@ -3,7 +3,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2, Plus } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
+import { FormCard } from '@/shared/components/form/FormCard';
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { useToast } from '@/shared/ui/use-toast';
@@ -76,59 +76,57 @@ export function LocationForm({ location, onClose }: LocationFormProps) {
   const saving = saveLocation.isPending;
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{isUpdate ? 'Editar local' : 'Novo local'}</CardTitle>
-        <CardDescription>
-          {isUpdate ? 'As alterações valem para todos os eventos que usam este local.' : 'Só o nome é obrigatório.'}
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={submit} noValidate className="space-y-3">
-          {hasDraft && <DraftBanner onDiscard={discardDraft} />}
+    <FormCard
+      title={isUpdate ? 'Editar local' : 'Novo local'}
+      description={
+        isUpdate ? 'As alterações valem para todos os eventos que usam este local.' : 'Só o nome é obrigatório.'
+      }
+      collapsible={!isUpdate}
+    >
+      <form onSubmit={submit} noValidate className="space-y-3">
+        {hasDraft && <DraftBanner onDiscard={discardDraft} />}
 
-          <div className="space-y-2">
-            <Label htmlFor="location-name">Nome</Label>
-            <Input id="location-name" placeholder="Ex: Auditório do IC" {...register('name')} />
-            <FieldError error={errors.name} />
-          </div>
+        <div className="space-y-2">
+          <Label htmlFor="location-name">Nome</Label>
+          <Input id="location-name" placeholder="Ex: Auditório do IC" {...register('name')} />
+          <FieldError error={errors.name} />
+        </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="location-address">Endereço</Label>
-            <Input
-              id="location-address"
-              placeholder="Ex: Av. Albert Einstein, 1251 - Cidade Universitária, Campinas - SP"
-              {...register('address')}
-            />
-            <FieldError error={errors.address} />
-          </div>
+        <div className="space-y-2">
+          <Label htmlFor="location-address">Endereço</Label>
+          <Input
+            id="location-address"
+            placeholder="Ex: Av. Albert Einstein, 1251 - Cidade Universitária, Campinas - SP"
+            {...register('address')}
+          />
+          <FieldError error={errors.address} />
+        </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="location-url">Link do mapa</Label>
-            <Input
-              id="location-url"
-              placeholder="Cole o link ou iframe do Google Maps"
-              {...register('locationUrl', { onChange: extractMapUrl })}
-            />
-            <FieldError error={errors.locationUrl} />
-            <p className="text-xs text-muted-foreground">
-              Para o mapa aparecer na página do evento, use o código de "Incorporar um mapa" do Google Maps.
-            </p>
-          </div>
+        <div className="space-y-2">
+          <Label htmlFor="location-url">Link do mapa</Label>
+          <Input
+            id="location-url"
+            placeholder="Cole aqui o código de Incorporar um mapa"
+            {...register('locationUrl', { onChange: extractMapUrl })}
+          />
+          <FieldError error={errors.locationUrl} />
+          <p className="text-xs text-muted-foreground">
+            No Google Maps: Compartilhar → Incorporar um mapa → Copiar HTML. Pode colar o código inteiro.
+          </p>
+        </div>
 
-          <div className="flex flex-col sm:flex-row gap-2 justify-end pt-2">
-            {isUpdate && (
-              <Button type="button" variant="ghost" onClick={() => confirmClose(onClose)}>
-                Cancelar edição
-              </Button>
-            )}
-            <Button type="submit" disabled={saving}>
-              {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
-              {saving ? 'Salvando...' : isUpdate ? 'Salvar alterações' : 'Criar local'}
+        <div className="flex flex-col sm:flex-row gap-2 justify-end pt-2">
+          {isUpdate && (
+            <Button type="button" variant="ghost" onClick={() => confirmClose(onClose)}>
+              Cancelar edição
             </Button>
-          </div>
-        </form>
-      </CardContent>
-    </Card>
+          )}
+          <Button type="submit" disabled={saving}>
+            {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
+            {saving ? 'Salvando...' : isUpdate ? 'Salvar alterações' : 'Criar local'}
+          </Button>
+        </div>
+      </form>
+    </FormCard>
   );
 }

@@ -13,7 +13,7 @@ export function MainLayout() {
         Pular para o conteúdo
       </a>
       <Header />
-      <main id="conteudo" tabIndex={-1} className="flex-1 pt-16 outline-none">
+      <main id="conteudo" tabIndex={-1} className="min-h-svh flex-1 pt-16 outline-none">
         <PageSuspense>
           <Outlet />
         </PageSuspense>

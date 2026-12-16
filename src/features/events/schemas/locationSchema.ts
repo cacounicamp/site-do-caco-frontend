@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { LocationInput } from '../api/locationsApi';
 
-const isWebUrl = (value: string) => value === '' || /^https?:\/\/\S+$/i.test(value);
+import { isMapEmbedUrl } from '../utils/maps';
 
 export const locationSchema = z.object({
   name: z.string().trim().min(1, 'Informe o nome').max(255, 'No máximo 255 caracteres'),
@@ -10,7 +10,10 @@ export const locationSchema = z.object({
     .string()
     .trim()
     .max(1000, 'No máximo 1000 caracteres')
-    .refine(isWebUrl, 'Use um link que comece com https://'),
+    .refine(
+      (value) => value === '' || isMapEmbedUrl(value),
+      'Use o código de "Incorporar um mapa" do Google Maps (o link começa com https://www.google.com/maps/embed)',
+    ),
 });
 
 export type LocationFormValues = z.infer<typeof locationSchema>;

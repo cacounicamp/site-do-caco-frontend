@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatSchedule, isOvernight, lastDay } from './dates';
+import { happensInMonth, formatSchedule, isOvernight, lastDay } from './dates';
 
 const now = new Date(2026, 0, 1);
 
@@ -23,5 +23,25 @@ describe('datas de eventos', () => {
     expect(formatSchedule('2025-03-14T14:00:00', '2025-03-16T18:00:00', now)).toBe(
       'sex, 14 mar 2025, 14h até dom, 16 mar 2025, 18h',
     );
+  });
+});
+
+describe('happensInMonth', () => {
+  const september = ['2026-09-28T14:00', '2026-09-30T18:00'] as const;
+
+  it('não inclui o mês vizinho, que o backend manda para preencher a grade', () => {
+    expect(happensInMonth(...september, 2026, 8)).toBe(true);
+    expect(happensInMonth(...september, 2026, 9)).toBe(false);
+    expect(happensInMonth(...september, 2026, 7)).toBe(false);
+  });
+
+  it('inclui os dois meses quando o evento atravessa a virada', () => {
+    const across = ['2026-09-30T14:00', '2026-10-02T18:00'] as const;
+    expect(happensInMonth(...across, 2026, 8)).toBe(true);
+    expect(happensInMonth(...across, 2026, 9)).toBe(true);
+  });
+
+  it('não conta a madrugada seguinte', () => {
+    expect(happensInMonth('2026-09-30T22:00', '2026-10-01T02:00', 2026, 9)).toBe(false);
   });
 });

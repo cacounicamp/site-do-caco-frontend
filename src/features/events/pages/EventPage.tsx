@@ -15,13 +15,12 @@ import type { EventDetail } from '../api/eventsApi';
 import { DateBlock } from '../components/DateBlock';
 import { EventGallery } from '../components/EventGallery';
 import { EventTags } from '../components/EventTags';
+import { MapFrame } from '../components/LocationMap';
+import { isMapEmbedUrl } from '../utils/maps';
 import { ParticipationMenu } from '../components/ParticipationMenu';
 import { useEvent } from '../hooks/useEvents';
 import { downloadCalendarFile } from '../utils/calendarFile';
 import { formatSchedule } from '../utils/dates';
-
-// O Google só permite abrir num iframe o link de "Incorporar um mapa"
-const canEmbed = (url: string) => url.includes('/maps/embed');
 
 function LocationDetails({ location }: { location: NonNullable<EventDetail['location']> }) {
   const url = location.locationUrl;
@@ -31,15 +30,8 @@ function LocationDetails({ location }: { location: NonNullable<EventDetail['loca
       <h2 className="font-bold">{location.name}</h2>
       {location.address && <p className="text-sm text-muted-foreground">{location.address}</p>}
       {url &&
-        (canEmbed(url) ? (
-          <iframe
-            title="Mapa do evento"
-            src={url}
-            loading="lazy"
-            allowFullScreen
-            referrerPolicy="no-referrer-when-downgrade"
-            className="h-[240px] w-full rounded-lg border bg-muted"
-          />
+        (isMapEmbedUrl(url) ? (
+          <MapFrame url={url} name={location.name} />
         ) : (
           <a href={url} target="_blank" rel="noreferrer" className="text-sm text-primary hover:underline">
             Ver no mapa

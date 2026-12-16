@@ -88,7 +88,7 @@ export function ScrollResults({ filters, filtered }: ResultsProps) {
         failed={isFetchNextPageError}
         onLoadMore={fetchNextPage}
       />
-      {!hasNextPage && <p className="text-center text-xs text-muted-foreground">Você chegou ao fim da lista.</p>}
+      {!hasNextPage && <p className="mt-10 text-center text-xs text-muted-foreground">Você chegou ao fim da lista.</p>}
     </>
   );
 }

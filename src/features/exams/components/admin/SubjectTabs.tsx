@@ -15,7 +15,7 @@ interface SubjectTabsProps {
   onDelete: (subject: Subject) => void;
 }
 
-/** No celular, uma linha que rola para o lado; em telas maiores, quebra em várias. */
+/** No celular, duas linhas que rolam juntas para o lado; em telas maiores, quebra em várias. */
 export function SubjectTabs({ subjects, selected, onSelect, onAdd, onDelete }: SubjectTabsProps) {
   const [search, setSearch] = useState('');
   const found = useSubjectSearch(search);
@@ -42,7 +42,12 @@ export function SubjectTabs({ subjects, selected, onSelect, onAdd, onDelete }: S
           {found.loading ? 'Buscando...' : found.error ? 'Erro ao buscar disciplinas' : 'Nenhuma disciplina encontrada'}
         </p>
       ) : (
-        <ul className="flex gap-2 overflow-x-auto pb-2 md:flex-wrap md:overflow-visible md:pb-0">
+        <ul
+          className={cn(
+            'grid grid-flow-col justify-start gap-2 overflow-x-auto pb-2 md:flex md:flex-wrap md:overflow-visible md:pb-0',
+            visible.length > 4 && 'grid-rows-2',
+          )}
+        >
           {visible.map((subject) => {
             const active = selectedCode === subject.subjectCode;
             return (
@@ -50,7 +55,7 @@ export function SubjectTabs({ subjects, selected, onSelect, onAdd, onDelete }: S
                 key={subject.subjectCode}
                 ref={active ? activeRef : undefined}
                 className={cn(
-                  'flex shrink-0 items-center rounded-full',
+                  'flex shrink-0 items-center justify-self-start rounded-full',
                   active ? 'bg-info text-info-foreground' : 'bg-muted hover:bg-muted/70',
                 )}
               >

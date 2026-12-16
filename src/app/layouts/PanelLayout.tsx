@@ -84,13 +84,21 @@ export function PanelLayout({ title, items, showLogo = false }: PanelLayoutProps
       </aside>
 
       {/* Mobile Menu Overlay */}
-      {mobileMenuOpen && <div className="fixed inset-0 bg-black/50 z-40 md:hidden" onClick={closeMenu} />}
+      <div
+        aria-hidden
+        className={cn(
+          'fixed inset-0 z-40 bg-black/50 motion-safe:transition-[opacity,visibility] motion-safe:duration-200 md:hidden',
+          mobileMenuOpen ? 'visible opacity-100' : 'invisible opacity-0',
+        )}
+        onClick={closeMenu}
+      />
 
       {/* Sidebar Mobile */}
       <aside
         className={cn(
           'fixed top-0 left-0 h-full w-64 bg-background z-50 transform md:hidden',
-          mobileMenuOpen ? 'translate-x-0' : '-translate-x-full',
+          'motion-safe:transition-[transform,visibility] motion-safe:duration-300 motion-safe:ease-out',
+          mobileMenuOpen ? 'visible translate-x-0' : 'invisible -translate-x-full',
         )}
       >
         <div className="flex items-center justify-between p-6 border-b">

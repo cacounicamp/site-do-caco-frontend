@@ -35,7 +35,7 @@ export function WarningList({ warnings, emptyMessage, onEdit, onDelete, onExpire
 
   return (
     <>
-      <div className="flex flex-wrap gap-2 mb-4">
+      <div className="mb-4 flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {options.map((option) => (
           <button
             key={option.value}
@@ -44,7 +44,7 @@ export function WarningList({ warnings, emptyMessage, onEdit, onDelete, onExpire
             aria-label={option.icon ? `Nível ${option.label.toLowerCase()} (${option.count})` : undefined}
             onClick={() => setFilter(option.value)}
             className={cn(
-              'flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium',
+              'flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium',
               filter === option.value ? option.active : option.inactive,
             )}
           >

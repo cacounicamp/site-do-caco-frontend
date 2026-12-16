@@ -116,7 +116,8 @@ aproveita a largura que sobra.
 - Toda mudança no hover é **instantânea**: nada de `transition`.
 - Nada **muda de tamanho nem de posição** no hover. Sem `scale`, sem subir o card, sem zoom.
 - Hover muda só cor de fundo, cor de borda ou sublinhado.
-- Menus e diálogos abrem na hora.
+- Menus e diálogos abrem na hora. O menu lateral e as folhas que sobem de baixo (no celular) deslizam
+  para entrar e sair; para quem pede menos movimento, aparecem na hora.
 - O cabeçalho é meio transparente, com o fundo desfocado, e desliza para sair e voltar conforme a
   rolagem.
 - Só se move sozinho: o banner, o indicador de envio e o ponto de "Acontecendo agora"

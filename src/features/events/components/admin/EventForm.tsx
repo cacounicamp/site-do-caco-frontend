@@ -194,6 +194,7 @@ export function EventForm({ event, onClose, onDelete }: EventFormProps) {
                 control={control}
                 render={({ field }) => (
                   <MDXEditor
+                    className="max-md:-mx-6 max-md:!rounded-none max-md:!border-x-0"
                     editorKey={String(editorKey)}
                     value={field.value}
                     onChange={field.onChange}
@@ -269,12 +270,12 @@ export function EventForm({ event, onClose, onDelete }: EventFormProps) {
               options={Object.entries(EVENT_IMPORTANCE)}
             />
           </CardContent>
-          <CardFooter className="bg-muted/20 border-t p-4 flex justify-end gap-3">
-            <Button type="button" variant="outline" onClick={close} disabled={saving}>
+          <CardFooter className="flex flex-wrap gap-2 border-t bg-muted/20 p-4">
+            <Button type="button" variant="outline" className="flex-1" onClick={close} disabled={saving}>
               Cancelar
             </Button>
             <PreviewDialog title={values.title ?? ''} image={cropper.previewUrl} content={values.description ?? ''} />
-            <Button type="submit" disabled={saving}>
+            <Button type="submit" className="flex-1" disabled={saving}>
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               {saving ? 'Salvando...' : 'Salvar'}
             </Button>

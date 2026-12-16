@@ -185,12 +185,13 @@ export function BulletinForm({ bulletin, onSave, onClose, saving }: BulletinForm
             <CardTitle>Conteúdo do informe *</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="border rounded-lg overflow-hidden">
+            <div className="max-md:-mx-6">
               <Controller
                 name="content"
                 control={control}
                 render={({ field }) => (
                   <MDXEditor
+                    className="max-md:!rounded-none max-md:!border-x-0"
                     editorKey={String(editorKey)}
                     value={field.value}
                     onChange={field.onChange}

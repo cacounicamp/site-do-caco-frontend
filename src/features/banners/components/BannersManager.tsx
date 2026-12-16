@@ -6,7 +6,8 @@ import {
   closestCenter,
   DndContext,
   KeyboardSensor,
-  PointerSensor,
+  MouseSensor,
+  TouchSensor,
   useSensor,
   useSensors,
   type DragEndEvent,
@@ -44,13 +45,18 @@ export function BannersManager() {
   const edited = useRecord(editing, loaded, (banner) => banner.id);
   useCloseIfMissing(edited.missing, close, 'Banner não encontrado');
   const [deleting, setDeleting] = useState<string | null>(null);
+  // A ordem solta precisa entrar no mesmo render em que o arrasto acaba. O cache avisa depois,
+  // e nesse intervalo os banners voltariam ao lugar antigo por um instante.
+  const [dropped, setDropped] = useState<BannerSummary[] | null>(null);
 
   const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
+    useSensor(MouseSensor, { activationConstraint: { distance: 8 } }),
+    // No toque o mesmo gesto rola a página: só vira arrasto depois de segurar
+    useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 8 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
 
-  const activeBanners = active.data ?? [];
+  const activeBanners = dropped ?? active.data ?? [];
   const inactiveBanners = inactive.data ?? [];
 
   const handleDragEnd = ({ active: dragged, over }: DragEndEvent) => {
@@ -58,7 +64,9 @@ export function BannersManager() {
     const from = activeBanners.findIndex((banner) => banner.id === dragged.id);
     const to = activeBanners.findIndex((banner) => banner.id === over.id);
     if (from === -1 || to === -1) return;
-    reorder.mutate(arrayMove(activeBanners, from, to));
+    const reordered = arrayMove(activeBanners, from, to);
+    setDropped(reordered);
+    reorder.mutate(reordered, { onSettled: () => setDropped(null) });
   };
 
   if (active.isPending || inactive.isPending) {
@@ -90,7 +98,9 @@ export function BannersManager() {
         <Card>
           <CardHeader>
             <CardTitle className="text-lg md:text-xl">Banners Ativos</CardTitle>
-            <p className="text-xs md:text-sm text-muted-foreground">Arraste a imagem para reordenar.</p>
+            <p className="text-xs md:text-sm text-muted-foreground">
+              Arraste a imagem para reordenar. Na tela de toque, segure antes de arrastar.
+            </p>
           </CardHeader>
           <CardContent>
             <SortableContext items={activeBanners.map((banner) => banner.id)} strategy={rectSortingStrategy}>
