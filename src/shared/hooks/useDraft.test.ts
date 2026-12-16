@@ -2,6 +2,9 @@ import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useDraft } from './useDraft';
 
+const toast = vi.hoisted(() => vi.fn());
+vi.mock('@/shared/ui/use-toast', () => ({ useToast: () => ({ toast }) }));
+
 type Values = { title: string; image?: Blob | null };
 
 const emptyValues: Values = { title: '' };
@@ -20,6 +23,7 @@ describe('useDraft', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     localStorage.clear();
+    toast.mockClear();
   });
   afterEach(() => {
     cleanup();
@@ -33,6 +37,23 @@ describe('useDraft', () => {
     wait();
     expect(stored()).toEqual({ title: 'olá' });
     expect(result.current.hasDraft).toBe(true);
+  });
+
+  it('avisa quando o rascunho é criado, e não a cada gravação', () => {
+    const { rerender } = render();
+    rerender({ values: { title: 'o' } });
+    wait();
+    rerender({ values: { title: 'olá' } });
+    wait();
+    expect(toast).toHaveBeenCalledTimes(1);
+  });
+
+  it('não avisa ao continuar um rascunho que já existia', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, data: { title: 'salvo' } }));
+    const { rerender } = render();
+    rerender({ values: { title: 'salvo e mais' } });
+    wait();
+    expect(toast).not.toHaveBeenCalled();
   });
 
   it('restaura o rascunho e não o apaga ao abrir o formulário vazio', () => {

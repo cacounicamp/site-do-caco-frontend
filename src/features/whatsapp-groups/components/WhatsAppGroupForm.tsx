@@ -78,11 +78,7 @@ export function WhatsAppGroupForm({ group, onClose }: WhatsAppGroupFormProps) {
       collapsible={!isUpdate}
     >
       <form onSubmit={submit} noValidate className="grid grid-cols-1 md:grid-cols-4 gap-3">
-        {hasDraft && (
-          <div className="md:col-span-4">
-            <DraftBanner onDiscard={discardDraft} />
-          </div>
-        )}
+        {hasDraft && <DraftBanner onDiscard={discardDraft} />}
 
         <div className="space-y-2">
           <Label htmlFor="group-course">Curso</Label>
