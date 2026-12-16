@@ -436,6 +436,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/gallery/pending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["galleryModerationPending"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/gallery/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["galleryModerationReports"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/gallery/reports/{reportId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["galleryModerationDismissReport"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/gallery/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["galleryModerationReview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/images": {
         parameters: {
             query?: never;
@@ -558,22 +622,6 @@ export interface paths {
         get: operations["stickerAdminGetCodesForSticker"];
         put?: never;
         post: operations["stickerAdminGenerateCodes"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/admin/temp-import": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["tempImportImportData"];
         delete?: never;
         options?: never;
         head?: never;
@@ -724,6 +772,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/private/user/events/{eventId}/gallery": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["userGallerySubmitPhoto"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/private/user/events/{eventId}/gallery/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["userGallerySubmitLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/private/user/events/{eventId}/gallery/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["userGalleryListMine"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/private/user/events/{eventId}/gallery/videos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["userGalleryStartVideo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/private/user/events/{eventId}/save": {
         parameters: {
             query?: never;
@@ -766,6 +878,54 @@ export interface paths {
         get: operations["userEventGetSavedEvents"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/private/user/gallery/{itemId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["userGalleryWithdraw"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/private/user/gallery/{itemId}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["userGalleryCompleteVideo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/private/user/gallery/{itemId}/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["userGalleryReport"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1515,19 +1675,35 @@ export interface components {
             title: string;
         };
         EventGalleryItem: {
+            anonymous: boolean;
             caption: string | null;
+            /** Format: date-time */
+            createdAt: string | null;
             event: components["schemas"]["Event"];
+            failureReason: string | null;
             /** Format: uuid */
             id: string;
             mediaUrl: string;
+            privateKey: string | null;
+            privateThumbnailKey: string | null;
+            /** @enum {string} */
+            status: "UPLOADING" | "PROCESSING" | "PENDING" | "APPROVED" | "REJECTED" | "FAILED";
+            thumbnailUrl: string | null;
             /** @enum {string} */
             type: "IMAGE" | "VIDEO";
+            uploadedBy: components["schemas"]["User"] | null;
+            /** Format: int64 */
+            uploadSizeBytes: number | null;
         };
         EventGalleryItemDTO: {
+            authorName: string | null;
             caption: string | null;
+            /** Format: date-time */
+            createdAt: string | null;
             /** Format: uuid */
             id: string;
             mediaUrl: string;
+            thumbnailUrl: string | null;
             /** @enum {string} */
             type: "IMAGE" | "VIDEO";
         };
@@ -1575,14 +1751,6 @@ export interface components {
             type: components["schemas"]["ExamType"];
             /** Format: int32 */
             year: number;
-        };
-        ExamImportDTO: {
-            fileUrl?: string;
-            professorId?: string;
-            subjectCode?: string;
-            type?: string;
-            /** Format: int32 */
-            year?: number;
         };
         ExamType: {
             /** Format: int32 */
@@ -1656,6 +1824,52 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
         };
+        GalleryModerationItemDTO: {
+            /** Format: uuid */
+            eventId: string;
+            eventTitle: string;
+            submission: components["schemas"]["GallerySubmissionDTO"];
+            uploaderEmail: string;
+            /** Format: uuid */
+            uploaderId: string;
+            uploaderName: string;
+        };
+        GalleryReportDTO: {
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: uuid */
+            eventId: string;
+            eventTitle: string;
+            /** Format: uuid */
+            id: string;
+            item: components["schemas"]["EventGalleryItemDTO"];
+            reason: string;
+            reporterEmail: string;
+            reporterName: string;
+        };
+        GalleryReviewResultDTO: {
+            error: string | null;
+            /** Format: uuid */
+            id: string;
+            success: boolean;
+        };
+        GallerySubmissionDTO: {
+            anonymous: boolean;
+            caption: string | null;
+            /** Format: date-time */
+            createdAt: string | null;
+            failureReason: string | null;
+            /** Format: uuid */
+            id: string;
+            /** @description URL pública se aprovado; temporária (1 hora) se pendente */
+            mediaUrl: string | null;
+            /** @enum {string} */
+            status: "UPLOADING" | "PROCESSING" | "PENDING" | "APPROVED" | "REJECTED" | "FAILED";
+            /** @description URL pública se aprovado; temporária (1 hora) se pendente */
+            thumbnailUrl: string | null;
+            /** @enum {string} */
+            type: "IMAGE" | "VIDEO";
+        };
         GenerateRedemptionCodesDTO: {
             /** Format: date-time */
             expiresAt?: string;
@@ -1665,11 +1879,6 @@ export interface components {
         };
         ImageUploadResponseDTO: {
             url?: string;
-        };
-        ImportPayloadDTO: {
-            exams?: components["schemas"]["ExamImportDTO"][];
-            professors?: components["schemas"]["ProfessorImportDTO"][];
-            subjects?: components["schemas"]["CreateSubjectDTO"][];
         };
         Location: {
             address: string;
@@ -1811,6 +2020,42 @@ export interface components {
             /** Format: int32 */
             totalPages: number;
         };
+        PageGalleryModerationItemDTO: {
+            content: components["schemas"]["GalleryModerationItemDTO"][];
+            empty: boolean;
+            first: boolean;
+            last: boolean;
+            /** Format: int32 */
+            number: number;
+            /** Format: int32 */
+            numberOfElements: number;
+            pageable: components["schemas"]["PageableObject"];
+            /** Format: int32 */
+            size: number;
+            sort: components["schemas"]["SortObject"];
+            /** Format: int64 */
+            totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
+        };
+        PageGalleryReportDTO: {
+            content: components["schemas"]["GalleryReportDTO"][];
+            empty: boolean;
+            first: boolean;
+            last: boolean;
+            /** Format: int32 */
+            number: number;
+            /** Format: int32 */
+            numberOfElements: number;
+            pageable: components["schemas"]["PageableObject"];
+            /** Format: int32 */
+            size: number;
+            sort: components["schemas"]["SortObject"];
+            /** Format: int64 */
+            totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
+        };
         PageMyStickerDTO: {
             content: components["schemas"]["MyStickerDTO"][];
             empty: boolean;
@@ -1906,10 +2151,6 @@ export interface components {
             id: string;
             name: string;
         };
-        ProfessorImportDTO: {
-            id?: string;
-            name?: string;
-        };
         QuestionAdminDTO: {
             active: boolean;
             allowedExtensions: string[] | null;
@@ -1974,6 +2215,14 @@ export interface components {
         ReorderFormQuestionsDTO: {
             questionIds: string[];
         };
+        ReportGalleryItemDTO: {
+            reason: string;
+        };
+        ReviewGalleryItemsDTO: {
+            /** @enum {string} */
+            decision: "APPROVE" | "REJECT";
+            ids: string[];
+        };
         SaveEventRequestDTO: {
             /** @enum {string} */
             status: "INTERESTED" | "GOING" | "NOT_GOING";
@@ -1997,6 +2246,23 @@ export interface components {
             empty: boolean;
             sorted: boolean;
             unsorted: boolean;
+        };
+        StartGalleryVideoDTO: {
+            anonymous?: boolean;
+            caption?: string;
+            consent?: boolean;
+            /** @description video/mp4, video/quicktime ou video/webm */
+            contentType: string;
+            /**
+             * Format: int64
+             * @description Tamanho exato do arquivo, em bytes
+             */
+            sizeBytes?: number;
+        };
+        StartGalleryVideoResponseDTO: {
+            /** Format: uuid */
+            id: string;
+            upload: components["schemas"]["UploadTarget"];
         };
         StickerAdminDTO: {
             /** Format: date-time */
@@ -2024,6 +2290,19 @@ export interface components {
         };
         SubmitFormRequestDTO: {
             answers: components["schemas"]["AnswerInputDTO"][];
+        };
+        SubmitGalleryLinkDTO: {
+            anonymous?: boolean;
+            caption?: string;
+            consent?: boolean;
+            url: string;
+        };
+        SubmitGalleryPhotoDTO: {
+            anonymous?: boolean;
+            caption?: string;
+            consent?: boolean;
+            /** Format: binary */
+            image: string;
         };
         UpdateBannerDTO: {
             active?: boolean;
@@ -2133,6 +2412,13 @@ export interface components {
             severityLevel?: "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
             /** Format: date-time */
             startsAt?: string;
+        };
+        UploadTarget: {
+            headers?: {
+                [key: string]: string;
+            };
+            method?: string;
+            url?: string;
         };
         User: {
             avatarUrl: string | null;
@@ -3693,6 +3979,140 @@ export interface operations {
             };
         };
     };
+    galleryModerationPending: {
+        parameters: {
+            query?: {
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageGalleryModerationItemDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    galleryModerationReports: {
+        parameters: {
+            query?: {
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageGalleryReportDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    galleryModerationDismissReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reportId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    galleryModerationReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewGalleryItemsDTO"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GalleryReviewResultDTO"][];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
     imageAdminUploadImage: {
         parameters: {
             query?: never;
@@ -4131,39 +4551,6 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["RedemptionCodeBatchResponseDTO"];
-                };
-            };
-            /** @description Erro */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDTO"];
-                };
-            };
-        };
-    };
-    tempImportImportData: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ImportPayloadDTO"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": string;
                 };
             };
             /** @description Erro */
@@ -4649,6 +5036,142 @@ export interface operations {
             };
         };
     };
+    userGallerySubmitPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                eventId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": components["schemas"]["SubmitGalleryPhotoDTO"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GallerySubmissionDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    userGallerySubmitLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                eventId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmitGalleryLinkDTO"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GallerySubmissionDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    userGalleryListMine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                eventId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GallerySubmissionDTO"][];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    userGalleryStartVideo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                eventId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartGalleryVideoDTO"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StartGalleryVideoResponseDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
     userEventSaveEvent: {
         parameters: {
             query?: never;
@@ -4766,6 +5289,99 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["PageEventSummaryDTO"];
                 };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    userGalleryWithdraw: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    userGalleryCompleteVideo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GallerySubmissionDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    userGalleryReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportGalleryItemDTO"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Erro */
             default: {

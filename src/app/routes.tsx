@@ -42,6 +42,7 @@ const AdminWhatsAppGroupsPage = lazyNamed(
   'AdminWhatsAppGroupsPage',
 );
 const AdminEventsPage = lazyNamed(() => import('@/features/events/pages/AdminEventsPage'), 'AdminEventsPage');
+const AdminGalleryPage = lazyNamed(() => import('@/features/events/pages/AdminGalleryPage'), 'AdminGalleryPage');
 const AdminLocationsPage = lazyNamed(() => import('@/features/events/pages/AdminLocationsPage'), 'AdminLocationsPage');
 const AdminStickersPage = lazyNamed(() => import('@/features/stickers/pages/AdminStickersPage'), 'AdminStickersPage');
 const SuperAdminPage = lazyNamed(() => import('@/features/users/pages/SuperAdminPage'), 'SuperAdminPage');
@@ -115,6 +116,7 @@ export function AppRoutes() {
           <Route path="informes/*" element={<AdminBulletinsPage />} />
           <Route path="noticias/*" element={<RenamedRoute from="/admin/noticias" to="/admin/informes" />} />
           <Route path="eventos/*" element={<AdminEventsPage />} />
+          <Route path="eventos/galeria" element={<AdminGalleryPage />} />
           <Route path="locais/*" element={<AdminLocationsPage />} />
           <Route path="provas/*" element={<AdminExamBankPage />} />
           <Route path="grupos-whatsapp/*" element={<AdminWhatsAppGroupsPage />} />

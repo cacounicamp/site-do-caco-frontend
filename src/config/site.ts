@@ -3,6 +3,10 @@
  * por isso ficam no código e não no .env.
  */
 export const site = {
+  github: {
+    frontend: 'https://github.com/cacounicamp/site-do-caco-frontend',
+    backend: 'https://github.com/cacounicamp/site-do-caco-backend',
+  },
   email: 'contato@caco.ic.unicamp.br',
   instagramUrl: 'https://instagram.com/cacounicamp',
   // TODO: trocar os links de exemplo abaixo pelos reais antes do deploy

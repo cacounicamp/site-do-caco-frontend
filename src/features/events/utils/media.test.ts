@@ -1,5 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { detectMediaType, getEmbedUrl, parseMediaUrls } from './media';
+import { detectMediaType, getEmbedUrl, getVideoThumbnailUrl, parseMediaUrls } from './media';
+
+describe('getVideoThumbnailUrl', () => {
+  it.each(['https://youtu.be/dQw4w9WgXcQ', 'https://www.youtube.com/watch?t=3&v=dQw4w9WgXcQ'])(
+    'monta a capa de %s',
+    (url) => {
+      expect(getVideoThumbnailUrl(url)).toBe('https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg');
+    },
+  );
+
+  it.each(['https://vimeo.com/123456', 'https://exemplo.com/clipe.mp4'])('não inventa capa para %s', (url) => {
+    expect(getVideoThumbnailUrl(url)).toBeNull();
+  });
+});
 
 describe('mídia da galeria', () => {
   it.each([

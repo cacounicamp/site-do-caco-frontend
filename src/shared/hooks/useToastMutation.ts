@@ -11,8 +11,8 @@ const content = (message: string | ToastContent): ToastContent =>
 
 interface ToastMutationOptions<TVariables, TData> {
   mutationFn: (variables: TVariables) => Promise<TData>;
-  /** O aviso de sucesso; uma string é o título. */
-  success: string | ToastContent | ((data: TData) => string | ToastContent);
+  /** O aviso de sucesso; uma string é o título. A função pode devolver `null` para não avisar. */
+  success: string | ToastContent | ((data: TData) => string | ToastContent | null);
   /** Uma string é o título, com a mensagem do erro embaixo. */
   failure: string | ((error: Error) => ToastContent);
   /** O que a mutação altera. Ela só termina depois de isso ser buscado de novo. */
@@ -32,7 +32,8 @@ export function useToastMutation<TVariables, TData>({
   return useMutation({
     mutationFn,
     onSuccess: (data) => {
-      toast(content(typeof success === 'function' ? success(data) : success));
+      const message = typeof success === 'function' ? success(data) : success;
+      if (message !== null) toast(content(message));
       return Promise.all(invalidate.map((filters) => queryClient.invalidateQueries(filters)));
     },
     onError: (error) => {

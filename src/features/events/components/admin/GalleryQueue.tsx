@@ -232,7 +232,7 @@ export function GalleryQueue({ eventId }: { eventId: string }) {
                   >
                     <span className="h-16 w-16 shrink-0 rounded overflow-hidden bg-muted border flex items-center justify-center">
                       {entry.type === 'IMAGE' ? (
-                        <img src={entry.url} alt="" className="w-full h-full object-cover" />
+                        <img src={entry.url} alt="" className="w-full h-full object-contain" />
                       ) : (
                         <Video className="w-6 h-6 text-muted-foreground" />
                       )}
@@ -304,7 +304,12 @@ export function GalleryQueue({ eventId }: { eventId: string }) {
               </div>
             </div>
 
-            <GalleryMedia type={selected.type} url={selected.url} alt="Prévia" className="aspect-video rounded-md" />
+            <GalleryMedia
+              type={selected.type}
+              url={selected.url}
+              alt="Prévia"
+              className="aspect-video rounded-md !object-contain"
+            />
 
             <div className="space-y-2">
               <Label>Legenda (Markdown)</Label>

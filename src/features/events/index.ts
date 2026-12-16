@@ -9,3 +9,4 @@ export { LiveDot } from './components/LiveDot';
 export { PastEvents } from './components/PastEvents';
 export { LocationMap } from './components/LocationMap';
 export { happensInMonth } from './utils/dates';
+export { usePendingCount as usePendingGalleryCount, useReportCount as useGalleryReportCount } from './hooks/useGallery';

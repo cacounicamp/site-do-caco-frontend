@@ -5,6 +5,7 @@ import { PageSuspense } from '@/app/components/PageSuspense';
 import { cn } from '@/shared/lib/utils';
 import logo from '@/assets/logo.svg';
 import { Tooltip } from '@/shared/ui/tooltip';
+import { CountBadge } from '@/shared/ui/count-badge';
 
 export interface PanelNavItem {
   to: string;
@@ -12,6 +13,10 @@ export interface PanelNavItem {
   icon: LucideIcon;
   /** Área restrita: fica separada das demais e em destaque. */
   restricted?: boolean;
+  /** Quantas coisas esperam atenção ali. Zero não aparece. */
+  badge?: number;
+  /** Quantos problemas esperam atenção ali, em vermelho. Zero não aparece. */
+  alerts?: number;
 }
 
 /** Logo do site: leva de volta para fora do painel. */
@@ -32,7 +37,7 @@ function PanelNav({ items, onNavigate }: { items: PanelNavItem[]; onNavigate?: (
     .filter(({ to }) => pathname === to || pathname.startsWith(`${to}/`))
     .sort((a, b) => b.to.length - a.to.length);
 
-  return items.map(({ to, label, icon: Icon, restricted }) => (
+  return items.map(({ to, label, icon: Icon, restricted, badge = 0, alerts = 0 }) => (
     <div key={to}>
       {restricted && <div className="my-2 border-t border-dashed border-border/60" />}
       <Link
@@ -49,6 +54,12 @@ function PanelNav({ items, onNavigate }: { items: PanelNavItem[]; onNavigate?: (
       >
         <Icon className="h-4 w-4" />
         {label}
+        {badge + alerts > 0 && (
+          <span className="ml-auto flex gap-1">
+            <CountBadge count={badge} label="para revisar" />
+            <CountBadge count={alerts} label="denúncias" alert />
+          </span>
+        )}
       </Link>
     </div>
   ));

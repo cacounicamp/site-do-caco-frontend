@@ -54,7 +54,39 @@ function uploadFormData(
   });
 }
 
+/** Para onde e como mandar um arquivo direto ao armazenamento, sem passar pela API. */
+interface DirectUploadTarget {
+  url: string;
+  method: string;
+  headers: Record<string, string>;
+}
+
+function uploadDirect(target: DirectUploadTarget, file: Blob, onProgress?: ProgressCallback): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+
+    if (onProgress) {
+      xhr.upload.addEventListener('progress', (e) => {
+        if (e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 100));
+      });
+    }
+
+    xhr.addEventListener('load', () => {
+      if (xhr.status >= 200 && xhr.status < 300) resolve();
+      else reject(new ApiError('O armazenamento recusou o arquivo. Tente de novo.', xhr.status));
+    });
+    xhr.addEventListener('error', () => reject(new ApiError('Erro de rede ao enviar arquivo', 0)));
+
+    xhr.open(target.method, target.url);
+    // A URL já é assinada: o token da sessão não vai junto
+    Object.entries(target.headers).forEach(([name, value]) => xhr.setRequestHeader(name, value));
+    xhr.send(file);
+  });
+}
+
 export const uploadClient = {
+  direct: uploadDirect,
+
   postFormDataWithProgress(endpoint: string, formData: FormData, onProgress: ProgressCallback | null = null) {
     return uploadFormData('POST', endpoint, formData, onProgress);
   },

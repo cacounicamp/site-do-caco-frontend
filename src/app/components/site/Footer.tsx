@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Mail, Instagram } from 'lucide-react';
+import { Mail, Instagram, Github } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Tooltip } from '@/shared/ui/tooltip';
 import { site } from '@/config/site';
@@ -79,6 +79,30 @@ export function Footer() {
 
           <div className="hidden items-center justify-end md:flex">
             <ArtPlaceholder className="h-32 w-32" />
+          </div>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-4 rounded-xl border bg-background p-4 sm:flex-row sm:items-center">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-foreground text-background">
+            <Github className="h-6 w-6" aria-hidden />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h3 className="font-bold">Este site é feito por estudantes</h3>
+            <p className="text-sm text-muted-foreground">
+              O código é aberto. Achou um bug, tem uma ideia ou quer aprender fazendo? Chega junto.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-2 sm:flex">
+            <Button variant="outline" asChild>
+              <a href={site.github.frontend} target="_blank" rel="noopener noreferrer">
+                Frontend
+              </a>
+            </Button>
+            <Button variant="outline" asChild>
+              <a href={site.github.backend} target="_blank" rel="noopener noreferrer">
+                Backend
+              </a>
+            </Button>
           </div>
         </div>
 
