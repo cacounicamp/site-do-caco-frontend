@@ -3,7 +3,7 @@ import { Mail, Instagram, Github } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Tooltip } from '@/shared/ui/tooltip';
 import { site } from '@/config/site';
-import { ArtPlaceholder } from '@/shared/components/ArtPlaceholder';
+import frog from '@/assets/sapo-footer.webp';
 import { RainbowStrip } from '@/shared/components/RainbowStrip';
 import { SITE_SECTIONS } from '@/shared/lib/sections';
 
@@ -78,7 +78,7 @@ export function Footer() {
           </div>
 
           <div className="hidden items-center justify-end md:flex">
-            <ArtPlaceholder className="h-32 w-32" />
+            <img src={frog} alt="" loading="lazy" className="h-auto w-56" />
           </div>
         </div>
 
