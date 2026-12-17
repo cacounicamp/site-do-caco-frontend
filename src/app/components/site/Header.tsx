@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/shared/ui/button';
 import { RainbowStrip } from '@/shared/components/RainbowStrip';
 import { useAuth } from '@/shared/hooks/useAuth';
@@ -11,6 +11,7 @@ import logo from '@/assets/logo.svg';
 export function Header() {
   const { isAuthenticated } = useAuth();
   const isVisible = useScrollDirection();
+  const onLoginPage = useLocation().pathname === '/login';
 
   return (
     <header
@@ -38,7 +39,10 @@ export function Header() {
               <ProfilePopover />
             ) : (
               <Button size="sm" asChild>
-                <Link to="/login">Entrar</Link>
+                {/* Já no login, o clique não tem para onde levar: a página aponta o botão de entrar */}
+                <Link to="/login" replace={onLoginPage} state={onLoginPage ? { nudge: true } : undefined}>
+                  Entrar
+                </Link>
               </Button>
             )}
           </div>

@@ -9,6 +9,7 @@ import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader } from '@/shared/ui/card';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { goToGoogleLogin } from '../api/authApi';
+import { useLoginNudge } from '../hooks/useLoginNudge';
 
 const ERRORS: Record<string, [title: string, description: string]> = {
   access_denied: ['Acesso negado', 'Você cancelou o login com o Google. Tente novamente quando estiver pronte.'],
@@ -27,6 +28,7 @@ const ERRORS: Record<string, [title: string, description: string]> = {
 
 export function LoginPage() {
   usePageTitle('Entrar');
+  const options = useLoginNudge<HTMLDivElement>();
   const [searchParams, setSearchParams] = useSearchParams();
   // O erro vem do backend pela URL
   const error = searchParams.get('error');
@@ -89,7 +91,7 @@ export function LoginPage() {
                 <h1 className="text-center text-2xl font-bold">Entrar</h1>
                 <p className="text-center text-sm text-muted-foreground">Com a sua conta Google da Unicamp</p>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent ref={options} className="space-y-4">
                 {/* Aviso sobre conta DAC */}
                 <div className="flex gap-3 rounded-lg bg-rainbow-yellow-fill p-3 text-sm text-rainbow-yellow-ink">
                   <AlertCircle className="h-5 w-5 shrink-0" />
@@ -100,6 +102,7 @@ export function LoginPage() {
 
                 {/* Botão Google OAuth */}
                 <Button
+                  data-login-option
                   onClick={goToGoogleLogin}
                   // As cores são as que o Google permite; escuro no tema claro e claro no escuro
                   className="h-12 w-full gap-3 rounded-full border border-[#131314] bg-[#131314] pl-1.5 text-base font-semibold text-white hover:bg-[#3c4043] dark:border-[#747775] dark:bg-white dark:text-[#1f1f1f] dark:hover:bg-neutral-200"
