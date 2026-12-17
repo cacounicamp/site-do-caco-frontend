@@ -1,7 +1,7 @@
 import * as React from 'react';
 import * as SheetPrimitive from '@radix-ui/react-dialog';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { X } from 'lucide-react';
+import { LilyClose } from '@/shared/ui/lily-close';
 
 import { focusPanel } from '@/shared/lib/focus';
 import { cn } from '@/shared/lib/utils';
@@ -58,9 +58,8 @@ const SheetContent = React.forwardRef<React.ComponentRef<typeof SheetPrimitive.C
         {...props}
       >
         {children}
-        <SheetPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary">
-          <X className="h-4 w-4" />
-          <span className="sr-only">Fechar</span>
+        <SheetPrimitive.Close asChild>
+          <LilyClose className="absolute right-2 top-2" />
         </SheetPrimitive.Close>
       </SheetPrimitive.Content>
     </SheetPortal>
