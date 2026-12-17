@@ -243,9 +243,9 @@ export function EventForm({ event, onClose, onDelete }: EventFormProps) {
         <CoverImageField
           cropper={cropper}
           disabled={saving}
-          aspect={4 / 3}
+          aspect={16 / 9}
           title="Imagem de Capa"
-          description="Opcional, no formato 4:3"
+          description="Opcional, no formato 16:9"
         />
 
         <Card>

@@ -106,6 +106,9 @@ export function Footer() {
           </div>
         </div>
 
+        {/* No celular não há coluna para o sapo: ele senta na linha do rodapé */}
+        <img src={frog} alt="" loading="lazy" className="-mb-8 ml-auto mt-6 block h-auto w-44 md:hidden" />
+
         <div className="mt-8 pt-6 border-t text-center text-sm text-muted-foreground">
           © {currentYear} CACo - Todos os direitos reservados
         </div>

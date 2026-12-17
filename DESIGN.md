@@ -74,7 +74,7 @@ As três são servidas pelo próprio site.
 | Onde           | Proporção |
 | -------------- | --------- |
 | Banner         | 16:9      |
-| Capa de evento | 4:3       |
+| Capa de evento | 16:9      |
 
 O banner aparece **inteiro**, nunca cortado. Passa sozinho, com esmaecimento, e para com o mouse ou
 o foco em cima. Também troca pelas setas, pelos pontos ou arrastando.

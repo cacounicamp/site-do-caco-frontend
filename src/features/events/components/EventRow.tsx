@@ -21,10 +21,7 @@ export function EventRow({ event, featured = false }: { event: EventSummary; fea
         <img
           src={event.coverImage}
           alt=""
-          className={cn(
-            'aspect-[4/3] shrink-0 rounded-lg border bg-muted object-cover',
-            large ? 'w-full lg:aspect-[16/10]' : 'w-36',
-          )}
+          className={cn('aspect-video shrink-0 rounded-lg border bg-muted object-cover', large ? 'w-full' : 'w-36')}
         />
       ) : (
         <DateBlock date={event.startDate} />
