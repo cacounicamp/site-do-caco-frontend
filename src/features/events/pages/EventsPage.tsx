@@ -1,4 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
+import { BoredFrog } from '@/shared/components/BoredFrog';
 import { EmptyState } from '@/shared/components/EmptyState';
 import { InfiniteSentinel } from '@/shared/components/InfiniteSentinel';
 import { LoadError } from '@/shared/components/LoadError';
@@ -29,7 +30,7 @@ function EventList({ period, list, page, onPageChange }: EventListProps) {
 
   if (list.items.length === 0) {
     return (
-      <EmptyState title={period === 'past' ? 'Nenhum evento passado' : 'Nenhum evento marcado'}>
+      <EmptyState art={<BoredFrog />} title={period === 'past' ? 'Nenhum evento passado' : 'Nenhum evento marcado'}>
         O brejo está quieto.
       </EmptyState>
     );

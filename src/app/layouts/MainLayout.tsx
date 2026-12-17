@@ -5,7 +5,7 @@ import { Footer } from '@/app/components/site/Footer';
 
 export function MainLayout() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="bg-brejo flex min-h-screen flex-col">
       <a
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[60] focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:font-semibold"

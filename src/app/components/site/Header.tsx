@@ -14,7 +14,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-50 border-b bg-card/80 backdrop-blur transition-transform duration-300 motion-reduce:transition-none ${isVisible ? '' : '-translate-y-full'}`}
+      className={`fixed left-0 right-0 top-0 z-50 border-b bg-card/90 transition-transform duration-300 motion-reduce:transition-none ${isVisible ? '' : '-translate-y-full'}`}
     >
       <RainbowStrip />
       <div className="container">
