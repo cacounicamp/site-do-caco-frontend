@@ -40,8 +40,8 @@ export function BulletinListPage() {
                 {/* No celular, uma linha antes das folhas; no computador, na margem */}
                 <h2
                   className={cn(
-                    'sticky z-10 -mx-4 mb-3 flex items-baseline gap-2 self-start bg-background/95 px-4 py-2 font-display font-bold text-muted-foreground backdrop-blur transition-[top] duration-300 motion-reduce:transition-none',
-                    'md:top-24 md:z-auto md:mx-0 md:mb-0 md:flex-col md:items-end md:gap-0 md:bg-transparent md:p-0 md:backdrop-blur-none md:transition-none',
+                    'sticky z-10 -mx-4 mb-3 flex items-baseline gap-2 self-start bg-background/95 px-4 py-2 font-display font-bold text-muted-foreground transition-[top] duration-300 motion-reduce:transition-none',
+                    'md:top-24 md:z-auto md:mx-0 md:mb-0 md:flex-col md:items-end md:gap-0 md:bg-transparent md:p-0 md:transition-none',
                     // Gruda logo abaixo do cabeçalho, e sobe junto quando ele se esconde
                     headerVisible ? 'top-[63px]' : 'top-0',
                   )}

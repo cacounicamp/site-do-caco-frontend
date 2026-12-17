@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/shared/ui/button';
 import { RainbowStrip } from '@/shared/components/RainbowStrip';
 import { useAuth } from '@/shared/hooks/useAuth';
@@ -11,10 +11,11 @@ import logo from '@/assets/logo.svg';
 export function Header() {
   const { isAuthenticated } = useAuth();
   const isVisible = useScrollDirection();
+  const onLoginPage = useLocation().pathname === '/login';
 
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-50 border-b bg-card/80 backdrop-blur transition-transform duration-300 motion-reduce:transition-none ${isVisible ? '' : '-translate-y-full'}`}
+      className={`fixed left-0 right-0 top-0 z-50 border-b bg-card/90 transition-transform duration-300 motion-reduce:transition-none ${isVisible ? '' : '-translate-y-full'}`}
     >
       <RainbowStrip />
       <div className="container">
@@ -38,7 +39,10 @@ export function Header() {
               <ProfilePopover />
             ) : (
               <Button size="sm" asChild>
-                <Link to="/login">Entrar</Link>
+                {/* Já no login, o clique não tem para onde levar: a página aponta o botão de entrar */}
+                <Link to="/login" replace={onLoginPage} state={onLoginPage ? { nudge: true } : undefined}>
+                  Entrar
+                </Link>
               </Button>
             )}
           </div>

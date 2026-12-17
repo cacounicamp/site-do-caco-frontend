@@ -3,7 +3,7 @@ import { Mail, Instagram, Github } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Tooltip } from '@/shared/ui/tooltip';
 import { site } from '@/config/site';
-import { ArtPlaceholder } from '@/shared/components/ArtPlaceholder';
+import frog from '@/assets/sapo-footer.webp';
 import { RainbowStrip } from '@/shared/components/RainbowStrip';
 import { SITE_SECTIONS } from '@/shared/lib/sections';
 
@@ -78,7 +78,7 @@ export function Footer() {
           </div>
 
           <div className="hidden items-center justify-end md:flex">
-            <ArtPlaceholder className="h-32 w-32" />
+            <img src={frog} alt="" loading="lazy" className="h-auto w-56" />
           </div>
         </div>
 
@@ -105,6 +105,9 @@ export function Footer() {
             </Button>
           </div>
         </div>
+
+        {/* No celular não há coluna para o sapo: ele senta na linha do rodapé */}
+        <img src={frog} alt="" loading="lazy" className="-mb-8 ml-auto mt-6 block h-auto w-44 md:hidden" />
 
         <div className="mt-8 pt-6 border-t text-center text-sm text-muted-foreground">
           © {currentYear} CACo - Todos os direitos reservados

@@ -46,7 +46,7 @@ function Preview({ file }: { file: File }) {
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className="flex h-[42dvh] min-h-52 items-center justify-center overflow-hidden rounded-xl bg-neutral-950 lg:h-[56dvh]">
+    <div className="flex h-[42dvh] min-h-52 items-center justify-center overflow-hidden rounded-xl bg-neutral-950 lg:h-[46dvh]">
       {!url ? null : failed ? (
         <p className="flex flex-col items-center gap-2 p-6 text-center text-sm text-white/70">
           <VideoOff className="h-8 w-8" aria-hidden />
@@ -381,27 +381,35 @@ export function ContributeDialog({ eventId, store, open, onOpenChange }: Contrib
               )}
             </TabsContent>
           </Tabs>
+        </div>
 
-          <div className="mt-5 space-y-4 rounded-xl border p-4">
-            <div className="flex items-center justify-between gap-4">
-              <Label htmlFor="gallery-consent" className="text-sm font-normal leading-snug">
+        {/* Fora da área que rola: o que trava o botão precisa estar à vista junto dele */}
+        <div className="shrink-0 space-y-2 border-t p-3 sm:px-5 sm:py-4">
+          <div className="grid gap-2 lg:grid-cols-2">
+            <div
+              className={cn(
+                'flex items-center justify-between gap-3 rounded-xl border-2 px-3 py-2',
+                ready && !consent && 'border-primary bg-primary/10',
+              )}
+            >
+              <Label htmlFor="gallery-consent" className="text-sm font-semibold leading-snug">
                 Tenho permissão para publicar isto, inclusive das pessoas que aparecem.
               </Label>
               <Switch id="gallery-consent" checked={consent} onCheckedChange={setConsent} disabled={sending} />
             </div>
-            <div className="flex items-center justify-between gap-4 border-t pt-4">
+            <div className="flex items-center justify-between gap-3 rounded-xl border-2 px-3 py-2">
               <Label htmlFor="gallery-anonymous" className="text-sm font-normal leading-snug">
                 Não mostrar meu nome na galeria
-                <span className="mt-1 block text-xs text-muted-foreground">
-                  A administração continua vendo quem enviou.
-                </span>
+                <span className="block text-xs text-muted-foreground">A administração continua vendo.</span>
               </Label>
               <Switch id="gallery-anonymous" checked={anonymous} onCheckedChange={setAnonymous} disabled={sending} />
             </div>
           </div>
-        </div>
-
-        <div className="shrink-0 border-t p-3 sm:p-4">
+          {ready && !consent && (
+            <p role="status" className="text-center text-xs font-semibold text-primary">
+              Para enviar, confirme que você tem permissão.
+            </p>
+          )}
           <Button
             size="lg"
             className="h-12 w-full"

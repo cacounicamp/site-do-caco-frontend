@@ -151,7 +151,7 @@ export function EventPage() {
           <img
             src={event.coverImage}
             alt={`Capa do evento ${event.title}`}
-            className="aspect-[4/3] w-full rounded-xl border bg-muted object-cover lg:order-first"
+            className="aspect-video w-full rounded-xl border bg-muted object-cover lg:order-first"
           />
         )}
       </header>

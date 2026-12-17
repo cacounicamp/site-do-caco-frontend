@@ -169,3 +169,21 @@
     -webkit-text-fill-color: hsl(var(--foreground));
   }
 }
+
+/* O padrão do fundo do site. A cor e a opacidade de cada tema já vêm na imagem:
+   `opacity` ou `filter` num elemento do tamanho da página travam a rolagem. */
+@layer utilities {
+  .bg-brejo {
+    background-image: url('./assets/brejo-tile-claro.webp');
+    background-size: 260px;
+  }
+  .dark .bg-brejo {
+    background-image: url('./assets/brejo-tile-escuro.webp');
+  }
+  @media print {
+    .bg-brejo,
+    .dark .bg-brejo {
+      background-image: none;
+    }
+  }
+}

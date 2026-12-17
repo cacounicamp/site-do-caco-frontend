@@ -27,7 +27,7 @@ export function EventPreviewModal({ event, open, onClose }: EventPreviewModalPro
       <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto p-0 gap-0" aria-describedby={undefined}>
         {/* Imagem de capa */}
         {event.coverImage && (
-          <div className="relative w-full aspect-[4/3] overflow-hidden bg-muted">
+          <div className="relative w-full aspect-video overflow-hidden bg-muted">
             <img src={event.coverImage} alt={event.title} className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
             <div className="absolute left-4 top-4">{tags}</div>

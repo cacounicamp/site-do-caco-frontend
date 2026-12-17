@@ -15,10 +15,10 @@ export function EventCard({ event }: { event: EventSummary }) {
           src={event.coverImage}
           alt=""
           loading="lazy"
-          className="aspect-[4/3] w-full rounded-xl border bg-muted object-cover"
+          className="aspect-video w-full rounded-xl border bg-muted object-cover"
         />
       ) : (
-        <span className="flex aspect-[4/3] w-full items-center justify-center rounded-xl border bg-muted">
+        <span className="flex aspect-video w-full items-center justify-center rounded-xl border bg-muted">
           <DateBlock date={event.startDate} />
         </span>
       )}

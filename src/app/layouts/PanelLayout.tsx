@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { Menu, X, type LucideIcon } from 'lucide-react';
+import { Menu, type LucideIcon } from 'lucide-react';
+import { LilyClose } from '@/shared/ui/lily-close';
 import { PageSuspense } from '@/app/components/PageSuspense';
 import { cn } from '@/shared/lib/utils';
 import logo from '@/assets/logo.svg';
@@ -114,9 +115,7 @@ export function PanelLayout({ title, items, showLogo = false }: PanelLayoutProps
       >
         <div className="flex items-center justify-between p-6 border-b">
           <div className="flex items-center gap-3">{heading}</div>
-          <button type="button" onClick={closeMenu} aria-label="Fechar menu" className="rounded-lg p-2 hover:bg-muted">
-            <X className="h-5 w-5" />
-          </button>
+          <LilyClose onClick={closeMenu} aria-label="Fechar menu" />
         </div>
         <nav className="space-y-1 px-3 py-4">
           <PanelNav items={items} onNavigate={closeMenu} />

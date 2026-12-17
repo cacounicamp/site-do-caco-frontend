@@ -1,5 +1,6 @@
 import { useState, type KeyboardEvent, type TouchEvent } from 'react';
-import { ChevronLeft, ChevronRight, Flag, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Flag } from 'lucide-react';
+import { LilyClose } from '@/shared/ui/lily-close';
 import { MarkdownContent } from '@/shared/components/editor/MarkdownContent';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/shared/ui/dialog';
 import { IconButton } from '@/shared/ui/icon-button';
@@ -70,9 +71,7 @@ export function GalleryViewer({ title, items, index, onChange, onReport }: Galle
                   <Flag />
                 </IconButton>
                 <DialogClose asChild>
-                  <IconButton label="Fechar">
-                    <X />
-                  </IconButton>
+                  <LilyClose />
                 </DialogClose>
               </div>
             </div>

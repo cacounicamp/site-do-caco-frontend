@@ -36,7 +36,7 @@ export function AdminRow({ image, title, onEdit, meta, tags, actions }: AdminRow
   );
 }
 
-const THUMB = 'h-14 w-[74px] shrink-0 rounded bg-muted object-cover';
+const THUMB = 'h-14 w-[100px] shrink-0 rounded bg-muted object-cover';
 
 export function AdminThumb({ src, square }: { src?: string | null; square?: boolean }) {
   const className = square ? `${THUMB} !w-14` : THUMB;

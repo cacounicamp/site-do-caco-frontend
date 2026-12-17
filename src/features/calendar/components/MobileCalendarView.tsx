@@ -1,4 +1,5 @@
 import { EventRow, type EventSummary } from '@/features/events';
+import { BoredFrog } from '@/shared/components/BoredFrog';
 import { EmptyState } from '@/shared/components/EmptyState';
 import { Button } from '@/shared/ui/button';
 
@@ -19,6 +20,7 @@ export function MobileCalendarView({ events, onNextMonth }: { events: EventSumma
   if (events.length === 0) {
     return (
       <EmptyState
+        art={<BoredFrog />}
         title="Nenhum evento neste mês"
         action={
           <Button variant="outline" onClick={onNextMonth}>

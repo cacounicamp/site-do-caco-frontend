@@ -68,7 +68,7 @@ export function EventPicker({ value, onChange, current }: EventPickerProps) {
         </Option>
         {events.slice(isMobile ? 0 : page * PER_PAGE, (page + 1) * PER_PAGE).map((event) => (
           <Option key={event.id} selected={value === event.id} onClick={() => onChange(event.id)}>
-            <span className="flex aspect-[4/3] w-full items-center justify-center bg-muted">
+            <span className="flex aspect-video w-full items-center justify-center bg-muted">
               {event.coverImage ? (
                 <img src={event.coverImage} alt="" className="h-full w-full object-cover" />
               ) : (
