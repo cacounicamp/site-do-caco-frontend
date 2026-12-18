@@ -53,6 +53,8 @@ export const examsApi = {
   updateType: (id: string, input: SaveExamTypeInput): Promise<ExamType> =>
     httpClient.put(`admin/exam-types/${id}`, input),
   removeType: (id: string): Promise<null> => httpClient.delete(`admin/exam-types/${id}`),
+  /** Todos os tipos, na ordem desejada. */
+  reorderTypes: (typeIds: string[]): Promise<ExamType[]> => httpClient.put('admin/exam-types/reorder', { typeIds }),
 
   listManagedSubjects: (): Promise<Subject[]> => httpClient.get('admin/exams/subjects'),
   createSubject: (subject: Subject): Promise<Subject> => httpClient.post('admin/exams/subjects', subject),

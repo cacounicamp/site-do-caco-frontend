@@ -1,14 +1,16 @@
-import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
 import {
   examsApi,
   type CreateExamInput,
   type ExamFilterValues,
+  type ExamType,
   type Subject,
   type UpdateExamInput,
   type SaveExamTypeInput,
 } from '../api/examsApi';
 import { useToastMutation } from '@/shared/hooks/useToastMutation';
+import { useToast } from '@/shared/ui/use-toast';
 
 export const examKeys = {
   all: ['exams'] as const,
@@ -134,6 +136,31 @@ export function useSaveExamType() {
     'Tipo de prova salvo',
     'Erro ao salvar tipo de prova',
   );
+}
+
+/** Recebe todos os tipos já na nova ordem e a mostra antes da resposta do servidor. */
+export function useReorderExamTypes() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: (types: ExamType[]) => examsApi.reorderTypes(types.map((type) => type.id)),
+    onMutate: async (types) => {
+      await queryClient.cancelQueries({ queryKey: examKeys.types });
+      const previous = queryClient.getQueryData<ExamType[]>(examKeys.types);
+      queryClient.setQueryData<ExamType[]>(
+        examKeys.types,
+        types.map((type, index) => ({ ...type, displayOrder: index })),
+      );
+      return { previous };
+    },
+    onError: (error, _types, context) => {
+      queryClient.setQueryData(examKeys.types, context?.previous);
+      toast({ title: 'Erro ao reordenar', description: error.message, variant: 'destructive' });
+    },
+    // Os tipos aparecem também nas provas e nos filtros
+    onSettled: () => queryClient.invalidateQueries({ queryKey: examKeys.all }),
+  });
 }
 
 export function useDeleteExamType() {

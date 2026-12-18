@@ -69,6 +69,11 @@ const BY_NAME: Record<string, ExamTypeStyle> = {
 };
 const OTHERS = [PINK, AMBER, INDIGO];
 
-/** Cor fixa para os tipos conhecidos; os demais alternam conforme a ordem. */
-export const examTypeStyle = ({ name, displayOrder }: ExamType): ExamTypeStyle =>
-  BY_NAME[name.trim().toLowerCase()] ?? OTHERS[Math.abs(displayOrder) % OTHERS.length];
+/** Soma dos caracteres: a mesma cor para o mesmo nome, em qualquer ordem e em qualquer tela. */
+const nameHash = (name: string) => [...name].reduce((sum, char) => sum + char.charCodeAt(0), 0);
+
+/** Cor fixa para os tipos conhecidos; os demais ganham uma conforme o nome. */
+export const examTypeStyle = ({ name }: ExamType): ExamTypeStyle => {
+  const key = name.trim().toLowerCase();
+  return BY_NAME[key] ?? OTHERS[nameHash(key) % OTHERS.length];
+};

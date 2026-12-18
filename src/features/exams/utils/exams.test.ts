@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { groupSubjects, toExternalUrl } from './exams';
+import { byYearDesc, groupSubjects, toExternalUrl } from './exams';
 
 describe('toExternalUrl', () => {
   it('completa o protocolo que faltar', () => {
@@ -19,5 +19,12 @@ describe('groupSubjects', () => {
       ['F', ['F128']],
       ['MC', ['MC102', 'MC202']],
     ]);
+  });
+});
+
+describe('byYearDesc', () => {
+  it('do mais recente ao mais antigo, com as sem ano por último', () => {
+    const years = [{ year: null }, { year: 2020 }, { year: 2024 }, { year: null }];
+    expect(years.sort(byYearDesc).map((exam) => exam.year)).toEqual([2024, 2020, null, null]);
   });
 });

@@ -19,3 +19,7 @@ export function groupSubjects(subjects: Subject[]): [string, Subject[]][] {
   }
   return [...groups].sort(([a], [b]) => a.localeCompare(b));
 }
+
+/** Do ano mais recente ao mais antigo; as provas sem ano ficam por último. */
+export const byYearDesc = (a: { year: number | null }, b: { year: number | null }) =>
+  a.year === b.year ? 0 : a.year === null ? 1 : b.year === null ? -1 : b.year - a.year;

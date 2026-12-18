@@ -14,9 +14,10 @@ import { ExamItem } from '../components/admin/ExamItem';
 import { SubjectFormDialog } from '../components/admin/SubjectFormDialog';
 import { SubjectTabs } from '../components/admin/SubjectTabs';
 import { useDeleteExam, useDeleteSubject, useManagedExams, useManagedSubjects } from '../hooks/useExams';
+import { byYearDesc } from '../utils/exams';
 import { LoadError } from '@/shared/components/LoadError';
 
-const byYearThenType = (a: Exam, b: Exam) => b.year - a.year || a.type.displayOrder - b.type.displayOrder;
+const byYearThenType = (a: Exam, b: Exam) => byYearDesc(a, b) || a.type.displayOrder - b.type.displayOrder;
 
 interface ExamListProps {
   subject: Subject;

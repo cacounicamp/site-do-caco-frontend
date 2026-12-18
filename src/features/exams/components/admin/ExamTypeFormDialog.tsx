@@ -13,14 +13,16 @@ interface ExamTypeFormDialogProps {
   type?: ExamType;
   onClose: () => void;
   onSaved: (type: ExamType) => void;
+  /** Só ao editar: pede para excluir o tipo. */
+  onDelete?: () => void;
 }
 
 /** Monte só enquanto aberto. Sem `type`, cria. */
-export function ExamTypeFormDialog({ type, onClose, onSaved }: ExamTypeFormDialogProps) {
+export function ExamTypeFormDialog({ type, onClose, onSaved, onDelete }: ExamTypeFormDialogProps) {
   const save = useSaveExamType();
   const { register, handleSubmit, formState } = useForm({
     resolver: zodResolver(examTypeSchema),
-    defaultValues: { name: type?.name ?? '', displayOrder: type?.displayOrder },
+    defaultValues: { name: type?.name ?? '' },
   });
   const { errors } = formState;
   const { confirmClose } = useUnsavedChanges(formState.isDirty);
@@ -41,7 +43,9 @@ export function ExamTypeFormDialog({ type, onClose, onSaved }: ExamTypeFormDialo
       <DialogContent className="sm:max-w-[400px]">
         <DialogHeader>
           <DialogTitle>{type ? 'Editar tipo de prova' : 'Adicionar tipo de prova'}</DialogTitle>
-          <DialogDescription>Aparece nas provas e no filtro do banco.</DialogDescription>
+          <DialogDescription>
+            Aparece nas provas e no filtro do banco. A ordem se muda arrastando a alça dos tipos.
+          </DialogDescription>
         </DialogHeader>
 
         {/* Este diálogo abre de dentro do formulário de prova: o envio não pode subir até ele */}
@@ -62,22 +66,18 @@ export function ExamTypeFormDialog({ type, onClose, onSaved }: ExamTypeFormDialo
               </p>
             )}
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="exam-type-order">Posição na lista (opcional)</Label>
-            <Input
-              id="exam-type-order"
-              type="number"
-              {...register('displayOrder', {
-                setValueAs: (value) => (value === '' || value == null ? undefined : Number(value)),
-              })}
-            />
-            {errors.displayOrder && (
-              <p role="alert" className="text-sm text-destructive">
-                {errors.displayOrder.message}
-              </p>
-            )}
-          </div>
           <div className="flex justify-end gap-2">
+            {onDelete && (
+              <Button
+                type="button"
+                variant="ghost"
+                className="mr-auto text-destructive hover:text-destructive"
+                onClick={onDelete}
+                disabled={save.isPending}
+              >
+                Excluir
+              </Button>
+            )}
             <Button type="button" variant="outline" onClick={close} disabled={save.isPending}>
               Cancelar
             </Button>

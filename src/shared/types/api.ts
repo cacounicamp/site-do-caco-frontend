@@ -244,6 +244,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/exam-types/reorder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["examTypeAdminReorder"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/exams": {
         parameters: {
             query?: never;
@@ -1567,7 +1583,7 @@ export interface components {
             /** Format: uuid */
             typeId: string;
             /** Format: int32 */
-            year: number;
+            year?: number;
         };
         CreateFormDTO: {
             allowEditAfterSubmit?: boolean;
@@ -1750,7 +1766,7 @@ export interface components {
             subject: components["schemas"]["Subject"];
             type: components["schemas"]["ExamType"];
             /** Format: int32 */
-            year: number;
+            year: number | null;
         };
         ExamType: {
             /** Format: int32 */
@@ -1772,7 +1788,7 @@ export interface components {
             id: string;
             type: components["schemas"]["ExamTypeDTO"];
             /** Format: int32 */
-            year: number;
+            year: number | null;
         };
         FormAdminDTO: {
             allowEditAfterSubmit: boolean;
@@ -2212,6 +2228,9 @@ export interface components {
         ReorderBannersDTO: {
             bannerIds: string[];
         };
+        ReorderExamTypesDTO: {
+            typeIds: string[];
+        };
         ReorderFormQuestionsDTO: {
             questionIds: string[];
         };
@@ -2343,6 +2362,7 @@ export interface components {
             /** Format: uuid */
             professorId?: string;
             removeProfessor?: boolean;
+            removeYear?: boolean;
             subjectCode?: string;
             /** Format: uuid */
             typeId?: string;
@@ -3207,6 +3227,39 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    examTypeAdminReorder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderExamTypesDTO"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamTypeDTO"][];
+                };
             };
             /** @description Erro */
             default: {

@@ -10,7 +10,7 @@ interface ExamItemProps {
 }
 
 export function ExamItem({ exam, onEdit, onDelete }: ExamItemProps) {
-  const title = `${exam.type.name} - ${exam.year}`;
+  const title = exam.year === null ? exam.type.name : `${exam.type.name} - ${exam.year}`;
 
   return (
     <li className="flex items-center gap-2 rounded-lg border bg-card p-2 pl-3">
