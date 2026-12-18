@@ -1,21 +1,22 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
-  closestCenter,
   DndContext,
+  DragOverlay,
   KeyboardSensor,
   MouseSensor,
   TouchSensor,
   useSensor,
   useSensors,
-  type DragEndEvent,
+  type DragMoveEvent,
+  type DragStartEvent,
 } from '@dnd-kit/core';
-import { arrayMove, rectSortingStrategy, SortableContext, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
-import { Check, Pencil, Plus, Trash2 } from 'lucide-react';
-import { Button } from '@/shared/ui/button';
+import { SortableContext, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
+import { Plus } from 'lucide-react';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import type { ExamType } from '../../api/examsApi';
 import { useDeleteExamType, useExamTypes, useReorderExamTypes } from '../../hooks/useExams';
-import { ExamTypeChip } from './ExamTypeChip';
+import { ExamTypeChip, ExamTypeChipPreview } from './ExamTypeChip';
 import { ExamTypeFormDialog } from './ExamTypeFormDialog';
 
 interface ExamTypePickerProps {
@@ -36,31 +37,79 @@ export function ExamTypePicker({ value, onChange, labelledBy }: ExamTypePickerPr
   // undefined: fechado; null: criando; tipo: editando
   const [editing, setEditing] = useState<ExamType | null | undefined>(undefined);
   const [deleting, setDeleting] = useState<ExamType | null>(null);
-  // A ordem solta precisa entrar no mesmo render em que o arrasto acaba; o cache avisa depois
-  const [dropped, setDropped] = useState<ExamType[] | null>(null);
+  // A ordem do arrasto: os tipos mudam de lugar enquanto se arrasta, e a ordem solta entra no mesmo
+  // render em que o arrasto acaba (o cache avisa depois)
+  const [order, setOrder] = useState<ExamType[] | null>(null);
+  const [dragged, setDragged] = useState<ExamType | null>(null);
+  const groupRef = useRef<HTMLDivElement>(null);
+  const swapped = useRef<string | null>(null);
 
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 8 } }),
     // No toque o mesmo gesto rola a tela: só vira arrasto depois de segurar
     useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 8 } }),
-    // Enter escolhe o tipo; só o espaço pega o tipo para mover
-    useSensor(KeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates,
-      keyboardCodes: { start: ['Space'], cancel: ['Escape'], end: ['Space'] },
-    }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
 
-  const all = dropped ?? types.data ?? [];
-  const selected = all.find((type) => type.id === value);
+  const all = order ?? types.data ?? [];
 
-  const handleDragEnd = ({ active, over }: DragEndEvent) => {
-    if (!over || active.id === over.id) return;
-    const from = all.findIndex((type) => type.id === active.id);
-    const to = all.findIndex((type) => type.id === over.id);
-    if (from === -1 || to === -1) return;
-    const reordered = arrayMove(all, from, to);
-    setDropped(reordered);
-    reorder.mutate(reordered, { onSettled: () => setDropped(null) });
+  const handleDragStart = ({ active }: DragStartEvent) => {
+    swapped.current = null;
+    setDragged(all.find((type) => type.id === active.id) ?? null);
+  };
+
+  // Com larguras diferentes, o deslocamento calculado pela biblioteca não serve: a ordem é refeita
+  // enquanto se arrasta e cada tipo anima do lugar antigo para o novo. O tipo arrastado toma o lugar
+  // do tipo em que o seu centro entra. Sem nenhum tipo embaixo, vale a leitura da esquerda para a
+  // direita e de cima para baixo
+  const handleDragMove = ({ active }: DragMoveEvent) => {
+    const moving = active.rect.current.translated;
+    if (!moving || !groupRef.current) return;
+    const x = moving.left + moving.width / 2;
+    const y = moving.top + moving.height / 2;
+
+    // O lugar de cada tipo vem do layout (offset), não da tela: durante a animação o retângulo na
+    // tela ainda está a meio caminho, e a decisão oscilaria
+    const group = groupRef.current.getBoundingClientRect();
+    const others = Array.from(groupRef.current.querySelectorAll<HTMLElement>('[data-type-id]'))
+      .filter((chip) => chip.dataset.typeId !== active.id)
+      .map((chip) => {
+        const left = group.left + chip.offsetLeft;
+        const top = group.top + chip.offsetTop;
+        return {
+          id: chip.dataset.typeId,
+          rect: { left, top, right: left + chip.offsetWidth, bottom: top + chip.offsetHeight },
+        };
+      });
+    const hit = others.findIndex(({ rect }) => x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom);
+
+    let position: number;
+    if (hit === -1) {
+      swapped.current = null;
+      const passed = ({ rect }: (typeof others)[number]) =>
+        rect.bottom <= y || (rect.top < y && (rect.left + rect.right) / 2 < x);
+      const next = others.findIndex((other) => !passed(other));
+      position = next === -1 ? others.length : next;
+    } else {
+      // Depois da troca o tipo trocado pode continuar sob o centro: só vale de novo ao sair e voltar
+      if (others[hit].id === swapped.current) return;
+      swapped.current = others[hit].id ?? null;
+      const from = all.findIndex((type) => type.id === active.id);
+      const target = all.findIndex((type) => type.id === others[hit].id);
+      position = from > target ? hit : hit + 1;
+    }
+
+    const ids = others.map((other) => other.id);
+    ids.splice(position, 0, String(active.id));
+    if (ids.every((id, index) => id === all[index]?.id)) return;
+    setOrder(ids.flatMap((id) => all.find((type) => type.id === id) ?? []));
+  };
+
+  const handleDragEnd = () => {
+    setDragged(null);
+    const changed = order?.some((type, index) => type.id !== types.data?.[index]?.id);
+    if (!order || !changed) return setOrder(null);
+    reorder.mutate(order, { onSettled: () => setOrder(null) });
   };
 
   const confirmDelete = () => {
@@ -70,23 +119,45 @@ export function ExamTypePicker({ value, onChange, labelledBy }: ExamTypePickerPr
   };
 
   return (
-    <div className="space-y-3">
-      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-        <SortableContext items={all.map((type) => type.id)} strategy={rectSortingStrategy}>
-          <div role="group" aria-labelledby={labelledBy} className="flex flex-wrap gap-2">
+    <div className="space-y-2">
+      <DndContext
+        autoScroll={false}
+        sensors={sensors}
+        onDragStart={handleDragStart}
+        onDragMove={handleDragMove}
+        onDragEnd={handleDragEnd}
+        onDragCancel={() => {
+          setDragged(null);
+          setOrder(null);
+        }}
+      >
+        <SortableContext items={all.map((type) => type.id)} strategy={() => null}>
+          <div ref={groupRef} role="group" aria-labelledby={labelledBy} className="relative flex flex-wrap gap-3 p-1">
             {all.map((type) => (
               <ExamTypeChip
                 key={type.id}
                 type={type}
                 selected={type.id === value}
                 onSelect={() => onChange(type.id === value ? '' : type.id)}
+                onEdit={() => setEditing(type)}
               />
             ))}
-            <Button type="button" variant="outline" className="h-9 border-dashed" onClick={() => setEditing(null)}>
-              <Plus size={15} /> Novo tipo
-            </Button>
+            <button
+              type="button"
+              onClick={() => setEditing(null)}
+              className="flex h-8 items-center justify-center gap-1 rounded-lg border-2 border-dashed border-input px-2.5 text-sm font-medium text-muted-foreground hover:border-primary hover:bg-muted hover:text-foreground"
+            >
+              <Plus size={14} /> Novo tipo
+            </button>
           </div>
         </SortableContext>
+        {/* Fora do diálogo: ele tem transform, e dentro dele o `fixed` da cópia deixaria de seguir o ponteiro */}
+        {createPortal(
+          <DragOverlay>
+            {dragged && <ExamTypeChipPreview type={dragged} selected={dragged.id === value} />}
+          </DragOverlay>,
+          document.body,
+        )}
       </DndContext>
 
       {types.isPending && <p className="text-sm text-muted-foreground">Carregando tipos...</p>}
@@ -96,38 +167,19 @@ export function ExamTypePicker({ value, onChange, labelledBy }: ExamTypePickerPr
         </p>
       )}
 
-      {all.length > 1 && (
-        <p className="text-xs text-muted-foreground">
-          Arraste um tipo para mudar a ordem. Na tela de toque, segure antes de arrastar.
-        </p>
-      )}
-
-      {selected && (
-        <div className="flex items-center gap-1 rounded-lg border bg-muted/40 py-1 pl-3 pr-1">
-          <Check size={15} className="shrink-0 text-muted-foreground" />
-          <p className="min-w-0 flex-1 truncate text-sm">
-            Tipo escolhido: <span className="font-semibold">{selected.name}</span>
-          </p>
-          <Button type="button" variant="ghost" size="sm" onClick={() => setEditing(selected)}>
-            <Pencil size={15} /> Editar
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="hover:text-destructive"
-            onClick={() => setDeleting(selected)}
-          >
-            <Trash2 size={15} /> Excluir
-          </Button>
-        </div>
-      )}
-
       {editing !== undefined && (
         <ExamTypeFormDialog
           type={editing ?? undefined}
           onClose={() => setEditing(undefined)}
           onSaved={(saved) => !editing && onChange(saved.id)}
+          onDelete={
+            editing
+              ? () => {
+                  setEditing(undefined);
+                  setDeleting(editing);
+                }
+              : undefined
+          }
         />
       )}
 
