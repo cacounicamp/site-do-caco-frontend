@@ -21,6 +21,10 @@ describe('examSchema', () => {
     expect(examSchema.safeParse({ ...values, fileUrl: 'javascript:alert(1)' }).success).toBe(false);
     expect(examSchema.safeParse({ ...values, year: 1800 }).success).toBe(false);
   });
+
+  it('aceita prova sem ano', () => {
+    expect(examSchema.safeParse({ ...toExamForm(exam), year: null }).success).toBe(true);
+  });
 });
 
 describe('envio', () => {
@@ -29,6 +33,17 @@ describe('envio', () => {
   it('pede a remoção do professor retirado na edição', () => {
     expect(toUpdateExam(values, exam)).toMatchObject({ removeProfessor: true, subjectCode: 'MC102' });
     expect(toUpdateExam(values, { ...exam, professor: null })).not.toHaveProperty('removeProfessor');
+  });
+
+  it('pede a remoção do ano apagado na edição', () => {
+    expect(toUpdateExam({ ...values, year: null }, exam)).toMatchObject({ removeYear: true });
+    expect(toUpdateExam({ ...values, year: null }, exam)).not.toHaveProperty('year');
+    expect(toUpdateExam({ ...values, year: null }, { ...exam, year: null })).not.toHaveProperty('removeYear');
+    expect(toUpdateExam(values, exam)).toMatchObject({ year: 2024 });
+  });
+
+  it('não envia ano vazio na criação', () => {
+    expect(toCreateExam({ ...values, year: null }, 'MC102')).not.toHaveProperty('year');
   });
 
   it('não envia professor vazio na criação', () => {

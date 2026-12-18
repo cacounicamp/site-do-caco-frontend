@@ -20,7 +20,7 @@ export function ExamTypeFormDialog({ type, onClose, onSaved }: ExamTypeFormDialo
   const save = useSaveExamType();
   const { register, handleSubmit, formState } = useForm({
     resolver: zodResolver(examTypeSchema),
-    defaultValues: { name: type?.name ?? '', displayOrder: type?.displayOrder },
+    defaultValues: { name: type?.name ?? '' },
   });
   const { errors } = formState;
   const { confirmClose } = useUnsavedChanges(formState.isDirty);
@@ -41,7 +41,7 @@ export function ExamTypeFormDialog({ type, onClose, onSaved }: ExamTypeFormDialo
       <DialogContent className="sm:max-w-[400px]">
         <DialogHeader>
           <DialogTitle>{type ? 'Editar tipo de prova' : 'Adicionar tipo de prova'}</DialogTitle>
-          <DialogDescription>Aparece nas provas e no filtro do banco.</DialogDescription>
+          <DialogDescription>Aparece nas provas e no filtro do banco. A ordem se muda arrastando.</DialogDescription>
         </DialogHeader>
 
         {/* Este diálogo abre de dentro do formulário de prova: o envio não pode subir até ele */}
@@ -59,21 +59,6 @@ export function ExamTypeFormDialog({ type, onClose, onSaved }: ExamTypeFormDialo
             {errors.name && (
               <p role="alert" className="text-sm text-destructive">
                 {errors.name.message}
-              </p>
-            )}
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="exam-type-order">Posição na lista (opcional)</Label>
-            <Input
-              id="exam-type-order"
-              type="number"
-              {...register('displayOrder', {
-                setValueAs: (value) => (value === '' || value == null ? undefined : Number(value)),
-              })}
-            />
-            {errors.displayOrder && (
-              <p role="alert" className="text-sm text-destructive">
-                {errors.displayOrder.message}
               </p>
             )}
           </div>

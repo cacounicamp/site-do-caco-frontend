@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Combobox } from '@/shared/ui/combobox';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
+import { matchesSearch } from '@/shared/utils/searchText';
 import type { Professor } from '../../api/examsApi';
 import { useDeleteProfessor, useProfessors } from '../../hooks/useExams';
 import { ProfessorFormDialog } from './ProfessorFormDialog';
@@ -25,7 +26,7 @@ export function ProfessorCombobox({ value, onChange, current }: ProfessorCombobo
 
   const all = professors.data ?? [];
   const selected = all.find((p) => p.id === value) ?? (current?.id === value ? current : null);
-  const filtered = all.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()));
+  const filtered = all.filter((p) => matchesSearch(p.name, search));
 
   const confirmDelete = () => {
     if (!deleting) return;

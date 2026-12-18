@@ -20,7 +20,7 @@ import {
   toExamForm,
   toUpdateExam,
 } from '../../schemas/examSchema';
-import { ExamTypeCombobox } from './ExamTypeCombobox';
+import { ExamTypePicker } from './ExamTypePicker';
 import { ProfessorCombobox } from './ProfessorCombobox';
 import { FieldError } from '@/shared/components/form/FieldError';
 
@@ -89,18 +89,26 @@ export function ExamFormDialog({ exam, subject, onClose }: ExamFormDialogProps) 
           {hasDraft && <DraftBanner onDiscard={discardDraft} />}
 
           <div className="space-y-2">
-            <Label htmlFor="year">Ano *</Label>
-            <Input id="year" type="number" min="1900" max="2100" {...register('year', { valueAsNumber: true })} />
+            <Label htmlFor="year">Ano (opcional)</Label>
+            <Input
+              id="year"
+              type="number"
+              min="1900"
+              max="2100"
+              {...register('year', { setValueAs: (value) => (value === '' || value == null ? null : Number(value)) })}
+            />
             <FieldError error={errors.year} />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="typeId">Tipo de prova *</Label>
+            <p id="typeId-label" className="text-sm font-medium">
+              Tipo de prova *
+            </p>
             <Controller
               name="typeId"
               control={control}
               render={({ field }) => (
-                <ExamTypeCombobox id="typeId" value={field.value} onChange={field.onChange} current={exam?.type} />
+                <ExamTypePicker value={field.value} onChange={field.onChange} labelledBy="typeId-label" />
               )}
             />
             <FieldError error={errors.typeId} />

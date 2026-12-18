@@ -3,7 +3,13 @@ import type { CreateExamInput, Exam, UpdateExamInput } from '../api/examsApi';
 import { toExternalUrl } from '../utils/exams';
 
 export const examSchema = z.object({
-  year: z.number({ error: 'Informe o ano' }).int('Ano inválido').min(1900, 'Ano inválido').max(2100, 'Ano inválido'),
+  /** Vazio: ano desconhecido. */
+  year: z
+    .number({ error: 'Ano inválido' })
+    .int('Ano inválido')
+    .min(1900, 'Ano inválido')
+    .max(2100, 'Ano inválido')
+    .nullable(),
   typeId: z.string().min(1, 'Escolha o tipo'),
   /** Vazio: sem professor. */
   professorId: z.string(),
@@ -16,10 +22,7 @@ export const examSchema = z.object({
 export type ExamFormValues = z.input<typeof examSchema>;
 
 export const examDraftSchema = z.object({
-  year: z
-    .number()
-    .nullable()
-    .transform((year) => year ?? Number.NaN),
+  year: z.number().nullable(),
   typeId: z.string().default(''),
   professorId: z.string(),
   fileUrl: z.string(),
@@ -28,7 +31,7 @@ export const examDraftSchema = z.object({
 export const examDraftKey = (userId: string | undefined) => `exam:create:${userId}`;
 
 export const emptyExamForm = (): ExamFormValues => ({
-  year: new Date().getFullYear(),
+  year: null,
   typeId: '',
   professorId: '',
   fileUrl: '',
@@ -41,15 +44,21 @@ export const toExamForm = (exam: Exam): ExamFormValues => ({
   fileUrl: toExternalUrl(exam.fileUrl),
 });
 
-export const toCreateExam = ({ professorId, ...values }: ExamFormValues, subjectCode: string): CreateExamInput => ({
+export const toCreateExam = (
+  { professorId, year, ...values }: ExamFormValues,
+  subjectCode: string,
+): CreateExamInput => ({
   ...values,
   subjectCode,
+  ...(year !== null && { year }),
   ...(professorId && { professorId }),
 });
 
-export const toUpdateExam = ({ professorId, ...values }: ExamFormValues, exam: Exam): UpdateExamInput => ({
+export const toUpdateExam = ({ professorId, year, ...values }: ExamFormValues, exam: Exam): UpdateExamInput => ({
   ...values,
   subjectCode: exam.subject.subjectCode,
+  // Sem year o backend mantém o atual: para tirar, é preciso pedir
+  ...(year !== null ? { year } : exam.year !== null && { removeYear: true }),
   // Sem professorId o backend mantém o atual: para tirar, é preciso pedir
   ...(professorId ? { professorId } : exam.professor && { removeProfessor: true }),
 });
