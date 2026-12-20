@@ -1,7 +1,8 @@
-import { useState, type KeyboardEvent, type ReactNode, type UIEvent } from 'react';
+import { useCallback, useState, type KeyboardEvent, type ReactNode, type UIEvent } from 'react';
 import { ChevronDown, X } from 'lucide-react';
 import { Input } from '@/shared/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/popover';
+import { focusPanel } from '@/shared/lib/focus';
 import { cn } from '@/shared/lib/utils';
 
 export interface ComboboxOption {
@@ -77,6 +78,14 @@ export function Combobox<T extends ComboboxOption>({
     items[current + (event.key === 'ArrowDown' ? 1 : -1)]?.focus();
   };
 
+  // A opção escolhida aparece no meio da lista ao abrir, mesmo no fim de uma lista comprida
+  const showSelected = useCallback((option: HTMLButtonElement | null) => {
+    const list = option?.closest('ul');
+    if (!option || !list) return;
+    const offset = option.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    list.scrollTop += offset - (list.clientHeight - option.clientHeight) / 2;
+  }, []);
+
   const loadOnBottom = (event: UIEvent<HTMLUListElement>) => {
     const list = event.currentTarget;
     if (list.scrollTop + list.clientHeight >= list.scrollHeight - 24) onEndReached?.();
@@ -92,7 +101,13 @@ export function Combobox<T extends ComboboxOption>({
           <span className={cn('truncate', !selected && 'text-muted-foreground')}>{selected?.name ?? placeholder}</span>
           <ChevronDown className={cn('h-4 w-4 shrink-0 opacity-50', open && 'rotate-180')} />
         </PopoverTrigger>
-        <PopoverContent align="start" className="w-[var(--radix-popover-trigger-width)] p-0" onKeyDown={moveFocus}>
+        <PopoverContent
+          align="start"
+          className="w-[var(--radix-popover-trigger-width)] p-0"
+          onKeyDown={moveFocus}
+          // Só com teclado físico a busca já abre focada; no toque, o teclado virtual cobriria a lista
+          onOpenAutoFocus={focusPanel}
+        >
           <div className="space-y-2 border-b p-2">
             <Input
               data-search
@@ -117,6 +132,7 @@ export function Combobox<T extends ComboboxOption>({
                   )}
                 >
                   <button
+                    ref={selected?.id === option.id ? showSelected : undefined}
                     type="button"
                     data-option
                     aria-pressed={selected?.id === option.id}

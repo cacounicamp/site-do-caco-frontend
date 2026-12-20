@@ -7,10 +7,10 @@ import { Button } from '@/shared/ui/button';
 import { SearchInput } from '@/shared/ui/search-input';
 import type { ExamFilterValues } from '../api/examsApi';
 import { ExamFilters } from '../components/ExamFilters';
-import { PagedResults, ScrollResults } from '../components/ExamResults';
+import { ExamCount, PagedResults, ScrollResults } from '../components/ExamResults';
 import { SubjectGrid } from '../components/SubjectGrid';
 import { useExamFilterParams } from '../hooks/useExamFilterParams';
-import { useExamSubjects } from '../hooks/useExams';
+import { useExamSubjects, useExamTotal } from '../hooks/useExams';
 
 const NO_FILTERS: ExamFilterValues = { subjectCode: null, year: null, typeId: null, professor: null };
 
@@ -19,6 +19,7 @@ export function ExamBankPage() {
   const { filters, page, setFilters, setPage } = useExamFilterParams();
   const [search, setSearch] = useState('');
   const subjects = useExamSubjects();
+  const total = useExamTotal(NO_FILTERS);
   // Sem filtro nenhum, a página é a grade de disciplinas
   const filtered = Object.values(filters).some(Boolean);
   const subject = subjects.data?.find((item) => item.subjectCode === filters.subjectCode);
@@ -73,7 +74,14 @@ export function ExamBankPage() {
         </ExamFilters>
 
         {!filtered ? (
-          <SubjectGrid search={search} onSelect={pickSubject} />
+          <>
+            {total.data !== undefined && total.data > 0 && (
+              <div className="mb-4">
+                <ExamCount total={total.data} />
+              </div>
+            )}
+            <SubjectGrid search={search} onSelect={pickSubject} />
+          </>
         ) : isMobile ? (
           <ScrollResults filters={filters} filtered={filtered} />
         ) : (

@@ -10,6 +10,7 @@ import { ChoiceChips } from '@/shared/ui/choice-chips';
 import { Label } from '@/shared/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import { useAuth } from '@/shared/hooks/useAuth';
+import { hasPhysicalKeyboard } from '@/shared/lib/focus';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { takeRedirect } from '@/shared/lib/redirect';
@@ -72,7 +73,7 @@ function ProfileForm() {
             id="otherCourseName"
             placeholder="Ex.: Sistemas de Informação"
             maxLength={50}
-            autoFocus
+            autoFocus={hasPhysicalKeyboard()}
             {...register('otherCourseName')}
           />
           <p className="text-xs text-muted-foreground text-right">{otherCourseName.length}/50 caracteres</p>

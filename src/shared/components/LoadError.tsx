@@ -1,5 +1,6 @@
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';
+import { CryingFrog } from '@/shared/components/CryingFrog';
 import { EmptyState } from '@/shared/components/EmptyState';
 
 interface LoadErrorProps {
@@ -13,6 +14,7 @@ export function LoadError({ message, onRetry, className }: LoadErrorProps) {
   return (
     <EmptyState
       className={className}
+      art={<CryingFrog />}
       title="Não deu para carregar"
       action={<Button onClick={() => onRetry()}>Tentar novamente</Button>}
     >

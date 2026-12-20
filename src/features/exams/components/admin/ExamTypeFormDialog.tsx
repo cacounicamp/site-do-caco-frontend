@@ -59,7 +59,7 @@ export function ExamTypeFormDialog({ type, onClose, onSaved, onDelete }: ExamTyp
         >
           <div className="space-y-2">
             <Label htmlFor="exam-type-name">Nome *</Label>
-            <Input id="exam-type-name" autoFocus placeholder="Ex: P4" maxLength={60} {...register('name')} />
+            <Input id="exam-type-name" placeholder="Ex: P4" maxLength={60} {...register('name')} />
             {errors.name && (
               <p role="alert" className="text-sm text-destructive">
                 {errors.name.message}
