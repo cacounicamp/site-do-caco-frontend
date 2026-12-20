@@ -8,6 +8,15 @@ import { useExamPage, useExamScroll } from '../hooks/useExams';
 import { ExamRows } from './ExamRows';
 import { LoadError } from '@/shared/components/LoadError';
 
+/** Quantas provas foram encontradas. */
+export function ExamCount({ total }: { total: number }) {
+  return (
+    <p className="text-sm text-muted-foreground" aria-live="polite">
+      {total} {total === 1 ? 'prova encontrada' : 'provas encontradas'}
+    </p>
+  );
+}
+
 function Empty({ filtered }: { filtered: boolean }) {
   return (
     <EmptyState title="Nenhuma prova encontrada">
@@ -63,6 +72,7 @@ export function PagedResults({ filters, filtered, page, onPageChange }: PagedRes
 
   return (
     <div className="space-y-6">
+      <ExamCount total={data.totalElements} />
       {pagination}
       <ExamRows exams={data.content} headings={!filters.subjectCode} />
       {pagination}
@@ -77,18 +87,19 @@ export function ScrollResults({ filters, filtered }: ResultsProps) {
 
   if (error && !data) return <LoadError message={error.message} onRetry={refetch} />;
   if (!data) return <Spinner className="py-12" />;
-  if (data.length === 0) return <Empty filtered={filtered} />;
+  if (data.exams.length === 0) return <Empty filtered={filtered} />;
 
   return (
-    <>
-      <ExamRows exams={data} headings={!filters.subjectCode} />
+    <div className="space-y-6">
+      <ExamCount total={data.total} />
+      <ExamRows exams={data.exams} headings={!filters.subjectCode} />
       <InfiniteSentinel
         hasMore={hasNextPage}
         loading={isFetchingNextPage}
         failed={isFetchNextPageError}
         onLoadMore={fetchNextPage}
       />
-      {!hasNextPage && <p className="mt-10 text-center text-xs text-muted-foreground">Você chegou ao fim da lista.</p>}
-    </>
+      {!hasNextPage && <p className="text-center text-xs text-muted-foreground">Você chegou ao fim da lista.</p>}
+    </div>
   );
 }

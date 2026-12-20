@@ -26,6 +26,11 @@ export function ProfessorFilter({ value, onChange }: ProfessorFilterProps) {
     'Nenhume professorie encontrade'
   ) : null;
 
+  // A lista é paginada: o professor escolhido pode estar numa página que ainda não chegou. Sem busca,
+  // ele fica no topo, para a lista abrir mostrando a escolha
+  const found = professors.data ?? [];
+  const options = value && !term ? [value, ...found.filter((professor) => professor.id !== value.id)] : found;
+
   const loadMore = () => {
     if (professors.hasNextPage && !professors.isFetchingNextPage) professors.fetchNextPage();
   };
@@ -33,7 +38,7 @@ export function ProfessorFilter({ value, onChange }: ProfessorFilterProps) {
   return (
     <Combobox
       selected={value}
-      options={professors.data ?? []}
+      options={options}
       placeholder="Qualquer professorie"
       search={search}
       onSearchChange={setSearch}

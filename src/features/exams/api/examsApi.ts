@@ -22,8 +22,12 @@ export const EXAMS_PAGE_SIZE = 20;
 const PROFESSORS_PAGE_SIZE = 20;
 
 export const examsApi = {
-  search({ subjectCode, year, typeId, professor }: ExamFilterValues, page: number): Promise<ExamPage> {
-    const params = new URLSearchParams({ page: String(page), size: String(EXAMS_PAGE_SIZE) });
+  search(
+    { subjectCode, year, typeId, professor }: ExamFilterValues,
+    page: number,
+    size = EXAMS_PAGE_SIZE,
+  ): Promise<ExamPage> {
+    const params = new URLSearchParams({ page: String(page), size: String(size) });
     // O id desempata, para a paginação não repetir nem pular provas
     params.append('sort', 'year,desc');
     params.append('sort', 'id');

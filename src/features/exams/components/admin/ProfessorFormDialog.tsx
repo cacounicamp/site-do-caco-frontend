@@ -57,7 +57,7 @@ export function ProfessorFormDialog({ professor, onClose, onSaved }: ProfessorFo
         >
           <div className="space-y-2">
             <Label htmlFor="professor-name">Nome *</Label>
-            <Input id="professor-name" autoFocus {...register('name')} />
+            <Input id="professor-name" {...register('name')} />
             {formState.errors.name && (
               <p role="alert" className="text-sm text-destructive">
                 {formState.errors.name.message}

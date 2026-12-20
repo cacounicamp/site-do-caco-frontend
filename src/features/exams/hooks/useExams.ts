@@ -43,7 +43,16 @@ export function useExamScroll(filters: ExamFilterValues) {
     queryFn: ({ pageParam }) => examsApi.search(filters, pageParam),
     initialPageParam: 0,
     getNextPageParam: (lastPage) => (lastPage.last ? undefined : lastPage.number + 1),
-    select: (data) => data.pages.flatMap((page) => page.content),
+    select: (data) => ({ exams: data.pages.flatMap((page) => page.content), total: data.pages[0].totalElements }),
+  });
+}
+
+/** Quantas provas há com esses filtros, sem baixar a lista: pede uma página de uma prova só. */
+export function useExamTotal(filters: ExamFilterValues) {
+  return useQuery({
+    queryKey: [...examKeys.search(filters), 'total'],
+    queryFn: () => examsApi.search(filters, 0, 1),
+    select: (page) => page.totalElements,
   });
 }
 
