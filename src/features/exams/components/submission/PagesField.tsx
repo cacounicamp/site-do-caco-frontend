@@ -1,0 +1,114 @@
+import { ArrowLeft, ArrowRight, Camera, ExternalLink, FileText, Plus, Trash2 } from 'lucide-react';
+import { useObjectUrl } from '@/shared/hooks/useObjectUrl';
+import { FileButton, FileDropzone } from '@/shared/ui/file-picker';
+import { IconButton } from '@/shared/ui/icon-button';
+import { useToast } from '@/shared/ui/use-toast';
+import { addFiles, isPdf, MAX_PHOTOS, SUBMISSION_ACCEPT } from '../../utils/submissionFiles';
+
+/** Foto pequena, para conferir qual é qual. */
+export function PhotoThumb({ file, label, className }: { file: File; label: string; className?: string }) {
+  const url = useObjectUrl(file);
+  return url ? <img src={url} alt={label} className={className} /> : <div className={className} />;
+}
+
+function PdfRow({ file, onRemove }: { file: File; onRemove: () => void }) {
+  const url = useObjectUrl(file);
+  return (
+    <div className="flex items-center gap-2 rounded-lg border bg-card p-2 pl-3">
+      <FileText className="h-6 w-6 shrink-0 text-primary" aria-hidden />
+      <p className="min-w-0 flex-1 truncate text-sm font-semibold">{file.name}</p>
+      {url && (
+        <IconButton label="Abrir o PDF para conferir" asChild>
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            <ExternalLink />
+          </a>
+        </IconButton>
+      )}
+      <IconButton label="Tirar o PDF" onClick={onRemove}>
+        <Trash2 />
+      </IconButton>
+    </div>
+  );
+}
+
+/** O arquivo da prova: um PDF ou fotos, na ordem das páginas. */
+export function PagesField({ files, onChange }: { files: File[]; onChange: (files: File[]) => void }) {
+  const { toast } = useToast();
+
+  const add = (chosen: File[]) => {
+    const result = addFiles(files, chosen);
+    if (result.rejected) toast({ title: result.rejected, variant: 'destructive' });
+    onChange(result.files);
+  };
+
+  const move = (from: number, to: number) => {
+    const next = [...files];
+    next.splice(to, 0, ...next.splice(from, 1));
+    onChange(next);
+  };
+  const remove = (index: number) => onChange(files.filter((_, i) => i !== index));
+
+  if (files.length === 0) {
+    return (
+      <FileDropzone accept={SUBMISSION_ACCEPT} multiple onFiles={add} className="min-h-36 rounded-xl p-6">
+        <Camera className="h-9 w-9 text-primary" aria-hidden />
+        <span className="font-semibold">Escolher PDF ou fotos</span>
+        <span className="text-xs text-muted-foreground">
+          Um PDF, ou até {MAX_PHOTOS} fotos (JPEG ou PNG), uma por página.
+        </span>
+      </FileDropzone>
+    );
+  }
+
+  if (isPdf(files[0])) {
+    return (
+      <div className="space-y-2">
+        <PdfRow file={files[0]} onRemove={() => remove(0)} />
+        <FileButton variant="outline" size="sm" accept={SUBMISSION_ACCEPT} multiple onFiles={add}>
+          Trocar arquivo
+        </FileButton>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-2">
+      <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {files.map((file, index) => (
+          <li key={`${file.name}-${file.lastModified}-${index}`} className="overflow-hidden rounded-lg border bg-card">
+            <div className="relative">
+              <PhotoThumb file={file} label={`Página ${index + 1}`} className="h-40 w-full bg-muted object-contain" />
+              <span className="absolute left-1 top-1 rounded-full bg-black/70 px-2 py-0.5 text-xs font-bold text-white">
+                {index + 1}
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <IconButton
+                label={`Passar a página ${index + 1} para antes`}
+                disabled={index === 0}
+                onClick={() => move(index, index - 1)}
+              >
+                <ArrowLeft />
+              </IconButton>
+              <IconButton label={`Tirar a página ${index + 1}`} onClick={() => remove(index)}>
+                <Trash2 />
+              </IconButton>
+              <IconButton
+                label={`Passar a página ${index + 1} para depois`}
+                disabled={index === files.length - 1}
+                onClick={() => move(index, index + 1)}
+              >
+                <ArrowRight />
+              </IconButton>
+            </div>
+          </li>
+        ))}
+      </ol>
+      {files.length < MAX_PHOTOS && (
+        <FileButton variant="outline" size="sm" accept={SUBMISSION_ACCEPT} multiple onFiles={add}>
+          <Plus /> Mais páginas
+        </FileButton>
+      )}
+    </div>
+  );
+}

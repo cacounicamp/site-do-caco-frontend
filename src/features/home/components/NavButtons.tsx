@@ -18,7 +18,7 @@ export function NavButtons() {
             )}
           >
             <Icon className="h-4 w-4" />
-            {item.to === '/provas' ? 'Provas' : item.label}
+            {item.label}
             {item.underConstruction && <Construction className="h-3.5 w-3.5" aria-label="Em construção" />}
           </Link>
         );

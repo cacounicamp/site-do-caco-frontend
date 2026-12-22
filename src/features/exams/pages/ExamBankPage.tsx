@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowLeft, Upload } from 'lucide-react';
-import { site } from '@/config/site';
+import { Link } from 'react-router-dom';
 import { useIsMobile } from '@/shared/hooks/useMediaQuery';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { Button } from '@/shared/ui/button';
@@ -49,9 +49,9 @@ export function ExamBankPage() {
             <h1 className="text-3xl font-bold">{title}</h1>
           )}
           <Button asChild variant="outline" className="shrink-0 max-md:h-11">
-            <a href={site.adicionarProvaUrl} target="_blank" rel="noopener noreferrer">
+            <Link to="/provas/enviar">
               <Upload /> Enviar prova
-            </a>
+            </Link>
           </Button>
         </div>
 

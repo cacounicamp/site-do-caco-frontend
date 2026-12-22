@@ -17,7 +17,7 @@ function ExamRow({ exam }: { exam: Exam }) {
         {exam.type.name}
       </span>
       <span className="font-mono text-sm font-semibold">
-        {exam.year ?? <span className="font-sans font-normal text-muted-foreground">Sem ano</span>}
+        {exam.year ?? <span className="font-sans font-normal text-muted-foreground">Desconhecido</span>}
       </span>
       <span className="min-w-0 flex-1 truncate text-sm">{exam.professor?.name}</span>
       <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground" aria-label="Abrir em nova aba" />

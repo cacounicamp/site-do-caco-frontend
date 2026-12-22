@@ -4,14 +4,26 @@ import { Combobox } from '@/shared/ui/combobox';
 import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
 import type { Professor } from '../api/examsApi';
 import { useProfessorSearch } from '../hooks/useExams';
+import { NotListedButton } from './submission/NotListedButton';
 
 interface ProfessorFilterProps {
   value: Professor | null;
   onChange: (professor: Professor | null) => void;
+  /** Texto do botão sem ninguém escolhido. */
+  placeholder?: string;
+  /** Se vier, o fim da lista oferece sugerir um nome que não existe. Recebe o que foi buscado. */
+  onNotListed?: (search: string) => void;
+  modal?: boolean;
 }
 
 /** `value` é o professor ou `null`. */
-export function ProfessorFilter({ value, onChange }: ProfessorFilterProps) {
+export function ProfessorFilter({
+  value,
+  onChange,
+  placeholder = 'Qualquer professorie',
+  onNotListed,
+  modal,
+}: ProfessorFilterProps) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
   const term = useDebouncedValue(search.trim());
@@ -39,7 +51,8 @@ export function ProfessorFilter({ value, onChange }: ProfessorFilterProps) {
     <Combobox
       selected={value}
       options={options}
-      placeholder="Qualquer professorie"
+      placeholder={placeholder}
+      modal={modal}
       search={search}
       onSearchChange={setSearch}
       searchLabel="Buscar professorie"
@@ -50,7 +63,22 @@ export function ProfessorFilter({ value, onChange }: ProfessorFilterProps) {
       onClear={() => onChange(null)}
       clearLabel="Remover professorie"
       status={status}
-      footer={professors.isFetchingNextPage ? 'Carregando mais...' : null}
+      footer={
+        (professors.isFetchingNextPage || onNotListed) &&
+        ((close: () => void) => (
+          <>
+            {professors.isFetchingNextPage && <p>Carregando mais...</p>}
+            {onNotListed && (
+              <NotListedButton
+                onClick={() => {
+                  close();
+                  onNotListed(search.trim());
+                }}
+              />
+            )}
+          </>
+        ))
+      }
       onEndReached={loadMore}
       onOpenChange={setOpen}
     />

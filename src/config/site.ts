@@ -13,5 +13,4 @@ export const site = {
   whatsappCommunityUrl: 'https://chat.whatsapp.com/GdJNBwS5SB17AA3j2BdY2k',
   termsOfServiceUrl: 'https://caco.ic.unicamp.br/termos-de-servico',
   privacyPolicyUrl: 'https://caco.ic.unicamp.br/politica-de-privacidade',
-  adicionarProvaUrl: 'https://caco.ic.unicamp.br/adicionar-prova',
 } as const;

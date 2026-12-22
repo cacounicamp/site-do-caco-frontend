@@ -1,6 +1,7 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { AlertCircle, ImagePlus, Loader2, MessageSquareText, Plus, Send, Trash2, VideoOff } from 'lucide-react';
+import { useObjectUrl } from '@/shared/hooks/useObjectUrl';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
@@ -26,23 +27,11 @@ interface ContributeDialogProps {
 
 const CAPTION_LIMIT = 500;
 
-/** Um endereço temporário para mostrar o arquivo, liberado quando deixa de ser usado. */
-function usePreviewUrl(file: File) {
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => {
-    const created = URL.createObjectURL(file);
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- o endereço só existe enquanto o efeito vale
-    setUrl(created);
-    return () => URL.revokeObjectURL(created);
-  }, [file]);
-  return url;
-}
-
 const isVideo = (file: File) => VIDEO_TYPES.includes(file.type);
 
 /** O arquivo escolhido, grande e inteiro, para a pessoa conferir que é esse mesmo. */
 function Preview({ file }: { file: File }) {
-  const url = usePreviewUrl(file);
+  const url = useObjectUrl(file);
   const [failed, setFailed] = useState(false);
 
   return (
@@ -75,7 +64,7 @@ interface TileProps {
 }
 
 function Tile({ item, selected, onSelect }: TileProps) {
-  const url = usePreviewUrl(item.file);
+  const url = useObjectUrl(item.file);
   return (
     <li className="relative shrink-0">
       <button

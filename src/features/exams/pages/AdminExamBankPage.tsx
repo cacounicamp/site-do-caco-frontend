@@ -9,6 +9,7 @@ import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Spinner } from '@/shared/components/Spinner';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import type { Exam, Subject } from '../api/examsApi';
+import { ExamAdminTabs } from '../components/admin/ExamAdminTabs';
 import { ExamFormDialog } from '../components/admin/ExamFormDialog';
 import { ExamItem } from '../components/admin/ExamItem';
 import { SubjectFormDialog } from '../components/admin/SubjectFormDialog';
@@ -100,6 +101,7 @@ export function AdminExamBankPage() {
         <h1 className="text-3xl font-bold tracking-tight">Banco de Provas</h1>
         <p className="text-muted-foreground">Gerencie as disciplinas e adicione provas por matéria.</p>
       </div>
+      <ExamAdminTabs />
 
       <SubjectTabs
         subjects={subjects.data}
