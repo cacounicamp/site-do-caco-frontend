@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { AlertTriangle, ExternalLink, RefreshCw } from 'lucide-react';
+import { AlertTriangle, EyeOff, ExternalLink } from 'lucide-react';
 import { env } from '@/config/env';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { LoadError } from '@/shared/components/LoadError';
@@ -9,7 +9,6 @@ import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges';
 import { ApiError } from '@/shared/lib/errors';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
-import { FileButton } from '@/shared/ui/file-picker';
 import { useToast } from '@/shared/ui/use-toast';
 import { submissionsApi } from '../../api/submissionsApi';
 import { submissionKeys, useApproveSubmission, useRejectSubmission, useSubmission } from '../../hooks/useSubmissions';
@@ -20,12 +19,13 @@ import {
   type ExamDescription,
   type Submission,
 } from '../../utils/submission';
-import { addFiles, compressPhoto, filesProblem, SUBMISSION_ACCEPT } from '../../utils/submissionFiles';
+import { filesProblem } from '../../utils/submissionFiles';
 import { hasDuplicates } from '../../utils/submissionLabels';
+import { RedactDialog } from '../submission/RedactDialog';
 import { ProfessorField, SubjectField, TypeField, YearField } from '../submission/ExamFields';
 
 const CHECKLIST = [
-  'Tem nome, RA, nota ou assinatura de alguém na página? Trocar o arquivo.',
+  'Tem nome, RA, nota ou assinatura de alguém na página? Cubrir com “Cobrir trechos”.',
   'É mesmo uma prova daquela disciplina?',
   'Já existe professorie, disciplina ou tipo parecido? Usar o existente.',
   'Nome novo está padronizado (sem “Prof.”, nome completo, maiúsculas certas)?',
@@ -36,7 +36,16 @@ const CHECKLIST = [
 const fileAddress = (url: string) => new URL(url, new URL(env.apiBaseUrl, window.location.origin)).href;
 
 /** Destaca o que precisa de atenção num campo: sugestão nova ou registro apagado depois do envio. */
-function Attention({ choice, onUse }: { choice: Submission['professor']; onUse: (id: string, name: string) => void }) {
+function Attention({
+  choice,
+  creating,
+  onUse,
+}: {
+  choice: Submission['professor'];
+  /** O que será criado ao aprovar, se o campo ainda estiver como nova; senão `null`. */
+  creating: string | null;
+  onUse: (id: string, name: string) => void;
+}) {
   if (!choice || (!choice.suggested && choice.name !== null)) return null;
   return (
     <div className="space-y-2 rounded-lg border border-amber-500 bg-amber-50 p-3 text-sm dark:bg-amber-950/40">
@@ -45,6 +54,13 @@ function Attention({ choice, onUse }: { choice: Submission['professor']; onUse: 
           ? 'Sugestão de quem enviou: ainda não existe no banco.'
           : 'Apagado depois do envio: escolha outra opção.'}
       </p>
+      {choice.suggested && (
+        <p>
+          {creating
+            ? `Ao aprovar a prova, “${creating}” será criado automaticamente.`
+            : 'Você escolheu outra opção, então nada novo será criado.'}
+        </p>
+      )}
       {choice.similar.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
           <span>Parecidos que já existem:</span>
@@ -89,7 +105,9 @@ function ReviewForm({ submission, onClose }: { submission: Submission; onClose: 
   const [description, setDescription] = useState<ExamDescription>(initial);
   const [tried, setTried] = useState(false);
   const [rejecting, setRejecting] = useState(false);
+  /** `null`: parado; número: porcentagem (0 enquanto baixa o arquivo). */
   const [replacing, setReplacing] = useState<number | null>(null);
+  const [covering, setCovering] = useState<File[] | null>(null);
 
   const { confirmClose, release } = useUnsavedChanges(description !== initial);
   const problems = descriptionProblems(description);
@@ -112,22 +130,36 @@ function ReviewForm({ submission, onClose }: { submission: Submission; onClose: 
     approve.mutate({ id: submission.id, input: toApproval(description) }, { onSuccess: done });
   };
 
-  const replace = async (chosen: File[]) => {
-    const { files, rejected } = addFiles([], chosen);
-    if (rejected) return toast({ title: rejected, variant: 'destructive' });
+  /** Baixa o arquivo enviado para o editor de retângulos. */
+  const startCovering = async () => {
     setReplacing(0);
     try {
-      const ready = await Promise.all(files.map(compressPhoto));
-      const problem = filesProblem(ready);
-      if (problem) throw new Error(problem);
-      const data = new FormData();
-      ready.forEach((file) => data.append('files', file));
-      const updated = await submissionsApi.replaceFile(submission.id, data, setReplacing);
-      queryClient.setQueryData(submissionKeys.detail(submission.id), updated);
-      toast({ title: 'Arquivo trocado' });
+      const response = await fetch(fileAddress(submission.fileUrl));
+      if (!response.ok) throw new Error('O link do arquivo venceu. Feche e abra o envio de novo.');
+      const blob = await response.blob();
+      setCovering([new File([blob], 'prova.pdf', { type: 'application/pdf' })]);
     } catch (error) {
       const description = error instanceof Error ? error.message : undefined;
-      toast({ title: 'Erro ao trocar o arquivo', description, variant: 'destructive' });
+      toast({ title: 'Não deu para abrir o arquivo', description, variant: 'destructive' });
+    } finally {
+      setReplacing(null);
+    }
+  };
+
+  const replace = async (files: File[]) => {
+    setCovering(null);
+    setReplacing(0);
+    try {
+      const problem = filesProblem(files);
+      if (problem) throw new Error(problem);
+      const data = new FormData();
+      files.forEach((file) => data.append('files', file));
+      const updated = await submissionsApi.replaceFile(submission.id, data, setReplacing);
+      queryClient.setQueryData(submissionKeys.detail(submission.id), updated);
+      toast({ title: 'Arquivo atualizado' });
+    } catch (error) {
+      const description = error instanceof Error ? error.message : undefined;
+      toast({ title: 'Erro ao enviar o arquivo coberto', description, variant: 'destructive' });
     } finally {
       setReplacing(null);
     }
@@ -142,9 +174,9 @@ function ReviewForm({ submission, onClose }: { submission: Submission; onClose: 
             <ExternalLink /> Abrir o arquivo
           </a>
         </Button>
-        <FileButton variant="outline" accept={SUBMISSION_ACCEPT} multiple onFiles={replace} disabled={busy}>
-          <RefreshCw /> {replacing === null ? 'Trocar arquivo' : `Trocando: ${replacing}%`}
-        </FileButton>
+        <Button type="button" variant="outline" onClick={startCovering} disabled={busy}>
+          <EyeOff /> {replacing === null ? 'Cobrir trechos' : replacing === 0 ? 'Abrindo…' : `Enviando: ${replacing}%`}
+        </Button>
       </div>
 
       <div className="rounded-lg border bg-muted/40 p-3">
@@ -169,6 +201,11 @@ function ReviewForm({ submission, onClose }: { submission: Submission; onClose: 
         <SubjectField modal value={description.subject} onChange={set('subject')} error={shown.subject}>
           <Attention
             choice={submission.subject}
+            creating={
+              description.subject?.kind === 'new'
+                ? `${description.subject.code.trim().toUpperCase()} - ${description.subject.name.trim()}`
+                : null
+            }
             onUse={(code, label) =>
               // O parecido vem como "MC102 - Nome"
               set('subject')({ kind: 'existing', subjectCode: code, name: label.slice(code.length + 3) })
@@ -176,11 +213,16 @@ function ReviewForm({ submission, onClose }: { submission: Submission; onClose: 
           />
         </SubjectField>
         <TypeField value={description.type} onChange={set('type')} error={shown.type}>
-          <Attention choice={submission.type} onUse={(id) => set('type')({ kind: 'existing', id })} />
+          <Attention
+            choice={submission.type}
+            creating={description.type?.kind === 'new' ? description.type.name.trim() : null}
+            onUse={(id) => set('type')({ kind: 'existing', id })}
+          />
         </TypeField>
         <ProfessorField modal value={description.professor} onChange={set('professor')} error={shown.professor}>
           <Attention
             choice={submission.professor}
+            creating={description.professor?.kind === 'new' ? description.professor.name.trim() : null}
             onUse={(id, name) => set('professor')({ kind: 'existing', professor: { id, name } })}
           />
         </ProfessorField>
@@ -204,6 +246,8 @@ function ReviewForm({ submission, onClose }: { submission: Submission; onClose: 
           </Button>
         </div>
       </form>
+
+      {covering && <RedactDialog files={covering} onClose={() => setCovering(null)} onApply={replace} />}
 
       <ConfirmDeleteDialog
         open={rejecting}

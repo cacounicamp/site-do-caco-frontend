@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, CheckCircle2, Send, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, Send, ShieldAlert } from 'lucide-react';
+import { ArtPlaceholder } from '@/shared/components/ArtPlaceholder';
 import { EmptyState } from '@/shared/components/EmptyState';
 import { FieldError } from '@/shared/components/form/FieldError';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
@@ -28,6 +29,8 @@ const WARNINGS = [
   'Só envie provas e listas. Um admin revisa antes de publicar.',
 ];
 
+const newDescription = (): ExamDescription => ({ ...EMPTY_DESCRIPTION, year: String(new Date().getFullYear()) });
+
 /**
  * Envio anônimo de uma prova. Nada daqui vai para o `localStorage`: um rascunho salvo ligaria a
  * pessoa à prova.
@@ -35,7 +38,9 @@ const WARNINGS = [
 export function SubmitExamPage() {
   usePageTitle('Enviar prova');
   const queryClient = useQueryClient();
-  const [description, setDescription] = useState<ExamDescription>(EMPTY_DESCRIPTION);
+  // O mais comum é enviar uma prova do ano corrente
+  const [initial, setInitial] = useState(newDescription);
+  const [description, setDescription] = useState(initial);
   const [files, setFiles] = useState<File[]>([]);
   const [note, setNote] = useState('');
   /** Só depois da primeira tentativa os campos vazios são apontados. */
@@ -46,7 +51,7 @@ export function SubmitExamPage() {
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
 
-  const dirty = !sent && (files.length > 0 || note !== '' || description !== EMPTY_DESCRIPTION);
+  const dirty = !sent && (files.length > 0 || note !== '' || description !== initial);
   useUnsavedChanges(dirty);
 
   const problems = descriptionProblems(description);
@@ -86,7 +91,9 @@ export function SubmitExamPage() {
   };
 
   const reset = () => {
-    setDescription(EMPTY_DESCRIPTION);
+    const fresh = newDescription();
+    setInitial(fresh);
+    setDescription(fresh);
     setFiles([]);
     setNote('');
     setTried(false);
@@ -98,7 +105,7 @@ export function SubmitExamPage() {
       <EmptyState
         as="h1"
         className="min-h-[60vh] justify-center"
-        art={<CheckCircle2 className="h-16 w-16 text-primary" aria-hidden />}
+        art={<ArtPlaceholder className="h-40 w-40" />}
         title="Recebido!"
         action={
           <div className="flex flex-wrap justify-center gap-2">

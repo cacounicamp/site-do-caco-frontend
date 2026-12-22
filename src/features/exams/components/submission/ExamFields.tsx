@@ -120,7 +120,7 @@ export function TypeField({ value, onChange, error, children }: FieldProps<ExamD
       {value?.kind === 'new' && (
         <Input
           aria-label="Nome do tipo novo"
-          placeholder="Nome do tipo (ex.: Lista 2)"
+          placeholder="Nome do tipo (ex.: Anotações)"
           maxLength={60}
           value={value.name}
           onChange={(e) => onChange({ kind: 'new', name: e.target.value })}

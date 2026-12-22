@@ -5,7 +5,7 @@ import { Progress } from '@/shared/ui/progress';
 import { useExamTypes } from '../../hooks/useExams';
 import type { ExamDescription } from '../../utils/submission';
 import { isPdf } from '../../utils/submissionFiles';
-import { PhotoThumb } from './PagesField';
+import { FilePreview } from './FilePreview';
 
 interface SubmitConfirmDialogProps {
   open: boolean;
@@ -64,19 +64,7 @@ export function SubmitConfirmDialog({
           ))}
         </dl>
 
-        {files.length > 0 && !isPdf(files[0]) && (
-          <ul className="flex gap-2 overflow-x-auto pb-1">
-            {files.map((file, index) => (
-              <li key={`${file.name}-${index}`} className="shrink-0">
-                <PhotoThumb
-                  file={file}
-                  label={`Página ${index + 1}`}
-                  className="h-28 w-20 rounded-md border bg-muted object-contain"
-                />
-              </li>
-            ))}
-          </ul>
-        )}
+        <FilePreview files={files} />
 
         {sending && (
           <div className="space-y-1" role="status">

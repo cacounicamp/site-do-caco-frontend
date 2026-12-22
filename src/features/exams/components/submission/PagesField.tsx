@@ -1,9 +1,12 @@
-import { ArrowLeft, ArrowRight, Camera, ExternalLink, FileText, Plus, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft, ArrowRight, Camera, EyeOff, ExternalLink, FileText, Plus, Trash2 } from 'lucide-react';
 import { useObjectUrl } from '@/shared/hooks/useObjectUrl';
+import { Button } from '@/shared/ui/button';
 import { FileButton, FileDropzone } from '@/shared/ui/file-picker';
 import { IconButton } from '@/shared/ui/icon-button';
 import { useToast } from '@/shared/ui/use-toast';
 import { addFiles, isPdf, MAX_PHOTOS, SUBMISSION_ACCEPT } from '../../utils/submissionFiles';
+import { RedactDialog } from './RedactDialog';
 
 /** Foto pequena, para conferir qual é qual. */
 export function PhotoThumb({ file, label, className }: { file: File; label: string; className?: string }) {
@@ -34,6 +37,7 @@ function PdfRow({ file, onRemove }: { file: File; onRemove: () => void }) {
 /** O arquivo da prova: um PDF ou fotos, na ordem das páginas. */
 export function PagesField({ files, onChange }: { files: File[]; onChange: (files: File[]) => void }) {
   const { toast } = useToast();
+  const [covering, setCovering] = useState(false);
 
   const add = (chosen: File[]) => {
     const result = addFiles(files, chosen);
@@ -60,13 +64,33 @@ export function PagesField({ files, onChange }: { files: File[]; onChange: (file
     );
   }
 
+  const cover = (
+    <Button type="button" variant="outline" size="sm" onClick={() => setCovering(true)}>
+      <EyeOff /> Cobrir nome e RA
+    </Button>
+  );
+  const dialog = covering && (
+    <RedactDialog
+      files={files}
+      onClose={() => setCovering(false)}
+      onApply={(covered) => {
+        onChange(covered);
+        setCovering(false);
+      }}
+    />
+  );
+
   if (isPdf(files[0])) {
     return (
       <div className="space-y-2">
         <PdfRow file={files[0]} onRemove={() => remove(0)} />
-        <FileButton variant="outline" size="sm" accept={SUBMISSION_ACCEPT} multiple onFiles={add}>
-          Trocar arquivo
-        </FileButton>
+        <div className="flex flex-wrap gap-2">
+          {cover}
+          <FileButton variant="outline" size="sm" accept={SUBMISSION_ACCEPT} multiple onFiles={add}>
+            Trocar arquivo
+          </FileButton>
+        </div>
+        {dialog}
       </div>
     );
   }
@@ -104,11 +128,15 @@ export function PagesField({ files, onChange }: { files: File[]; onChange: (file
           </li>
         ))}
       </ol>
-      {files.length < MAX_PHOTOS && (
-        <FileButton variant="outline" size="sm" accept={SUBMISSION_ACCEPT} multiple onFiles={add}>
-          <Plus /> Mais páginas
-        </FileButton>
-      )}
+      <div className="flex flex-wrap gap-2">
+        {cover}
+        {files.length < MAX_PHOTOS && (
+          <FileButton variant="outline" size="sm" accept={SUBMISSION_ACCEPT} multiple onFiles={add}>
+            <Plus /> Mais páginas
+          </FileButton>
+        )}
+      </div>
+      {dialog}
     </div>
   );
 }
