@@ -1,27 +1,42 @@
-import { ExternalLink } from 'lucide-react';
+import { useState } from 'react';
+import { ExternalLink, Flag } from 'lucide-react';
+import { useAuth } from '@/shared/hooks/useAuth';
+import { IconButton } from '@/shared/ui/icon-button';
 import type { Exam } from '../api/examsApi';
 import { examTypeStyle } from '../labels';
 import { toExternalUrl } from '../utils/exams';
+import { ReportExamDialog } from './report/ReportExamDialog';
 
-function ExamRow({ exam }: { exam: Exam }) {
+/** `onReport` só vem para quem está logade. */
+function ExamRow({ exam, onReport }: { exam: Exam; onReport?: (exam: Exam) => void }) {
   return (
-    <a
-      href={toExternalUrl(exam.fileUrl)}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="flex min-h-12 items-center gap-3 px-3 py-2 hover:bg-muted focus-visible:-outline-offset-2"
-    >
-      <span
-        className={`min-w-16 shrink-0 rounded-full px-2.5 py-0.5 text-center text-xs font-bold ${examTypeStyle(exam.type).badge}`}
+    <div className="flex items-center pr-1 hover:bg-muted">
+      <a
+        href={toExternalUrl(exam.fileUrl)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex min-h-12 min-w-0 flex-1 items-center gap-3 px-3 py-2 focus-visible:-outline-offset-2"
       >
-        {exam.type.name}
-      </span>
-      <span className="font-mono text-sm font-semibold">
-        {exam.year ?? <span className="font-sans font-normal text-muted-foreground">Sem ano</span>}
-      </span>
-      <span className="min-w-0 flex-1 truncate text-sm">{exam.professor?.name}</span>
-      <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground" aria-label="Abrir em nova aba" />
-    </a>
+        <span
+          className={`min-w-16 shrink-0 rounded-full px-2.5 py-0.5 text-center text-xs font-bold ${examTypeStyle(exam.type).badge}`}
+        >
+          {exam.type.name}
+        </span>
+        <span className="font-mono text-sm font-semibold">
+          {exam.year ?? <span className="font-sans font-normal text-muted-foreground">Desconhecido</span>}
+        </span>
+        <span className="min-w-0 flex-1 truncate text-sm">{exam.professor?.name}</span>
+        <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground" aria-label="Abrir em nova aba" />
+      </a>
+      {onReport && (
+        <IconButton
+          label={`Reportar problema na prova ${exam.type.name} ${exam.year ?? 'sem ano'}`}
+          onClick={() => onReport(exam)}
+        >
+          <Flag />
+        </IconButton>
+      )}
+    </div>
   );
 }
 
@@ -30,6 +45,8 @@ function ExamRow({ exam }: { exam: Exam }) {
  * já diz de qual disciplina são.
  */
 export function ExamRows({ exams, headings = true }: { exams: Exam[]; headings?: boolean }) {
+  const { isAuthenticated } = useAuth();
+  const [reporting, setReporting] = useState<Exam | null>(null);
   const groups = new Map<string, Exam[]>();
   for (const exam of exams) {
     const code = exam.subject.subjectCode;
@@ -49,12 +66,13 @@ export function ExamRows({ exams, headings = true }: { exams: Exam[]; headings?:
           <ul className="divide-y">
             {items.map((exam) => (
               <li key={exam.id}>
-                <ExamRow exam={exam} />
+                <ExamRow exam={exam} onReport={isAuthenticated ? setReporting : undefined} />
               </li>
             ))}
           </ul>
         </section>
       ))}
+      {reporting && <ReportExamDialog key={reporting.id} exam={reporting} onClose={() => setReporting(null)} />}
     </div>
   );
 }

@@ -27,8 +27,8 @@ interface ComboboxProps<T extends ComboboxOption> {
   clearLabel?: string;
   /** Carregando, erro ou lista vazia: aparece no lugar das opções. */
   status?: ReactNode;
-  /** Aparece depois das opções. */
-  footer?: ReactNode;
+  /** Aparece depois das opções, mesmo com a lista vazia. `close` fecha a lista. */
+  footer?: ReactNode | ((close: () => void) => ReactNode);
   /** Botão extra sob a busca (ex.: cadastrar). `close` fecha a lista. */
   action?: (close: () => void) => ReactNode;
   /** Botões ao lado de cada opção (ex.: editar e excluir). */
@@ -148,7 +148,11 @@ export function Combobox<T extends ComboboxOption>({
                 </li>
               ))
             )}
-            {footer && <li className="px-3 py-2 text-center text-sm text-muted-foreground">{footer}</li>}
+            {footer && (
+              <li className="px-3 py-2 text-center text-sm text-muted-foreground">
+                {typeof footer === 'function' ? footer(close) : footer}
+              </li>
+            )}
           </ul>
         </PopoverContent>
       </Popover>

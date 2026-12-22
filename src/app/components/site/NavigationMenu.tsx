@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Construction, Github, Home, Menu, Sticker } from 'lucide-react';
+import { Construction, ExternalLink, Github, Home, Menu, Sticker } from 'lucide-react';
 import { site } from '@/config/site';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
@@ -63,6 +63,8 @@ export function NavigationMenu() {
         >
           <Github className="h-4 w-4 shrink-0" />
           Contribua no GitHub
+          <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />
+          <span className="sr-only">(abre em nova aba)</span>
         </a>
       </SheetContent>
     </Sheet>

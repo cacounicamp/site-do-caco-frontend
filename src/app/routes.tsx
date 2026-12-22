@@ -37,6 +37,13 @@ const AdminBulletinsPage = lazyNamed(
   'AdminBulletinsPage',
 );
 const AdminExamBankPage = lazyNamed(() => import('@/features/exams/pages/AdminExamBankPage'), 'AdminExamBankPage');
+const AdminSubmissionsPage = lazyNamed(
+  () => import('@/features/exams/pages/AdminSubmissionsPage'),
+  'AdminSubmissionsPage',
+);
+const AdminReportsPage = lazyNamed(() => import('@/features/exams/pages/AdminReportsPage'), 'AdminReportsPage');
+const MyReportsPage = lazyNamed(() => import('@/features/exams/pages/MyReportsPage'), 'MyReportsPage');
+const SubmitExamPage = lazyNamed(() => import('@/features/exams/pages/SubmitExamPage'), 'SubmitExamPage');
 const AdminWhatsAppGroupsPage = lazyNamed(
   () => import('@/features/whatsapp-groups/pages/AdminWhatsAppGroupsPage'),
   'AdminWhatsAppGroupsPage',
@@ -66,6 +73,22 @@ export function AppRoutes() {
           <Route path="/eventos" element={<EventsPage />} />
           <Route path="/eventos/:slug" element={<EventPage />} />
           <Route path="/provas" element={<ExamBankPage />} />
+          <Route
+            path="/provas/enviar"
+            element={
+              <ProtectedRoute>
+                <SubmitExamPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/provas/denuncias"
+            element={
+              <ProtectedRoute>
+                <MyReportsPage />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/loja" element={<UnderConstructionPage />} />
           <Route path="/loja/produto/:slug" element={<UnderConstructionPage />} />
           <Route path="/gaveta" element={<UnderConstructionPage />} />
@@ -119,6 +142,8 @@ export function AppRoutes() {
           <Route path="eventos/galeria" element={<AdminGalleryPage />} />
           <Route path="locais/*" element={<AdminLocationsPage />} />
           <Route path="provas/*" element={<AdminExamBankPage />} />
+          <Route path="provas/envios/*" element={<AdminSubmissionsPage />} />
+          <Route path="provas/denuncias/*" element={<AdminReportsPage />} />
           <Route path="grupos-whatsapp/*" element={<AdminWhatsAppGroupsPage />} />
           <Route path="figurinhas/*" element={<AdminStickersPage />} />
           <Route
