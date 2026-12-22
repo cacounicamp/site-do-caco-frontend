@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { byYearDesc, groupSubjects, toExternalUrl } from './exams';
 
 describe('toExternalUrl', () => {
+  it('resolve endereços relativos à API', () => {
+    expect(toExternalUrl('/api/public/exam-files/x.pdf')).toMatch(/^https?:\/\/.+\/api\/public\/exam-files\/x\.pdf$/);
+  });
+
   it('completa o protocolo que faltar', () => {
     expect(toExternalUrl('drive.google.com/x')).toBe('https://drive.google.com/x');
     expect(toExternalUrl('http://a.com')).toBe('http://a.com');

@@ -1,7 +1,15 @@
+import { env } from '@/config/env';
 import type { Subject } from '../api/examsApi';
 
-/** Links antigos podem ter sido salvos sem o protocolo. */
-export const toExternalUrl = (url: string) => (/^https?:\/\//i.test(url) ? url : `https://${url}`);
+/**
+ * O endereço de um arquivo de prova, pronto para abrir. Links antigos podem ter sido salvos sem o
+ * protocolo, e os de provas enviadas vêm relativos à API quando o servidor não sabe o próprio endereço.
+ */
+export function toExternalUrl(url: string) {
+  if (/^https?:\/\//i.test(url)) return url;
+  if (url.startsWith('/')) return new URL(url, new URL(env.apiBaseUrl, window.location.origin)).href;
+  return `https://${url}`;
+}
 
 /** As letras antes do primeiro número: `MC102` é do grupo `MC`. */
 export const subjectPrefix = (code: string) => {

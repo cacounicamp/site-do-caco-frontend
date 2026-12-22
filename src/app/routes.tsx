@@ -41,6 +41,8 @@ const AdminSubmissionsPage = lazyNamed(
   () => import('@/features/exams/pages/AdminSubmissionsPage'),
   'AdminSubmissionsPage',
 );
+const AdminReportsPage = lazyNamed(() => import('@/features/exams/pages/AdminReportsPage'), 'AdminReportsPage');
+const MyReportsPage = lazyNamed(() => import('@/features/exams/pages/MyReportsPage'), 'MyReportsPage');
 const SubmitExamPage = lazyNamed(() => import('@/features/exams/pages/SubmitExamPage'), 'SubmitExamPage');
 const AdminWhatsAppGroupsPage = lazyNamed(
   () => import('@/features/whatsapp-groups/pages/AdminWhatsAppGroupsPage'),
@@ -76,6 +78,14 @@ export function AppRoutes() {
             element={
               <ProtectedRoute>
                 <SubmitExamPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/provas/denuncias"
+            element={
+              <ProtectedRoute>
+                <MyReportsPage />
               </ProtectedRoute>
             }
           />
@@ -133,6 +143,7 @@ export function AppRoutes() {
           <Route path="locais/*" element={<AdminLocationsPage />} />
           <Route path="provas/*" element={<AdminExamBankPage />} />
           <Route path="provas/envios/*" element={<AdminSubmissionsPage />} />
+          <Route path="provas/denuncias/*" element={<AdminReportsPage />} />
           <Route path="grupos-whatsapp/*" element={<AdminWhatsAppGroupsPage />} />
           <Route path="figurinhas/*" element={<AdminStickersPage />} />
           <Route

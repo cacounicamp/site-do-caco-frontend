@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { ArrowLeft, Upload } from 'lucide-react';
+import { ArrowLeft, Flag, Upload } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '@/shared/hooks/useAuth';
 import { useIsMobile } from '@/shared/hooks/useMediaQuery';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { Button } from '@/shared/ui/button';
@@ -16,6 +17,7 @@ const NO_FILTERS: ExamFilterValues = { subjectCode: null, year: null, typeId: nu
 
 export function ExamBankPage() {
   const isMobile = useIsMobile();
+  const { isAuthenticated } = useAuth();
   const { filters, page, setFilters, setPage } = useExamFilterParams();
   const [search, setSearch] = useState('');
   const subjects = useExamSubjects();
@@ -75,11 +77,18 @@ export function ExamBankPage() {
 
         {!filtered ? (
           <>
-            {total.data !== undefined && total.data > 0 && (
-              <div className="mb-4">
-                <ExamCount total={total.data} />
-              </div>
-            )}
+            {/* A contagem à esquerda, o acesso discreto às denúncias à direita */}
+            <div className="mb-4 flex min-h-6 items-center justify-between gap-3">
+              {total.data !== undefined && total.data > 0 ? <ExamCount total={total.data} /> : <span />}
+              {isAuthenticated && (
+                <Link
+                  to="/provas/denuncias"
+                  className="flex shrink-0 items-center gap-1.5 text-sm text-muted-foreground hover:text-primary"
+                >
+                  <Flag className="h-4 w-4" aria-hidden /> Minhas denúncias
+                </Link>
+              )}
+            </div>
             <SubjectGrid search={search} onSelect={pickSubject} />
           </>
         ) : isMobile ? (

@@ -212,6 +212,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/exam-reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["examReportAdminPending"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/exam-reports/{reportId}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["examReportAdminDismiss"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/exam-reports/exams/{examId}/apply-correction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["examReportAdminApplyCorrection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/exam-reports/exams/{examId}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["examReportAdminRemove"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/exam-submissions": {
         parameters: {
             query?: never;
@@ -964,6 +1028,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/private/user/exam-reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["userExamReportSubmit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/private/user/exam-reports/{reportId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["userExamReportWithdraw"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/private/user/exam-reports/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["userExamReportMine"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/private/user/exam-submissions": {
         parameters: {
             query?: never;
@@ -1571,17 +1683,9 @@ export interface components {
             question: string;
             text?: string;
         };
-        ApproveExamSubmissionDTO: {
-            newProfessorName?: string;
-            newSubject?: components["schemas"]["CreateSubjectDTO"];
-            newTypeName?: string;
-            /** Format: uuid */
-            professorId?: string;
-            subjectCode?: string;
-            /** Format: uuid */
-            typeId?: string;
-            /** Format: int32 */
-            year?: number;
+        ApplyExamCorrectionDTO: {
+            classification: components["schemas"]["ExamClassificationDTO"];
+            response?: string;
         };
         Banner: {
             active: boolean;
@@ -1761,6 +1865,9 @@ export interface components {
             latestBulletins: components["schemas"]["BulletinSummaryDTO"][];
             warnings: components["schemas"]["WarningDTO"][];
         };
+        DismissExamReportDTO: {
+            response: string;
+        };
         Duplicates: {
             identicalExamIds: string[];
             /** Format: int64 */
@@ -1872,6 +1979,60 @@ export interface components {
             type: components["schemas"]["ExamType"];
             /** Format: int32 */
             year: number | null;
+        };
+        ExamClassificationDTO: {
+            newProfessorName?: string;
+            newSubject?: components["schemas"]["CreateSubjectDTO"];
+            newTypeName?: string;
+            /** Format: uuid */
+            professorId?: string;
+            subjectCode?: string;
+            /** Format: uuid */
+            typeId?: string;
+            /** Format: int32 */
+            year?: number;
+        };
+        ExamInfo: {
+            fileUrl: string;
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            professorId: string | null;
+            professorName: string | null;
+            subjectCode: string;
+            subjectName: string;
+            title: string;
+            /** Format: uuid */
+            typeId: string;
+            typeName: string;
+            /** Format: int32 */
+            year: number | null;
+        };
+        ExamReportDTO: {
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: uuid */
+            examId: string;
+            examTitle: string;
+            explanation: string;
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            kind: "CORRECTION" | "REMOVAL";
+            proposed: components["schemas"]["Proposed"] | null;
+            reason: ("PERSONAL_DATA" | "COPYRIGHT" | "WRONG_FILE" | "DUPLICATE" | "OTHER") | null;
+            reporter: components["schemas"]["Reporter"] | null;
+            /** Format: date-time */
+            resolvedAt: string | null;
+            response: string | null;
+            /** @enum {string} */
+            status: "OPEN" | "RESOLVED" | "DISMISSED";
+        };
+        ExamReportGroupDTO: {
+            exam: components["schemas"]["ExamInfo"] | null;
+            /** Format: uuid */
+            examId: string;
+            reports: components["schemas"]["ExamReportDTO"][];
         };
         ExamSubmissionDTO: {
             duplicates: components["schemas"]["Duplicates"];
@@ -2141,6 +2302,24 @@ export interface components {
             /** Format: int32 */
             totalPages: number;
         };
+        PageExamReportGroupDTO: {
+            content: components["schemas"]["ExamReportGroupDTO"][];
+            empty: boolean;
+            first: boolean;
+            last: boolean;
+            /** Format: int32 */
+            number: number;
+            /** Format: int32 */
+            numberOfElements: number;
+            pageable: components["schemas"]["PageableObject"];
+            /** Format: int32 */
+            size: number;
+            sort: components["schemas"]["SortObject"];
+            /** Format: int64 */
+            totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
+        };
         PageExamSubmissionDTO: {
             content: components["schemas"]["ExamSubmissionDTO"][];
             empty: boolean;
@@ -2308,6 +2487,15 @@ export interface components {
             id: string;
             name: string;
         };
+        Proposed: {
+            noProfessor: boolean;
+            noYear: boolean;
+            professor: components["schemas"]["Choice"] | null;
+            subject: components["schemas"]["Choice"] | null;
+            type: components["schemas"]["Choice"] | null;
+            /** Format: int32 */
+            year: number | null;
+        };
         QuestionAdminDTO: {
             active: boolean;
             allowedExtensions: string[] | null;
@@ -2366,6 +2554,10 @@ export interface components {
             stickerId: string;
             used: boolean;
         };
+        RemoveExamDTO: {
+            blockFile?: boolean;
+            response?: string;
+        };
         ReorderBannersDTO: {
             bannerIds: string[];
         };
@@ -2374,6 +2566,12 @@ export interface components {
         };
         ReorderFormQuestionsDTO: {
             questionIds: string[];
+        };
+        Reporter: {
+            email: string;
+            /** Format: uuid */
+            id: string;
+            name: string;
         };
         ReportGalleryItemDTO: {
             reason: string;
@@ -2457,6 +2655,28 @@ export interface components {
             note?: string;
             /** Format: uuid */
             professorId?: string;
+            subjectCode?: string;
+            /** Format: uuid */
+            typeId?: string;
+            /** Format: int32 */
+            year?: number;
+        };
+        SubmitExamReportDTO: {
+            /** Format: uuid */
+            examId: string;
+            explanation: string;
+            /** @enum {string} */
+            kind: "CORRECTION" | "REMOVAL";
+            newProfessorName?: string;
+            newSubjectCode?: string;
+            newSubjectName?: string;
+            newTypeName?: string;
+            noProfessor?: boolean;
+            noYear?: boolean;
+            /** Format: uuid */
+            professorId?: string;
+            /** @enum {string} */
+            reason?: "PERSONAL_DATA" | "COPYRIGHT" | "WRONG_FILE" | "DUPLICATE" | "OTHER";
             subjectCode?: string;
             /** Format: uuid */
             typeId?: string;
@@ -3269,6 +3489,145 @@ export interface operations {
             };
         };
     };
+    examReportAdminPending: {
+        parameters: {
+            query?: {
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageExamReportGroupDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    examReportAdminDismiss: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reportId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DismissExamReportDTO"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamReportDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    examReportAdminApplyCorrection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                examId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApplyExamCorrectionDTO"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Exam"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    examReportAdminRemove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                examId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RemoveExamDTO"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
     examSubmissionAdminPending: {
         parameters: {
             query?: {
@@ -3376,7 +3735,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ApproveExamSubmissionDTO"];
+                "application/json": components["schemas"]["ExamClassificationDTO"];
             };
         };
         responses: {
@@ -5665,6 +6024,97 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PageEventSummaryDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    userExamReportSubmit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmitExamReportDTO"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamReportDTO"];
+                };
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    userExamReportWithdraw: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reportId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Erro */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDTO"];
+                };
+            };
+        };
+    };
+    userExamReportMine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamReportDTO"][];
                 };
             };
             /** @description Erro */

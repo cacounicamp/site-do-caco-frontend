@@ -131,7 +131,14 @@ export function TypeField({ value, onChange, error, children }: FieldProps<ExamD
   );
 }
 
-export function ProfessorField({ value, onChange, error, modal, children }: FieldProps<ExamDescription['professor']>) {
+export function ProfessorField({
+  value,
+  onChange,
+  error,
+  modal,
+  emptyLabel = 'Não sei',
+  children,
+}: FieldProps<ExamDescription['professor']> & { emptyLabel?: string }) {
   return (
     <Field label="Professorie (opcional)" error={error}>
       {value?.kind === 'new' ? (
@@ -149,7 +156,7 @@ export function ProfessorField({ value, onChange, error, modal, children }: Fiel
       ) : (
         <ProfessorFilter
           modal={modal}
-          placeholder="Não sei"
+          placeholder={emptyLabel}
           value={value?.professor ?? null}
           onChange={(professor) => onChange(professor && { kind: 'existing', professor })}
           onNotListed={(name) => onChange({ kind: 'new', name })}
@@ -160,7 +167,12 @@ export function ProfessorField({ value, onChange, error, modal, children }: Fiel
   );
 }
 
-export function YearField({ value, onChange, error }: FieldProps<string>) {
+export function YearField({
+  value,
+  onChange,
+  error,
+  placeholder = 'Deixe em branco se não souber',
+}: FieldProps<string> & { placeholder?: string }) {
   return (
     <div className="space-y-2">
       <Label htmlFor="exam-year">Ano (opcional)</Label>
@@ -170,7 +182,7 @@ export function YearField({ value, onChange, error }: FieldProps<string>) {
         inputMode="numeric"
         min={MIN_YEAR}
         max={new Date().getFullYear()}
-        placeholder="Deixe em branco se não souber"
+        placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />

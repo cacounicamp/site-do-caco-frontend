@@ -1,7 +1,7 @@
 import { Calendar, FileText, GraduationCap, House, Image, MapPin, MessageCircle, ShieldAlert } from 'lucide-react';
 import { PanelLayout, type PanelNavItem } from '@/app/layouts/PanelLayout';
 import { usePendingGalleryCount, useGalleryReportCount } from '@/features/events';
-import { usePendingSubmissionCount } from '@/features/exams';
+import { usePendingReportCount, usePendingSubmissionCount } from '@/features/exams';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { isSuperAdmin } from '@/shared/lib/roles';
 
@@ -27,9 +27,10 @@ export function AdminLayout() {
   const { data: pending = 0 } = usePendingGalleryCount();
   const { data: reports = 0 } = useGalleryReportCount();
   const { data: submissions = 0 } = usePendingSubmissionCount();
+  const { data: examReports = 0 } = usePendingReportCount();
   const counts: Record<string, Partial<PanelNavItem>> = {
     '/admin/eventos': { badge: pending, alerts: reports },
-    '/admin/provas': { badge: submissions },
+    '/admin/provas': { badge: submissions, alerts: examReports },
   };
   const base = baseNavItems.map((item) => ({ ...item, ...counts[item.to] }));
   const items = isSuperAdmin(user?.role) ? [...base, superAdminNavItem] : base;

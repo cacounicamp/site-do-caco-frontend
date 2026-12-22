@@ -2,7 +2,9 @@ import type { Schema } from '@/shared/types/schemas';
 import type { Professor } from '../api/examsApi';
 
 export type Submission = Schema<'ExamSubmissionDTO'>;
-export type ApproveInput = Schema<'ApproveExamSubmissionDTO'>;
+/** Os valores finais de uma prova, decididos pelo admin: vale para aprovar envios e aplicar correções. */
+export type ApproveInput = Schema<'ExamClassificationDTO'>;
+export type Choice = Submission['subject'];
 
 /** Cada campo da prova é um registro que já existe ou uma sugestão de novo. `null`: nada escolhido. */
 export type SubjectPick =
@@ -78,26 +80,36 @@ export function toApproval({ subject, type, professor, year }: ExamDescription):
   };
 }
 
-/** O formulário do admin já preenchido com o que veio. Registro apagado depois do envio volta vazio. */
+/** A escolha vinda do backend como campo do formulário. Registro apagado (sem nome) volta vazio. */
+export const subjectPick = (choice: Choice): SubjectPick =>
+  choice.suggested
+    ? { kind: 'new', code: choice.code ?? '', name: choice.name ?? '' }
+    : choice.id && choice.name
+      ? { kind: 'existing', subjectCode: choice.id, name: choice.name }
+      : null;
+
+export const typePick = (choice: Choice): TypePick =>
+  choice.suggested
+    ? { kind: 'new', name: choice.name ?? '' }
+    : choice.id && choice.name
+      ? { kind: 'existing', id: choice.id }
+      : null;
+
+export const professorPick = (choice: Choice | null): ProfessorPick =>
+  !choice
+    ? null
+    : choice.suggested
+      ? { kind: 'new', name: choice.name ?? '' }
+      : choice.id && choice.name
+        ? { kind: 'existing', professor: { id: choice.id, name: choice.name } }
+        : null;
+
+/** O formulário do admin já preenchido com o que veio. */
 export function fromSubmission({ subject, type, professor, year }: Submission): ExamDescription {
   return {
-    subject: subject.suggested
-      ? { kind: 'new', code: subject.code ?? '', name: subject.name ?? '' }
-      : subject.id && subject.name
-        ? { kind: 'existing', subjectCode: subject.id, name: subject.name }
-        : null,
-    type: type.suggested
-      ? { kind: 'new', name: type.name ?? '' }
-      : type.id && type.name
-        ? { kind: 'existing', id: type.id }
-        : null,
-    professor: !professor
-      ? null
-      : professor.suggested
-        ? { kind: 'new', name: professor.name ?? '' }
-        : professor.id && professor.name
-          ? { kind: 'existing', professor: { id: professor.id, name: professor.name } }
-          : null,
+    subject: subjectPick(subject),
+    type: typePick(type),
+    professor: professorPick(professor),
     year: year === null ? '' : String(year),
   };
 }
