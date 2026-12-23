@@ -35,8 +35,8 @@ export function GalleryViewer({ title, items, index, onChange, onReport }: Galle
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
-    // No vídeo, as setas avançam e voltam a reprodução
-    if ((event.target as HTMLElement).tagName === 'VIDEO') return;
+    // No player de vídeo, as setas avançam e voltam a reprodução
+    if ((event.target as HTMLElement).closest('[data-video-player]')) return;
     if (event.key === 'ArrowLeft') step(-1);
     if (event.key === 'ArrowRight') step(1);
   };
