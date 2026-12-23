@@ -338,7 +338,7 @@ export function ContributeDialog({ eventId, store, open, onOpenChange }: Contrib
                   <ImagePlus className="h-10 w-10 text-primary" aria-hidden />
                   <span className="font-semibold">Escolher fotos ou vídeos</span>
                   <span className="text-xs text-muted-foreground">
-                    JPEG, PNG, MP4, MOV ou WebM. Vídeos de até 3 minutos e 300 MB.
+                    JPEG, PNG, MP4, MOV ou WebM. Vídeos de até 7 minutos e 1 GB.
                   </span>
                 </FileDropzone>
               )}

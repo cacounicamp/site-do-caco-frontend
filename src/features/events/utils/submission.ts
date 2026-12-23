@@ -5,7 +5,7 @@ export const ACCEPT = [...PHOTO_TYPES, ...VIDEO_TYPES].join(',');
 
 const MB = 1024 * 1024;
 const MAX_PHOTO_MB = 30;
-const MAX_VIDEO_MB = 300;
+const MAX_VIDEO_GB = 1;
 
 /** Por que o arquivo não pode ser enviado, ou `null` se pode. */
 export function fileProblem(file: { type: string; size: number }) {
@@ -13,7 +13,7 @@ export function fileProblem(file: { type: string; size: number }) {
     return file.size > MAX_PHOTO_MB * MB ? `A foto passa de ${MAX_PHOTO_MB} MB.` : null;
   }
   if (VIDEO_TYPES.includes(file.type)) {
-    return file.size > MAX_VIDEO_MB * MB ? `O vídeo passa de ${MAX_VIDEO_MB} MB.` : null;
+    return file.size > MAX_VIDEO_GB * 1024 * MB ? `O vídeo passa de ${MAX_VIDEO_GB} GB.` : null;
   }
   return 'Formato não aceito. Envie JPEG, PNG, MP4, MOV ou WebM.';
 }
