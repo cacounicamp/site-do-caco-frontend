@@ -21,7 +21,8 @@ export function SearchInput({ value, onChange, placeholder = 'Buscar...', classN
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="pl-9 pr-9"
+        // O espaço do botão de limpar só existe quando ele aparece; o texto longo termina em reticências
+        className={cn('pl-9 text-ellipsis', value ? 'pr-9' : 'pr-3')}
       />
       {value && (
         <button

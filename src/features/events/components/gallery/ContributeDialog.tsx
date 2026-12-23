@@ -1,6 +1,6 @@
 import { useState, useSyncExternalStore } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { AlertCircle, ImagePlus, Loader2, MessageSquareText, Plus, Send, Trash2, VideoOff } from 'lucide-react';
+import { AlertCircle, ChevronRight, ImagePlus, Loader2, MessageSquareText, Plus, VideoOff, X } from 'lucide-react';
 import { useObjectUrl } from '@/shared/hooks/useObjectUrl';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Button } from '@/shared/ui/button';
@@ -8,7 +8,6 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { FileButton, FileDropzone } from '@/shared/ui/file-picker';
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
-import { Switch } from '@/shared/ui/switch';
 import { LineTabsList, LineTabsTrigger, Tabs, TabsContent } from '@/shared/ui/tabs';
 import { Textarea } from '@/shared/ui/textarea';
 import { useToast } from '@/shared/ui/use-toast';
@@ -17,6 +16,7 @@ import { galleryApi } from '../../api/galleryApi';
 import type { ContributionStore, DraftFile } from '../../utils/contributionDraft';
 import { ACCEPT, PHOTO_TYPES, VIDEO_TYPES, fileProblem, isVideoLink } from '../../utils/submission';
 import { MediaThumb } from '../MediaThumb';
+import { SendConfirmDialog } from './SendConfirmDialog';
 
 interface ContributeDialogProps {
   eventId: string;
@@ -35,7 +35,11 @@ function Preview({ file }: { file: File }) {
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className="flex h-[42dvh] min-h-52 items-center justify-center overflow-hidden rounded-xl bg-neutral-950 lg:h-[46dvh]">
+    <div
+      // Os controles do vídeo não tiram o foco da legenda, e o celular rola até ela a cada toque
+      onPointerDownCapture={() => document.activeElement instanceof HTMLElement && document.activeElement.blur()}
+      className="flex h-[30dvh] min-h-40 items-center justify-center overflow-hidden rounded-xl bg-neutral-950 lg:h-[46dvh]"
+    >
       {!url ? null : failed ? (
         <p className="flex flex-col items-center gap-2 p-6 text-center text-sm text-white/70">
           <VideoOff className="h-8 w-8" aria-hidden />
@@ -59,18 +63,21 @@ function Preview({ file }: { file: File }) {
 
 interface TileProps {
   item: DraftFile;
+  position: number;
   selected: boolean;
+  /** Sem `onRemove`, não dá para tirar (enquanto envia). */
+  onRemove?: () => void;
   onSelect: () => void;
 }
 
-function Tile({ item, selected, onSelect }: TileProps) {
+function Tile({ item, position, selected, onRemove, onSelect }: TileProps) {
   const url = useObjectUrl(item.file);
   return (
     <li className="relative shrink-0">
       <button
         type="button"
         aria-pressed={selected}
-        aria-label={`Selecionar ${item.file.name}`}
+        aria-label={`Selecionar o arquivo ${position}`}
         onClick={onSelect}
         className={cn(
           'block overflow-hidden rounded-xl border-2',
@@ -84,9 +91,20 @@ function Tile({ item, selected, onSelect }: TileProps) {
           url={url}
           videoFile
           fit="contain"
-          className="h-[4.5rem] w-[4.5rem]"
+          className="h-20 w-20"
         />
       </button>
+      {onRemove && (
+        <button
+          type="button"
+          aria-label={`Tirar o arquivo ${position}`}
+          onClick={onRemove}
+          // A área de toque passa do círculo, que é pequeno para não cobrir a miniatura
+          className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/70 text-white after:absolute after:-inset-2 hover:bg-black"
+        >
+          <X className="h-3.5 w-3.5" />
+        </button>
+      )}
       {(item.caption.trim() || item.error) && (
         <span
           aria-hidden
@@ -101,7 +119,7 @@ function Tile({ item, selected, onSelect }: TileProps) {
       {item.progress !== null && (
         <span
           role="progressbar"
-          aria-label={`Enviando ${item.file.name}`}
+          aria-label={`Enviando o arquivo ${position}`}
           aria-valuenow={item.progress}
           className="pointer-events-none absolute inset-0.5 flex items-center justify-center rounded-[10px] bg-black/55 text-sm font-bold text-white"
         >
@@ -124,7 +142,7 @@ export function ContributeDialog({ eventId, store, open, onOpenChange }: Contrib
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [linkError, setLinkError] = useState<string | null>(null);
   const [anonymous, setAnonymous] = useState(false);
-  const [consent, setConsent] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const [discarding, setDiscarding] = useState(false);
 
   const add = (chosen: File[]) => {
@@ -193,10 +211,6 @@ export function ContributeDialog({ eventId, store, open, onOpenChange }: Contrib
   };
 
   const sendLink = async () => {
-    if (!isVideoLink(link)) {
-      setLinkError('Cole o link de um vídeo do YouTube ou do Vimeo, começando com https://');
-      return;
-    }
     setSending(true);
     setLinkError(null);
     try {
@@ -209,6 +223,16 @@ export function ContributeDialog({ eventId, store, open, onOpenChange }: Contrib
     } finally {
       setSending(false);
     }
+  };
+
+  /** Um link inválido é apontado já, e não depois de a pessoa confirmar. */
+  const next = () => {
+    if (mode === 'link' && !isVideoLink(link)) {
+      setLinkError('Cole o link de um vídeo do YouTube ou do Vimeo, começando com https://');
+      return;
+    }
+    setLinkError(null);
+    setConfirming(true);
   };
 
   const found = files.findIndex((item) => item.id === selectedId);
@@ -241,14 +265,13 @@ export function ContributeDialog({ eventId, store, open, onOpenChange }: Contrib
                 <div className="space-y-4 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-5 lg:space-y-0">
                   <div className="min-w-0 space-y-3">
                     <Preview key={selected.id} file={selected.file} />
-                    <p className="text-sm font-semibold" aria-live="polite">
-                      {files.length === 1 ? '1 arquivo selecionado' : `${files.length} arquivos selecionados`}
-                    </p>
-                    <ul className="-mt-1 flex gap-2 overflow-x-auto pb-1">
-                      {files.map((item) => (
+                    <ul className="flex gap-2 overflow-x-auto pb-1">
+                      {files.map((item, index) => (
                         <Tile
                           key={item.id}
                           item={item}
+                          position={index + 1}
+                          onRemove={sending ? undefined : () => remove(item.id)}
                           selected={item.id === selected.id}
                           onSelect={() => setSelectedId(item.id)}
                         />
@@ -261,7 +284,7 @@ export function ContributeDialog({ eventId, store, open, onOpenChange }: Contrib
                           onFiles={add}
                           disabled={sending}
                           aria-label="Escolher mais arquivos"
-                          className="h-[4.75rem] w-[4.75rem] rounded-xl border-2 border-dashed [&_svg]:size-7"
+                          className="h-20 w-20 rounded-xl border-2 border-dashed [&_svg]:size-7"
                         >
                           <Plus />
                         </FileButton>
@@ -270,14 +293,6 @@ export function ContributeDialog({ eventId, store, open, onOpenChange }: Contrib
                   </div>
 
                   <div className="min-w-0 space-y-3">
-                    <div className="flex items-center gap-2">
-                      <p className="min-w-0 flex-1 truncate text-sm text-muted-foreground">{selected.file.name}</p>
-                      {!sending && (
-                        <Button variant="outline" size="sm" className="shrink-0" onClick={() => remove(selected.id)}>
-                          <Trash2 /> Tirar
-                        </Button>
-                      )}
-                    </div>
                     {selected.error && (
                       <p role="alert" className="text-sm text-destructive">
                         {selected.error}
@@ -285,7 +300,11 @@ export function ContributeDialog({ eventId, store, open, onOpenChange }: Contrib
                     )}
                     {!fileProblem(selected.file) && (
                       <div className="space-y-2">
-                        <Label htmlFor="gallery-caption" className="flex items-baseline justify-between gap-3">
+                        {/* No celular o próprio texto de exemplo faz o papel do rótulo: cada linha conta */}
+                        <Label
+                          htmlFor="gallery-caption"
+                          className="flex items-baseline justify-between gap-3 max-lg:sr-only"
+                        >
                           Legenda
                           <span className="text-xs font-normal text-muted-foreground">
                             {selected.caption.length}/{CAPTION_LIMIT}
@@ -298,7 +317,7 @@ export function ContributeDialog({ eventId, store, open, onOpenChange }: Contrib
                           maxLength={CAPTION_LIMIT}
                           disabled={sending}
                           onChange={(e) => update(selected.id, { caption: e.target.value })}
-                          className="min-h-28 text-base lg:min-h-48"
+                          className="min-h-16 text-base lg:min-h-48"
                         />
                       </div>
                     )}
@@ -319,7 +338,7 @@ export function ContributeDialog({ eventId, store, open, onOpenChange }: Contrib
                   <ImagePlus className="h-10 w-10 text-primary" aria-hidden />
                   <span className="font-semibold">Escolher fotos ou vídeos</span>
                   <span className="text-xs text-muted-foreground">
-                    JPEG, PNG, MP4, MOV ou WebM. Vídeos de até 3 minutos e 300 MB.
+                    JPEG, PNG, MP4, MOV ou WebM. Vídeos de até 7 minutos e 1 GB.
                   </span>
                 </FileDropzone>
               )}
@@ -372,43 +391,26 @@ export function ContributeDialog({ eventId, store, open, onOpenChange }: Contrib
           </Tabs>
         </div>
 
-        {/* Fora da área que rola: o que trava o botão precisa estar à vista junto dele */}
+        {/* Fora da área que rola, para o botão estar sempre à mão */}
         <div className="shrink-0 space-y-2 border-t p-3 sm:px-5 sm:py-4">
-          <div className="grid gap-2 lg:grid-cols-2">
-            <div
-              className={cn(
-                'flex items-center justify-between gap-3 rounded-xl border-2 px-3 py-2',
-                ready && !consent && 'border-primary bg-primary/10',
-              )}
-            >
-              <Label htmlFor="gallery-consent" className="text-sm font-semibold leading-snug">
-                Tenho permissão para publicar isto, inclusive das pessoas que aparecem.
-              </Label>
-              <Switch id="gallery-consent" checked={consent} onCheckedChange={setConsent} disabled={sending} />
-            </div>
-            <div className="flex items-center justify-between gap-3 rounded-xl border-2 px-3 py-2">
-              <Label htmlFor="gallery-anonymous" className="text-sm font-normal leading-snug">
-                Não mostrar meu nome na galeria
-                <span className="block text-xs text-muted-foreground">A administração continua vendo.</span>
-              </Label>
-              <Switch id="gallery-anonymous" checked={anonymous} onCheckedChange={setAnonymous} disabled={sending} />
-            </div>
-          </div>
-          {ready && !consent && (
-            <p role="status" className="text-center text-xs font-semibold text-primary">
-              Para enviar, confirme que você tem permissão.
-            </p>
-          )}
-          <Button
-            size="lg"
-            className="h-12 w-full"
-            disabled={!ready || !consent || sending}
-            onClick={mode === 'files' ? sendFiles : sendLink}
-          >
-            {sending ? <Loader2 className="animate-spin" /> : <Send />}
-            {sending ? 'Enviando...' : 'Enviar para análise'}
+          <Button size="lg" className="h-12 w-full" disabled={!ready || sending} onClick={next}>
+            {sending && <Loader2 className="animate-spin" />}
+            {sending ? 'Enviando...' : 'Próximo'}
+            {!sending && <ChevronRight />}
           </Button>
         </div>
+
+        {confirming && (
+          <SendConfirmDialog
+            anonymous={anonymous}
+            onAnonymousChange={setAnonymous}
+            onClose={() => setConfirming(false)}
+            onConfirm={() => {
+              setConfirming(false);
+              void (mode === 'files' ? sendFiles() : sendLink());
+            }}
+          />
+        )}
 
         <ConfirmDeleteDialog
           open={discarding}

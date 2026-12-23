@@ -28,13 +28,14 @@ export function HomePage() {
 
   const warnings = data.warnings.filter((warning) => !dismissed.includes(warning.id));
 
+  // No celular o banner encosta no cabeçalho
   return (
-    <div className="container flex flex-col gap-8 py-6">
+    <div className="container flex flex-col gap-8 py-6 max-md:pt-0">
       {/* Com `gap`, e não `space-y`, o título invisível não abre um vão no topo */}
       <h1 className="sr-only">Site do CACo</h1>
 
       {warnings.length > 0 && (
-        <div className="space-y-3">
+        <div className="space-y-3 max-md:pt-4">
           {warnings.map((warning) => (
             <WarningAlert key={warning.id} warning={warning} onDismiss={(id) => setDismissed((ids) => [...ids, id])} />
           ))}

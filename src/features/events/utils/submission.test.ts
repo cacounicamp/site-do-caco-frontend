@@ -7,14 +7,14 @@ describe('fileProblem', () => {
   it.each([
     ['image/jpeg', 5 * MB],
     ['image/png', 30 * MB],
-    ['video/quicktime', 300 * MB],
+    ['video/quicktime', 1024 * MB],
   ])('aceita %s de %i bytes', (type, size) => {
     expect(fileProblem({ type, size })).toBeNull();
   });
 
   it.each([
     ['image/jpeg', 30 * MB + 1, /foto passa/],
-    ['video/mp4', 300 * MB + 1, /vídeo passa/],
+    ['video/mp4', 1024 * MB + 1, /vídeo passa/],
     ['image/heic', MB, /Formato não aceito/],
     ['application/pdf', MB, /Formato não aceito/],
   ])('recusa %s de %i bytes', (type, size, message) => {
