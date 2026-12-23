@@ -1,4 +1,5 @@
 import { FileVideo } from 'lucide-react';
+import { VideoPlayer } from '@/shared/components/VideoPlayer';
 import { cn } from '@/shared/lib/utils';
 import type { GalleryItem } from '../api/eventsApi';
 import { getEmbedUrl, isVideoFile } from '../utils/media';
@@ -35,7 +36,7 @@ export function GalleryMedia({ type, url, alt = '', className }: GalleryMediaPro
   }
 
   if (isVideoFile(url)) {
-    return <video src={url} controls className={box} />;
+    return <VideoPlayer src={url} className={className} />;
   }
 
   return (

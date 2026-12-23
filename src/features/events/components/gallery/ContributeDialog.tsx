@@ -2,6 +2,7 @@ import { useState, useSyncExternalStore } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { AlertCircle, ChevronRight, ImagePlus, Loader2, MessageSquareText, Plus, VideoOff, X } from 'lucide-react';
 import { useObjectUrl } from '@/shared/hooks/useObjectUrl';
+import { VideoPlayer } from '@/shared/components/VideoPlayer';
 import { ConfirmDeleteDialog } from '@/shared/components/ConfirmDeleteDialog';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
@@ -46,12 +47,10 @@ function Preview({ file }: { file: File }) {
           Este navegador não consegue mostrar uma prévia deste arquivo.
         </p>
       ) : isVideo(file) ? (
-        <video
+        <VideoPlayer
           src={url}
-          controls
-          playsInline
-          preload="metadata"
-          className="h-full w-full object-contain"
+          className="h-full rounded-none"
+          errorMessage="Este navegador não consegue mostrar uma prévia deste arquivo."
           onError={() => setFailed(true)}
         />
       ) : (
